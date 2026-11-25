@@ -280,8 +280,9 @@ $set = [
         'id' => 'VY34-M4',
         'name' => '/media serves housekeeping photos by address again',
         'file' => 'app/Http/Controllers/PublicMediaController.php',
-        'old' => "public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars', 'unit-request-photos'];",
-        'new' => "public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars', 'housekeeping', 'maintenance', 'unit-request-photos'];",
+        // re-anchored 2026-11-25: 'unit-request-photos' left the served list (D-VY34-UNIT-REQUEST-PHOTOS)
+        'old' => "public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars'];",
+        'new' => "public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars', 'housekeeping', 'maintenance'];",
         'tests' => [['file' => $vy34, 'filter' => 'signed out, the photo is not served']],
     ],
 

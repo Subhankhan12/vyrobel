@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Services\AssignmentService;
 use App\Services\UnitAvailabilityService;
 use App\Support\I18n\LocalDate;
+use App\Support\Property\PropertyScope;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -103,7 +104,7 @@ class GroupBooking extends Component
             return null;
         }
 
-        $group = Group::query()->with('reservations')->find($id);
+        $group = app(PropertyScope::class)->group($id)?->load('reservations');   // D-VY05-NEIGHBOURS — this person's properties only
         if ($group === null || $group->reservations->isEmpty()) {
             return null;
         }

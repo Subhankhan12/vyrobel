@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Operator;
 
+use App\Exceptions\Booking\InventoryOversoldException;
 use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\Property;
@@ -14,6 +15,7 @@ use App\Services\ArrivalInfoService;
 use App\Services\AvailabilityService;
 use App\Services\OwnerUnitStatusService;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\Inventory\RoomCapacity;
 use App\Support\Operator\OperatorWorkspace;
 use App\Support\Property\PropertyContext;
 use App\Support\Rates\RateScope;
@@ -217,11 +219,20 @@ class InventoryActionController extends Controller
 
         $model = $this->accessibleUnit($unit);   // property-scoped → another property's id 404s (DEC-k)
 
-        $blockers = DB::transaction(function () use ($model, $availability, $audit): array {
+        $oversell = null;
+        $blockers = DB::transaction(function () use ($model, $availability, $audit, &$oversell): array {
             $locked = Unit::query()->whereKey($model->getKey())->lockForUpdate()->firstOrFail();
             $blockers = InventoryDeletion::unitBlockers([(string) $locked->getKey()])[(string) $locked->getKey()] ?? [];
             if ($blockers !== []) {
                 return $blockers;
+            }
+            // ⚠️⚠️ D-VY03-NOT-EXAMINED (closed 2026-11-25) — an EMPTY unit can still be needed: the bookings with no room yet count on the
+            //    room type's capacity, and deleting a room they rely on would leave more bookings than rooms, in silence.
+            $impact = RoomCapacity::ifPaused((string) $locked->room_type_id, (string) $locked->getKey(), CarbonImmutable::today(), null, lock: true);
+            if ($impact['nights'] > 0) {
+                $oversell = $impact;
+
+                return [];
             }
 
             $before = [
@@ -248,6 +259,10 @@ class InventoryActionController extends Controller
         });
 
         $back = $this->listReturn($request, redirect()->to(route('app.units')));
+
+        if ($oversell !== null) {
+            return $back->with('units_error', $this->oversellSentence('unit_delete_oversells', (string) $model->code, $oversell['nights'], $oversell['first_night']));
+        }
 
         if ($blockers !== []) {
             return $back->with('units_error', $model->is_active
@@ -498,7 +513,13 @@ class InventoryActionController extends Controller
         if ($active) {
             $status->reactivateByOperator($model, $actorId !== null ? (string) $actorId : null);
         } else {
-            $status->deactivateByOperator($model, $actorId !== null ? (string) $actorId : null);
+            try {
+                $status->deactivateByOperator($model, $actorId !== null ? (string) $actorId : null);
+            } catch (InventoryOversoldException $e) {
+                // ⚠️ D-VY03 — nothing was paused: the figures, and what to do
+                return $this->listReturn($request, redirect()->to(route('app.units')))
+                    ->with('units_error', $this->oversellSentence('unit_pause_oversells', (string) $model->code, $e->nights, $e->firstNight));
+            }
         }
 
         return $this->listReturn($request, redirect()->to(route('app.units')))->with('units_notice', $active
@@ -535,7 +556,13 @@ class InventoryActionController extends Controller
             ->whereIn('id', $data['unit_ids'])
             ->get();
 
-        ['changed' => $done, 'already' => $already] = $status->setManyByOperator($units, $active, $actorId !== null ? (string) $actorId : null);
+        try {
+            ['changed' => $done, 'already' => $already] = $status->setManyByOperator($units, $active, $actorId !== null ? (string) $actorId : null);
+        } catch (InventoryOversoldException $e) {
+            // ⚠️ D-VY03 — ALL OR NOTHING: none of the selection was paused; the unit that would oversell is named
+            return $this->listReturn($request, redirect()->to(route('app.units')))
+                ->with('units_error', $this->oversellSentence('unit_pause_oversells', (string) $e->unitCode, $e->nights, $e->firstNight));
+        }
 
         $notice = match (true) {
             $active && $already > 0 => trans_choice('php/http/controllers/operator/inventory_action_controller.bulk_resumed_some_already', $done, ['count' => $done, 'skipped' => $already]),
@@ -644,6 +671,16 @@ class InventoryActionController extends Controller
         return RatesListParams::redirect($request)->with('rates_notice', $active
             ? __('php/http/controllers/operator/inventory_action_controller.rate_plan_back_on_sale', ['name' => $model->name])
             : __('php/http/controllers/operator/inventory_action_controller.rate_plan_off_sale', ['name' => $model->name]));
+    }
+
+    /** ⚠️ D-VY03 (2026-11-25) — "Unit X can't be paused/deleted — without it, N nights would have more bookings than rooms, from DATE." */
+    private function oversellSentence(string $key, string $code, int $nights, ?string $firstNight): string
+    {
+        return trans_choice('php/http/controllers/operator/inventory_action_controller.'.$key, $nights, [
+            'code' => $code,
+            'count' => $nights,
+            'date' => $firstNight !== null ? CarbonImmutable::parse($firstNight)->translatedFormat('j M Y') : '',
+        ]);
     }
 
     /**

@@ -203,8 +203,9 @@ $set = [
         'id' => 'VY05-M2',
         'name' => 'a guest change request is found whatever its booking\'s property',
         'file' => 'app/Support/Property/PropertyScope.php',
-        'old' => "->whereHas('reservation', fn (Builder \$r) => \$r->whereIn('property_id', \$ids))",
-        'new' => "->whereHas('reservation')",
+        // Re-anchored 2026-11-25: D-VY05-NEIGHBOURS added two more `whereHas('reservation', …)` lines to this file (threads, reviews).
+        'old' => "GuestChangeRequest::query()\n            ->whereHas('reservation', fn (Builder \$r) => \$r->whereIn('property_id', \$ids))",
+        'new' => "GuestChangeRequest::query()\n            ->whereHas('reservation')",
         'tests' => [['file' => $vy05, 'filter' => 'guest change request']],
     ],
     [

@@ -10,6 +10,7 @@ use App\Models\Review;
 use App\Services\ReviewService;
 use App\Support\Guest\GuestName;
 use App\Support\I18n\LocalDate;
+use App\Support\Property\PropertyScope;
 use App\Support\Reviews\ReviewRating;
 use App\Support\Reviews\ReviewTag;
 use Carbon\CarbonImmutable;
@@ -43,7 +44,7 @@ class OperatorReviewsController extends Controller
             'rejected' => Review::STATUS_REJECTED,
         ][$filter] ?? null;
 
-        $reviews = Review::query()
+        $reviews = app(PropertyScope::class)->reviews()   // D-VY05-NEIGHBOURS — the reviews of this person's properties
             ->with(['guest', 'roomType'])
             ->when($statusFor !== null, fn ($q) => $q->where('status', $statusFor))
             ->latest()
@@ -98,6 +99,6 @@ class OperatorReviewsController extends Controller
     /** This org's review, or 404 — resolved in-action so the tenant scope is set (cross-org → not found). */
     private function owned(string $review): Review
     {
-        return Review::query()->findOrFail($review);
+        return app(PropertyScope::class)->review($review);   // D-VY05-NEIGHBOURS — another property's review is NOT FOUND
     }
 }

@@ -135,7 +135,7 @@ it('renders a static Help page with the real message route and no faked tickets'
 
 // ── 7. A rich submission persists every wizard field + amenities + a real photo (creates NO unit) ──
 it('files a RICH request from the wizard — location, capacity, proposed money, amenities and a photo', function () {
-    Storage::fake('public');
+    Storage::fake('local');   // the PRIVATE disk since 2026-11-25 (D-VY34-UNIT-REQUEST-PHOTOS) — an owner's photos of their own home
     $s = seedScenario(1);
     $a = urOwner($s, 0, 'Amara Okafor');
     $wifi = Amenity::firstOrCreate(['name' => 'WiFi'], ['icon' => 'wifi', 'category' => 'connectivity']);
@@ -170,12 +170,13 @@ it('files a RICH request from the wizard — location, capacity, proposed money,
     expect($r->amenities()->pluck('id')->sort()->values()->all())
         ->toEqual(collect([$wifi->id, $pool->id])->sort()->values()->all());
 
-    // The photo is a real media row — cover, a GENERATED (never client) filename, on the public disk.
+    // The photo is a real media row — cover, a GENERATED (never client) filename, on the PRIVATE disk (it was public until 2026-11-25).
     $photo = $r->photos()->firstOrFail();
     expect($photo->is_cover)->toBeTrue()
         ->and((string) $photo->collection)->toBe('photos')
         ->and((string) $photo->path)->not->toContain('cover.jpg');
-    Storage::disk('public')->assertExists($photo->path);
+    Storage::disk('local')->assertExists($photo->path);
+    expect((string) $photo->disk)->toBe('local');
 });
 
 // ── 8. Money is parsed via MoneyInput — junk is a validation error, not a silent drop (#17) ───────

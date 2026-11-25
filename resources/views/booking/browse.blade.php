@@ -177,15 +177,15 @@
                 </div>
             @endif
 
-            {{-- Max price (real ceiling from the dearest grand total) --}}
+            {{-- Max price PER NIGHT (real ceiling from the dearest nightly price — D-STOREFRONT-MAXPRICE-TOTAL, 2026-11-25) --}}
             @if (count($rooms) > 0 || $refine['max_price'] !== null)
                 @php $ceiling = max($filterOptions['max_price_ceiling'], (int) ($refine['max_price'] ?? 0)); $current = $refine['max_price'] ?? $ceiling; @endphp
                 <div class="vy2-range">
                     <span class="vy2-filter-k">{{ __('booking/browse.max_price') }}</span>
                     <input type="range" name="max_price" min="0" max="{{ $ceiling }}" step="10" value="{{ $current }}"
-                           data-vy-input="vy2MaxPrice" data-any-price="{{ __('booking/browse.any_price') }}" data-currency-symbol="{{ $property['currency_symbol'] }}"
+                           data-vy-input="vy2MaxPrice" data-any-price="{{ __('booking/browse.any_price') }}" data-currency-symbol="{{ $property['currency_symbol'] }}" data-per-night="{{ __('booking/browse.per_night') }}"
                            data-autosubmit>
-                    <span class="vy2-range-val" id="vy2-mp">{{ $current >= $ceiling ? __('booking/browse.any_price') : $property['currency_symbol'].$current }}</span>
+                    <span class="vy2-range-val" id="vy2-mp">{{ $current >= $ceiling ? __('booking/browse.any_price') : $property['currency_symbol'].$current.' '.__('booking/browse.per_night') }}</span>
                 </div>
             @endif
         @endif
@@ -265,7 +265,7 @@
         function vy2MaxPrice(range) {
             var out = document.getElementById('vy2-mp');
             if (!out) return;
-            out.textContent = Number(range.value) >= Number(range.max) ? range.getAttribute('data-any-price') : range.getAttribute('data-currency-symbol') + range.value;
+            out.textContent = Number(range.value) >= Number(range.max) ? range.getAttribute('data-any-price') : range.getAttribute('data-currency-symbol') + range.value + ' ' + range.getAttribute('data-per-night');
         }
     </script>
 </x-public.shell>

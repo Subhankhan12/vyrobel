@@ -218,7 +218,9 @@
                             <input type="hidden" name="payment_option" value="card">
                             <div class="vy-co-pm" data-deposit>
                                 <div class="vy-co-pm-opt on">
-                                    <span class="vy-co-pm-t"><b>{{ __('booking/checkout.deposit_now') }}</b><span>{{ __('booking/checkout.deposit_now_detail', ['amount' => $deposit['display'] ?? '', 'percent' => $deposit['percent']]) }}</span></span>
+                                    {{-- ⚠️ D-VY23-DEPOSIT-WALLET — BOTH figures, computed by the server: the credited one (the wallet credit is applied by
+                                         default) and the full one; unticking the credit swaps them, exactly as it swaps the total --}}
+                                    <span class="vy-co-pm-t"><b>{{ __('booking/checkout.deposit_now') }}</b><span data-deposit-net>{{ __('booking/checkout.deposit_now_detail', ['amount' => $deposit['display'] ?? '', 'percent' => $deposit['percent']]) }}</span>@isset($wallet)<span data-deposit-full hidden>{{ __('booking/checkout.deposit_now_detail', ['amount' => $deposit['display_full'] ?? '', 'percent' => $deposit['percent']]) }}</span>@endisset</span>
                                     <span class="vy-co-pm-dot"></span>
                                 </div>
                             </div>
@@ -368,6 +370,9 @@
                     if (toggle) toggle.classList.toggle('on', on);
                     if (total) total.textContent = on ? (total.dataset.net || total.textContent) : (total.dataset.full || total.textContent);
                     if (saved) saved.style.display = on ? 'flex' : 'none';
+                    // D-VY23-DEPOSIT-WALLET — the deposit sentence follows the credit too (both figures are the server's)
+                    var dNet = document.querySelector('[data-deposit-net]'), dFull = document.querySelector('[data-deposit-full]');
+                    if (dNet && dFull) { dNet.hidden = !on; dFull.hidden = on; }
                     // Only the card path shows a price in the button ("Confirm & pay …"); keep it in sync. Asked of the SERVER's
                     // own flag, not of the button's English text — a search for 'pay' fails in every other language (I18N-01).
                     if (label && @js((bool) $payByCard && $deposit === null)) {

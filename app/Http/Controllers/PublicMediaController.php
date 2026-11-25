@@ -32,7 +32,7 @@ final class PublicMediaController
      * NOT_SERVED — PublicMediaTest reads the code and fails otherwise, because a directory on neither list would 404
      * silently, which is exactly how this was found.
      */
-    public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars', 'unit-request-photos'];
+    public const SERVED_DIRECTORIES = ['room-photos', 'demo-photos', 'brand-logos', 'avatars'];
 
     /** @var array<string, string> Upload directories deliberately NOT served here, each with its reason. */
     public const NOT_SERVED = [
@@ -41,6 +41,7 @@ final class PublicMediaController
         // ⚠️⚠️ VY-34 (audit of 2026-11-24) — served here until then, to anyone with the address: pictures of the inside of guests' rooms.
         'housekeeping' => 'housekeeping proof photos — on the PRIVATE disk since VY-34 (2026-11-25), opened only signed in by back-office staff who can see the task (OperationsPhotoController)',
         'maintenance' => 'maintenance work-order photos — on the PRIVATE disk since VY-34 (2026-11-25), opened only signed in by back-office staff who can see the work order (OperationsPhotoController)',
+        'unit-request-photos' => 'an owner\'s photos of their own home sent with an add-a-unit request — on the PRIVATE disk since 2026-11-25 (D-VY34-UNIT-REQUEST-PHOTOS), opened only signed in by back-office staff who may see unit requests (OperationsPhotoController)',
     ];
 
     /** The image types served, by extension — and the file's own detected type must agree. */

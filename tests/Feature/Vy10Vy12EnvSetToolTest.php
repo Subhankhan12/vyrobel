@@ -180,3 +180,24 @@ it('⚠️⚠️ a NEW backup passphrase never overwrites the old one in silence
     expect(trim((string) file_get_contents($kept[0])))->toBe('the first passphrase, used for old archives');
     expect(sprintf('%o', fileperms($kept[0]) & 0777))->toBe('600');
 });
+
+it('⚠️ D-ENV-BACKUPS-ACCUMULATE: it keeps only its own newest 10 copies of .env — and never touches copies other tools made', function () {
+    $s = vyEnvSandbox();
+    File::ensureDirectoryExists($s['backups']);
+    for ($i = 1; $i <= 12; $i++) {
+        $old = $s['backups'].sprintf('/.env.202601%02dT000000Z.before-MAIL_MAILER', $i);
+        File::put($old, "OLD=$i\n");
+        touch($old, strtotime('2026-01-01') + $i * 3600);
+    }
+    File::put($s['backups'].'/.env.bak.pre-google', "OTHER=1\n");   // another pass's copy, another name
+    touch($s['backups'].'/.env.bak.pre-google', strtotime('2025-12-01'));
+
+    $p = vyEnvSet($s, ['set', 'MAIL_MAILER', 'smtp']);
+
+    expect($p->getExitCode())->toBe(0, $p->getErrorOutput());
+    $mine = glob($s['backups'].'/.env.*.before-*') ?: [];
+    expect($mine)->toHaveCount(10);
+    expect(file_exists($s['backups'].'/.env.20260101T000000Z.before-MAIL_MAILER'))->toBeFalse();   // the oldest went
+    expect(file_exists($s['backups'].'/.env.bak.pre-google'))->toBeTrue();                          // not this tool's: kept
+    expect($p->getOutput())->toContain('older copy(ies) this tool made removed');
+});

@@ -30,6 +30,8 @@ const SECRET_KEYS = ['MAIL_PASSWORD', 'MAIL_SECOND_PASSWORD', 'OPS_HEARTBEAT_PIN
 const PLAIN_KEYS = ['MAIL_MAILER', 'MAIL_SECOND_USERNAME', 'MAIL_DAILY_LIMIT', 'OPS_BACKUP_OFFSITE_PULL'];
 const FILE_KEYS = ['OPS_BACKUP_PASSPHRASE_FILE'];
 const MAX_LENGTH = 1024;
+/** How many of its own .env copies this tool keeps (D-ENV-BACKUPS-ACCUMULATE). */
+const KEEP_COPIES = 10;
 
 function fail(string $message, int $code = 1): never
 {
@@ -251,7 +253,17 @@ $onDisk = Dotenv\Dotenv::parse((string) file_get_contents($envPath));
 ($onDisk[$key] ?? null) === $value || fail("$key did not read back from the disk — the previous file is at $saved");
 sprintf('%o', fileperms($envPath) & 0777) === '600' || fail('.env is not mode 600 after the write');
 
+// ⚠️ D-ENV-BACKUPS-ACCUMULATE (2026-11-25) — every copy kept holds every secret the .env held then (the DB password, an old mail
+//    password). This tool keeps its OWN newest copies only (KEEP_COPIES); older ones it wrote are removed. Copies other passes made
+//    under other names are not touched here — `ops/secrets.sh prune-env-backups` is his, for when mail and backups work.
+$mine = glob(rtrim($backupDir, '/').'/.env.*.before-*') ?: [];
+usort($mine, fn (string $a, string $b): int => [filemtime($b), $b] <=> [filemtime($a), $a]);
+$pruned = 0;
+foreach (array_slice($mine, KEEP_COPIES) as $old) {
+    $pruned += @unlink($old) ? 1 : 0;
+}
+
 say($secret ? "$key: set — read back from the file (the value is not shown)" : "$key: $value — read back from the file");
-say('previous .env kept: '.basename($saved).' (mode 600)');
+say('previous .env kept: '.basename($saved).' (mode 600)'.($pruned > 0 ? " · {$pruned} older copy(ies) this tool made removed (it keeps ".KEEP_COPIES.')' : ''));
 say('⚠️ not live yet: production reads a cached config — `ops/release.sh recache` then `swap` makes it live.');
 exit(0);

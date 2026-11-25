@@ -251,11 +251,15 @@ it('⚠️⚠️ keeps pictures and files private — on the private disk, opene
 
     $image = $files->firstWhere('kind', 'image');
     $pdf = $files->firstWhere('kind', 'file');
-    $this->actingAs($s['anna'])->get($image['url'])->assertOk()->assertHeader('Content-Type', 'image/png')
+    $shown = $this->actingAs($s['anna'])->get($image['url'])->assertOk()->assertHeader('Content-Type', 'image/png')
         ->assertHeader('X-Content-Type-Options', 'nosniff');
     $download = $this->actingAs($s['anna'])->get($pdf['url'])->assertOk()->assertHeader('Content-Type', 'application/octet-stream');
     expect((string) $download->headers->get('Content-Disposition'))->toContain('attachment')->toContain('Checklist.pdf')
         ->and((string) $download->headers->get('Cache-Control'))->toContain('no-store');
+    // D-TEAMCHAT-FILE-PUBLIC-DIRECTIVE (2026-11-25) — private, never "public" (a file response marks itself public unless told otherwise)
+    foreach ([$shown, $download] as $response) {
+        expect((string) $response->headers->get('Cache-Control'))->toContain('private')->not->toContain('public');
+    }
 
     $this->actingAs($s['ben'])->get($image['url'])->assertNotFound();      // same workspace, not in the conversation
     $this->actingAs($stranger)->get($image['url'])->assertNotFound();      // another workspace

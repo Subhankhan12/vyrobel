@@ -6,6 +6,7 @@ namespace App\Actions\Reservations;
 
 use App\Exceptions\Reservations\RoomNotReadyException;
 use App\Http\Middleware\EnsureOwnerPortalAccess;
+use App\Models\PropertyPolicy;
 use App\Models\Reservation;
 use App\Models\ReservationStatusHistory;
 use App\Models\Unit;
@@ -99,6 +100,11 @@ class CheckInReservation
     {
         $problems = [];
         $lines = $reservation->reservationUnits()->where('status', 'active')->with('unit')->get();
+        // ⚠️⚠️ D-VY27-CHECKIN (found 2026-11-25 building VY-27; fixed the same day) — A PROPERTY THAT ASKS FOR AN INSPECTION BY A SECOND
+        //    PERSON has chosen the stricter process: its rooms are checked by someone other than the cleaner BEFORE a guest gets them. So
+        //    there, and only there, check-in also needs the room marked "inspected". Everywhere else a not-yet-cleaned room stays the
+        //    desk's call, exactly as VY-13 ruled.
+        $inspectionFirst = (bool) PropertyPolicy::query()->where('property_id', $reservation->property_id)->value('inspection_by_second_person');
 
         foreach ($lines as $line) {
             $unit = $line->unit;
@@ -107,6 +113,9 @@ class CheckInReservation
             } elseif (in_array((string) $unit->condition_status, Unit::UNBOOKABLE_CONDITIONS, true)) {
                 $name = trim((string) $unit->name);
                 $problems[] = __('operator/check-in-blocked.out_of_service', ['room' => $name !== '' ? $name : (string) $unit->code]);
+            } elseif ($inspectionFirst && (string) $unit->housekeeping_status !== 'inspected') {
+                $name = trim((string) $unit->name);
+                $problems[] = __('operator/check-in-blocked.not_inspected', ['room' => $name !== '' ? $name : (string) $unit->code]);
             }
         }
 

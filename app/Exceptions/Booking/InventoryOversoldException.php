@@ -23,18 +23,20 @@ class InventoryOversoldException extends UnitUnavailableException
         public readonly int $nights,
         public readonly int $peak,
         public readonly ?string $firstNight,
+        public readonly ?string $unitCode = null,   // the unit it was about, when one (a pause, 2026-11-25) — for the person's message
     ) {
         parent::__construct($message);
     }
 
     /** @param  array{nights: int, peak: int, first_night: ?string}  $impact */
-    public static function forImpact(string $what, array $impact): self
+    public static function forImpact(string $what, array $impact, ?string $unitCode = null): self
     {
         return new self(
             "{$what} would leave more bookings than rooms on {$impact['nights']} night(s) (worst: {$impact['peak']} too many, first: ".($impact['first_night'] ?? 'n/a').').',
             $impact['nights'],
             $impact['peak'],
             $impact['first_night'],
+            $unitCode,
         );
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\UnitRequest;
 use App\Services\OwnerUnitRequestService;
+use App\Support\Media\OperationsPhotos;
 use App\Support\Money\MoneyInput;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
@@ -34,7 +35,8 @@ class OwnerUnitRequestController extends Controller
 {
     private const PHOTO_MAX_KB = 5120;   // 5 MB per photo — mirrors RoomTypePhotoController
 
-    private const DISK = 'public';
+    /** ⚠️ D-VY34-UNIT-REQUEST-PHOTOS (2026-11-25) — the PRIVATE disk: pictures of an owner's home, never served by address. */
+    private const DISK = OperationsPhotos::DISK;
 
     /**
      * DO9-2 — save the wizard's progress as an owner-private DRAFT.

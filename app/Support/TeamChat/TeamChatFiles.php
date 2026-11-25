@@ -133,13 +133,26 @@ final class TeamChatFiles
 
         $voice = ChatFiles::voiceType($type);
         if ($media->collection === self::VOICE && $voice !== null) {
-            return response()->file($absolute, $headers + ['Content-Type' => $voice]);
+            return self::private(response()->file($absolute, $headers + ['Content-Type' => $voice]));
         }
         if ($media->collection === self::FILES && in_array($type, ChatFiles::INLINE_PICTURES, true)) {
-            return response()->file($absolute, $headers + ['Content-Type' => $type]);
+            return self::private(response()->file($absolute, $headers + ['Content-Type' => $type]));
         }
 
-        return response()->download($absolute, $this->downloadName($media), $headers + ['Content-Type' => 'application/octet-stream']);
+        return self::private(response()->download($absolute, $this->downloadName($media), $headers + ['Content-Type' => 'application/octet-stream']));
+    }
+
+    /**
+     * ⚠️ D-TEAMCHAT-FILE-PUBLIC-DIRECTIVE (found 2026-11-25 with VY-34; fixed the same day) — a BinaryFileResponse marks ITSELF `public`, and
+     * a Cache-Control passed in the headers array does not undo that: the header read `no-store, public`. `no-store` already kept every
+     * cache out, so it was harmless — but it said the opposite of what it meant. Set on the response object, as VY-34's photos do.
+     */
+    private static function private(BinaryFileResponse $response): BinaryFileResponse
+    {
+        $response->setPrivate();
+        $response->headers->addCacheControlDirective('no-store');
+
+        return $response;
     }
 
     /**

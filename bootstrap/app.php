@@ -14,6 +14,7 @@ use App\Http\Middleware\SetTenantForWebRequest;
 use App\Http\Middleware\SetVisitorLocale;
 use App\Support\Auth\TrustedDeviceService;
 use App\Support\Http\JsonErrorRoutes;
+use App\Support\Ops\HeartbeatPingFailure;
 use App\Support\Platform\BreakGlass;
 use App\Support\Security\RefusalLog;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -215,6 +216,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->dontReportWhen(
             fn (Throwable $e): bool => request()->attributes->has(BreakGlass::ATTRIBUTE) && BreakGlass::isWriteRefusal($e),
         );
+
+        // ⚠️ D-HEARTBEAT-URL-IN-LOG (2026-11-25) — a failed heartbeat ping is logged by its error's class, never with the ping address in it
+        $exceptions->report(fn (Throwable $e): ?bool => HeartbeatPingFailure::report($e));
 
         // ⚠️⚠️ THE REFUSAL LOG — see {@see \App\Support\Security\RefusalLog} for the full argument.
         //

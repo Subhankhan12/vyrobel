@@ -253,7 +253,7 @@ NOWDOC_END,
         'name' => 'starting with the same owner again opens a second conversation',
         'file' => 'app/Http/Controllers/Operator/InboxActionController.php',
         'old' => <<<'NOWDOC_END'
-        $thread = MessageThread::query()->where('owner_id', $owner->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
+        $thread = $scope->threads()->where('owner_id', $owner->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
 NOWDOC_END,
         'new' => <<<'NOWDOC_END'
         $thread = null;

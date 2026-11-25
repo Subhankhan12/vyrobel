@@ -19,6 +19,8 @@ use App\Support\Inbox\MessageTemplate;
 use App\Support\Inbox\ThreadName;
 use App\Support\Operator\OperatorWorkspace;
 use App\Support\Platform\BreakGlass;
+use App\Support\Property\PropertyContext;
+use App\Support\Property\PropertyScope;
 use App\Support\Reservations\ReservationStage;
 use App\Support\Reservations\StayLabel;
 use App\Support\Schedule\StaffRoster;
@@ -70,12 +72,14 @@ class OperatorInbox extends Component
         // conversation every few seconds, and reading it there marked messages read nobody had looked at — and, as a
         // read is itself a change, refreshed again forever. The page posts `app.inbox.read` when the person is there.
         $explicitId = is_string(request()->query('c')) && request()->query('c') !== '' ? (string) request()->query('c') : null;
-        $explicitThread = $explicitId !== null ? MessageThread::query()->find($explicitId) : null;
+        // D-VY05-NEIGHBOURS — through THIS person's properties: another property's conversation is not found, nor listed below
+        $scope = app(PropertyScope::class);
+        $explicitThread = $explicitId !== null ? $scope->threads()->find($explicitId) : null;
         if ($explicitThread !== null && ! request()->boolean('live')) {
             app(InboxService::class)->markRead($explicitThread);
         }
 
-        $models = MessageThread::query()
+        $models = $scope->threads()
             ->with([
                 'guest', 'owner', 'reservation.reservationUnits.unit', 'assignedTo',
                 // The TRUE last message drives last_who / last_delivery (Waiting vs Needs-sending). Tiebreak on
@@ -462,7 +466,7 @@ class OperatorInbox extends Component
             return [];
         }
 
-        return Reservation::query()
+        return app(PropertyScope::class)->reservations()   // D-VY05-NEIGHBOURS — only bookings on this person's properties
             ->where('lead_guest_id', $guest->getKey())
             ->with('reservationUnits.unit')
             ->orderByDesc('check_in')
@@ -532,7 +536,7 @@ class OperatorInbox extends Component
         $channel = $this->channelMeta((string) $thread->channel);
 
         $stat = $guest !== null
-            ? GuestHistory::for(Reservation::query()->where('lead_guest_id', $guest->getKey())->get(['id', 'status', 'check_in', 'check_out']))['stat']
+            ? GuestHistory::for(app(PropertyScope::class)->reservations()->where('lead_guest_id', $guest->getKey())->get(['id', 'status', 'check_in', 'check_out']))['stat']
             : null;
 
         return [
@@ -607,7 +611,7 @@ class OperatorInbox extends Component
         $todayStr = $today->toDateString();
         $recent = $today->subDays(14)->toDateString();
 
-        $reservations = Reservation::query()
+        $reservations = app(PropertyScope::class)->reservations()   // D-VY05-NEIGHBOURS — guests of this person's properties
             ->with(['leadGuest', 'reservationUnits.unit'])
             ->whereNotNull('lead_guest_id')
             ->whereIn('status', ['confirmed', 'checked_in', 'checked_out'])
@@ -684,7 +688,11 @@ class OperatorInbox extends Component
      */
     private function composeOwners(): array
     {
+        $scope = app(PropertyScope::class);
+        $propertyIds = app(PropertyContext::class)->accessibleIds();
         $owners = Owner::query()->where('status', 'active')
+            // D-VY05-NEIGHBOURS — a person limited to some properties is offered the owners with a unit on one of them
+            ->when($scope->limited(), fn ($q) => $q->whereHas('units', fn ($u) => $u->whereIn('property_id', $propertyIds)))
             ->with(['units' => fn ($q) => $q->orderBy('name'), 'user:id'])
             ->orderBy('name')->get();
 

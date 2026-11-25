@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Exceptions\Booking\InventoryOversoldException;
 use App\Models\Availability;
 use App\Models\Unit;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\Inventory\RoomCapacity;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -94,6 +96,9 @@ class OwnerUnitStatusService
 
                     continue;
                 }
+                if (! $active) {
+                    $this->assertPauseLeavesRooms($unit);   // ⚠️ D-VY03 — one that would oversell rolls the WHOLE selection back
+                }
                 $unit->forceFill(['is_active' => $active])->save();
                 $this->record($unit, $active, self::operatorEvent($active), $actorId);
                 $roomTypes[(string) $unit->room_type_id] = true;
@@ -131,10 +136,30 @@ class OwnerUnitStatusService
                 ->lockForUpdate()
                 ->get(['id']);
 
+            if (! $active) {
+                $this->assertPauseLeavesRooms($unit);
+            }
             $unit->forceFill(['is_active' => $active])->save();
             $this->recompute((string) $unit->room_type_id);
             $this->record($unit, $active, $event, $actorId);
         });
+    }
+
+    /**
+     * ⚠️⚠️ D-VY03-NOT-EXAMINED (closed 2026-11-25) — A PAUSE MAY NOT LEAVE MORE BOOKINGS THAN ROOMS. The stays already seated on this
+     * unit keep it (a pause never touches them — the founder's own question about those is untouched); what is checked is the bookings
+     * with NO room yet, which count on the room type's capacity. Read under the availability rows' lock (taken just before, in the same
+     * order a booking takes them), so a booking cannot land in between. Refused with the figures, nothing written — for the owner's
+     * pause, the operator's, and each unit of a bulk pause alike.
+     *
+     * @throws InventoryOversoldException
+     */
+    private function assertPauseLeavesRooms(Unit $unit): void
+    {
+        $impact = RoomCapacity::ifPaused((string) $unit->room_type_id, (string) $unit->getKey(), Carbon::today(), null, lock: true);
+        if ($impact['nights'] > 0) {
+            throw InventoryOversoldException::forImpact('Pausing unit '.$unit->code, $impact, (string) $unit->code);
+        }
     }
 
     /** The operator realm's event names — one place, so the single and the bulk action cannot drift apart. */

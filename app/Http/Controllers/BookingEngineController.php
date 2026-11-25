@@ -108,6 +108,7 @@ class BookingEngineController extends Controller
         $persons = max(1, $adults + $children);
 
         $rooms = [];
+        $unfiltered = [];
         $nights = 0;
         if ($searched) {
             $nights = (int) CarbonImmutable::parse($checkIn)->diffInDays(CarbonImmutable::parse($checkOut));
@@ -123,6 +124,7 @@ class BookingEngineController extends Controller
                 [$card['grand_total'], $card['grand_total_minor'], $card['fees_note'], $card['nightly_note']] = $this->grandTotal($taxes, $fees, $offer, $persons);
                 $rooms[] = $card;
             }
+            $unfiltered = $rooms;   // the slider's ceiling comes from every room offered, not from what its own cap left
             $rooms = $this->applyRefine($rooms, $bedrooms, $amenityFilter, $maxPrice, $sort);
         }
 
@@ -154,7 +156,7 @@ class BookingEngineController extends Controller
                 'nights' => $nights,
             ],
             'refine' => ['bedrooms' => $bedrooms, 'max_price' => $maxPrice, 'sort' => $sort, 'amenities' => $amenityFilter],
-            'filterOptions' => ['bedrooms' => $bedroomOptions, 'amenities' => $amenityOptions, 'max_price_ceiling' => $this->maxPriceCeiling($rooms)],
+            'filterOptions' => ['bedrooms' => $bedroomOptions, 'amenities' => $amenityOptions, 'max_price_ceiling' => $this->maxPriceCeiling($unfiltered)],
             'rooms' => $rooms,
             // Signed-in guest chrome (wishlist/account) is honest-gated — anonymous visitors get a sign-in affordance.
             'guest' => Auth::guard('guest')->check() ? ['name' => (string) (Auth::guard('guest')->user()->first_name ?? __('php/http/controllers/booking_engine_controller.guest_fallback_name'))] : null,
@@ -268,7 +270,9 @@ class BookingEngineController extends Controller
             if ($bedrooms !== null && (int) ($room['bedrooms'] ?? -1) !== $bedrooms) {
                 return false;
             }
-            if ($maxPrice !== null && (int) $room['grand_total_minor'] > $maxPrice * 100) {
+            // ⚠️ D-STOREFRONT-MAXPRICE-TOTAL (seen live 2026-11-25) — the cap is the PRICE PER NIGHT, the figure each card leads with. It
+            //    used to be the stay's grand total, so "Max price €300" over two nights hid a €250-a-night room.
+            if ($maxPrice !== null && (int) $room['per_night_minor'] > $maxPrice * 100) {
                 return false;
             }
             foreach ($amenityFilter as $needed) {
@@ -299,7 +303,7 @@ class BookingEngineController extends Controller
     {
         $max = 0;
         foreach ($rooms as $room) {
-            $max = max($max, (int) ceil(((int) $room['grand_total_minor']) / 100));
+            $max = max($max, (int) ceil(((int) $room['per_night_minor']) / 100));   // the dearest NIGHTLY price — the filter's own unit
         }
 
         return $max > 0 ? $max : 500;
@@ -452,6 +456,9 @@ class BookingEngineController extends Controller
             'deposit' => $depositPercent === null ? null : [
                 'percent' => $depositPercent,
                 'display' => $depositMinor !== null ? $this->money($depositMinor, $currency) : null,
+                // ⚠️ D-VY23-DEPOSIT-WALLET (found 2026-11-25; fixed the same day) — the deposit WITHOUT the wallet credit too: the page
+                //    showed only the credited figure, so a guest who unticked the credit read a deposit smaller than the one charged.
+                'display_full' => $offer !== null ? $this->money(StorefrontPayment::depositMinor($grandMinor, $depositPercent), $currency) : null,
                 'available' => $cards,
             ],
             // ⚠️ STOREFRONT SEO (D10) — NOINDEX. The checkout is per-visitor and per-quote; before this pass
@@ -1033,6 +1040,7 @@ class BookingEngineController extends Controller
             'available' => (int) $offer['available'],
             'nights' => $nights,
             'per_night' => $this->money((int) round($totalMinor / $nights), $currency),
+            'per_night_minor' => (int) round($totalMinor / $nights),   // D-STOREFRONT-MAXPRICE-TOTAL — what "Max price" compares
             'total' => $this->money($totalMinor, $currency),
         ];
     }

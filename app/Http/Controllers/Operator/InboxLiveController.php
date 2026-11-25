@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Operator;
 use App\Http\Controllers\Controller;
 use App\Models\Message;
 use App\Models\MessageThread;
+use App\Support\Property\PropertyScope;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -21,13 +22,15 @@ final class InboxLiveController extends Controller
 {
     public function __invoke(Request $request): JsonResponse
     {
-        $all = MessageThread::query()
+        // D-VY05-NEIGHBOURS — the conversations THIS PERSON sees (their properties), not the whole organisation's
+        $scope = app(PropertyScope::class);
+        $all = $scope->threads()
             ->selectRaw('count(*) as n, max(last_message_at) as last, sum(unread_count) as unread, max(updated_at) as changed')
             ->first();
         $open = null;
         $c = $request->query('c');
         if (is_string($c) && $c !== '') {
-            $thread = MessageThread::query()->find($c);   // this organisation's — another's is simply not there
+            $thread = $scope->threads()->find($c);   // this person's — another property's (or organisation's) is simply not there
             if ($thread instanceof MessageThread) {
                 $open = [(string) $thread->updated_at, (string) Message::query()->where('thread_id', $thread->getKey())->max('updated_at'),
                     Message::query()->where('thread_id', $thread->getKey())->count()];

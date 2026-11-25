@@ -9,10 +9,10 @@
 --}}
 <x-owner.shell active="units" :title="__('livewire/owner/units.title')" :title-lg="true" :viewer="$viewer">
 
-    @if (session('rate_notice'))
-        <div class="vy-flash is-ok" style="margin-bottom:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ session('rate_notice') }}</div>
-    @elseif (session('rate_error'))
-        <div class="vy-flash is-err" style="margin-bottom:16px">{{ session('rate_error') }}</div>
+    @if (session('rate_notice') || session('owner_notice'))
+        <div class="vy-flash is-ok" style="margin-bottom:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ session('rate_notice') ?? session('owner_notice') }}</div>
+    @elseif (session('rate_error') || session('owner_error'))   {{-- owner_*: the pause/resume toggle's own messages (D-VY03, 2026-11-25) --}}
+        <div class="vy-flash is-err" style="margin-bottom:16px">{{ session('rate_error') ?? session('owner_error') }}</div>
     @endif
 
     {{-- Header: the real "Add unit" link (co-owner only — never invites a 403) --}}

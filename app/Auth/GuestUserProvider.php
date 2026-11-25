@@ -74,11 +74,28 @@ class GuestUserProvider extends EloquentUserProvider
             return null;
         }
 
-        return Guest::query()
+        // ⚠️⚠️ D-VY17-SIGNIN (found 2026-11-24 with VY-17; fixed 2026-11-25) — ONE EMAIL CAN HOLD A PORTAL ACCOUNT AT MORE THAN ONE
+        //    ORGANISATION (a guest of two hotels on this platform: guest records are per organisation). This used to return `->first()`
+        //    in no defined order, and the password was then checked against THAT record only — so the guest could never sign into the
+        //    other account, whatever they typed. Now: of the claimed accounts with this email, the one WHOSE PASSWORD MATCHES; with no
+        //    password given (a reset link), the most recently active one. Ordered, so the answer is the same every time.
+        $candidates = Guest::query()
             ->withoutGlobalScope(OrganizationScope::class)
             ->where('email_hash', Guest::emailHash($email))
             ->whereNotNull('password')            // claimed…
             ->whereNotNull('email_verified_at')   // …AND verified — only a full portal account authenticates/resets
-            ->first();
+            ->orderByDesc('updated_at')->orderByDesc('id')
+            ->get();
+
+        $password = $credentials['password'] ?? null;
+        if (is_string($password) && $password !== '' && $candidates->count() > 1) {
+            foreach ($candidates as $guest) {
+                if ($this->hasher->check($password, (string) $guest->getAuthPassword())) {
+                    return $guest;
+                }
+            }
+        }
+
+        return $candidates->first();
     }
 }

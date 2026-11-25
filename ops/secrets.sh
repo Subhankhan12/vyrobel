@@ -6,6 +6,7 @@
 #   ops/secrets.sh backup-passphrase    VY-12: the backup passphrase, the first backup, the off-server copy
 #   ops/secrets.sh heartbeat            F4 job 3: the Healthchecks ping address
 #   ops/secrets.sh app-key              F2: APP_KEY onto the clipboard, for his password manager — never printed
+#   ops/secrets.sh prune-env-backups    the old .env copies on the server (they hold old passwords) — once mail and backups work
 #
 # ⚠️⚠️ HARD RULES 1 AND 2: HE TYPES EVERY SECRET. This script asks for it at a HIDDEN prompt (nothing echoed, nothing in the shell
 #    history, nothing in a file on this Mac), sends it over SSH on STANDARD INPUT (never an argument — arguments show in `ps`), and
@@ -27,7 +28,7 @@ say() { echo "  $*"; }
 step() { echo; echo "── $* ──"; }
 
 CMD="${1:-}"
-case "${CMD}" in mail|backup-passphrase|heartbeat|app-key) ;; *)
+case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups) ;; *)
   sed -n '4,9p' "$0"; exit 2 ;;
 esac
 
@@ -169,6 +170,20 @@ heartbeat)
   put_secret secret OPS_HEARTBEAT_PING_URL; SECRET=
   go_live
   say "✓ within two minutes Healthchecks should show pings arriving. Use its 'Send test notification' to prove the alert reaches you."
+  ;;
+
+# ── D-ENV-BACKUPS-ACCUMULATE: the old .env copies, deleted by HIM once mail and backups work ────────────
+prune-env-backups)
+  step "the copies of .env kept on the server (names and dates only — never their contents)"
+  LIST="$(ssh_ "cd ~/${ROOT}/env-backups 2>/dev/null && ls -1At .env* 2>/dev/null | while read -r f; do printf '%s  %s\\n' \"\$(date -r \"\$f\" +%Y-%m-%d)\" \"\$f\"; done" || true)"
+  [ -n "${LIST}" ] || die "no .env copies on the server — nothing to do"
+  echo "${LIST}" | sed 's/^/    /'
+  N="$(echo "${LIST}" | wc -l | tr -d ' ')"
+  [ "${N}" -gt 1 ] || die "only one copy (the newest) — it is kept as the last way back; nothing to delete"
+  say "The NEWEST copy is kept (the last way back). The other $((N-1)) hold old passwords and are no longer needed once mail and backups work."
+  confirm "Delete those $((N-1)) older copies now?" || die "nothing deleted"
+  ssh_ "cd ~/${ROOT}/env-backups && ls -1At .env* | tail -n +2 | while read -r f; do rm -f -- \"\$f\"; done; echo \"  left: \$(ls -1A .env* 2>/dev/null | wc -l | tr -d ' ') copy\""
+  say "✓ done. Tell the session, so the memory records it."
   ;;
 
 # ── F2: APP_KEY into his password manager ────────────────────────────────────────────────────────

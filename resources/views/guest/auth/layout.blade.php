@@ -27,6 +27,9 @@
         body {
             font-family: var(--vy-sans); color: var(--vy-ink); font-size: 16px; line-height: 1.45;
             -webkit-font-smoothing: antialiased; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+            /* D-GUEST-LOGIN-375 (seen live 2026-11-25): with no column template the one track sized to the card's preferred width (357px)
+               and overflowed a 375px screen by 6px; minmax(0, 1fr) makes the track the space there is, and the card's own max-width holds */
+            grid-template-columns: minmax(0, 1fr);
             background:
                 radial-gradient(circle at 80% 6%, rgba(255, 255, 255, 0.4), transparent 62%),
                 radial-gradient(circle at 12% 92%, rgba(255, 224, 200, 0.45), transparent 58%),
@@ -36,6 +39,7 @@
         }
         @keyframes vyFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+        @media (max-width: 420px) { body { padding: 24px 16px; } .vy-card { padding: 28px 20px; } }
         .vy-card {
             position: relative; z-index: 1; width: 100%; max-width: 400px;
             background: var(--vy-glass); backdrop-filter: blur(24px) saturate(1.18);

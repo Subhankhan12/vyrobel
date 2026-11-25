@@ -9,9 +9,12 @@ use App\Http\Controllers\PublicMediaController;
 use App\Models\HousekeepingTask;
 use App\Models\MaintenanceTicket;
 use App\Models\Media;
+use App\Models\UnitRequest;
 use App\Support\Property\PropertyScope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -41,14 +44,37 @@ final class OperationsPhotos
     public const DISK = 'local';
 
     /** The upload directories, as they were on the public disk — kept, so a moved file keeps its path. */
-    public const DIRECTORIES = ['housekeeping', 'maintenance'];
+    public const DIRECTORIES = ['housekeeping', 'maintenance', 'unit-request-photos'];
+
+    /**
+     * ⚠️⚠️ D-VY34-UNIT-REQUEST-PHOTOS (found 2026-11-25 with VY-34; fixed the same day) — AN OWNER'S "ADD A UNIT" PHOTOS are pictures of
+     * their own home, sent to the operator before any listing exists. They sat on the public disk at `/media/unit-request-photos/…` for
+     * anyone with the address. They are private now too: the request's `photos` collection (shared, by name, with public room-type
+     * photos — so it is matched together with its owner type, never by the name alone), opened by back-office staff who may see unit
+     * requests (`units.view`, the Unit requests page's own gate).
+     */
+    public const UNIT_REQUEST_COLLECTION = 'photos';
 
     /** The image types served; the file's own bytes must say one of them. */
     private const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
     public static function isOperations(Media $media): bool
     {
-        return array_key_exists((string) $media->collection, self::COLLECTIONS);
+        return array_key_exists((string) $media->collection, self::COLLECTIONS)
+            || ((string) $media->collection === self::UNIT_REQUEST_COLLECTION && (string) $media->mediable_type === (new UnitRequest)->getMorphClass());
+    }
+
+    /**
+     * Every private operations photo — ONE definition, read by the route, the address and the move command.
+     *
+     * @return Builder<Media>
+     */
+    public static function query(): Builder
+    {
+        $unitRequest = (new UnitRequest)->getMorphClass();
+
+        return Media::query()->where(fn (Builder $q) => $q->whereIn('collection', array_keys(self::COLLECTIONS))
+            ->orWhere(fn (Builder $r) => $r->where('collection', self::UNIT_REQUEST_COLLECTION)->where('mediable_type', $unitRequest)));
     }
 
     /** Store an uploaded (already validated) photo for a task or work order on the private disk, and record it. */
@@ -81,12 +107,16 @@ final class OperationsPhotos
      */
     public static function find(string $id): Media
     {
-        $media = Media::query()->whereIn('collection', array_keys(self::COLLECTIONS))->findOrFail($id);
+        $media = self::query()->findOrFail($id);
         $scope = app(PropertyScope::class);
 
         match ((string) $media->collection) {
             'hk_proof' => $scope->task((string) $media->mediable_id),
             'mt_photo' => $scope->ticket((string) $media->mediable_id),
+            // an owner's add-a-unit request: the Unit requests page's own permission, then the request in this organisation
+            self::UNIT_REQUEST_COLLECTION => Gate::allows('units.view')
+                ? UnitRequest::query()->findOrFail((string) $media->mediable_id)
+                : abort(404),
             default => abort(404),
         };
 

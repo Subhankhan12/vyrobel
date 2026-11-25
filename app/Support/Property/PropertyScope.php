@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Support\Property;
 
+use App\Models\Group;
 use App\Models\GuestChangeRequest;
 use App\Models\HousekeepingTask;
 use App\Models\MaintenanceTicket;
+use App\Models\MessageThread;
+use App\Models\Property;
 use App\Models\RateProposal;
 use App\Models\Reservation;
+use App\Models\Review;
 use App\Models\RoomType;
 use App\Models\Unit;
 use Illuminate\Database\Eloquent\Builder;
@@ -93,6 +97,76 @@ final class PropertyScope
         return GuestChangeRequest::query()
             ->whereHas('reservation', fn (Builder $r) => $r->whereIn('property_id', $ids))
             ->findOrFail($id);
+    }
+
+    /**
+     * ⚠️⚠️ D-VY05-NEIGHBOURS (found 2026-11-24 sweeping VY-05's own fix; fixed 2026-11-25) — the records that belong to a booking or its
+     * guest were still found through the TENANT scope only: a person limited to some properties read another property's guest
+     * conversations, reviews and group bookings. They now follow the same allow-list.
+     *
+     * Is this person limited to SOME of the organisation's properties? (Full access = the allow-list is every property — the
+     * pivot-or-all rule, #38.) Fail closed: no context → an empty list → limited, to nothing.
+     */
+    public function limited(): bool
+    {
+        return count($this->ids()) < Property::query()->count();
+    }
+
+    /**
+     * The Inbox's conversations this person may see. A thread has no property of its own, so it is reached through what it is about:
+     *   · a guest thread linked to a booking → that booking's property;
+     *   · a guest thread with no booking → a property where that guest has a booking;
+     *   · an owner thread → a property where that owner has a unit.
+     * ⚠️ FULL ACCESS SEES EVERY THREAD — including a guest who wrote before booking anything, whom no property would otherwise reach.
+     *
+     * @return Builder<MessageThread>
+     */
+    public function threads(): Builder
+    {
+        $query = MessageThread::query();
+        if (! $this->limited()) {
+            return $query;
+        }
+        $ids = $this->ids();
+
+        return $query->where(function (Builder $q) use ($ids): void {
+            $q->whereHas('reservation', fn (Builder $r) => $r->whereIn('property_id', $ids))
+                ->orWhere(fn (Builder $g) => $g->whereNull('reservation_id')->whereNotNull('guest_id')
+                    ->whereIn('guest_id', Reservation::query()->whereIn('property_id', $ids)->select('lead_guest_id')))
+                ->orWhere(fn (Builder $o) => $o->whereNotNull('owner_id')
+                    ->whereIn('owner_id', Unit::query()->whereIn('property_id', $ids)->whereNotNull('owner_id')->select('owner_id')));
+        });
+    }
+
+    public function thread(string $id): MessageThread
+    {
+        return $this->threads()->findOrFail($id);
+    }
+
+    /**
+     * Reviews on this person's properties — a review is on a property through its reservation.
+     *
+     * @return Builder<Review>
+     */
+    public function reviews(): Builder
+    {
+        if (! $this->limited()) {
+            return Review::query();
+        }
+        $ids = $this->ids();
+
+        return Review::query()->whereHas('reservation', fn (Builder $r) => $r->whereIn('property_id', $ids));
+    }
+
+    public function review(string $id): Review
+    {
+        return $this->reviews()->findOrFail($id);
+    }
+
+    /** A group booking is on its own property. */
+    public function group(string $id): ?Group
+    {
+        return Group::query()->whereIn('property_id', $this->ids())->find($id);
     }
 
     public function roomType(string $id): RoomType

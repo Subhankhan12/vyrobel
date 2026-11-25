@@ -25,7 +25,7 @@ class PrivatiseOperationsPhotos extends Command
 {
     protected $signature = 'media:privatise-operations-photos {--dry-run : Count what would move; change nothing}';
 
-    protected $description = 'Move housekeeping and maintenance photos from the public disk to the private disk (VY-34).';
+    protected $description = 'Move housekeeping, maintenance and add-a-unit request photos from the public disk to the private disk (VY-34).';
 
     public function handle(TenantContext $tenant): int
     {
@@ -33,8 +33,8 @@ class PrivatiseOperationsPhotos extends Command
 
         [$moved, $failed] = $tenant->runAsSuperAdmin(function () use ($dry): array {
             $moved = $failed = 0;
-            $rows = Media::query()->withoutGlobalScopes([OrganizationScope::class])
-                ->whereIn('collection', array_keys(OperationsPhotos::COLLECTIONS))
+            // the ONE definition of a private operations photo (housekeeping, maintenance, an owner's add-a-unit request)
+            $rows = OperationsPhotos::query()->withoutGlobalScopes([OrganizationScope::class])
                 ->where('disk', '!=', OperationsPhotos::DISK)
                 ->get();
 

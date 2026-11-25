@@ -68,11 +68,11 @@
         .vy-ud-honest { background:rgba(255,252,248,.5); border:1px dashed rgba(120,70,40,.22); }
     </style>
 
-    @if (session('rate_notice') || session('block_notice'))
-        <div class="vy-card vy-fade" style="margin-bottom:14px;border-left:3px solid var(--vy-accent);padding:12px 16px;font-size:13.5px;color:var(--vy-ink)">{{ session('rate_notice') ?? session('block_notice') }}</div>
+    @if (session('rate_notice') || session('block_notice') || session('owner_notice'))
+        <div class="vy-card vy-fade" style="margin-bottom:14px;border-left:3px solid var(--vy-accent);padding:12px 16px;font-size:13.5px;color:var(--vy-ink)">{{ session('rate_notice') ?? session('block_notice') ?? session('owner_notice') }}</div>
     @endif
-    @if (session('rate_error') || session('block_error'))
-        <div class="vy-card vy-fade" style="margin-bottom:14px;border-left:3px solid #C2453A;padding:12px 16px;font-size:13px;color:#8A2F27">{{ session('rate_error') ?? session('block_error') }}</div>
+    @if (session('rate_error') || session('block_error') || session('owner_error'))   {{-- owner_*: the pause/resume toggle (D-VY03, 2026-11-25) --}}
+        <div class="vy-card vy-fade" style="margin-bottom:14px;border-left:3px solid #C2453A;padding:12px 16px;font-size:13px;color:#8A2F27">{{ session('rate_error') ?? session('block_error') ?? session('owner_error') }}</div>
     @endif
 
     {{-- ── Header: status + edit-pricing + honest sync/share ── --}}

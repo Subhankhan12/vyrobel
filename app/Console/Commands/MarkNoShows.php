@@ -64,6 +64,11 @@ class MarkNoShows extends Command
                 $due = Reservation::query()
                     ->where('property_id', $property->getKey())
                     ->where('status', 'confirmed')
+                    // ⚠️⚠️ D-VY26-OTA-NOSHOW (found 2026-11-25 building VY-26; fixed the same day) — NEVER A CHANNEL'S BOOKING. A no-show on
+                    //    a Booking.com / Airbnb booking must be REPORTED TO THE CHANNEL (it usually decides the commission and the guest's
+                    //    charge), and nothing here can tell a channel. Marking it here would release the room while the channel still sells
+                    //    the stay as live. Left for a person, who reports it there; the Settings help says so.
+                    ->where('source', '!=', 'ota')
                     ->whereDate('check_in', '<=', $latestArrival->toDateString())
                     // ⚠️ only a stay with nights still to come: marking one that is already over frees nothing and would only rewrite the
                     //    record of a stay the desk may simply never have checked in (a property switching this on must not relabel its past)

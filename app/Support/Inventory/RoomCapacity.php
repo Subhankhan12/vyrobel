@@ -111,6 +111,50 @@ final class RoomCapacity
     }
 
     /**
+     * ⚠️⚠️ D-VY03-NOT-EXAMINED (VY-03 covered a block and "out of order"; examined and closed 2026-11-25) — WHAT PAUSING (OR DELETING)
+     * ONE UNIT WOULD DO over `[from, to)`. A pause differs from out of order: the unit stops being a room for NEW bookings, but the stays
+     * already seated on it KEEP it — so on each night it is one room fewer, and its own stays stop counting against the other rooms.
+     * What that leaves exposed is the bookings with NO room assigned yet: they count against the room type's capacity, and a pause or a
+     * delete of an empty unit could leave more of them than rooms, in silence. (A delete is the same question: a unit with any stay is
+     * refused by InventoryDeletion before this is asked, so its own stays are none.) Same answer shape as {@see ifRemoved()}.
+     * ⚠️ A unit that is not a room anyway — already paused, or out of service — changes nothing.
+     *
+     * @return array{nights: int, peak: int, first_night: ?string}
+     */
+    public static function ifPaused(string $roomTypeId, string $unitId, CarbonInterface|string $from, CarbonInterface|string|null $to, bool $lock = false): array
+    {
+        $rows = self::rows($roomTypeId, $from, $to, $lock);
+        $impact = ['nights' => 0, 'peak' => 0, 'first_night' => null];
+        if ($rows->isEmpty()) {
+            return $impact;
+        }
+
+        $unit = Unit::query()->where('room_type_id', $roomTypeId)->find($unitId);
+        if ($unit === null || ! (bool) $unit->is_active || ! self::inService($unit)) {
+            return $impact;
+        }
+
+        $nights = self::nights($roomTypeId, $rows);
+        $first = (string) array_key_first($nights);
+        $end = CarbonImmutable::parse((string) array_key_last($nights))->addDay()->toDateString();
+        $blockedNights = self::nightsUnderBlock([$unitId], null, $first, $end);
+        $staysOnUnit = self::staysPerNight([$unitId], $first, $end);
+
+        foreach ($nights as $night => $n) {
+            $rooms = $n['rooms'] - (isset($blockedNights[$night]) ? 0 : 1);   // one room fewer, unless a block already took it that night
+            $bookings = $n['bookings'] - ($staysOnUnit[$night] ?? 0);         // its own stays keep it: they stop counting against the rest
+            $over = max(0, $bookings - max(0, $rooms));
+            if ($over > $n['over']) {
+                $impact['nights']++;
+                $impact['peak'] = max($impact['peak'], $over);
+                $impact['first_night'] ??= $night;
+            }
+        }
+
+        return $impact;
+    }
+
+    /**
      * Rooms, bookings and the excess for every published night of `$rows`.
      *
      * @param  Collection<int, Availability>  $rows

@@ -8,7 +8,7 @@ without losing the fix.
 
 Run: python3 pxbuild.py
 """
-import sys, io, html, os
+import sys, io, html, os, difflib
 
 # ⚠️ PORTABILITY ONLY (2026-08-23). Was TWO absolute scratchpad paths — the second pointed at a `g7/`
 # subdirectory holding `heads_px.py`, a REQUIRED module the preservation commit did not include, so this
@@ -21,6 +21,25 @@ from heads_px import HEADS
 
 VIEWS = os.path.join(_ROOT, "resources", "views", "marketing", "%s.blade.php")
 
+# ⚠️⚠️ D-MARKETING-CONVERTER (2026-11-25) — NEVER OVERWRITE A PAGE THAT DIFFERS FROM WHAT THIS GENERATES. The committed pages carry
+# corrections made AFTER generation (VY-09, VY-25, VY-26, VY-30, VY-31 — in the pages, not in convert.py), so a regeneration would bring
+# the old sentences back in silence. salesbuild.py and scbuild.py already refused this; these two wrote unconditionally. A difference
+# is a FINDING to port into the converter first — VY_MARKETING_FORCE=1 overwrites anyway, and the run says so.
+FORCE = os.environ.get("VY_MARKETING_FORCE") == "1"
+DRIFT = []
+
+
+def write_page(path, out, key):
+    old = io.open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    if old is not None and old != out and not FORCE:
+        DRIFT.append(key)
+        print("⚠️  %-14s DIFFERS from the committed page — NOT WRITTEN (port its corrections into convert.py first)." % key)
+        for line in list(difflib.unified_diff(old.split("\n"), out.split("\n"), "committed", "generated", lineterm="", n=1))[:20]:
+            print("     " + line[:150])
+        return False
+    io.open(path, "w", encoding="utf-8").write(out)
+    return True
+
 for key in ("pricing", "home", "switching"):
     meta, page, left = C.convert(key)
     title = html.unescape(meta["title"]).replace('"', "&quot;")
@@ -28,8 +47,8 @@ for key in ("pricing", "home", "switching"):
     out = (HEADS[key] + "\n@php\n    $testimonialQuotes = [];\n@endphp\n"
            + '<x-marketing.shell\n    title="' + title + '"\n    description="' + desc + '"\n'
            + '    canonical="' + meta["canonical"] + '">\n' + page + "\n</x-marketing.shell>\n")
-    io.open(VIEWS % key, "w", encoding="utf-8").write(out)
-    print("%-12s %6d chars  (leftover handlebars=%d)" % (key, len(out), left))
+    if write_page(VIEWS % key, out, key):
+        print("%-12s %6d chars  (leftover handlebars=%d)" % (key, len(out), left))
 
 # ⚠️⚠️ THE COHERENCE WARNING — DELIBERATELY NOT FATAL, AND THE REASON MATTERS.
 #
@@ -53,3 +72,7 @@ for k, tag in missed:
     print("  ⚠️ SILENT NO-OP: %s / %s" % (k, tag))
 if missed:
     sys.exit(4)
+
+if DRIFT:
+    print("\n⚠️ %d page(s) differ from the committed ones and were NOT written: %s" % (len(DRIFT), ", ".join(DRIFT)))
+    sys.exit(5)

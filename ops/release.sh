@@ -186,6 +186,10 @@ print(len(m), sum(1 for n in m if n.rsplit("/", 1)[-1].startswith("._")))' "$VTA
       cd ~/$ROOT/releases
       [ ! -e $NEW ] || { echo '  ✗ $NEW already exists'; exit 1; }
       cp -al $CUR $NEW
+      # ⚠️ D-HOST-APPLEDOUBLE (2026-11-25) — macOS \`._*\` metadata files (13, from an old upload) rode forward in every release by hardlink.
+      #    Unlinking them HERE removes only the NEW release's links (the live release keeps its own); then none may remain.
+      APPLE=\$(find $NEW -name '._*' -type f | wc -l); find $NEW -name '._*' -type f -delete
+      [ \$(find $NEW -name '._*' | wc -l) = 0 ] && echo \"  ✓ macOS ._ metadata files: \$APPLE dropped from $NEW, 0 left\" || { echo '  ✗ ._ files remain'; exit 1; }
       rm -rf ~/vy-release-stage && mkdir -p ~/vy-release-stage
       tar -xzf ~/vy-release-payload.tar.gz -C ~/vy-release-stage
       # rm-then-copy: a NEW inode, so the hardlink to the live release is broken, never written through
@@ -266,6 +270,10 @@ recache)
       cd ~/$ROOT/releases
       [ ! -e $NEW ] || { echo '  ✗ $NEW already exists'; exit 1; }
       cp -al $CUR $NEW
+      # ⚠️ D-HOST-APPLEDOUBLE (2026-11-25) — macOS \`._*\` metadata files (13, from an old upload) rode forward in every release by hardlink.
+      #    Unlinking them HERE removes only the NEW release's links (the live release keeps its own); then none may remain.
+      APPLE=\$(find $NEW -name '._*' -type f | wc -l); find $NEW -name '._*' -type f -delete
+      [ \$(find $NEW -name '._*' | wc -l) = 0 ] && echo \"  ✓ macOS ._ metadata files: \$APPLE dropped from $NEW, 0 left\" || { echo '  ✗ ._ files remain'; exit 1; }
       cd $NEW
       # the caches are HARDLINKS shared with the live release: unlink them first, so the rebuild writes NEW inodes
       rm -f bootstrap/cache/config.php bootstrap/cache/routes-v7.php

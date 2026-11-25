@@ -13,6 +13,7 @@ use App\Support\Reservations\CancellationReason;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 
 // ⚠️⚠️ VY-26 (audit of 2026-11-24, read in code) — STATEMENTS AND NO-SHOWS WERE NOT AUTOMATED.
 //
@@ -207,3 +208,18 @@ it('⚠️ VY-26: the site says what is built — statements close on the day th
     'the example scenarios' => ['case-studies', ['Statements now generate themselves'], ['Statements now close themselves at month end']],
     'for hotels (VY-09 already removed it, and it stays removed)' => ['for-hotels', ['night audit'], []],
 ]);
+
+it('⚠️⚠️ D-VY26-OTA-NOSHOW: a CHANNEL\'s booking is never marked a no-show automatically — it is left for a person to report to the channel', function () {
+    $s = seedScenario(2);
+    vy26AutoNoShow($s);
+    $direct = vy26Stay($s, unit: 0);
+    $channel = vy26Stay($s, unit: 1);
+    DB::table('reservations')->where('id', $channel->id)->update(['source' => 'ota']);
+
+    $this->travelTo('2026-09-03 11:00:00');
+    Artisan::call('reservations:mark-no-shows');
+
+    expect($direct->fresh()->status)->toBe('no_show');        // the control: the direct booking on the same nights IS marked
+    expect($channel->fresh()->status)->toBe('confirmed');     // the channel's is left — its room stays held until a person decides
+    expect(soldOn($s['roomType']->id, '2026-09-03'))->toBe(1);
+});

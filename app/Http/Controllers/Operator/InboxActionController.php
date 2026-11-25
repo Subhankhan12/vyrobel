@@ -12,12 +12,15 @@ use App\Models\Message;
 use App\Models\MessageThread;
 use App\Models\Owner;
 use App\Models\Reservation;
+use App\Models\Unit;
 use App\Models\User;
 use App\Services\InboxService;
 use App\Support\Inbox\MessageAttachments;
 use App\Support\Inbox\MessageTemplate;
 use App\Support\Messaging\ChatFiles;
 use App\Support\Operator\OperatorWorkspace;
+use App\Support\Property\PropertyContext;
+use App\Support\Property\PropertyScope;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -49,7 +52,7 @@ class InboxActionController extends Controller
      */
     public function reply(Request $request, InboxService $inbox, MessageAttachments $attachments, string $thread): RedirectResponse|JsonResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);   // tenant-scoped → cross-org 404
+        $model = app(PropertyScope::class)->thread($thread);   // tenant-scoped → cross-org 404
 
         if ($this->paused()) {
             return $this->answer($request, $model, $this->pausedMessage(), false);
@@ -164,7 +167,7 @@ class InboxActionController extends Controller
      */
     public function read(InboxService $inbox, string $thread): JsonResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);   // tenant-scoped → cross-org 404
+        $model = app(PropertyScope::class)->thread($thread);   // tenant-scoped → cross-org 404
         $inbox->markRead($model);
 
         return response()->json(['ok' => true]);
@@ -174,7 +177,7 @@ class InboxActionController extends Controller
     public function assign(Request $request, InboxService $inbox, string $thread): RedirectResponse
     {
         if ($this->paused()) {
-            $model = MessageThread::query()->findOrFail($thread);
+            $model = app(PropertyScope::class)->thread($thread);
 
             return $this->back($model, 'inbox_error', $this->pausedMessage());
         }
@@ -184,7 +187,7 @@ class InboxActionController extends Controller
             'note' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        $model = MessageThread::query()->findOrFail($thread);   // tenant-scoped → cross-org 404
+        $model = app(PropertyScope::class)->thread($thread);   // tenant-scoped → cross-org 404
 
         $userId = $validated['user_id'] ?? null;
         if ($userId !== null && $userId !== '') {
@@ -216,7 +219,7 @@ class InboxActionController extends Controller
     /** Close / snooze / reopen — guarded lifecycle (illegal transition → clean flash, never a 500). */
     public function close(InboxService $inbox, string $thread): RedirectResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);
+        $model = app(PropertyScope::class)->thread($thread);
         $inbox->close($model);
 
         return $this->back($model, 'inbox_notice', __('php/http/controllers/operator/inbox_action_controller.conversation_closed'));
@@ -224,7 +227,7 @@ class InboxActionController extends Controller
 
     public function reopen(InboxService $inbox, string $thread): RedirectResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);
+        $model = app(PropertyScope::class)->thread($thread);
         $inbox->reopen($model);
 
         return $this->back($model, 'inbox_notice', __('php/http/controllers/operator/inbox_action_controller.conversation_reopened'));
@@ -232,7 +235,7 @@ class InboxActionController extends Controller
 
     public function snooze(InboxService $inbox, string $thread): RedirectResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);
+        $model = app(PropertyScope::class)->thread($thread);
 
         try {
             $inbox->snooze($model);
@@ -250,7 +253,7 @@ class InboxActionController extends Controller
      */
     public function retryMessage(Request $request, InboxService $inbox, string $thread, string $message): RedirectResponse
     {
-        $model = MessageThread::query()->findOrFail($thread);   // tenant-scoped → cross-org 404
+        $model = app(PropertyScope::class)->thread($thread);   // tenant-scoped → cross-org 404
 
         if ($this->paused()) {
             return $this->back($model, 'inbox_error', $this->pausedMessage());
@@ -278,7 +281,11 @@ class InboxActionController extends Controller
     {
         $validated = $request->validate(['reservation_id' => ['nullable', 'string']]);
 
-        $model = MessageThread::query()->findOrFail($thread);
+        $model = app(PropertyScope::class)->thread($thread);
+        // D-VY05-NEIGHBOURS — a booking on another of the organisation's properties is NOT FOUND for a person limited to some (404)
+        if (! empty($validated['reservation_id'])) {
+            app(PropertyScope::class)->reservation((string) $validated['reservation_id']);
+        }
         $inbox->linkReservation($model, $validated['reservation_id'] ?? null);   // findOrFail inside → cross-org 404
 
         return $this->back($model, 'inbox_notice', __('php/http/controllers/operator/inbox_action_controller.reservation_linked'));
@@ -310,13 +317,20 @@ class InboxActionController extends Controller
         }
 
         $guest = Guest::query()->findOrFail($validated['guest_id']);   // tenant-scoped → cross-org 404
+        $scope = app(PropertyScope::class);
+        // D-VY05-NEIGHBOURS — a person limited to some properties writes only to a guest who has a booking on one of them (else 404, as
+        //    for any record outside their properties), and an existing conversation is reused only if it is one they can see.
+        abort_if($scope->limited() && ! $scope->reservations()->where('lead_guest_id', $guest->getKey())->exists(), 404);
 
         // Reuse an existing manual thread for this guest rather than spawning duplicates (the guest-profile
         // "Message" precedent), else open a fresh one linked to their MESSAGING-CONTEXT reservation — the SAME
         // one the composer's meta + pre-merged template referenced (MessageTemplate::contextReservation), so the
         // thread's linked reservation and the sent body can never disagree.
         $reservation = MessageTemplate::contextReservation($guest);
-        $thread = MessageThread::query()->where('guest_id', $guest->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
+        if ($reservation !== null && $scope->limited() && ! $scope->reservations()->whereKey($reservation->getKey())->exists()) {
+            $reservation = null;   // that booking is on a property outside theirs: the thread is not linked to it
+        }
+        $thread = $scope->threads()->where('guest_id', $guest->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
         if ($thread === null) {
             $thread = $inbox->startThread([
                 'channel' => 'manual',
@@ -368,7 +382,10 @@ class InboxActionController extends Controller
             return redirect()->route('app.inbox')->with('inbox_error', __('php/http/controllers/operator/inbox_action_controller.owner_portal_off', ['name' => (string) $owner->name]));
         }
 
-        $thread = MessageThread::query()->where('owner_id', $owner->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
+        // D-VY05-NEIGHBOURS — a person limited to some properties writes only to an owner with a unit on one of them
+        $scope = app(PropertyScope::class);
+        abort_if($scope->limited() && ! Unit::query()->whereIn('property_id', app(PropertyContext::class)->accessibleIds())->where('owner_id', $owner->getKey())->exists(), 404);
+        $thread = $scope->threads()->where('owner_id', $owner->getKey())->where('channel', 'manual')->orderByDesc('last_message_at')->first();
         if ($thread === null) {
             $thread = $inbox->startThread([
                 'channel' => 'manual',
