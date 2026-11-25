@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'İade özeti',
     'cancellation_block_return_offer' => 'Tekrar gelme daveti',
     'pre_arrival_label' => 'Varış öncesi',
-    'pre_arrival_trigger' => 'Girişten 48 saat önce gönderilir',
+    'pre_arrival_trigger' => 'Girişten önce gönderilir — tesisin varış ayarlarında belirtilen gün sayısı kadar önce (varsayılan 2)',
     'pre_arrival_subject' => 'Konaklamanız hazır · {reference}',
     'pre_arrival_heading' => 'Konaklamanız hazır',
     'pre_arrival_message' => '{unit} birimine varışınız için her şey hazır. İşte kendi kendine check-in bilgileriniz — resepsiyona uğramanıza gerek yok. Bu e-postayı saklayın; o gün işinize yarayacak.',

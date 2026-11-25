@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'عرض معلومات الوصول ودليل الإقامة',
     'before_you_arrive' => 'قبل وصولك',
     'checkin_online_html' => '<strong>تسجيل الوصول عبر الإنترنت</strong> — دقيقتان الآن تعنيان استلام المفاتيح فورًا · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">بدء تسجيل الوصول ›</a>',
-    'door_code_html' => '<strong>رمز الباب والاتجاهات</strong> — <span style="color:#5F5853;">سنرسلها إليك عبر البريد الإلكتروني قبل 48 ساعة من تسجيل الوصول</span>',
+    'door_code_html' => '<strong>رمز الباب والاتجاهات</strong> — <span style="color:#5F5853;">سنرسلها إليك قبل تسجيل الوصول</span>',
     'questions_html' => 'هل لديك أسئلة قبل وصولك؟ <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">مراسلتنا ›</a>',
     'signature' => 'فريق :property',
     'free_cancel_until' => 'إلغاء مجاني حتى :date',

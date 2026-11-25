@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Payment reminder',
     'payment_reminder_status' => 'Live · daily emails:send-payment-reminders',
     'pre_arrival_title' => 'Pre-arrival',
-    'pre_arrival_status' => 'Live · daily emails:send-pre-arrival (48h before)',
+    'pre_arrival_status' => 'Live · daily emails:send-pre-arrival (as many days before check-in as each property’s arrival settings say)',
     'review_request_title' => 'Review request',
     'review_request_status' => 'Live · sends on check-out',
     'waitlist_notification_title' => 'Waitlist notification',

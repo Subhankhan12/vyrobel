@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Vaata saabumisinfot ja majutusjuhendit',
     'before_you_arrive' => 'Enne saabumist',
     'checkin_online_html' => '<strong>Sisseregistreerimine veebis</strong> — kaks minutit nüüd ja võtmed saate kohe · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">alusta sisseregistreerimist ›</a>',
-    'door_code_html' => '<strong>Uksekood ja juhised</strong> — <span style="color:#5F5853;">saadame need e-postiga 48 h enne sisseregistreerimist</span>',
+    'door_code_html' => '<strong>Uksekood ja juhised</strong> — <span style="color:#5F5853;">saadame need enne sisseregistreerimist</span>',
     'questions_html' => 'Küsimusi enne saabumist? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Kirjutage meile ›</a>',
     'signature' => 'Majutusasutuse :property meeskond',
     'free_cancel_until' => 'tasuta tühistamine kuni :date',

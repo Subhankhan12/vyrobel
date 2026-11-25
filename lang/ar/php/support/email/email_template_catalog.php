@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'ملخص الاسترداد',
     'cancellation_block_return_offer' => 'دعوة للعودة مجددًا',
     'pre_arrival_label' => 'قبل الوصول',
-    'pre_arrival_trigger' => 'يتم إرسالها قبل 48 ساعة من تسجيل الوصول',
+    'pre_arrival_trigger' => 'يتم إرسالها قبل تسجيل الوصول — بعدد الأيام الذي تحدده إعدادات الوصول في المنشأة (يومان افتراضيًا)',
     'pre_arrival_subject' => 'إقامتك جاهزة · {reference}',
     'pre_arrival_heading' => 'إقامتك جاهزة',
     'pre_arrival_message' => 'كل شيء جاهز لوصولك إلى {unit}. إليك تفاصيل تسجيل الوصول الذاتي — لا حاجة إلى المرور بمكتب الاستقبال. ننصحك بالاحتفاظ بهذه الرسالة؛ فستحتاج إليها يوم وصولك.',

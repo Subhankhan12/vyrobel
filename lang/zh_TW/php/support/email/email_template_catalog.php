@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => '退款摘要',
     'cancellation_block_return_offer' => '再次光臨邀請',
     'pre_arrival_label' => '抵達前須知',
-    'pre_arrival_trigger' => '入住前 48 小時寄出',
+    'pre_arrival_trigger' => '入住前寄出——依住宿的抵達設定提前相應天數（預設 2 天）',
     'pre_arrival_subject' => '您的住宿已準備就緒 · {reference}',
     'pre_arrival_heading' => '您的住宿已準備就緒',
     'pre_arrival_message' => '{unit} 的抵達事宜都已就緒。以下是您的自助入住資訊——無須先到櫃檯報到。請保存此郵件，當天會用到。',

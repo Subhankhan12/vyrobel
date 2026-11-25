@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => '已新增 :count 間房至 :room_type：:codes。現在可以接受訂房。',
     'units_added_needs_prices' => '已新增 :count 間房至 :room_type：:codes。:room_type 設定房價後即可接受訂房——請到「房價與可售房數」頁面設定。',
     'unit_delete_blocked_active' => '無法刪除房間 :code——其仍有紀錄：:blockers。請改為暫停：暫停後不再接受新訂房，歷史紀錄也會保留。',
+    'unit_pause_oversells' => '{1}無法暫停房間 :code——少了它，有 :count 晚的訂房數會多於房間數（:date）。請保持開放，或先將那一晚的一筆訂房移到其他房型。|[2,*]無法暫停房間 :code——少了它，有 :count 晚的訂房數會多於房間數，第一晚是 :date。請保持開放，或先將那幾晚的一筆訂房移到其他房型。',
+    'unit_delete_oversells' => '{1}無法刪除房間 :code——少了它，有 :count 晚的訂房數會多於房間數（:date）。請保留它，或先將那一晚的一筆訂房移到其他房型。|[2,*]無法刪除房間 :code——少了它，有 :count 晚的訂房數會多於房間數，第一晚是 :date。請保留它，或先將那幾晚的一筆訂房移到其他房型。',
     'unit_delete_blocked_paused' => '無法刪除房間 :code——其仍有紀錄：:blockers。此房間已暫停，因此不再接受新訂房，歷史紀錄也會保留。',
     'unit_deleted' => '房間 :code 已刪除。',
     'kind_locked' => '房型已有房間時，無法變更其類型——這些房間已新增為:kind_plural。',

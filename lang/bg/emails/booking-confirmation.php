@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Информация за пристигане и наръчник за престоя',
     'before_you_arrive' => 'Преди да пристигнете',
     'checkin_online_html' => '<strong>Онлайн настаняване</strong> – две минути сега и получавате ключовете веднага · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">към онлайн настаняването ›</a>',
-    'door_code_html' => '<strong>Код за вратата и упътване</strong> – <span style="color:#5F5853;">ще ви ги изпратим по имейл 48 ч. преди настаняването</span>',
+    'door_code_html' => '<strong>Код за вратата и упътване</strong> – <span style="color:#5F5853;">ще ви ги изпратим преди настаняването</span>',
     'questions_html' => 'Въпроси преди пристигането? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Пишете ни ›</a>',
     'signature' => 'Екипът на :property',
     'free_cancel_until' => 'безплатно анулиране до :date',

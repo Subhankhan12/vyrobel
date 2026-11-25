@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Πληροφορίες άφιξης και οδηγός καταλύματος',
     'before_you_arrive' => 'Πριν από την άφιξή σας',
     'checkin_online_html' => '<strong>Κάντε online check-in</strong> — δύο λεπτά τώρα σημαίνουν κλειδιά αμέσως · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">έναρξη check-in ›</a>',
-    'door_code_html' => '<strong>Κωδικός πόρτας και οδηγίες πρόσβασης</strong> — <span style="color:#5F5853;">θα σας τα στείλουμε με email 48 ώρες πριν από το check-in</span>',
+    'door_code_html' => '<strong>Κωδικός πόρτας και οδηγίες πρόσβασης</strong> — <span style="color:#5F5853;">θα σας τα στείλουμε πριν από το check-in</span>',
     'questions_html' => 'Έχετε ερωτήσεις πριν από την άφιξή σας; <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Στείλτε μας μήνυμα ›</a>',
     'signature' => 'Η ομάδα του καταλύματος :property',
     'free_cancel_until' => 'δωρεάν ακύρωση έως τις :date',

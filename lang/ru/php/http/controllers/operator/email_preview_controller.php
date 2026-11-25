@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Напоминание об оплате',
     'payment_reminder_status' => 'Работает · ежедневно emails:send-payment-reminders',
     'pre_arrival_title' => 'Перед заездом',
-    'pre_arrival_status' => 'Работает · ежедневно emails:send-pre-arrival (за 48 ч)',
+    'pre_arrival_status' => 'Работает · ежедневно emails:send-pre-arrival (за столько дней до заезда, сколько указано в настройках заезда каждого объекта)',
     'review_request_title' => 'Просьба об отзыве',
     'review_request_status' => 'Работает · отправляется при выселении',
     'waitlist_notification_title' => 'Уведомление из листа ожидания',

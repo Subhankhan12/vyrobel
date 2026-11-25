@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Vedi info per l’arrivo e guida della casa',
     'before_you_arrive' => 'Prima del Suo arrivo',
     'checkin_online_html' => '<strong>Effettui il check-in online</strong> — due minuti ora e avrà subito le chiavi · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">avvia il check-in ›</a>',
-    'door_code_html' => '<strong>Codice della porta e indicazioni</strong> — <span style="color:#5F5853;">Le invieremo tutto via e-mail 48 ore prima del check-in</span>',
+    'door_code_html' => '<strong>Codice della porta e indicazioni</strong> — <span style="color:#5F5853;">Le invieremo tutto prima del check-in</span>',
     'questions_html' => 'Domande prima dell’arrivo? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Ci scriva ›</a>',
     'signature' => 'Il team di :property',
     'free_cancel_until' => 'cancellazione gratuita (scadenza: :date)',

@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Récapitulatif du remboursement',
     'cancellation_block_return_offer' => 'Invitation à revenir',
     'pre_arrival_label' => 'Avant l’arrivée',
-    'pre_arrival_trigger' => 'Envoyé 48 h avant le check-in',
+    'pre_arrival_trigger' => 'Envoyé avant le check-in — autant de jours avant que l’indiquent les réglages d’arrivée de l’établissement (2 par défaut)',
     'pre_arrival_subject' => 'Votre séjour est prêt · {reference}',
     'pre_arrival_heading' => 'Votre séjour est prêt',
     'pre_arrival_message' => 'Tout est prêt pour votre arrivée à {unit}. Voici les informations pour votre arrivée autonome — inutile de passer par la réception. Conservez cet e-mail ; il vous sera utile le jour J.',

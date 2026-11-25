@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Lihat info kedatangan & panduan menginap',
     'before_you_arrive' => 'Sebelum Anda tiba',
     'checkin_online_html' => '<strong>Check-in online</strong> — dua menit sekarang, kunci langsung di tangan saat tiba · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">mulai check-in ›</a>',
-    'door_code_html' => '<strong>Kode pintu & petunjuk arah</strong> — <span style="color:#5F5853;">kami akan mengirimkannya melalui email 48 jam sebelum kedatangan</span>',
+    'door_code_html' => '<strong>Kode pintu & petunjuk arah</strong> — <span style="color:#5F5853;">kami akan mengirimkannya sebelum check-in</span>',
     'questions_html' => 'Ada pertanyaan sebelum Anda tiba? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Kirim pesan kepada kami ›</a>',
     'signature' => 'Tim :property',
     'free_cancel_until' => 'pembatalan gratis hingga :date',

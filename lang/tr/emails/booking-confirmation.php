@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Varış bilgilerini ve tesis rehberini görüntüle',
     'before_you_arrive' => 'Varışınızdan önce',
     'checkin_online_html' => '<strong>Online check-in yapın</strong> — şimdi ayıracağınız iki dakika, anahtarlarınızı hemen almanızı sağlar · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">check-in işlemini başlat ›</a>',
-    'door_code_html' => '<strong>Kapı kodu ve yol tarifi</strong> — <span style="color:#5F5853;">bunları check-in saatinden 48 saat önce e-postayla göndereceğiz</span>',
+    'door_code_html' => '<strong>Kapı kodu ve yol tarifi</strong> — <span style="color:#5F5853;">bunları check-in öncesinde göndereceğiz</span>',
     'questions_html' => 'Varışınızdan önce sorunuz mu var? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Bize mesaj gönderin ›</a>',
     'signature' => ':property ekibi',
     'free_cancel_until' => ':date tarihine kadar ücretsiz iptal',

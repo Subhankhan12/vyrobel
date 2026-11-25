@@ -15,7 +15,7 @@ return [
     'arrival_button' => '查看抵達資訊與住宿指南',
     'before_you_arrive' => '抵達前須知',
     'checkin_online_html' => '<strong>線上辦理入住</strong>——現在花兩分鐘，抵達即可直接拿到鑰匙 · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">開始辦理入住 ›</a>',
-    'door_code_html' => '<strong>門鎖密碼與交通指引</strong>——<span style="color:#5F5853;">我們會在入住前 48 小時以電子郵件寄送</span>',
+    'door_code_html' => '<strong>門鎖密碼與交通指引</strong>——<span style="color:#5F5853;">我們會在入住前寄送</span>',
     'questions_html' => '抵達前有任何問題嗎？<a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">傳送訊息給我們 ›</a>',
     'signature' => ':property 團隊',
     'free_cancel_until' => ':date 前可免費取消',

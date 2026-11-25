@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Ringkasan pengembalian dana',
     'cancellation_block_return_offer' => 'Undangan untuk kembali menginap',
     'pre_arrival_label' => 'Sebelum kedatangan',
-    'pre_arrival_trigger' => 'Dikirim 48 jam sebelum kedatangan',
+    'pre_arrival_trigger' => 'Dikirim sebelum check-in — sebanyak hari sebelumnya yang ditetapkan pengaturan kedatangan properti (bawaan 2)',
     'pre_arrival_subject' => 'Masa inap Anda sudah siap · {reference}',
     'pre_arrival_heading' => 'Masa inap Anda sudah siap',
     'pre_arrival_message' => 'Semuanya sudah siap untuk kedatangan Anda di {unit}. Berikut detail check-in mandiri Anda — tidak perlu mampir ke resepsionis. Simpan email ini; Anda akan membutuhkannya pada hari kedatangan.',

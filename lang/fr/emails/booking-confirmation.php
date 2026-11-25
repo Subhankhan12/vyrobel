@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Voir les infos d’arrivée et le livret d’accueil',
     'before_you_arrive' => 'Avant votre arrivée',
     'checkin_online_html' => '<strong>Check-in en ligne</strong> — deux minutes maintenant, et vos clés vous attendent dès votre arrivée · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">commencer le check-in ›</a>',
-    'door_code_html' => '<strong>Code d’accès et itinéraire</strong> — <span style="color:#5F5853;">nous vous les enverrons par e-mail 48 h avant le check-in</span>',
+    'door_code_html' => '<strong>Code d’accès et itinéraire</strong> — <span style="color:#5F5853;">nous vous les enverrons avant le check-in</span>',
     'questions_html' => 'Des questions avant votre arrivée ? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Écrivez-nous ›</a>',
     'signature' => 'L’équipe :property',
     'free_cancel_until' => 'annulation gratuite jusqu’au :date',

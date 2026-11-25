@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => '객실 :count개를 :room_type 객실 유형에 추가했습니다: :codes. 지금 바로 예약할 수 있습니다.',
     'units_added_needs_prices' => '객실 :count개를 :room_type 객실 유형에 추가했습니다: :codes. :room_type 객실 유형에 요금이 설정되면 예약할 수 있습니다 — “요금 및 잔여 객실” 페이지에서 설정하세요.',
     'unit_delete_blocked_active' => ':code 객실은 삭제할 수 없습니다 — 기록이 남아 있습니다: :blockers. 대신 일시 중지하세요. 새 예약은 받지 않고 기록은 유지됩니다.',
+    'unit_pause_oversells' => '{1}:code 객실은 일시 중지할 수 없습니다 — 이 객실이 없으면 :count박 동안 예약이 객실보다 많아집니다(:date). 계속 열어 두거나, 먼저 그날의 예약을 다른 객실 유형으로 옮기세요.|[2,*]:code 객실은 일시 중지할 수 없습니다 — 이 객실이 없으면 :count박 동안 예약이 객실보다 많아지며, 첫날은 :date입니다. 계속 열어 두거나, 먼저 그 기간의 예약을 다른 객실 유형으로 옮기세요.',
+    'unit_delete_oversells' => '{1}:code 객실은 삭제할 수 없습니다 — 이 객실이 없으면 :count박 동안 예약이 객실보다 많아집니다(:date). 객실을 유지하거나, 먼저 그날의 예약을 다른 객실 유형으로 옮기세요.|[2,*]:code 객실은 삭제할 수 없습니다 — 이 객실이 없으면 :count박 동안 예약이 객실보다 많아지며, 첫날은 :date입니다. 객실을 유지하거나, 먼저 그 기간의 예약을 다른 객실 유형으로 옮기세요.',
     'unit_delete_blocked_paused' => ':code 객실은 삭제할 수 없습니다 — 기록이 남아 있습니다: :blockers. 이미 일시 중지되어 새 예약을 받지 않으며, 기록은 유지됩니다.',
     'unit_deleted' => ':code 객실을 삭제했습니다.',
     'kind_locked' => '객실이 있는 객실 유형은 종류를 변경할 수 없습니다 — 기존 객실의 종류: :kind_plural.',

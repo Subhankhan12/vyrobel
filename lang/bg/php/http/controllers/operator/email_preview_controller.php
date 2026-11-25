@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Напомняне за плащане',
     'payment_reminder_status' => 'Активно · ежедневно emails:send-payment-reminders',
     'pre_arrival_title' => 'Преди пристигане',
-    'pre_arrival_status' => 'Активно · ежедневно emails:send-pre-arrival (48 ч. преди пристигането)',
+    'pre_arrival_status' => 'Активно · ежедневно emails:send-pre-arrival (толкова дни преди настаняването, колкото посочват настройките за пристигане на всеки обект)',
     'review_request_title' => 'Заявка за отзив',
     'review_request_status' => 'Активно · изпраща се при напускане',
     'waitlist_notification_title' => 'Известие за списък с чакащи',

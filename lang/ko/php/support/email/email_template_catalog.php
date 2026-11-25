@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => '환불 요약',
     'cancellation_block_return_offer' => '재방문 초대',
     'pre_arrival_label' => '도착 전 안내',
-    'pre_arrival_trigger' => '체크인 48시간 전 발송',
+    'pre_arrival_trigger' => '체크인 전 발송 — 숙소 도착 설정에 정한 일수만큼 미리(기본 2일)',
     'pre_arrival_subject' => '숙박 준비가 완료되었습니다 · {reference}',
     'pre_arrival_heading' => '숙박 준비가 완료되었습니다',
     'pre_arrival_message' => '{unit}에서 고객님을 맞을 준비가 모두 끝났습니다. 셀프 체크인 안내를 보내 드립니다 — 프런트에 들르실 필요가 없습니다. 도착 당일 필요하실 테니 이 이메일을 보관해 주세요.',

@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'مشاهده اطلاعات ورود و راهنمای اقامتگاه',
     'before_you_arrive' => 'پیش از ورود',
     'checkin_online_html' => '<strong>پذیرش آنلاین</strong> — دو دقیقه وقت گذاشتن حالا یعنی دریافت فوری کلید · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">شروع پذیرش ›</a>',
-    'door_code_html' => '<strong>کد در و مسیر دسترسی</strong> — <span style="color:#5F5853;">این اطلاعات را 48 ساعت پیش از پذیرش برایتان ایمیل می‌کنیم</span>',
+    'door_code_html' => '<strong>کد در و مسیر دسترسی</strong> — <span style="color:#5F5853;">این اطلاعات را پیش از پذیرش برایتان می‌فرستیم</span>',
     'questions_html' => 'پیش از ورود سؤالی دارید؟ <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">به ما پیام دهید ›</a>',
     'signature' => 'تیم :property',
     'free_cancel_until' => 'لغو رایگان تا :date',

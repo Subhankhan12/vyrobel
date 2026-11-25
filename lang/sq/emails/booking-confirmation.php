@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Shiko informacionin për mbërritjen dhe udhëzuesin e akomodimit',
     'before_you_arrive' => 'Para mbërritjes',
     'checkin_online_html' => '<strong>Bëni check-in online</strong> — dy minuta tani dhe çelësat i merrni menjëherë · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">nisni check-in ›</a>',
-    'door_code_html' => '<strong>Kodi i derës dhe udhëzimet</strong> — <span style="color:#5F5853;">do t’jua dërgojmë me email 48 orë para mbërritjes</span>',
+    'door_code_html' => '<strong>Kodi i derës dhe udhëzimet</strong> — <span style="color:#5F5853;">do t’jua dërgojmë para check-in</span>',
     'questions_html' => 'Keni pyetje para mbërritjes? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Na shkruani ›</a>',
     'signature' => 'Ekipi i strukturës :property',
     'free_cancel_until' => 'anulim falas deri më :date',

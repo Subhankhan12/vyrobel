@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'आगमन जानकारी और हाउस गाइड देखें',
     'before_you_arrive' => 'आपके आने से पहले',
     'checkin_online_html' => '<strong>ऑनलाइन चेक-इन करें</strong> — अभी दो मिनट दें और पहुँचते ही चाबियाँ पाएँ · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">चेक-इन शुरू करें ›</a>',
-    'door_code_html' => '<strong>दरवाज़े का कोड और रास्ता</strong> — <span style="color:#5F5853;">हम ये चेक-इन से 48 घंटे पहले ईमेल करेंगे</span>',
+    'door_code_html' => '<strong>दरवाज़े का कोड और रास्ता</strong> — <span style="color:#5F5853;">हम ये चेक-इन से पहले भेजेंगे</span>',
     'questions_html' => 'आने से पहले कोई सवाल? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">हमें संदेश भेजें ›</a>',
     'signature' => ':property टीम',
     'free_cancel_until' => ':date तक निःशुल्क रद्दीकरण',

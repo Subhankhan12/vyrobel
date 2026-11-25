@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'भुगतान रिमाइंडर',
     'payment_reminder_status' => 'लाइव · रोज़ाना emails:send-payment-reminders',
     'pre_arrival_title' => 'आगमन से पहले',
-    'pre_arrival_status' => 'लाइव · रोज़ाना emails:send-pre-arrival (48 घंटे पहले)',
+    'pre_arrival_status' => 'लाइव · रोज़ाना emails:send-pre-arrival (चेक-इन से उतने दिन पहले, जितने हर प्रॉपर्टी की आगमन सेटिंग्स में बताए गए हैं)',
     'review_request_title' => 'रिव्यू का अनुरोध',
     'review_request_status' => 'लाइव · चेक-आउट पर भेजा जाता है',
     'waitlist_notification_title' => 'प्रतीक्षा सूची की सूचना',

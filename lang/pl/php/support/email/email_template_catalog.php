@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Podsumowanie zwrotu',
     'cancellation_block_return_offer' => 'Zaproszenie do ponownego pobytu',
     'pre_arrival_label' => 'Przed przyjazdem',
-    'pre_arrival_trigger' => 'Wysyłany 48 godzin przed zameldowaniem',
+    'pre_arrival_trigger' => 'Wysyłany przed zameldowaniem – z takim wyprzedzeniem w dniach, jakie podają ustawienia przyjazdu obiektu (domyślnie 2)',
     'pre_arrival_subject' => 'Wszystko gotowe na Państwa pobyt · {reference}',
     'pre_arrival_heading' => 'Wszystko gotowe na Państwa pobyt',
     'pre_arrival_message' => 'Wszystko jest przygotowane na Państwa przyjazd ({unit}). Oto informacje o samodzielnym zameldowaniu – nie trzeba podchodzić do recepcji. Prosimy zachować tę wiadomość – przyda się w dniu przyjazdu.',

@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Betalingsherinnering',
     'payment_reminder_status' => 'Live · dagelijks emails:send-payment-reminders',
     'pre_arrival_title' => 'Vóór aankomst',
-    'pre_arrival_status' => 'Live · dagelijks emails:send-pre-arrival (48 uur vooraf)',
+    'pre_arrival_status' => 'Live · dagelijks emails:send-pre-arrival (zoveel dagen vóór het inchecken als de aankomstinstellingen van elke accommodatie aangeven)',
     'review_request_title' => 'Beoordelingsverzoek',
     'review_request_status' => 'Live · verstuurd bij check-out',
     'waitlist_notification_title' => 'Wachtlijstmelding',

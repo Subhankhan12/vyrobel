@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => '返金の概要',
     'cancellation_block_return_offer' => '再訪のお誘い',
     'pre_arrival_label' => '到着前の案内',
-    'pre_arrival_trigger' => 'チェックインの48時間前に送信',
+    'pre_arrival_trigger' => 'チェックイン前に送信 — 施設の到着設定で指定した日数前（既定は2日）',
     'pre_arrival_subject' => 'ご宿泊の準備が整いました · {reference}',
     'pre_arrival_heading' => 'ご宿泊の準備が整いました',
     'pre_arrival_message' => '{unit}へのご到着の準備がすべて整いました。セルフチェックインの方法をご案内しますので、フロントにお立ち寄りいただく必要はありません。当日に必要になりますので、このメールを保存しておいてください。',

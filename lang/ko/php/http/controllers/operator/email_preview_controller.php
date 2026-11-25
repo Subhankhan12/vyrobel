@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => '결제 알림',
     'payment_reminder_status' => '사용 중 · 매일 emails:send-payment-reminders',
     'pre_arrival_title' => '도착 전 안내',
-    'pre_arrival_status' => '사용 중 · 매일 emails:send-pre-arrival(48시간 전)',
+    'pre_arrival_status' => '사용 중 · 매일 emails:send-pre-arrival(각 숙소 도착 설정에 정한 일수만큼 체크인 전)',
     'review_request_title' => '리뷰 요청',
     'review_request_status' => '사용 중 · 체크아웃 시 발송',
     'waitlist_notification_title' => '대기자 명단 알림',

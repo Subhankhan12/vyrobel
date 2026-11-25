@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => '付款提醒',
     'payment_reminder_status' => '已上线 · 每日 emails:send-payment-reminders',
     'pre_arrival_title' => '到店前',
-    'pre_arrival_status' => '已上线 · 每日 emails:send-pre-arrival（提前 48 小时）',
+    'pre_arrival_status' => '已上线 · 每日 emails:send-pre-arrival（按各住宿的到店设置，于入住前相应天数）',
     'review_request_title' => '评价邀请',
     'review_request_status' => '已上线 · 退房时发送',
     'waitlist_notification_title' => '候补通知',

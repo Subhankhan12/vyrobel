@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Maksemeeldetuletus',
     'payment_reminder_status' => 'Aktiivne · iga päev, emails:send-payment-reminders',
     'pre_arrival_title' => 'Enne saabumist',
-    'pre_arrival_status' => 'Aktiivne · iga päev, emails:send-pre-arrival (48 h enne)',
+    'pre_arrival_status' => 'Aktiivne · iga päev, emails:send-pre-arrival (nii mitu päeva enne sisseregistreerimist, kui iga majutuse saabumise seaded ütlevad)',
     'review_request_title' => 'Arvustuse palve',
     'review_request_status' => 'Aktiivne · saadetakse väljaregistreerimisel',
     'waitlist_notification_title' => 'Ootenimekirja teavitus',

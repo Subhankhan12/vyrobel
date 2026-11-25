@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Lembrete de pagamento',
     'payment_reminder_status' => 'Ativo · diário, emails:send-payment-reminders',
     'pre_arrival_title' => 'Pré-chegada',
-    'pre_arrival_status' => 'Ativo · diário, emails:send-pre-arrival (48 h antes)',
+    'pre_arrival_status' => 'Ativo · diário, emails:send-pre-arrival (tantos dias antes do check-in quanto indicam as configurações de chegada de cada propriedade)',
     'review_request_title' => 'Pedido de avaliação',
     'review_request_status' => 'Ativo · enviado no check-out',
     'waitlist_notification_title' => 'Aviso de lista de espera',

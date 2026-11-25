@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'See arrival info & house guide',
     'before_you_arrive' => 'Before you arrive',
     'checkin_online_html' => '<strong>Check in online</strong> — two minutes now means keys straight away · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">start check-in ›</a>',
-    'door_code_html' => '<strong>Door code & directions</strong> — <span style="color:#5F5853;">we’ll email these 48h before check-in</span>',
+    'door_code_html' => '<strong>Door code & directions</strong> — <span style="color:#5F5853;">we’ll send these before check-in</span>',
     'questions_html' => 'Questions before you arrive? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Message us ›</a>',
     'signature' => 'The :property team',
     'free_cancel_until' => 'free cancellation until :date',

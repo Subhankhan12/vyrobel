@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'ინფორმაცია ჩამოსვლისთვის და სახლის გზამკვლევი',
     'before_you_arrive' => 'ჩამოსვლამდე',
     'checkin_online_html' => '<strong>ონლაინ ჩასახლება</strong> – ახლა ორი წუთი და გასაღებს ჩამოსვლისთანავე მიიღებთ · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">ჩასახლების დაწყება ›</a>',
-    'door_code_html' => '<strong>კარის კოდი და მისასვლელი გზა</strong> – <span style="color:#5F5853;">ჩასახლებამდე 48 საათით ადრე გამოგიგზავნით ელფოსტით</span>',
+    'door_code_html' => '<strong>კარის კოდი და მისასვლელი გზა</strong> – <span style="color:#5F5853;">ჩასახლებამდე გამოგიგზავნით</span>',
     'questions_html' => 'კითხვები გაქვთ ჩამოსვლამდე? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">მოგვწერეთ ›</a>',
     'signature' => 'ობიექტის „:property“ გუნდი',
     'free_cancel_until' => 'უფასო გაუქმება, ბოლო ვადა: :date',

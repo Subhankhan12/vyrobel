@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => 'Toatüübile :room_type on lisatud :count majutusüksust: :codes. Neid saab nüüd broneerida.',
     'units_added_needs_prices' => 'Toatüübile :room_type on lisatud :count majutusüksust: :codes. Neid saab broneerida, kui toatüübil :room_type on hinnad — määrake need lehel „Hinnad ja saadavus“.',
     'unit_delete_blocked_active' => 'Majutusüksust :code ei saa kustutada — salvestatud kirjed: :blockers. Peatage see hoopis: see ei võta enam uusi broneeringuid ja selle ajalugu säilib.',
+    'unit_pause_oversells' => '{1}Majutusüksust :code ei saa peatada — ilma selleta oleks :count ööl rohkem broneeringuid kui tube (:date). Jätke see avatuks või viige esmalt selle öö broneering teise toatüüpi.|[2,*]Majutusüksust :code ei saa peatada — ilma selleta oleks :count ööl rohkem broneeringuid kui tube, esimene :date. Jätke see avatuks või viige esmalt nende ööde broneering teise toatüüpi.',
+    'unit_delete_oversells' => '{1}Majutusüksust :code ei saa kustutada — ilma selleta oleks :count ööl rohkem broneeringuid kui tube (:date). Jätke see alles või viige esmalt selle öö broneering teise toatüüpi.|[2,*]Majutusüksust :code ei saa kustutada — ilma selleta oleks :count ööl rohkem broneeringuid kui tube, esimene :date. Jätke see alles või viige esmalt nende ööde broneering teise toatüüpi.',
     'unit_delete_blocked_paused' => 'Majutusüksust :code ei saa kustutada — salvestatud kirjed: :blockers. See on juba peatatud, seega ei võta see uusi broneeringuid ja selle ajalugu säilib.',
     'unit_deleted' => 'Majutusüksus :code on kustutatud.',
     'kind_locked' => 'Toatüübi liiki ei saa muuta, kuni sellel on majutusüksusi — lisatud liik: :kind_plural.',

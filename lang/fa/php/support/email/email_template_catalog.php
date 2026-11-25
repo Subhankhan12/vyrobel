@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'خلاصه استرداد وجه',
     'cancellation_block_return_offer' => 'دعوت به بازگشت',
     'pre_arrival_label' => 'پیش از ورود',
-    'pre_arrival_trigger' => '48 ساعت پیش از پذیرش ارسال می‌شود',
+    'pre_arrival_trigger' => 'پیش از پذیرش ارسال می‌شود — به تعداد روزهایی که تنظیمات ورود اقامتگاه تعیین می‌کند (به‌طور پیش‌فرض 2)',
     'pre_arrival_subject' => 'اقامت شما آماده است · {reference}',
     'pre_arrival_heading' => 'اقامت شما آماده است',
     'pre_arrival_message' => 'همه‌چیز برای ورود شما به {unit} آماده است. این هم پذیرش خودکار شما — نیازی به مراجعه به میز پذیرش نیست. این ایمیل را نگه دارید؛ در روز ورود به آن نیاز خواهید داشت.',

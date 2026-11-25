@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Tóm tắt hoàn tiền',
     'cancellation_block_return_offer' => 'Lời mời quay lại',
     'pre_arrival_label' => 'Trước ngày đến',
-    'pre_arrival_trigger' => 'Gửi 48 giờ trước khi nhận phòng',
+    'pre_arrival_trigger' => 'Gửi trước khi nhận phòng — trước bao nhiêu ngày tùy theo cài đặt khi đến của cơ sở (mặc định 2)',
     'pre_arrival_subject' => 'Kỳ lưu trú của bạn đã sẵn sàng · {reference}',
     'pre_arrival_heading' => 'Kỳ lưu trú của bạn đã sẵn sàng',
     'pre_arrival_message' => 'Mọi thứ đã sẵn sàng cho chuyến đến {unit} của bạn. Đây là thông tin tự nhận phòng — không cần ghé quầy lễ tân. Vui lòng lưu email này; bạn sẽ cần đến nó vào ngày đến.',

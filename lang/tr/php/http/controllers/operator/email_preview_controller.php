@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Ödeme hatırlatması',
     'payment_reminder_status' => 'Yayında · her gün emails:send-payment-reminders',
     'pre_arrival_title' => 'Varış öncesi',
-    'pre_arrival_status' => 'Yayında · her gün emails:send-pre-arrival (48 saat önce)',
+    'pre_arrival_status' => 'Yayında · her gün emails:send-pre-arrival (her tesisin varış ayarlarında belirtilen gün sayısı kadar girişten önce)',
     'review_request_title' => 'Değerlendirme isteği',
     'review_request_status' => 'Yayında · check-out sırasında gönderilir',
     'waitlist_notification_title' => 'Bekleme listesi bildirimi',

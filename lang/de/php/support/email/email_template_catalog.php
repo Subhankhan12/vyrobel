@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Erstattungsübersicht',
     'cancellation_block_return_offer' => 'Einladung zum Wiederkommen',
     'pre_arrival_label' => 'Vor der Anreise',
-    'pre_arrival_trigger' => 'Wird 48 Stunden vor dem Check-in gesendet',
+    'pre_arrival_trigger' => 'Wird vor dem Check-in gesendet — so viele Tage vorher, wie die Anreise-Einstellungen der Unterkunft angeben (standardmäßig 2)',
     'pre_arrival_subject' => 'Ihr Aufenthalt ist vorbereitet · {reference}',
     'pre_arrival_heading' => 'Ihr Aufenthalt ist vorbereitet',
     'pre_arrival_message' => 'Für Ihre Anreise in {unit} ist alles bereit. Hier ist Ihr Self-Check-in — Sie müssen nicht zur Rezeption. Speichern Sie diese E-Mail; am Anreisetag werden Sie sie brauchen.',

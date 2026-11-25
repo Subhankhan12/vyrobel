@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Nhắc thanh toán',
     'payment_reminder_status' => 'Đang hoạt động · hằng ngày emails:send-payment-reminders',
     'pre_arrival_title' => 'Trước ngày đến',
-    'pre_arrival_status' => 'Đang hoạt động · hằng ngày emails:send-pre-arrival (48 giờ trước)',
+    'pre_arrival_status' => 'Đang hoạt động · hằng ngày emails:send-pre-arrival (trước ngày nhận phòng bấy nhiêu ngày như cài đặt khi đến của từng cơ sở)',
     'review_request_title' => 'Yêu cầu đánh giá',
     'review_request_status' => 'Đang hoạt động · gửi khi trả phòng',
     'waitlist_notification_title' => 'Thông báo danh sách chờ',

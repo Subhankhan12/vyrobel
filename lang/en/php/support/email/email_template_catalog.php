@@ -23,7 +23,7 @@ return [
     'cancellation_block_refund_summary' => 'Refund summary',
     'cancellation_block_return_offer' => 'Come-back-again invitation',
     'pre_arrival_label' => 'Pre-arrival',
-    'pre_arrival_trigger' => 'Sends 48 hours before check-in',
+    'pre_arrival_trigger' => 'Sends before check-in — as many days ahead as the property’s arrival settings say (2 by default)',
     'pre_arrival_subject' => 'Your stay is ready · {reference}',
     'pre_arrival_heading' => 'Your stay is ready',
     'pre_arrival_message' => 'Everything’s set for your arrival at {unit}. Here’s your self check-in — no need to stop by a desk. Save this email; you’ll want it on the day.',

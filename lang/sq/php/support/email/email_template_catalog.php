@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Përmbledhja e rimbursimit',
     'cancellation_block_return_offer' => 'Ftesa për t’u kthyer',
     'pre_arrival_label' => 'Para mbërritjes',
-    'pre_arrival_trigger' => 'Dërgohet 48 orë para check-in',
+    'pre_arrival_trigger' => 'Dërgohet para check-in — aq ditë përpara sa thonë cilësimet e mbërritjes së pronës (2 si parazgjedhje)',
     'pre_arrival_subject' => 'Qëndrimi juaj është gati · {reference}',
     'pre_arrival_heading' => 'Qëndrimi juaj është gati',
     'pre_arrival_message' => 'Gjithçka është gati për mbërritjen tuaj në njësinë {unit}. Ja çfarë ju duhet për check-in të pavarur — nuk keni pse të kaloni nga recepsioni. Ruajeni këtë email; do t’ju duhet atë ditë.',

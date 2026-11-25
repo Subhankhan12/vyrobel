@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'ご到着案内とハウスガイドを見る',
     'before_you_arrive' => 'ご到着前に',
     'checkin_online_html' => '<strong>オンラインチェックイン</strong> — 今2分で済ませておけば、ご到着後すぐに鍵をお受け取りいただけます · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">チェックインを開始 ›</a>',
-    'door_code_html' => '<strong>ドアの暗証番号と道順</strong> — <span style="color:#5F5853;">チェックインの48時間前にメールでお送りします</span>',
+    'door_code_html' => '<strong>ドアの暗証番号と道順</strong> — <span style="color:#5F5853;">チェックイン前にお送りします</span>',
     'questions_html' => 'ご到着前にご質問はありますか？<a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">メッセージを送る ›</a>',
     'signature' => ':propertyスタッフ一同',
     'free_cancel_until' => ':dateまで無料キャンセル可能',

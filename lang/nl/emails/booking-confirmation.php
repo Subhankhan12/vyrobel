@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Aankomstinformatie en huisgids bekijken',
     'before_you_arrive' => 'Vóór uw aankomst',
     'checkin_online_html' => '<strong>Online inchecken</strong> — twee minuten nu, en bij aankomst krijgt u meteen uw sleutels · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">online inchecken starten ›</a>',
-    'door_code_html' => '<strong>Deurcode en routebeschrijving</strong> — <span style="color:#5F5853;">die mailen we u 48 uur voor aankomst</span>',
+    'door_code_html' => '<strong>Deurcode en routebeschrijving</strong> — <span style="color:#5F5853;">die sturen we u vóór het inchecken</span>',
     'questions_html' => 'Vragen vóór uw aankomst? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Stuur ons een bericht ›</a>',
     'signature' => 'Het team van :property',
     'free_cancel_until' => 'gratis annuleren tot :date',

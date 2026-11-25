@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => '已向 :room_type 添加 :count 间房：:codes。现在即可预订。',
     'units_added_needs_prices' => '已向 :room_type 添加 :count 间房：:codes。:room_type 设置价格后即可预订——请在“房价与可售房量”页面设置。',
     'unit_delete_blocked_active' => '无法删除房间 :code——仍有记录：:blockers。请改为暂停：暂停后不再接受新预订，并保留其历史记录。',
+    'unit_pause_oversells' => '{1}无法暂停房间 :code——没有它，将有 :count 晚的预订数多于房间数（:date）。请保持开放，或先将那一晚的一笔预订移到其他房型。|[2,*]无法暂停房间 :code——没有它，将有 :count 晚的预订数多于房间数，第一晚是 :date。请保持开放，或先将那几晚的一笔预订移到其他房型。',
+    'unit_delete_oversells' => '{1}无法删除房间 :code——没有它，将有 :count 晚的预订数多于房间数（:date）。请保留它，或先将那一晚的一笔预订移到其他房型。|[2,*]无法删除房间 :code——没有它，将有 :count 晚的预订数多于房间数，第一晚是 :date。请保留它，或先将那几晚的一笔预订移到其他房型。',
     'unit_delete_blocked_paused' => '无法删除房间 :code——仍有记录：:blockers。该房间已暂停，不再接受新预订，其历史记录也会保留。',
     'unit_deleted' => '已删除房间 :code。',
     'kind_locked' => '房型下已有房间时无法更改其类型——这些房间已按“:kind_plural”添加。',

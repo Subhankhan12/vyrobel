@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Zobacz informacje o przyjeździe i przewodnik po obiekcie',
     'before_you_arrive' => 'Przed przyjazdem',
     'checkin_online_html' => '<strong>Zameldowanie online</strong> – dwie minuty teraz, a klucze od razu po przyjeździe · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">rozpocznij zameldowanie ›</a>',
-    'door_code_html' => '<strong>Kod do drzwi i wskazówki dojazdu</strong> – <span style="color:#5F5853;">wyślemy je e-mailem 48 godz. przed zameldowaniem</span>',
+    'door_code_html' => '<strong>Kod do drzwi i wskazówki dojazdu</strong> – <span style="color:#5F5853;">wyślemy je przed zameldowaniem</span>',
     'questions_html' => 'Pytania przed przyjazdem? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Napisz do nas ›</a>',
     'signature' => 'Zespół obiektu :property',
     'free_cancel_until' => 'bezpłatne anulowanie do :date',

@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Υπενθύμιση πληρωμής',
     'payment_reminder_status' => 'Σε λειτουργία · καθημερινά, μέσω emails:send-payment-reminders',
     'pre_arrival_title' => 'Πριν από την άφιξη',
-    'pre_arrival_status' => 'Σε λειτουργία · καθημερινά, μέσω emails:send-pre-arrival (48 ώρες πριν)',
+    'pre_arrival_status' => 'Σε λειτουργία · καθημερινά, μέσω emails:send-pre-arrival (τόσες ημέρες πριν από το check-in όσες ορίζουν οι ρυθμίσεις άφιξης κάθε καταλύματος)',
     'review_request_title' => 'Αίτημα κριτικής',
     'review_request_status' => 'Σε λειτουργία · αποστέλλεται κατά το check-out',
     'waitlist_notification_title' => 'Ειδοποίηση λίστας αναμονής',

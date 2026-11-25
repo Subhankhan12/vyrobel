@@ -12,6 +12,9 @@ return [
     'units_added_needs_prices' => ':count units added to :room_type: :codes. They can be booked once :room_type has prices — set them in Rates.',
     // :blockers is a list such as "2 bookings and 1 cleaning task"
     'unit_delete_blocked_active' => 'Unit :code can’t be deleted — it has :blockers on record. Pause it instead: it stops taking new bookings and keeps its history.',
+    // D-VY03 (2026-11-25) — a pause or a delete that would leave more bookings than rooms (the bookings with no room yet)
+    'unit_pause_oversells' => '{1} Unit :code can’t be paused — without it, :count night would have more bookings than rooms (:date). Keep it open, or move a booking on that night to another room type first.|[2,*] Unit :code can’t be paused — without it, :count nights would have more bookings than rooms, the first on :date. Keep it open, or move a booking on those nights to another room type first.',
+    'unit_delete_oversells' => '{1} Unit :code can’t be deleted — without it, :count night would have more bookings than rooms (:date). Keep it, or move a booking on that night to another room type first.|[2,*] Unit :code can’t be deleted — without it, :count nights would have more bookings than rooms, the first on :date. Keep it, or move a booking on those nights to another room type first.',
     'unit_delete_blocked_paused' => 'Unit :code can’t be deleted — it has :blockers on record. It is already paused, so it takes no new bookings, and its history stays.',
     'unit_deleted' => 'Unit :code deleted.',
     // :kind_plural is the kind of its units, e.g. "rooms", "dorm beds"

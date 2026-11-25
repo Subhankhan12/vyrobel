@@ -15,7 +15,7 @@ return [
     'arrival_button' => '查看到店信息与住宿指南',
     'before_you_arrive' => '到店前须知',
     'checkin_online_html' => '<strong>在线办理入住</strong>——现在花两分钟，到店即可直接拿到钥匙 · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">开始办理入住 ›</a>',
-    'door_code_html' => '<strong>门锁密码与路线</strong>——<span style="color:#5F5853;">我们会在入住前 48 小时通过邮件发送</span>',
+    'door_code_html' => '<strong>门锁密码与路线</strong>——<span style="color:#5F5853;">我们会在入住前发送</span>',
     'questions_html' => '到店前有疑问？<a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">给我们发消息 ›</a>',
     'signature' => ':property 团队',
     'free_cancel_until' => ':date 前可免费取消',

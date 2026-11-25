@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Подсетник за плаћање',
     'payment_reminder_status' => 'Активно · свакодневно emails:send-payment-reminders',
     'pre_arrival_title' => 'Пре доласка',
-    'pre_arrival_status' => 'Активно · свакодневно emails:send-pre-arrival (48 ч пре доласка)',
+    'pre_arrival_status' => 'Активно · свакодневно emails:send-pre-arrival (онолико дана пре доласка колико кажу подешавања доласка сваког објекта)',
     'review_request_title' => 'Захтев за рецензију',
     'review_request_status' => 'Активно · шаље се при одјави',
     'waitlist_notification_title' => 'Обавештење са листе чекања',

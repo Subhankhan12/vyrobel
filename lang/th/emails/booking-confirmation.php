@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'ดูข้อมูลก่อนเข้าพักและคู่มือที่พัก',
     'before_you_arrive' => 'ก่อนเข้าพัก',
     'checkin_online_html' => '<strong>เช็กอินออนไลน์</strong> — ใช้เวลาเพียง 2 นาทีตอนนี้ แล้วรับกุญแจได้ทันทีเมื่อมาถึง · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">เริ่มเช็กอิน ›</a>',
-    'door_code_html' => '<strong>รหัสประตูและเส้นทาง</strong> — <span style="color:#5F5853;">เราจะส่งข้อมูลเหล่านี้ทางอีเมล 48 ชั่วโมงก่อนเช็กอิน</span>',
+    'door_code_html' => '<strong>รหัสประตูและเส้นทาง</strong> — <span style="color:#5F5853;">เราจะส่งข้อมูลเหล่านี้ก่อนเช็กอิน</span>',
     'questions_html' => 'มีคำถามก่อนเข้าพักหรือไม่? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">ส่งข้อความถึงเรา ›</a>',
     'signature' => 'ทีมงาน :property',
     'free_cancel_until' => 'ยกเลิกได้ฟรีจนถึง :date',

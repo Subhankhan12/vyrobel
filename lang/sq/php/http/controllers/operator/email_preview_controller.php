@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Kujtesa e pagesës',
     'payment_reminder_status' => 'Aktiv · çdo ditë: emails:send-payment-reminders',
     'pre_arrival_title' => 'Para mbërritjes',
-    'pre_arrival_status' => 'Aktiv · çdo ditë: emails:send-pre-arrival (48 orë përpara)',
+    'pre_arrival_status' => 'Aktiv · çdo ditë: emails:send-pre-arrival (aq ditë para check-in sa thonë cilësimet e mbërritjes së çdo prone)',
     'review_request_title' => 'Kërkesa për vlerësim',
     'review_request_status' => 'Aktiv · dërgohet kur vizitori bën check-out',
     'waitlist_notification_title' => 'Njoftimi nga lista e pritjes',

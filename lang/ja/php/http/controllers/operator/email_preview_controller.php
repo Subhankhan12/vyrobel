@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => '支払いリマインダー',
     'payment_reminder_status' => '稼働中 · 毎日実行（emails:send-payment-reminders）',
     'pre_arrival_title' => '到着前の案内',
-    'pre_arrival_status' => '稼働中 · 毎日実行（emails:send-pre-arrival、到着48時間前）',
+    'pre_arrival_status' => '稼働中 · 毎日実行（emails:send-pre-arrival、各施設の到着設定で指定した日数前）',
     'review_request_title' => 'クチコミ依頼',
     'review_request_status' => '稼働中 · チェックアウト時に送信',
     'waitlist_notification_title' => 'キャンセル待ちの通知',

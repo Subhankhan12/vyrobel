@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Zahlungserinnerung',
     'payment_reminder_status' => 'Live · täglich über emails:send-payment-reminders',
     'pre_arrival_title' => 'Vor der Anreise',
-    'pre_arrival_status' => 'Live · täglich über emails:send-pre-arrival (48 Std. vorher)',
+    'pre_arrival_status' => 'Live · täglich über emails:send-pre-arrival (so viele Tage vor dem Check-in, wie die Anreise-Einstellungen jeder Unterkunft angeben)',
     'review_request_title' => 'Bewertungsanfrage',
     'review_request_status' => 'Live · wird beim Check-out gesendet',
     'waitlist_notification_title' => 'Wartelisten-Benachrichtigung',

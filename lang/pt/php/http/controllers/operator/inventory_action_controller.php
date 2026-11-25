@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => 'Unidades adicionadas a :room_type: :count (:codes). Já podem ser reservadas.',
     'units_added_needs_prices' => 'Unidades adicionadas a :room_type: :count (:codes). Podem ser reservadas quando :room_type tiver preços — defina-os em Tarifas.',
     'unit_delete_blocked_active' => 'Não é possível eliminar a unidade :code — tem registos associados: :blockers. Em vez disso, coloque-a em pausa: deixa de aceitar novas reservas e mantém o histórico.',
+    'unit_pause_oversells' => '{1}A unidade :code não pode ser colocada em pausa — sem ela, :count noite teria mais reservas do que quartos (:date). Mantenha-a aberta, ou mova primeiro uma reserva dessa noite para outro tipo de quarto.|[2,*]A unidade :code não pode ser colocada em pausa — sem ela, :count noites teriam mais reservas do que quartos, a primeira em :date. Mantenha-a aberta, ou mova primeiro uma reserva dessas noites para outro tipo de quarto.',
+    'unit_delete_oversells' => '{1}A unidade :code não pode ser eliminada — sem ela, :count noite teria mais reservas do que quartos (:date). Mantenha-a, ou mova primeiro uma reserva dessa noite para outro tipo de quarto.|[2,*]A unidade :code não pode ser eliminada — sem ela, :count noites teriam mais reservas do que quartos, a primeira em :date. Mantenha-a, ou mova primeiro uma reserva dessas noites para outro tipo de quarto.',
     'unit_delete_blocked_paused' => 'Não é possível eliminar a unidade :code — tem registos associados: :blockers. Já está em pausa, por isso não aceita novas reservas, e o histórico mantém-se.',
     'unit_deleted' => 'Unidade :code eliminada.',
     'kind_locked' => 'O tipo de unidade de um tipo de quarto não pode mudar enquanto tiver unidades — foram adicionadas como :kind_plural.',

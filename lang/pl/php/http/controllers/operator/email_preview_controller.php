@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Przypomnienie o płatności',
     'payment_reminder_status' => 'Aktywny · codziennie emails:send-payment-reminders',
     'pre_arrival_title' => 'Przed przyjazdem',
-    'pre_arrival_status' => 'Aktywny · codziennie emails:send-pre-arrival (48 godz. przed przyjazdem)',
+    'pre_arrival_status' => 'Aktywny · codziennie emails:send-pre-arrival (tyle dni przed zameldowaniem, ile podają ustawienia przyjazdu każdego obiektu)',
     'review_request_title' => 'Prośba o opinię',
     'review_request_status' => 'Aktywny · wysyłany po wymeldowaniu',
     'waitlist_notification_title' => 'Powiadomienie z listy oczekujących',

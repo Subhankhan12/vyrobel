@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'रिफ़ंड का सारांश',
     'cancellation_block_return_offer' => 'फिर से आने का आमंत्रण',
     'pre_arrival_label' => 'आगमन से पहले',
-    'pre_arrival_trigger' => 'चेक-इन से 48 घंटे पहले भेजा जाता है',
+    'pre_arrival_trigger' => 'चेक-इन से पहले भेजा जाता है — उतने दिन पहले, जितने प्रॉपर्टी की आगमन सेटिंग्स में बताए गए हैं (डिफ़ॉल्ट 2)',
     'pre_arrival_subject' => 'आपका ठहराव तैयार है · {reference}',
     'pre_arrival_heading' => 'आपका ठहराव तैयार है',
     'pre_arrival_message' => '{unit} में आपके आगमन की सारी तैयारी हो चुकी है। यह रहा आपका सेल्फ़ चेक-इन — डेस्क पर रुकने की ज़रूरत नहीं। इस ईमेल को सहेजकर रखें; उस दिन आपको इसकी ज़रूरत पड़ेगी।',

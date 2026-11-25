@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'تذكير بالدفع',
     'payment_reminder_status' => 'مفعّل · يوميًا emails:send-payment-reminders',
     'pre_arrival_title' => 'قبل الوصول',
-    'pre_arrival_status' => 'مفعّل · يوميًا emails:send-pre-arrival (قبل 48 ساعة)',
+    'pre_arrival_status' => 'مفعّل · يوميًا emails:send-pre-arrival (قبل تسجيل الوصول بعدد الأيام الذي تحدده إعدادات الوصول في كل منشأة)',
     'review_request_title' => 'طلب تقييم',
     'review_request_status' => 'مفعّل · يتم الإرسال عند تسجيل المغادرة',
     'waitlist_notification_title' => 'إشعار قائمة الانتظار',

@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Прикажи информације о доласку и водич',
     'before_you_arrive' => 'Пре доласка',
     'checkin_online_html' => '<strong>Онлајн пријава</strong> – два минута сада, а кључеви одмах по доласку · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">започни онлајн пријаву ›</a>',
-    'door_code_html' => '<strong>Шифра за врата и упутства за долазак</strong> – <span style="color:#5F5853;">послаћемо их е-поштом 48 сати пре доласка</span>',
+    'door_code_html' => '<strong>Шифра за врата и упутства за долазак</strong> – <span style="color:#5F5853;">послаћемо их пре доласка</span>',
     'questions_html' => 'Имате питања пре доласка? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Пишите нам ›</a>',
     'signature' => 'Тим објекта :property',
     'free_cancel_until' => 'бесплатно отказивање до :date',

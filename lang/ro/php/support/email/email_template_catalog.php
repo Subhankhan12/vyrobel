@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Rezumatul rambursării',
     'cancellation_block_return_offer' => 'Invitație de revenire',
     'pre_arrival_label' => 'Înainte de sosire',
-    'pre_arrival_trigger' => 'Se trimite cu 48 de ore înainte de check-in',
+    'pre_arrival_trigger' => 'Se trimite înainte de check-in — cu atâtea zile înainte câte indică setările de sosire ale proprietății (implicit 2)',
     'pre_arrival_subject' => 'Sejurul dumneavoastră este pregătit · {reference}',
     'pre_arrival_heading' => 'Sejurul dumneavoastră este pregătit',
     'pre_arrival_message' => 'Totul este pregătit pentru sosirea dumneavoastră la {unit}. Iată detaliile pentru check-in-ul autonom — nu trebuie să treceți pe la recepție. Păstrați acest e-mail; vă va fi util în ziua sosirii.',

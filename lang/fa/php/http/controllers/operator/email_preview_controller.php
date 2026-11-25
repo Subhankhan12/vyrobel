@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'یادآوری پرداخت',
     'payment_reminder_status' => 'فعال · روزانه emails:send-payment-reminders',
     'pre_arrival_title' => 'پیش از ورود',
-    'pre_arrival_status' => 'فعال · روزانه emails:send-pre-arrival (48 ساعت قبل)',
+    'pre_arrival_status' => 'فعال · روزانه emails:send-pre-arrival (به تعداد روزهایی پیش از پذیرش که تنظیمات ورود هر اقامتگاه تعیین می‌کند)',
     'review_request_title' => 'درخواست ثبت نظر',
     'review_request_status' => 'فعال · هنگام تخلیه ارسال می‌شود',
     'waitlist_notification_title' => 'اعلان فهرست انتظار',

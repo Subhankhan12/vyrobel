@@ -10,6 +10,8 @@ return [
     'units_added_bookable' => ':count birim :room_type oda tipine eklendi: :codes. Artık rezerve edilebilirler.',
     'units_added_needs_prices' => ':count birim :room_type oda tipine eklendi: :codes. :room_type oda tipine fiyat girildiğinde rezerve edilebilirler — fiyatları Fiyatlar sayfasında belirleyin.',
     'unit_delete_blocked_active' => 'Birim :code silinemez — üzerinde kayıtlı olanlar: :blockers. Bunun yerine birimi duraklatın: yeni rezervasyon almaz ve geçmişi korunur.',
+    'unit_pause_oversells' => '{1}Birim :code duraklatılamaz — o olmadan :count gece oda sayısından fazla rezervasyon olur (:date). Açık bırakın ya da önce o gecenin bir rezervasyonunu başka bir oda tipine taşıyın.|[2,*]Birim :code duraklatılamaz — o olmadan :count gece oda sayısından fazla rezervasyon olur, ilki :date. Açık bırakın ya da önce o gecelerin bir rezervasyonunu başka bir oda tipine taşıyın.',
+    'unit_delete_oversells' => '{1}Birim :code silinemez — o olmadan :count gece oda sayısından fazla rezervasyon olur (:date). Birimi tutun ya da önce o gecenin bir rezervasyonunu başka bir oda tipine taşıyın.|[2,*]Birim :code silinemez — o olmadan :count gece oda sayısından fazla rezervasyon olur, ilki :date. Birimi tutun ya da önce o gecelerin bir rezervasyonunu başka bir oda tipine taşıyın.',
     'unit_delete_blocked_paused' => 'Birim :code silinemez — üzerinde kayıtlı olanlar: :blockers. Birim zaten duraklatılmış; yeni rezervasyon almaz ve geçmişi korunur.',
     'unit_deleted' => 'Birim :code silindi.',
     'kind_locked' => 'Birimleri olan bir oda tipinin türü değiştirilemez — birimler :kind_plural olarak eklendi.',

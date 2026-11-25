@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => '付款提醒',
     'payment_reminder_status' => '啟用中 · 每日 emails:send-payment-reminders',
     'pre_arrival_title' => '抵達前須知',
-    'pre_arrival_status' => '啟用中 · 每日 emails:send-pre-arrival（抵達前 48 小時）',
+    'pre_arrival_status' => '啟用中 · 每日 emails:send-pre-arrival（依各住宿的抵達設定，於入住前相應天數）',
     'review_request_title' => '評價邀請',
     'review_request_status' => '啟用中 · 退房時寄出',
     'waitlist_notification_title' => '候補通知',

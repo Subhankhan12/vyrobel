@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'การแจ้งเตือนการชำระเงิน',
     'payment_reminder_status' => 'ใช้งานอยู่ · ทุกวัน emails:send-payment-reminders',
     'pre_arrival_title' => 'ก่อนเข้าพัก',
-    'pre_arrival_status' => 'ใช้งานอยู่ · ทุกวัน emails:send-pre-arrival (ล่วงหน้า 48 ชม.)',
+    'pre_arrival_status' => 'ใช้งานอยู่ · ทุกวัน emails:send-pre-arrival (ล่วงหน้าก่อนเช็กอินตามจำนวนวันที่การตั้งค่าการมาถึงของแต่ละที่พักกำหนด)',
     'review_request_title' => 'คำขอรีวิว',
     'review_request_status' => 'ใช้งานอยู่ · ส่งเมื่อเช็กเอาต์',
     'waitlist_notification_title' => 'การแจ้งเตือนรายชื่อรอ',

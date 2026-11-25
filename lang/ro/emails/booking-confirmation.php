@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Informații pentru sosire și ghidul proprietății',
     'before_you_arrive' => 'Înainte de sosire',
     'checkin_online_html' => '<strong>Check-in online</strong> — două minute acum și primiți cheile imediat la sosire · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">începere check-in ›</a>',
-    'door_code_html' => '<strong>Codul ușii și indicații</strong> — <span style="color:#5F5853;">vi le trimitem prin e-mail cu 48 h înainte de check-in</span>',
+    'door_code_html' => '<strong>Codul ușii și indicații</strong> — <span style="color:#5F5853;">vi le trimitem înainte de check-in</span>',
     'questions_html' => 'Aveți întrebări înainte de sosire? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Trimiteți-ne un mesaj ›</a>',
     'signature' => 'Echipa :property',
     'free_cancel_until' => 'anulare gratuită până la :date',

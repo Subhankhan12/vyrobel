@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Посмотреть информацию о заезде и гид по дому',
     'before_you_arrive' => 'Перед заездом',
     'checkin_online_html' => '<strong>Пройдите онлайн-регистрацию</strong> — две минуты сейчас, и ключи сразу при заезде · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">начать регистрацию ›</a>',
-    'door_code_html' => '<strong>Код двери и как добраться</strong> — <span style="color:#5F5853;">мы пришлём их по электронной почте за 48 ч до заезда</span>',
+    'door_code_html' => '<strong>Код двери и как добраться</strong> — <span style="color:#5F5853;">мы пришлём их перед заездом</span>',
     'questions_html' => 'Есть вопросы до заезда? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Напишите нам ›</a>',
     'signature' => 'Команда объекта :property',
     'free_cancel_until' => 'бесплатная отмена до :date',

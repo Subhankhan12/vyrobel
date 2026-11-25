@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Σύνοψη επιστροφής χρημάτων',
     'cancellation_block_return_offer' => 'Πρόσκληση για νέα επίσκεψη',
     'pre_arrival_label' => 'Πριν από την άφιξη',
-    'pre_arrival_trigger' => 'Αποστέλλεται 48 ώρες πριν από το check-in',
+    'pre_arrival_trigger' => 'Αποστέλλεται πριν από το check-in — τόσες ημέρες νωρίτερα όσες ορίζουν οι ρυθμίσεις άφιξης του καταλύματος (2 από προεπιλογή)',
     'pre_arrival_subject' => 'Η διαμονή σας είναι έτοιμη · {reference}',
     'pre_arrival_heading' => 'Η διαμονή σας είναι έτοιμη',
     'pre_arrival_message' => 'Όλα είναι έτοιμα για την άφιξή σας στη μονάδα {unit}. Εδώ θα βρείτε το self check-in σας — δεν χρειάζεται να περάσετε από τη ρεσεψιόν. Φυλάξτε αυτό το email. Θα το χρειαστείτε την ημέρα της άφιξης.',

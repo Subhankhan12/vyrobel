@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Terugbetalingsoverzicht',
     'cancellation_block_return_offer' => 'Uitnodiging om terug te komen',
     'pre_arrival_label' => 'Vóór aankomst',
-    'pre_arrival_trigger' => 'Wordt 48 uur voor aankomst verzonden',
+    'pre_arrival_trigger' => 'Wordt vóór het inchecken verzonden — zoveel dagen vooraf als de aankomstinstellingen van de accommodatie aangeven (standaard 2)',
     'pre_arrival_subject' => 'Uw verblijf staat klaar · {reference}',
     'pre_arrival_heading' => 'Uw verblijf staat klaar',
     'pre_arrival_message' => 'Alles staat klaar voor uw aankomst bij {unit}. Hier zijn uw gegevens om zelf in te checken — u hoeft niet langs een receptie. Bewaar deze e-mail; op de dag zelf hebt u hem nodig.',

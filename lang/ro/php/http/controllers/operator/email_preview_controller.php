@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'Memento de plată',
     'payment_reminder_status' => 'Activ · zilnic, emails:send-payment-reminders',
     'pre_arrival_title' => 'Înainte de sosire',
-    'pre_arrival_status' => 'Activ · zilnic, emails:send-pre-arrival (cu 48 h înainte)',
+    'pre_arrival_status' => 'Activ · zilnic, emails:send-pre-arrival (cu atâtea zile înainte de check-in câte indică setările de sosire ale fiecărei proprietăți)',
     'review_request_title' => 'Solicitare de recenzie',
     'review_request_status' => 'Activ · se trimite la check-out',
     'waitlist_notification_title' => 'Notificare listă de așteptare',

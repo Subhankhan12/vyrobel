@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => 'Tagasimakse kokkuvõte',
     'cancellation_block_return_offer' => 'Kutse uuesti külastada',
     'pre_arrival_label' => 'Enne saabumist',
-    'pre_arrival_trigger' => 'Saadetakse 48 tundi enne sisseregistreerimist',
+    'pre_arrival_trigger' => 'Saadetakse enne sisseregistreerimist — nii mitu päeva varem, kui majutuse saabumise seaded ütlevad (vaikimisi 2)',
     'pre_arrival_subject' => 'Kõik on teie saabumiseks valmis · {reference}',
     'pre_arrival_heading' => 'Kõik on teie saabumiseks valmis',
     'pre_arrival_message' => 'Kõik on teie saabumiseks majutusüksuses {unit} valmis. Siin on teie iseseisev sisseregistreerimine — vastuvõtu juurde ei pea minema. Hoidke see e-kiri alles; vajate seda saabumispäeval.',

@@ -22,7 +22,7 @@ return [
     'cancellation_block_refund_summary' => '退款摘要',
     'cancellation_block_return_offer' => '再次光临邀请',
     'pre_arrival_label' => '到店前',
-    'pre_arrival_trigger' => '入住前 48 小时发送',
+    'pre_arrival_trigger' => '入住前发送——按住宿的到店设置提前相应天数（默认 2 天）',
     'pre_arrival_subject' => '您的住宿已准备就绪 · {reference}',
     'pre_arrival_heading' => '您的住宿已准备就绪',
     'pre_arrival_message' => '您入住 {unit} 的一切已准备就绪。以下是您的自助入住信息——无需前往前台。请保存此邮件，入住当天会用到。',

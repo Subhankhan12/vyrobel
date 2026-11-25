@@ -15,7 +15,7 @@ return [
     'arrival_button' => 'Xem thông tin đến nơi & hướng dẫn lưu trú',
     'before_you_arrive' => 'Trước khi bạn đến',
     'checkin_online_html' => '<strong>Nhận phòng trực tuyến</strong> — chỉ mất hai phút bây giờ để nhận chìa khóa ngay khi đến · <a href=":url" style="color:#C2410C; font-weight:500; text-decoration:none;">bắt đầu nhận phòng ›</a>',
-    'door_code_html' => '<strong>Mã cửa & chỉ đường</strong> — <span style="color:#5F5853;">chúng tôi sẽ gửi email những thông tin này 48 giờ trước khi nhận phòng</span>',
+    'door_code_html' => '<strong>Mã cửa & chỉ đường</strong> — <span style="color:#5F5853;">chúng tôi sẽ gửi những thông tin này trước khi nhận phòng</span>',
     'questions_html' => 'Bạn có câu hỏi trước khi đến? <a href=":url" style="color:#C2410C; font-weight:600; text-decoration:none;">Nhắn tin cho chúng tôi ›</a>',
     'signature' => 'Đội ngũ :property',
     'free_cancel_until' => 'hủy miễn phí đến :date',

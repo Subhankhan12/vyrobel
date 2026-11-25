@@ -12,7 +12,7 @@ return [
     'payment_reminder_title' => 'გადახდის შეხსენება',
     'payment_reminder_status' => 'აქტიური · ყოველდღიურად: emails:send-payment-reminders',
     'pre_arrival_title' => 'ჩამოსვლამდე',
-    'pre_arrival_status' => 'აქტიური · ყოველდღიურად: emails:send-pre-arrival (48 სთ ადრე)',
+    'pre_arrival_status' => 'აქტიური · ყოველდღიურად: emails:send-pre-arrival (ჩასახლებამდე იმდენი დღით ადრე, რამდენსაც თითოეული ობიექტის ჩამოსვლის პარამეტრები მიუთითებს)',
     'review_request_title' => 'შეფასების მოთხოვნა',
     'review_request_status' => 'აქტიური · იგზავნება გაწერისას',
     'waitlist_notification_title' => 'მოლოდინის სიის შეტყობინება',
