@@ -53,7 +53,8 @@ it('renders the booking confirmation with a reconciling breakdown and honest det
         ->not->toContain('····')                          // #28 — never a fabricated masked card
         ->toContain('your original payment method')       // honest paid-with
         ->toContain('calendar.google.com')                // real add-to-calendar link
-        ->toContain('48h before')                         // #33 — door code is a POINTER, never the code
+        ->toContain('send these before check-in')         // #33 — door code is a POINTER, never the code (D-SELFCHECKIN-48H-HINT, 2026-11-25: no fixed
+                                                          //    "48h" any more — the lead time is each property's arrival setting)
         ->toContain('View receipt');
 });
 

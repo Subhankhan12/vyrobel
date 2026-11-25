@@ -1,7 +1,7 @@
 {{-- Guest booking confirmation (transactional-emails exact-match #109). Matched to "Booking Confirmation
      Email.html", email-safe (table + inline CSS, web-safe fonts). RECONCILING (#17): the price-breakdown lines
      are the REAL folio items, the grand Total is `total_minor`. HONEST (#28/#39): no masked card (SAQ A) — the
-     paid-with row is "your original payment method" + a real receipt link; the door code is a 48h POINTER only
+     paid-with row is "your original payment method" + a real receipt link; the door code is a POINTER only (sent before check-in, as the property's arrival settings say)
      (#33, never the code); calendar links from real dates; source is the real category (#85). Customizable per
      #86 ($heading/$intro/$button + toggleable blocks). RAW-BLADE RULE: every `@` follows a space, newline or tag. --}}
 @extends('emails.layout')

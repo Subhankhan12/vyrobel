@@ -37,7 +37,7 @@ return [
         'tests' => [['file' => 'tests/Feature/StorefrontMaxPricePerNightTest.php', 'filter' => 'NIGHTLY price is under the cap']]],
     // ── D-VY23-DEPOSIT-WALLET ────────────────────────────────────────────────────────────────────────
     ['id' => 'SM-M8', 'name' => 'full deposit = the credited one', 'file' => 'app/Http/Controllers/BookingEngineController.php',
-        'old' => "StorefrontPayment::depositMinor(\$grandMinor, \$depositPercent), \$currency)", 'new' => "StorefrontPayment::depositMinor(max(0, \$grandMinor - \$applyMinor), \$depositPercent), \$currency)",
+        'old' => 'StorefrontPayment::depositMinor($grandMinor, $depositPercent), $currency)', 'new' => 'StorefrontPayment::depositMinor(max(0, $grandMinor - $applyMinor), $depositPercent), $currency)',
         'tests' => [['file' => 'tests/Feature/Vy23DepositWalletTest.php', 'filter' => 'BOTH deposit figures']]],
     // ── D-VY27-CHECKIN ───────────────────────────────────────────────────────────────────────────────
     ['id' => 'SM-M9', 'name' => 'check-in ignores the inspection rule', 'file' => 'app/Actions/Reservations/CheckInReservation.php',
@@ -67,7 +67,7 @@ return [
         'new' => "            \$unit->forceFill(['is_active' => \$active])->save();\n            \$this->recompute(",
         'tests' => [['file' => $p, 'filter' => 'pausing the EMPTY room']]],
     ['id' => 'SM-M16', 'name' => 'bulk pause not checked', 'file' => 'app/Services/OwnerUnitStatusService.php',
-        'old' => "                    \$this->assertPauseLeavesRooms(\$unit);   // ⚠️ D-VY03 — one that would oversell rolls the WHOLE selection back", 'new' => '',
+        'old' => '                    $this->assertPauseLeavesRooms($unit);   // ⚠️ D-VY03 — one that would oversell rolls the WHOLE selection back', 'new' => '',
         'tests' => [['file' => $p, 'filter' => 'bulk pause']]],
     ['id' => 'SM-M17', 'name' => 'delete not checked', 'file' => 'app/Http/Controllers/Operator/InventoryActionController.php',
         'old' => "            if (\$impact['nights'] > 0) {\n                \$oversell = \$impact;", 'new' => "            if (false) {\n                \$oversell = \$impact;",

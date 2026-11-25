@@ -8,6 +8,7 @@ use App\Exceptions\Booking\InventoryOversoldException;
 use App\Http\Controllers\Controller;
 use App\Models\Unit;
 use App\Services\OwnerUnitStatusService;
+use App\Support\I18n\LocalDate;
 use App\Support\Owner\OwnerContext;
 use App\Support\Owner\OwnerTeamRole;
 use Carbon\CarbonImmutable;
@@ -35,7 +36,7 @@ class OwnerUnitStatusController extends Controller
                 // ⚠️ D-VY03 (2026-11-25) — nothing was paused: the property would have more bookings than rooms
                 return back()->with('owner_error', trans_choice('php/http/controllers/owner/owner_unit_status_controller.unit_pause_oversells', $e->nights, [
                     'count' => $e->nights,
-                    'date' => $e->firstNight !== null ? CarbonImmutable::parse($e->firstNight)->translatedFormat('j M Y') : '',
+                    'date' => $e->firstNight !== null ? CarbonImmutable::parse($e->firstNight)->translatedFormat(LocalDate::pattern('j M Y')) : '',
                 ]));
             }
 

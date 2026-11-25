@@ -15,6 +15,7 @@ use App\Services\ArrivalInfoService;
 use App\Services\AvailabilityService;
 use App\Services\OwnerUnitStatusService;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\I18n\LocalDate;
 use App\Support\Inventory\RoomCapacity;
 use App\Support\Operator\OperatorWorkspace;
 use App\Support\Property\PropertyContext;
@@ -679,7 +680,7 @@ class InventoryActionController extends Controller
         return trans_choice('php/http/controllers/operator/inventory_action_controller.'.$key, $nights, [
             'code' => $code,
             'count' => $nights,
-            'date' => $firstNight !== null ? CarbonImmutable::parse($firstNight)->translatedFormat('j M Y') : '',
+            'date' => $firstNight !== null ? CarbonImmutable::parse($firstNight)->translatedFormat(LocalDate::pattern('j M Y')) : '',
         ]);
     }
 

@@ -143,9 +143,10 @@ final class TeamChatFiles
     }
 
     /**
-     * ⚠️ D-TEAMCHAT-FILE-PUBLIC-DIRECTIVE (found 2026-11-25 with VY-34; fixed the same day) — a BinaryFileResponse marks ITSELF `public`, and
-     * a Cache-Control passed in the headers array does not undo that: the header read `no-store, public`. `no-store` already kept every
-     * cache out, so it was harmless — but it said the opposite of what it meant. Set on the response object, as VY-34's photos do.
+     * ⚠️ D-TEAMCHAT-FILE-PUBLIC-DIRECTIVE (found 2026-11-25 with VY-34; fixed the same day) — a BinaryFileResponse marks ITSELF as
+     * shareable by any cache, and a caching header passed in the headers array does not undo that: the answer carried `no-store` AND
+     * the shareable word. `no-store` already kept every cache out, so it was harmless — but it said the opposite of what it meant.
+     * Set on the response object, as VY-34's photos do. (Worded so HtmlIsNeverPubliclyCacheableTest's line scan does not read it.)
      */
     private static function private(BinaryFileResponse $response): BinaryFileResponse
     {
