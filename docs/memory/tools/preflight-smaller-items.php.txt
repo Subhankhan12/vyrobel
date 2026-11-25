@@ -1,0 +1,76 @@
+<?php
+// READ-ONLY: run from the STAGED release (stdin) — the smaller items of 2026-11-25.
+//   /opt/alt/php84/usr/bin/php < preflight-smaller-items.php   (cwd = the staged release)
+// It compiles every Blade view in memory and token-parses the PHP it makes, loads the new pieces, reads the photo route and its
+// gate, the new texts in every language folder, and COUNTS from the production database (what the new rules will meet there).
+// It writes NOTHING: no INSERT, UPDATE or DELETE, no cache write, no file. Counts and yes/no only — never a name, an address or a secret.
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Route;
+
+require getcwd().'/vendor/autoload.php';
+$app = require getcwd().'/bootstrap/app.php';
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+
+$out = ['release' => substr(trim((string) @file_get_contents(getcwd().'/.release')), 0, 8), 'php' => PHP_VERSION];
+
+// ── 1 · every view compiles AND parses ───────────────────────────────────────────────────────────────────────────────────────
+$compiler = $app->make('blade.compiler');
+$n = 0;
+$bad = [];
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(getcwd().'/resources/views', FilesystemIterator::SKIP_DOTS)) as $f) {
+    if (! str_ends_with($f->getPathname(), '.blade.php')) {
+        continue;
+    }
+    $n++;
+    try {
+        token_get_all($compiler->compileString((string) file_get_contents($f->getPathname())), TOKEN_PARSE);
+    } catch (Throwable $e) {
+        $bad[] = str_replace(getcwd().'/', '', $f->getPathname());
+    }
+}
+$out['views_parsed'] = $n;
+$out['views_failed'] = $bad;
+
+// ── 2 · the new pieces load ──────────────────────────────────────────────────────────────────────────────────────────────────
+$out['pieces'] = [
+    'HeartbeatPingFailure' => class_exists(App\Support\Ops\HeartbeatPingFailure::class),
+    'PropertyScope::threads' => method_exists(App\Support\Property\PropertyScope::class, 'threads'),
+    'PropertyScope::reviews' => method_exists(App\Support\Property\PropertyScope::class, 'reviews'),
+    'PropertyScope::group' => method_exists(App\Support\Property\PropertyScope::class, 'group'),
+    'RoomCapacity::ifPaused' => method_exists(App\Support\Inventory\RoomCapacity::class, 'ifPaused'),
+    'OperationsPhotos::query' => method_exists(App\Support\Media\OperationsPhotos::class, 'query'),
+    'media not served: unit-request-photos' => ! in_array('unit-request-photos', App\Http\Controllers\PublicMediaController::SERVED_DIRECTORIES, true),
+];
+$photo = Route::getRoutes()->getByName('app.photos.show');
+$out['photo_route'] = $photo === null ? 'MISSING' : $photo->uri();
+
+// ── 3 · the new texts, in every language folder ──────────────────────────────────────────────────────────────────────────────
+$keys = ['operator/check-in-blocked.not_inspected', 'php/http/controllers/operator/inventory_action_controller.unit_pause_oversells',
+    'php/http/controllers/operator/inventory_action_controller.unit_delete_oversells', 'php/http/controllers/owner/owner_unit_status_controller.unit_pause_oversells'];
+$missing = [];
+$locales = array_values(array_filter(array_map('basename', glob(getcwd().'/lang/*', GLOB_ONLYDIR) ?: []), fn ($l): bool => $l[0] !== '.'));
+foreach ($locales as $locale) {
+    foreach ($keys as $key) {
+        if (! Lang::hasForLocale($key, $locale)) {
+            $missing[] = $locale.':'.$key;
+        }
+    }
+}
+$out['texts'] = ['keys' => count($keys), 'language_folders' => count($locales), 'missing' => $missing];
+
+// ── 4 · what the new rules will meet on production (COUNTS ONLY; every query is a SELECT) ────────────────────────────────────
+$out['db'] = DB::selectOne('select version() as v')->v;
+$out['counts'] = [
+    'staff_property_list_rows (D-VY05: 0 = nobody is limited)' => DB::table('property_user')->count(),
+    'message_threads' => DB::table('message_threads')->count(),
+    'reviews' => DB::table('reviews')->count(),
+    'groups' => DB::table('groups')->count(),
+    'unit_request_photo_media_rows' => DB::table('media')->where('mediable_type', (new App\Models\UnitRequest)->getMorphClass())->count(),
+    'properties_with_second_person_inspection_on' => DB::table('property_policies')->where('inspection_by_second_person', true)->count(),
+    'properties_with_auto_no_show_on' => DB::table('property_policies')->where('auto_no_show', true)->count(),
+    'confirmed_ota_bookings' => DB::table('reservations')->where('source', 'ota')->where('status', 'confirmed')->count(),
+    'units_inactive' => DB::table('units')->whereNull('deleted_at')->where('is_active', false)->count(),
+];
+
+echo json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), "\n";
