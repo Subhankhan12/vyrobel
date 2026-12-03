@@ -4,6 +4,15 @@
 Labels: **V** = Verified (how and when) · **R** = Reported (from an earlier record, not re-checked; source given) ·
 **F** = Founder said. ⚠️ Memory is a claim, not a fact. Re-read anything you are about to rely on. Sources at the bottom.
 
+## 🔎 CHECKED 2026-12-03 — what remains (read-only: no code, no deploy, no push) (see OPEN, the 2026-12-03 block at the head of "Known defects")
+- **Asked (2026-12-03):** two earlier reports pasted (the 24 November audit and the 25 November "14 of 17"): check which items remain against the code and the memory, show only what remains, and anything else remaining. Work moves to Codex next: an onboarding prompt now; each task prompt only after approval.
+- **V — GitHub (before this note):** repository public; `origin/main` `d0000ea8`; local `main` 4 commits ahead (`3989d789`, `86a85edd`, `0521e7fc`, `25edb075`) — the live code is not on GitHub and its checks never ran on it.
+- **V — live, public reads only:** `/up` and `/up/liveness` 200 healthy; `vyrobel.com` still has no MX, SPF, DKIM or DMARC record (F15).
+- **V — in the code:** VY-10, VY-12, VY-19, VY-20, VY-21, VY-22 are still open, as are the register's 7 smaller items.
+- **V — found, new:** public pages with false claims (D-SITE-…), 11 new PHP advisories (D-DEPS-2026-11-25), 4 build-tool advisories (D-NPM-ADVISORIES), the Liveness schedule running far less often than set (D-LIVENESS-CADENCE).
+- **Not run:** the test suite (another project's gate was using the shared MySQL on 3306) and PHPStan; no code changed since `0521e7fc`. A full MySQL run of `0521e7fc` is still owed (see the smaller-items section below).
+- **The audit register (a private artifact) could not be read from the account used today**; a new private "what remains" page was made. No address is recorded here (public repository).
+
 ## ✅ SHIPPED 2026-11-25 (late morning) — THE SMALLER ITEMS (14 of the register's 17 smaller items), live on `rel_CX @ 0521e7fc` (see HISTORY, "THE SMALLER ITEMS"; OPEN, the block at the head of "Known defects"; SYSTEMS 31)
 - **Founder said (2026-11-25, 10:00 Baku):** he pasted the register's "Code, small, waiting for your go" (14) and "Housekeeping" (3) lists and wrote "fix all these and test everything via MCP playwright once all of them are done, and then deploy them live. Whatever you think is needed to be fixed, fix those and then deploy them live, and update the entire memory and update the artifact as well." (`briefs/SMALLER-ITEMS-2026-11-25.md`, word for word.)
 - **V — live now (read from the server's `.release` after the swap, 10 ms, 07:55 UTC = 11:55 Baku):** `rel_CX` → `0521e7fc294601cf663738dab05a523838cf402a`. Rollback target **`rel_CW @ c99b5c10`** (no migration — a rollback is the symlink alone). Staged without `--with-vendor` (no dependency moved); 256 files shipped; the release tool's new step read **"13 dropped from rel_CX, 0 left"** (the old macOS `._` files).
