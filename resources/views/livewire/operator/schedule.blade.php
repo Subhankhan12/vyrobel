@@ -282,7 +282,7 @@
                     @if ($canManage)
                         <x-vy-select-words />
                         <div class="vy-modal-backdrop vy-sch-dlg-backdrop" x-show="modal" x-cloak @click.self="closeModal()" style="z-index:50" @keydown.escape.window="modal = false">
-                            <div class="vy-card vy-modal-card vy-sch-dlg" role="dialog" aria-modal="true" tabindex="-1" x-trap.noscroll="modal" aria-labelledby="vy-dlg-schedule-shift-t" @click.stop>
+                            <div class="vy-card vy-modal-card vy-sch-dlg" role="dialog" aria-modal="true" tabindex="-1" x-trap.noscroll="modal" aria-labelledby="vy-dlg-schedule-shift-t">
                                 <form method="POST" action="{{ route('app.schedule.assign.bulk') }}" @submit="submitBulk($event)">
                                     @csrf
                                     <input type="hidden" name="week" value="{{ $week }}"><input type="hidden" name="dept" value="{{ $dept }}">

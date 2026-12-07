@@ -371,3 +371,21 @@ it('bounds, dedupes and refuses as a unit in the service, even mid-batch', funct
     expect($asked)->toBe(7)
         ->and(Shift::where('property_id', $s['propertyA']->id)->count())->toBe(0);
 });
+
+// ── 12. A CLICK ON A CHECKLIST OPTION REACHES THE SELECT ENGINE ──────────────────────────────────────────────────────
+// ⚠️ 2026-12-07 (found in review, before any browser): the shared select engine puts its open list INSIDE the closest
+//    [role="dialog"] (so the focus trap sees it) and, for a list with a search box, picks an option in a click listener on
+//    the DOCUMENT. A `@click.stop` on the dialog element therefore swallowed every mouse click on "Team members" and "Days"
+//    options — the keyboard still worked, so a keyboard-only check passed. The backdrop closes on `@click.self`, so the
+//    dialog needs no click stop at all.
+it('lets a click inside the dialog reach the document, where the select engine picks an option', function () {
+    $s = bulkShiftScenario();
+
+    $html = $this->actingAs($s['manager'])->withSession(['current_property_id' => $s['propertyA']->id])
+        ->get('/app/schedule?week=0&dept=all')->assertOk()->getContent();
+
+    expect(preg_match('~<div\b[^>]*\brole="dialog"[^>]*\baria-labelledby="vy-dlg-schedule-shift-t"[^>]*>~', $html, $tag))->toBe(1);
+    expect($tag[0])->not->toMatch('~(@|x-on:)click\.stop~');
+    // the select engine's fields really are inside it (the reason the stop mattered)
+    expect($html)->toContain('name="user_ids[]"');
+});

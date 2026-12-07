@@ -119,4 +119,12 @@ return [
         'new' => 'action="{{ route(\'app.schedule.assign\') }}"',
         'tests' => [['file' => 'tests/Feature/OperatorScheduleBulkTest.php', 'filter' => 'shows the new shifts on the grid']],
     ],
+    [
+        'id' => 'SCHED-BULK-M15',
+        'name' => 'The dialog swallows clicks again, so a mouse cannot tick a team member or a day',
+        'file' => 'resources/views/livewire/operator/schedule.blade.php',
+        'old' => 'aria-labelledby="vy-dlg-schedule-shift-t">',
+        'new' => 'aria-labelledby="vy-dlg-schedule-shift-t" @click.stop>',
+        'tests' => [['file' => 'tests/Feature/OperatorScheduleBulkTest.php', 'filter' => 'lets a click inside the dialog reach the document']],
+    ],
 ];
