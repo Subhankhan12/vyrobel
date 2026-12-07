@@ -5,14 +5,19 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Exceptions\Schedule\ScheduleException;
+use App\Exceptions\Schedule\ShiftBatchConflictException;
+use App\Exceptions\Schedule\ShiftBatchTooLargeException;
 use App\Models\Property;
 use App\Models\Shift;
 use App\Models\User;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\Schedule\ShiftBatchResult;
 use App\Support\Schedule\ShiftType;
 use App\Support\Schedule\StaffRoster;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 use RuntimeException;
 
 /**
@@ -26,6 +31,12 @@ use RuntimeException;
  */
 class ShiftRosterService
 {
+    /** The most days one bulk save may cover (a range or picked days) — a month. */
+    public const MAX_DAYS = 31;
+
+    /** The most person-days one bulk save may write — people × days. */
+    public const MAX_SHIFTS = 200;
+
     public function __construct(
         private readonly AuditEventRecorder $audit,
         private readonly LeaveService $leave,
@@ -83,6 +94,102 @@ class ShiftRosterService
         $this->audit->record('schedule.shift.assigned', $shift, null, ['shift_type' => $type]);
 
         return $shift;
+    }
+
+    /**
+     * BULK add (2026-12-07, the founder's multi-select "Add shift"): the same shift type for EVERY chosen staff member on
+     * EVERY chosen day, in ONE operation. Composed entirely from {@see assign()} — exactly as {@see moveShift()} is — so the
+     * approved-leave rule, the property/tenant stamping, the upsert-over-an-existing-shift and the per-shift audit row are
+     * the single add's own, never re-implemented.
+     *
+     * ⚠️ ALL OR NOTHING, and the conflict rule is the single add's: a WORKING shift never lands on approved leave. The batch
+     *    asks that same question ({@see LeaveService::isOnApprovedLeave()}) for EVERY pair BEFORE writing any, and refuses
+     *    the whole batch with every conflict listed ({@see ShiftBatchConflictException}). The writes then run in ONE
+     *    transaction, so a conflict that appears mid-batch (assign() still checks each pair) rolls everything back too.
+     *    An existing shift on a chosen day is not a conflict — the single add replaces it, and so does this (counted as
+     *    "changed" in the result). `off` clears, as it does for one cell.
+     *
+     * ⚠️ BOUNDED HERE, so every caller meets it: at most {@see MAX_DAYS} days and {@see MAX_SHIFTS} person-days
+     *    ({@see ShiftBatchTooLargeException}). Duplicate people or days count once.
+     *
+     * @param  list<User>  $staff  real roster staff, resolved and validated by the caller ({@see StaffRoster})
+     * @param  list<CarbonInterface>  $dates
+     */
+    public function assignMany(Property $property, array $staff, array $dates, string $type): ShiftBatchResult
+    {
+        if (! ShiftType::isValid($type)) {
+            throw new RuntimeException("Unknown shift type [{$type}].");
+        }
+
+        /** @var array<string, User> $people */
+        $people = [];
+        foreach ($staff as $user) {
+            $people[(string) $user->getKey()] = $user;
+        }
+        /** @var array<string, true> $days */
+        $days = [];
+        foreach ($dates as $date) {
+            $days[$date->toDateString()] = true;
+        }
+        ksort($days);
+        $dayList = array_map('strval', array_keys($days));
+
+        if ($people === [] || $dayList === []) {
+            throw new InvalidArgumentException('A bulk shift save needs at least one staff member and one day.');
+        }
+        if (count($dayList) > self::MAX_DAYS || count($people) * count($dayList) > self::MAX_SHIFTS) {
+            throw new ShiftBatchTooLargeException(count($people).' × '.count($dayList).' is over the batch bound.');
+        }
+
+        // 🪤 REAL CONFLICT, every pair, before any write — the single add's own leave question, asked of the whole batch.
+        if (ShiftType::isWorking($type)) {
+            $conflicts = [];
+            foreach ($dayList as $day) {
+                foreach ($people as $id => $user) {
+                    if ($this->leave->isOnApprovedLeave((string) $id, $day)) {
+                        $conflicts[] = ['user_id' => (string) $id, 'name' => (string) $user->name, 'date' => $day];
+                    }
+                }
+            }
+            if ($conflicts !== []) {
+                throw new ShiftBatchConflictException($conflicts);
+            }
+        }
+
+        return DB::transaction(function () use ($property, $people, $dayList, $type): ShiftBatchResult {
+            // The roster as it stands, read once — only to COUNT what the save does (added / changed / already set /
+            // cleared). The writes below are assign()'s alone.
+            $before = [];
+            Shift::query()
+                ->where('property_id', $property->getKey())
+                ->whereIn('user_id', array_map('strval', array_keys($people)))
+                ->whereBetween('date', [$dayList[0], $dayList[count($dayList) - 1]])
+                ->get()
+                ->each(function (Shift $s) use (&$before): void {
+                    $before[$s->user_id.'|'.$s->date->toDateString()] = (string) $s->shift_type;
+                });
+
+            $added = $changed = $unchanged = $cleared = 0;
+            foreach ($dayList as $day) {
+                $date = CarbonImmutable::parse($day);
+                foreach ($people as $id => $user) {
+                    $was = $before[$id.'|'.$day] ?? null;
+                    $this->assign($property, $user, $date, $type);
+
+                    if ($type === ShiftType::OFF) {
+                        $cleared += $was !== null && ShiftType::isWorking($was) ? 1 : 0;
+                    } elseif ($was === null || ! ShiftType::isWorking($was)) {
+                        $added++;
+                    } elseif ($was === $type) {
+                        $unchanged++;
+                    } else {
+                        $changed++;
+                    }
+                }
+            }
+
+            return new ShiftBatchResult($added, $changed, $unchanged, $cleared, $dayList);
+        });
     }
 
     /**

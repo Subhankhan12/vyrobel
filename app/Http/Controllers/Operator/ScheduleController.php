@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Operator;
 
 use App\Exceptions\Schedule\ScheduleException;
+use App\Exceptions\Schedule\ShiftBatchConflictException;
+use App\Exceptions\Schedule\ShiftBatchTooLargeException;
 use App\Http\Controllers\Controller;
 use App\Models\LeaveRequest;
 use App\Models\OpenShift;
@@ -21,6 +23,7 @@ use App\Support\I18n\LocalDate;
 use App\Support\Operator\OperatorWorkspace;
 use App\Support\Property\PropertyContext;
 use App\Support\Schedule\RosterWeek;
+use App\Support\Schedule\ShiftBatchResult;
 use App\Support\Schedule\ShiftType;
 use App\Support\Schedule\StaffDepartment;
 use App\Support\Schedule\StaffRoster;
@@ -28,6 +31,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -44,6 +48,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class ScheduleController extends Controller
 {
+    /** The most refused pairs a bulk refusal lists by name before "…and N more". */
+    private const CONFLICT_LINES = 12;
+
     public function __construct(
         private readonly ShiftRosterService $roster,
         private readonly LeaveService $leave,
@@ -75,6 +82,96 @@ class ScheduleController extends Controller
         }
 
         return $this->back($request)->with('schedule_status', __('php/http/controllers/operator/schedule_controller.shift_updated'));
+    }
+
+    /**
+     * BULK add (2026-12-07, the founder's multi-select "Add shift"): one shift type for several team members on several
+     * days — picked one by one, or a continuous range — in ONE operation through {@see ShiftRosterService::assignMany()}
+     * (composed from the single add, all-or-nothing, bounded there). Same gate as the single add (`schedule.manage` on the
+     * route + the read-only guard), the same real-staff guard (every id re-validated against {@see StaffRoster}), the same
+     * property ({@see PropertyContext}). On a refusal the dialog re-opens with the choices as they were and every conflict
+     * in words; on success the manager lands on the week the shifts are in.
+     */
+    public function assignBulk(Request $request, StaffRoster $staffRoster): RedirectResponse
+    {
+        if ($readOnly = $this->guardReadOnly($request)) {
+            return $readOnly;
+        }
+
+        $property = $this->currentProperty();
+        $maxDays = ShiftRosterService::MAX_DAYS;
+        $maxShifts = ShiftRosterService::MAX_SHIFTS;
+        $tooManyDays = trans_choice('php/http/controllers/operator/schedule_controller.bulk_days_too_many', $maxDays, ['max' => $maxDays]);
+        $tooLarge = trans_choice('php/http/controllers/operator/schedule_controller.bulk_too_large', $maxShifts, ['max' => $maxShifts]);
+        $chooseBoth = __('php/http/controllers/operator/schedule_controller.bulk_choose_both');
+
+        // A refusal goes back to the roster week the dialog was opened on (never "the previous URL", which a browser
+        // that sends no Referer would turn into the home page), with the choices kept so the dialog re-opens as it was.
+        $validator = Validator::make($request->all(), [
+            'user_ids' => ['required', 'array', 'min:1', 'max:'.$maxShifts],
+            'user_ids.*' => ['required', 'string', Rule::in($staffRoster->staffIds())],
+            'day_mode' => ['required', Rule::in(['pick', 'range'])],
+            'dates' => ['exclude_unless:day_mode,pick', 'required', 'array', 'min:1', 'max:'.$maxDays],
+            'dates.*' => ['exclude_unless:day_mode,pick', 'required', 'date_format:Y-m-d'],
+            'from' => ['exclude_unless:day_mode,range', 'required', 'date_format:Y-m-d'],
+            'to' => ['exclude_unless:day_mode,range', 'required', 'date_format:Y-m-d'],
+            'shift_type' => ['required', Rule::in(ShiftType::ALL)],
+        ], [
+            'dates.max' => $tooManyDays,
+            'user_ids.max' => $tooLarge,
+            'user_ids.*.in' => __('php/http/controllers/operator/schedule_controller.bulk_not_on_roster'),
+            'user_ids.required' => $chooseBoth,
+            'dates.required' => $chooseBoth,
+            'from.required' => $chooseBoth,
+            'to.required' => $chooseBoth,
+        ]);
+        if ($validator->fails()) {
+            return $this->back($request)->withErrors($validator)->withInput();
+        }
+        $validated = $validator->validated();
+
+        if ($validated['day_mode'] === 'range') {
+            // A range typed backwards is read the right way round (as time off is — LeaveService::orderedDates).
+            $ends = [CarbonImmutable::parse((string) $validated['from']), CarbonImmutable::parse((string) $validated['to'])];
+            [$from, $to] = $ends[0]->lte($ends[1]) ? $ends : [$ends[1], $ends[0]];
+            if ($from->diffInDays($to) + 1 > $maxDays) {
+                return $this->back($request)->withErrors(['to' => $tooManyDays])->withInput();
+            }
+            $dates = [];
+            for ($d = $from; $d->lte($to); $d = $d->addDay()) {
+                $dates[] = $d;
+            }
+        } else {
+            $dates = array_map(fn ($d): CarbonImmutable => CarbonImmutable::parse((string) $d), array_values((array) $validated['dates']));
+        }
+
+        $ids = array_values(array_unique(array_map('strval', (array) $validated['user_ids'])));
+        $staff = User::query()->whereIn('id', $ids)->orderBy('name')->get()->all();
+
+        try {
+            $result = $this->roster->assignMany($property, $staff, $dates, (string) $validated['shift_type']);
+        } catch (ShiftBatchConflictException $e) {
+            return $this->back($request)->withInput()
+                ->with('schedule_bulk_error', trans_choice('php/http/controllers/operator/schedule_controller.bulk_refused', count($e->conflicts), ['count' => count($e->conflicts)]))
+                ->with('schedule_bulk_conflicts', $this->conflictLines($e->conflicts));
+        } catch (ShiftBatchTooLargeException) {
+            return $this->back($request)->withInput()->with('schedule_bulk_error', $tooLarge);
+        } catch (ScheduleException $e) {
+            // assign()'s own refusal mid-batch (leave approved between the check and the write) — the transaction rolled
+            // everything back, so nothing was saved either way.
+            return $this->back($request)->withInput()->with('schedule_bulk_error', $e->getMessage());
+        }
+
+        // Land on the week the shifts are in: stay when the batch touches the week on screen, otherwise its first week.
+        $week = (int) $request->input('week', '0');
+        $weeks = array_map(fn (string $d): int => RosterWeek::offsetFor($property, $d), $result->dates);
+        $target = in_array($week, $weeks, true) ? $week : $weeks[0];
+
+        $lines = $this->bulkSavedLines($result);
+
+        return $this->back($request, $target)
+            ->with('schedule_status', array_shift($lines))
+            ->with('schedule_status_more', $lines);
     }
 
     /**
@@ -359,10 +456,53 @@ class ScheduleController extends Controller
         return Property::query()->findOrFail(app(PropertyContext::class)->id());
     }
 
-    /** Back to the roster, preserving the week + department the user was viewing. */
-    private function back(Request $request): RedirectResponse
+    /**
+     * What a bulk save did, one whole sentence each (never glued): the shifts added first — the founder's "how many were
+     * added" — then any existing ones changed, already set, or cleared.
+     *
+     * @return non-empty-list<string>
+     */
+    private function bulkSavedLines(ShiftBatchResult $result): array
     {
-        $week = (int) $request->input('week', '0');
+        $key = 'php/http/controllers/operator/schedule_controller.';
+        $lines = [];
+        foreach (['bulk_added' => $result->added, 'bulk_changed' => $result->changed, 'bulk_unchanged' => $result->unchanged, 'bulk_cleared' => $result->cleared] as $sentence => $count) {
+            if ($count > 0) {
+                $lines[] = trans_choice($key.$sentence, $count, ['count' => $count]);
+            }
+        }
+
+        return $lines !== [] ? $lines : [__($key.'bulk_nothing_to_clear')];
+    }
+
+    /**
+     * Each refused pair in words — who, and which day (in the reader's date language) — in date order, at most
+     * {@see self::CONFLICT_LINES} lines and then how many more.
+     *
+     * @param  list<array{user_id: string, name: string, date: string}>  $conflicts
+     * @return list<string>
+     */
+    private function conflictLines(array $conflicts): array
+    {
+        usort($conflicts, fn (array $a, array $b): int => [$a['date'], $a['name']] <=> [$b['date'], $b['name']]);
+
+        $lines = array_map(fn (array $c): string => __('php/http/controllers/operator/schedule_controller.bulk_conflict_line', [
+            'name' => $c['name'],
+            'date' => CarbonImmutable::parse($c['date'])->translatedFormat(LocalDate::pattern('D j M')),
+        ]), array_slice($conflicts, 0, self::CONFLICT_LINES));
+
+        $more = count($conflicts) - self::CONFLICT_LINES;
+        if ($more > 0) {
+            $lines[] = trans_choice('php/http/controllers/operator/schedule_controller.bulk_conflicts_more', $more, ['count' => $more]);
+        }
+
+        return $lines;
+    }
+
+    /** Back to the roster, preserving the week + department the user was viewing (or the week given). */
+    private function back(Request $request, ?int $week = null): RedirectResponse
+    {
+        $week ??= (int) $request->input('week', '0');
         $dept = (string) $request->input('dept', 'all');
 
         return redirect()->route('app.schedule', [

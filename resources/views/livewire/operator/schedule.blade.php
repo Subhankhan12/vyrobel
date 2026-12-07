@@ -8,7 +8,12 @@
     <x-operator.shell active="schedule" :title="__('livewire/operator/schedule.title')" :subtitle="$property?->name ?? __('livewire/operator/schedule.no_property')" :viewer="$viewer">
 
         @if (session('schedule_status'))
-            <div class="vy-card vy-fade" style="border-left:3px solid var(--vy-accent);margin-bottom:14px"><div style="font-size:13.5px;color:var(--vy-ink)">{{ session('schedule_status') }}</div></div>
+            {{-- A bulk save says what it did in whole sentences, one per line: the shifts added first, then any changed / cleared. --}}
+            <div class="vy-card vy-fade" role="status" style="border-left:3px solid var(--vy-accent);margin-bottom:14px"><div style="font-size:13.5px;color:var(--vy-ink)">{{ session('schedule_status') }}</div>
+                @foreach ((array) session('schedule_status_more', []) as $line)
+                    <div style="font-size:12.5px;color:var(--vy-muted);margin-top:3px">{{ $line }}</div>
+                @endforeach
+            </div>
         @endif
         @if (session('schedule_error'))
             <div class="vy-card vy-fade" style="border-left:3px solid var(--vy-accent);margin-bottom:14px"><div style="font-size:13.5px;color:var(--vy-accent)">{{ session('schedule_error') }}</div></div>
@@ -262,56 +267,126 @@
                         <p class="vy-line-sub" style="font-size:11px;color:var(--vy-faint);margin-top:10px">{{ __('livewire/operator/schedule.shift_legend', ['early_hours' => \App\Support\Schedule\ShiftType::hours('early'), 'day_hours' => \App\Support\Schedule\ShiftType::hours('day'), 'late_hours' => \App\Support\Schedule\ShiftType::hours('late')]) }}</p>
                     </div>
 
-                    {{-- Add / change / clear a shift — one modal, opened blank (toolbar) or pre-targeted (a cell click).
-                         Posts to the SAME guarded schedule.assign. The date picker offers this week's real days only. --}}
+                    {{-- Add / change shifts — one dialog, opened blank (the toolbar's "+ Add shift"), on an EMPTY cell (that
+                         person and that day already ticked) or on a FILLED cell (that shift, to change it).
+                         2026-12-07 — THE FOUNDER'S MULTI-SELECT: SEVERAL team members and SEVERAL days — picked one by one (the
+                         week on screen and the three after it) or as a continuous from–to range — saved in ONE operation through
+                         the bulk route (ShiftRosterService::assignMany: the single add's own rules, all or nothing, bounded).
+                         Both checklists are the ONE select engine's (a native multiple select carrying data-searchable,
+                         components/vy-selects): the select stays the field the form posts (user_ids[] / dates[]); the engine
+                         only draws the trigger and the list. On a refusal the page comes back with this dialog open, the choices
+                         as they were, and every conflict listed by name and day.
+                         ⚠️ The dialog role, the trap and the name sit on the PANEL (the backdrop's first child). They used to sit
+                         on the first field's wrapper, so the focus trap held the keyboard inside the team-member select and Save
+                         could not be reached by Tab. --}}
                     @if ($canManage)
-                        <div class="vy-modal-backdrop" x-show="modal" x-cloak @click.self="closeModal()" style="z-index:50" @keydown.escape.window="modal = false">
-                            <form method="POST" action="{{ route('app.schedule.assign') }}" class="vy-card" style="width:min(420px,94vw);padding:22px" @click.stop>
-                                @csrf
-                                <input type="hidden" name="week" value="{{ $week }}"><input type="hidden" name="dept" value="{{ $dept }}">
-                                <h2 class="vy-card-title" style="margin:0 0 14px" x-text="mType === 'off' ? @js(__('livewire/operator/schedule.modal_add_shift')) : @js(__('livewire/operator/schedule.modal_change_shift'))" id="vy-dlg-schedule-shift-t">{{ __('livewire/operator/schedule.modal_add_shift') }}</h2>
+                        <x-vy-select-words />
+                        <div class="vy-modal-backdrop vy-sch-dlg-backdrop" x-show="modal" x-cloak @click.self="closeModal()" style="z-index:50" @keydown.escape.window="modal = false">
+                            <div class="vy-card vy-modal-card vy-sch-dlg" role="dialog" aria-modal="true" tabindex="-1" x-trap.noscroll="modal" aria-labelledby="vy-dlg-schedule-shift-t" @click.stop>
+                                <form method="POST" action="{{ route('app.schedule.assign.bulk') }}" @submit="submitBulk($event)">
+                                    @csrf
+                                    <input type="hidden" name="week" value="{{ $week }}"><input type="hidden" name="dept" value="{{ $dept }}">
+                                    <h2 class="vy-card-title" style="margin:0 0 4px" x-text="mMode === 'change' ? @js(__('livewire/operator/schedule.modal_change_shift')) : @js(__('livewire/operator/schedule.modal_add_shift'))" id="vy-dlg-schedule-shift-t">{{ __('livewire/operator/schedule.modal_add_shift') }}</h2>
+                                    <p class="vy-line-sub" style="font-size:12px;margin:0 0 14px;color:var(--vy-muted)">{{ __('livewire/operator/schedule.bulk_hint') }}</p>
 
-                                <div class="vy-field" style="margin-bottom:12px" role="dialog" aria-modal="true" tabindex="-1" x-trap.noscroll="modal" aria-labelledby="vy-dlg-schedule-shift-t">
-                                    <label class="vy-field-label" for="m_user">{{ __('livewire/operator/schedule.team_member') }}</label>
-                                    <select id="m_user" name="user_id" class="vy-input" required x-model="mUser">
-                                        <option value="">{{ __('livewire/operator/schedule.choose') }}</option>
-                                        @foreach ($rows as $r)
-                                            <option value="{{ $r['staff']['id'] }}">{{ $r['staff']['name'] }} · {{ $r['staff']['role_label'] }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                    {{-- Only THIS form's refusal (day_mode is its own field): $errors also carries the time-off forms'. --}}
+                                    @if (old('day_mode') !== null && (session('schedule_bulk_error') || $errors->any()))
+                                        {{-- A refused save, in words: what happened, then each person and day that stood in the way. --}}
+                                        <div class="vy-sch-dlg-error" role="alert">
+                                            @if (session('schedule_bulk_error'))
+                                                <p>{{ session('schedule_bulk_error') }}</p>
+                                            @endif
+                                            @if (session('schedule_bulk_conflicts'))
+                                                <ul>
+                                                    @foreach ((array) session('schedule_bulk_conflicts') as $line)
+                                                        <li>{{ $line }}</li>
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                            @foreach ($errors->all() as $message)
+                                                <p>{{ $message }}</p>
+                                            @endforeach
+                                        </div>
+                                    @endif
 
-                                <div class="vy-field" style="margin-bottom:14px">
-                                    <label class="vy-field-label" for="m_date">{{ __('livewire/operator/schedule.day_field') }}</label>
-                                    <select id="m_date" name="date" class="vy-input" required x-model="mDate">
-                                        @foreach ($days as $day)
-                                            <option value="{{ $day['date'] }}">{{ $day['dow'] }} {{ $day['label'] }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="vy-field" style="margin-bottom:18px">
-                                    <label class="vy-field-label">{{ __('livewire/operator/schedule.shift_field') }}</label>
-                                    <div style="display:flex;gap:6px;flex-wrap:wrap">
-                                        @foreach ($shiftTypes as $t)
-                                            <label style="flex:1;min-width:70px;text-align:center;cursor:pointer">
-                                                <input type="radio" name="shift_type" value="{{ $t }}" x-model="mType" style="position:absolute;opacity:0;pointer-events:none">
-                                                <span style="display:block;padding:8px 6px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid var(--vy-hairline)"
-                                                      :style="mType === '{{ $t }}' ? { background: 'var(--vy-accent)', color: '#fff', border: '1px solid var(--vy-accent)' } : { color: 'var(--vy-muted)' }">
-                                                    {{ \App\Support\Schedule\ShiftType::label($t) }}
-                                                    @if ($t !== 'off')<span style="display:block;font-size:9.5px;font-weight:500;opacity:.7">{{ \App\Support\Schedule\ShiftType::hours($t) }}</span>@endif
-                                                </span>
-                                            </label>
-                                        @endforeach
+                                    {{-- TEAM MEMBERS — the grid's own rows (real roster staff, the team filter applied), grouped by team. --}}
+                                    <div class="vy-field" @change="recount()">
+                                        <label class="vy-field-label" for="m_users">{{ __('livewire/operator/schedule.team_members') }}</label>
+                                        <select id="m_users" name="user_ids[]" multiple required data-searchable data-placeholder="{{ __('livewire/operator/schedule.choose') }}">
+                                            @foreach ($memberGroups as $group)
+                                                <optgroup label="{{ $group['label'] }}">
+                                                    @foreach ($group['people'] as $person)
+                                                        <option value="{{ $person['id'] }}" data-hint="{{ $person['role_label'] }}">{{ $person['name'] }}</option>
+                                                    @endforeach
+                                                </optgroup>
+                                            @endforeach
+                                        </select>
+                                        <div class="vy-sch-dlg-quick">
+                                            <button type="button" class="vy-sch-dlg-link" @click="tick('m_users', null)">{{ __('livewire/operator/schedule.everyone') }}</button>
+                                        </div>
                                     </div>
-                                    <p class="vy-line-sub" style="font-size:11px;margin:8px 0 0;color:var(--vy-faint)">{{ __('livewire/operator/schedule.off_hint') }}</p>
-                                </div>
 
-                                <div style="display:flex;gap:8px;justify-content:flex-end">
-                                    <button type="button" class="vy-btn vy-btn--ghost" style="font-size:12.5px" @click="closeModal()">{{ __('common.cancel') }}</button>
-                                    <button type="submit" class="vy-btn vy-btn--accent" style="font-size:12.5px">{{ __('livewire/operator/schedule.save_shift') }}</button>
-                                </div>
-                            </form>
+                                    {{-- DAYS — one by one, or a continuous range. Only the chosen way posts (the other's fields are
+                                         disabled or not required), and the server reads only the way named by day_mode. --}}
+                                    <fieldset class="vy-field">
+                                        <legend class="vy-field-label">{{ __('livewire/operator/schedule.days_field') }}</legend>
+                                        <div class="vy-seg">
+                                            <label class="vy-seg-opt" :class="dayMode === 'pick' ? 'is-checked' : ''"><input type="radio" name="day_mode" value="pick" x-model="dayMode">{{ __('livewire/operator/schedule.days_pick') }}</label>
+                                            <label class="vy-seg-opt" :class="dayMode === 'range' ? 'is-checked' : ''"><input type="radio" name="day_mode" value="range" x-model="dayMode">{{ __('livewire/operator/schedule.days_range') }}</label>
+                                        </div>
+                                        <div x-show="dayMode === 'pick'" @change="recount()">
+                                            <label class="vy-sr-only" for="m_dates">{{ __('livewire/operator/schedule.days_pick') }}</label>
+                                            <select id="m_dates" name="dates[]" multiple data-searchable data-placeholder="{{ __('livewire/operator/schedule.choose') }}">
+                                                @foreach ($pickDayGroups as $group)
+                                                    <optgroup label="{{ $group['label'] }}">
+                                                        @foreach ($group['days'] as $pd)
+                                                            <option value="{{ $pd['date'] }}" @if ($pd['today']) data-hint="{{ __('common.today') }}" @endif>{{ $pd['label'] }}</option>
+                                                        @endforeach
+                                                    </optgroup>
+                                                @endforeach
+                                            </select>
+                                            <div class="vy-sch-dlg-quick">
+                                                <button type="button" class="vy-sch-dlg-link" @click="tick('m_dates', weekDates)">{{ __('livewire/operator/schedule.whole_week') }}</button>
+                                            </div>
+                                        </div>
+                                        <div class="vy-sch-dlg-range" x-show="dayMode === 'range'">
+                                            <div>
+                                                <label class="vy-field-label" for="m_from">{{ __('livewire/operator/schedule.from') }}</label>
+                                                <input id="m_from" type="date" name="from" class="vy-input" x-model="mFrom" :required="dayMode === 'range'" :disabled="dayMode !== 'range'">
+                                            </div>
+                                            <div>
+                                                <label class="vy-field-label" for="m_to">{{ __('livewire/operator/schedule.to') }}</label>
+                                                <input id="m_to" type="date" name="to" class="vy-input" x-model="mTo" :min="mFrom" :required="dayMode === 'range'" :disabled="dayMode !== 'range'">
+                                            </div>
+                                        </div>
+                                    </fieldset>
+
+                                    <fieldset class="vy-field">
+                                        <legend class="vy-field-label">{{ __('livewire/operator/schedule.shift_field') }}</legend>
+                                        <div style="display:flex;gap:6px;flex-wrap:wrap">
+                                            @foreach ($shiftTypes as $t)
+                                                <label class="vy-sch-dlg-shift">
+                                                    <input type="radio" name="shift_type" value="{{ $t }}" x-model="mType" style="position:absolute;opacity:0;pointer-events:none">
+                                                    <span style="display:block;padding:8px 6px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid var(--vy-hairline)"
+                                                          :style="mType === '{{ $t }}' ? { background: 'var(--vy-accent)', color: '#fff', border: '1px solid var(--vy-accent)' } : { color: 'var(--vy-muted)' }">
+                                                        {{ \App\Support\Schedule\ShiftType::label($t) }}
+                                                        @if ($t !== 'off')<span style="display:block;font-size:9.5px;font-weight:500;opacity:.7">{{ \App\Support\Schedule\ShiftType::hours($t) }}</span>@endif
+                                                    </span>
+                                                </label>
+                                            @endforeach
+                                        </div>
+                                        <p class="vy-line-sub" style="font-size:11px;margin:8px 0 0;color:var(--vy-faint)">{{ __('livewire/operator/schedule.off_hint') }}</p>
+                                    </fieldset>
+
+                                    {{-- What Save will do — people × days, in words (or why it can't yet). Read aloud as it changes. --}}
+                                    <p class="vy-sch-dlg-preview" :class="overLimit() ? 'is-over' : ''" aria-live="polite" tabindex="-1" x-ref="preview" x-text="preview()"></p>
+
+                                    <div class="vy-sch-dlg-actions">
+                                        <button type="button" class="vy-btn vy-btn--ghost" style="font-size:12.5px" @click="closeModal()">{{ __('common.cancel') }}</button>
+                                        <button type="submit" class="vy-btn vy-btn--accent" style="font-size:12.5px">{{ __('common.save') }}</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -495,12 +570,43 @@
     </x-operator.shell>
 
     {{-- GATE 9.1 — the drag + modal controller. Drag state holds the SERVER-rendered staff id + Y-m-d string; the
-         drop fills the hidden move form from those strings and submits (no client date math → no timezone roll). --}}
+         drop fills the hidden move form from those strings and submits (no client date math → no timezone roll).
+         2026-12-07 — the Add shift dialog's two checklists: the NATIVE selects stay the truth (the select engine paints its
+         trigger from them on `change`), so every choice here sets option.selected and fires `change`. The only date math
+         is the range's day count for the line above Save, on UTC calendar days (no day-roll); the server re-counts. --}}
+    @php
+        // The choices of a refused bulk save, to re-open the dialog as it was — only when THAT form posted (day_mode).
+        $bulkScalars = fn ($v): array => array_values(array_map('strval', array_filter((array) $v, 'is_scalar')));
+        $bulkOld = $canManage && old('day_mode') !== null ? [
+            'users' => $bulkScalars(old('user_ids', [])),
+            'dates' => $bulkScalars(old('dates', [])),
+            'type' => in_array(old('shift_type'), $shiftTypes, true) ? (string) old('shift_type') : 'day',
+            'mode' => old('day_mode') === 'range' ? 'range' : 'pick',
+            'from' => is_string(old('from')) ? old('from') : '',
+            'to' => is_string(old('to')) ? old('to') : '',
+        ] : null;
+    @endphp
     <script @nonce>
         document.addEventListener('alpine:init', () => {
             Alpine.data('scheduleGrid', () => ({
                 dragUser: null, dragDate: null, overKey: '',
-                modal: false, mUser: '', mDate: '', mType: 'off',
+                modal: false, mMode: 'add', mType: 'day', dayMode: 'pick', mFrom: '', mTo: '', nMembers: 0, nPicked: 0,
+                weekDates: @js(array_column($days, 'date')),
+                maxDays: @js($maxDays), maxShifts: @js($maxShifts),
+                words: {
+                    // one sentence per possible total, so every language's plural forms are its own (trans_choice, never by hand)
+                    save: @js($canManage ? collect(range(0, $maxShifts))->map(fn ($n) => trans_choice('livewire/operator/schedule.preview_save', $n, ['count' => $n]))->all() : []),
+                    clear: @js($canManage ? collect(range(0, $maxShifts))->map(fn ($n) => trans_choice('livewire/operator/schedule.preview_clear', $n, ['count' => $n]))->all() : []),
+                    empty: @js(__('livewire/operator/schedule.preview_empty')),
+                    tooManyDays: @js(trans_choice('php/http/controllers/operator/schedule_controller.bulk_days_too_many', $maxDays, ['max' => $maxDays])),
+                    tooLarge: @js(trans_choice('php/http/controllers/operator/schedule_controller.bulk_too_large', $maxShifts, ['max' => $maxShifts])),
+                },
+
+                init() {
+                    this.$watch('dayMode', () => this.syncDays());
+                    const old = @js($bulkOld);
+                    if (old) { this.$nextTick(() => { this.mMode = 'add'; this.openWith(old.users, old.dates, old.type, old.mode, old.from, old.to); }); }
+                },
 
                 start(u, d, e) {
                     this.dragUser = u; this.dragDate = d;
@@ -525,9 +631,78 @@
                 },
                 reset() { this.dragUser = null; this.dragDate = null; this.overKey = ''; },
 
-                openCell(u, d, t) { this.mUser = u; this.mDate = d; this.mType = t || 'off'; this.modal = true; },
-                openBlank() { this.mUser = ''; this.mDate = @js($days[0]['date'] ?? ''); this.mType = 'day'; this.modal = true; },
+                // A filled cell opens to CHANGE that shift; an empty cell opens to ADD, that person and day ticked; the toolbar
+                // opens blank. Either way more people and days can be ticked before saving.
+                openCell(u, d, t) {
+                    const working = !! t && t !== 'off';
+                    this.mMode = working ? 'change' : 'add';
+                    this.openWith([u], [d], working ? t : 'day', 'pick', d, d);
+                },
+                openBlank() {
+                    this.mMode = 'add';
+                    this.openWith([], [], 'day', 'pick', this.weekDates[0] || '', this.weekDates[6] || '');
+                },
+                openWith(users, dates, type, mode, from, to) {
+                    this.choose('m_users', users, true);
+                    this.choose('m_dates', dates, true);
+                    this.mType = type || 'day';
+                    this.dayMode = mode === 'range' ? 'range' : 'pick';
+                    this.mFrom = from || ''; this.mTo = to || '';
+                    this.syncDays();
+                    this.modal = true;
+                },
                 closeModal() { this.modal = false; },
+
+                // Set a checklist's NATIVE options, then fire `change` (the engine repaints its trigger; recount() hears it).
+                // `values` null = every option; `only` = untick what is not listed.
+                choose(id, values, only) {
+                    const s = document.getElementById(id);
+                    if (! s) return;
+                    const want = new Set((values || []).map(String));
+                    for (const o of s.options) {
+                        if (o.disabled) continue;
+                        if (only) o.selected = want.has(o.value);
+                        else if (values === null || want.has(o.value)) o.selected = true;
+                    }
+                    s.dispatchEvent(new Event('change', { bubbles: true }));
+                },
+                tick(id, values) { this.choose(id, values, false); },
+
+                // Only the chosen way of picking days is required; the other's fields are disabled or not required.
+                syncDays() {
+                    const s = document.getElementById('m_dates');
+                    if (s) s.required = this.dayMode === 'pick';
+                    this.recount();
+                },
+                recount() {
+                    const m = document.getElementById('m_users'), d = document.getElementById('m_dates');
+                    this.nMembers = m ? m.selectedOptions.length : 0;
+                    this.nPicked = d ? d.selectedOptions.length : 0;
+                },
+                utc(ymd) {   // a Y-m-d as a UTC calendar day — never local time, so no day-roll
+                    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+                    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+                },
+                dayCount() {
+                    if (this.dayMode === 'pick') return this.nPicked;
+                    const a = this.utc(this.mFrom), b = this.utc(this.mTo);
+                    return a === null || b === null ? 0 : Math.round(Math.abs(b - a) / 86400000) + 1;
+                },
+                overLimit() {
+                    const days = this.dayCount();
+                    return days > this.maxDays || this.nMembers * days > this.maxShifts;
+                },
+                preview() {
+                    const days = this.dayCount(), total = this.nMembers * days;
+                    if (! this.nMembers || ! days) return this.words.empty;
+                    if (days > this.maxDays) return this.words.tooManyDays;
+                    if (total > this.maxShifts) return this.words.tooLarge;
+                    return (this.mType === 'off' ? this.words.clear : this.words.save)[total] || '';
+                },
+                // The browser already refuses a missing choice (required); the bound is checked here, and read out.
+                submitBulk(e) {
+                    if (this.overLimit()) { e.preventDefault(); this.$refs.preview.focus(); }
+                },
             }));
         });
     </script>

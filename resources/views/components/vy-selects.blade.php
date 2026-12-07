@@ -146,7 +146,8 @@
     const fold = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const fill = (text, values) => text.replace(/:([a-z_]+)/g, (match, key) => (key in values ? values[key] : match));
 
-    // A compact trigger for the console's explicitly searchable native fields. All choices use open() and choose() below.
+    // A compact trigger for the explicitly searchable native fields (select[data-searchable]) on a page that carries the words
+    // (components/vy-select-words: the console, and the team schedule's Add shift dialog). All choices use open() and choose() below.
     function enhanceField(select) {
         if (enhancedFields.has(select) || !W.VyAdminSelectText || select.hasAttribute('data-native') || select.closest('[data-native-selects]')) return;
         const t = W.VyAdminSelectText;

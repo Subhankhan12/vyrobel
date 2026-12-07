@@ -282,6 +282,19 @@ final class RosterWeek
         return count($this->openShifts());
     }
 
+    /**
+     * The `?week=` offset whose Mon–Sun holds `$date` (Y-m-d) — the inverse of {@see build()}'s week arithmetic, in the same
+     * property timezone, so a bulk save can send the manager to the week its shifts landed in.
+     */
+    public static function offsetFor(?Property $property, string $date): int
+    {
+        $tz = $property !== null ? (string) ($property->timezone ?? 'UTC') : 'UTC';
+        $thisMonday = CarbonImmutable::now($tz)->startOfWeek(CarbonImmutable::MONDAY)->startOfDay();
+        $thatMonday = CarbonImmutable::parse($date, $tz)->startOfWeek(CarbonImmutable::MONDAY)->startOfDay();
+
+        return (int) round($thisMonday->diffInDays($thatMonday, false) / 7);
+    }
+
     public static function build(?Property $property, int $week, string $dept): self
     {
         $tz = $property !== null ? (string) ($property->timezone ?? 'UTC') : 'UTC';

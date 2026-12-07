@@ -518,6 +518,57 @@
             .vy-sch-panels { grid-template-columns: minmax(0, 1fr); }
         }
 
+        /* ---- Team schedule: the Add shift dialog (2026-12-07 — several team members × several days in one save) ------
+           Team members and picked days are the ONE select engine's checklists (`select[data-searchable][multiple]`,
+           components/vy-selects): the engine puts its `.ad-combo` trigger where the select was and keeps the select, hidden,
+           as the field the form posts. The console styles that trigger in its own field partial; here it takes the
+           operator field's look (.vy-input's materials). Scoped to the dialog — nothing else on /app carries the trigger.
+           ⚠️ On a short screen the BACKDROP scrolls, never the card: the engine places its list inside the dialog, and every
+           `.vy-card` is a containing block for fixed things (its backdrop-filter), so a scrolling card would clip the list.
+           `margin-block: auto` centres the card while it fits and lets it start at the top (all of it reachable) when not. */
+        .vy-sch-dlg-backdrop { overflow-y: auto; overscroll-behavior: contain; }
+        .vy-sch-dlg { width: min(460px, 94vw); box-sizing: border-box; margin-block: auto; }
+        .vy-sch-dlg .vy-field { margin-bottom: 14px; }
+        .vy-sch-dlg fieldset.vy-field { border: 0; padding: 0; min-width: 0; }
+        .vy-sch-dlg legend.vy-field-label { padding: 0; }
+        .vy-sch-dlg .ad-combo { position: relative; }
+        .vy-sch-dlg .ad-combo-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+        .vy-sch-dlg .ad-combo-trigger { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 10px 38px 10px 14px; border-radius: var(--vy-r-md); border: 1px solid var(--vy-glass-border); background: rgba(255, 255, 255, 0.7); font: inherit; font-size: 14px; color: var(--vy-ink); text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+        .vy-sch-dlg .ad-combo-trigger::after { content: ""; position: absolute; right: 13px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: no-repeat center / 14px 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235F5853' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); transition: transform .18s ease; }
+        .vy-sch-dlg .ad-combo-trigger:hover { border-color: var(--vy-accent-border); background: #fff; }
+        .vy-sch-dlg .ad-combo-trigger:focus-visible, .vy-sch-dlg .ad-combo-trigger[aria-expanded="true"] { outline: none; border-color: var(--vy-accent-border); box-shadow: 0 0 0 3px rgba(232, 112, 58, 0.18); background: #fff; }
+        .vy-sch-dlg .ad-combo-trigger[aria-expanded="true"]::after { transform: rotate(180deg); }
+        .vy-sch-dlg .ad-combo-trigger[aria-invalid="true"] { border-color: rgba(176, 50, 42, 0.6); }
+        .vy-sch-dlg .ad-combo-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .vy-sch-dlg .ad-combo-value.is-placeholder { color: var(--vy-faint); }
+        .vy-sch-dlg .ad-combo-count { flex: none; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--vy-accent-text); border-radius: 999px; padding: 2px 8px; }
+        .vy-sch-dlg .ad-combo-count:empty, .vy-sch-dlg .ad-combo-flag:empty { display: none; }
+        .vy-sch-dlg .ad-field-error { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: #9A3412; }
+        /* the quick choices under a checklist ("Everyone", "This whole week") — real buttons, a visible focus ring */
+        .vy-sch-dlg-quick { display: flex; justify-content: flex-end; gap: 4px; margin-top: 6px; }
+        .vy-sch-dlg-link { background: none; border: 0; border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 12px; font-weight: 600; color: var(--vy-accent-text); cursor: pointer; }
+        .vy-sch-dlg-link:hover { background: rgba(232, 112, 58, 0.10); }
+        .vy-sch-dlg-link:focus-visible { outline: 2px solid var(--vy-accent); outline-offset: 1px; }
+        /* "Pick days" / "Date range" — real radios in the shared segmented control; the hidden radio's focus shows on its face */
+        .vy-sch-dlg .vy-seg { margin-bottom: 10px; }
+        .vy-sch-dlg .vy-seg-opt { position: relative; }
+        .vy-sch-dlg .vy-seg-opt:has(input:focus-visible) { outline: 2px solid var(--vy-accent); outline-offset: 1px; }
+        .vy-sch-dlg-range { display: flex; gap: 10px; flex-wrap: wrap; }
+        .vy-sch-dlg-range > div { flex: 1; min-width: 130px; }
+        .vy-sch-dlg-shift { position: relative; flex: 1; min-width: 70px; text-align: center; cursor: pointer; }
+        .vy-sch-dlg-shift input:focus-visible + span { outline: 2px solid var(--vy-accent); outline-offset: 1px; }
+        .vy-sch-dlg-preview { margin: 0 0 14px; min-height: 1.3em; font-size: 12.5px; font-weight: 600; color: var(--vy-ink); }
+        .vy-sch-dlg-preview.is-over { color: #B0322A; }
+        .vy-sch-dlg-error { margin: 0 0 14px; padding: 10px 12px; border-radius: var(--vy-r-sm); background: rgba(176, 50, 42, 0.07); border: 1px solid rgba(176, 50, 42, 0.3); color: #8E2A22; font-size: 12.5px; line-height: 1.45; }
+        .vy-sch-dlg-error p { margin: 0; font-weight: 600; }
+        .vy-sch-dlg-error p + p { margin-top: 4px; }
+        .vy-sch-dlg-error ul { margin: 6px 0 0; padding-left: 18px; }
+        .vy-sch-dlg-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        @media (max-width: 520px) {
+            .vy-card.vy-sch-dlg { padding: 18px; }   /* doubled: `.vy-card`'s own padding is declared later in this file */
+            .vy-sch-dlg-actions .vy-btn { flex: 1; justify-content: center; }
+        }
+
         /* ---- Inbox: the conversation's reservation context strip -----------------------------------
            Sits under the thread header so a replier can see who they are answering. Quiet by design —
            it is context, not a headline; the conversation stays the loud thing on the page. */

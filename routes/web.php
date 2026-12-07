@@ -1506,6 +1506,9 @@ Route::middleware([EnterBreakGlassSession::class, 'auth', 'verified', RefuseSusp
     // so the /app property middleware runs and the shift lands on the SELECTED property (PropertyContext).
     Route::get('/schedule', OperatorSchedule::class)->middleware('can:schedule.view')->name('schedule');
     Route::post('/schedule/shift', [ScheduleController::class, 'assign'])->middleware('can:schedule.manage')->name('schedule.assign');
+    // 2026-12-07 — BULK add (the founder's multi-select "Add shift"): several team members × several days in ONE save, through
+    // ShiftRosterService::assignMany (composed from the single add, all-or-nothing). Same manager gate + real-POST discipline.
+    Route::post('/schedule/shifts', [ScheduleController::class, 'assignBulk'])->middleware('can:schedule.manage')->name('schedule.assign.bulk');
     // GATE 9.1 — DRAG-TO-MOVE / SWAP a shift. Same manager gate + real-POST discipline as assign; dates are the
     // grid's server-rendered cell strings (never a client toISOString). Atomic + leave-guarded in the service.
     Route::post('/schedule/shift/move', [ScheduleController::class, 'moveShift'])->middleware('can:schedule.manage')->name('schedule.move');

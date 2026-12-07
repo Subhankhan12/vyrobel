@@ -58,6 +58,23 @@ return [
     'shift_field' => 'Shift',
     'off_hint' => '“Off” clears the shift. A working shift can’t land on an approved-leave day.',
     'save_shift' => 'Save shift',
+    // 2026-12-07 — the dialog chooses SEVERAL team members and SEVERAL days (picked one by one, or a range) in one save
+    'team_members' => 'Team members',
+    // a quick choice under the team list: ticks every team member shown
+    'everyone' => 'Everyone',
+    'days_field' => 'Days',
+    // the two ways to choose days: one by one, or a continuous from–to range
+    'days_pick' => 'Pick days',
+    'days_range' => 'Date range',
+    // a quick choice under the day list: ticks the seven days of the week on screen
+    'whole_week' => 'This whole week',
+    // a heading in the day list: :date is the Monday ("27 Jul")
+    'week_of' => 'Week of :date',
+    'bulk_hint' => 'Everyone you choose gets this shift on every day you choose.',
+    // the line above Save: :count is team members × days
+    'preview_save' => '{1} :count shift will be saved.|[0,*] :count shifts will be saved.',
+    'preview_clear' => '{1} Up to :count shift will be cleared.|[0,*] Up to :count shifts will be cleared.',
+    'preview_empty' => 'Choose at least one team member and one day.',
     // coverage rail
     'coverage_heading' => 'Coverage this week',
     // :filled of :total days have someone from that team working

@@ -116,17 +116,5 @@
     .ad-btn--destroy { background: #B42318; color: #fff; border-color: transparent; box-shadow: 0 10px 22px -12px rgba(180, 35, 24, .8); }
     .ad-btn--destroy:hover { background: #912018; }
 </style>
-<script @nonce>
-    // The shared select engine reads these words only on the two console layouts.
-    window.VyAdminSelectText = {
-        choose: @js(__('admin/partials/fields.choose')),
-        search: @js(__('admin/partials/fields.search_placeholder')),
-        searchNamed: @js(__('admin/partials/fields.search_named')),
-        noneChosen: @js(__('admin/partials/fields.none_chosen')),
-        trigger: @js(__('admin/partials/fields.trigger_label')),
-        chosen: @js(collect(range(0, 199))->map(fn ($n) => trans_choice('admin/partials/fields.chosen_count', $n, ['count' => ':count', 'list' => ':list']))->all()),
-        nothing: @js(__('admin/partials/fields.nothing_matches')),
-        chooseOption: @js(__('admin/partials/fields.choose_an_option')),
-    };
-</script>
+<x-vy-select-words />
 @endonce

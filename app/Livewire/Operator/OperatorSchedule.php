@@ -10,6 +10,7 @@ use App\Models\OpenShift;
 use App\Models\Property;
 use App\Models\SchedulePublication;
 use App\Services\LeaveService;
+use App\Services\ShiftRosterService;
 use App\Support\I18n\LocalDate;
 use App\Support\Operator\OperatorWorkspace;
 use App\Support\Schedule\RosterWeek;
@@ -34,6 +35,9 @@ use Livewire\Component;
 class OperatorSchedule extends Component
 {
     use FormatsOperatorData, ResolvesCurrentProperty;
+
+    /** How many weeks of days the Add shift dialog offers one by one (the week on screen first). */
+    private const PICK_WEEKS = 4;
 
     /** Week offset from the current week (0 = this week; navigated via GET links). */
     public int $week = 0;
@@ -109,7 +113,66 @@ class OperatorSchedule extends Component
             'weekStart' => (string) ($roster->days[0]['date'] ?? ''),
             // A paused/lapsed workspace is read-only — the roster write controls hide (they'd 302 to a banner anyway).
             'readOnly' => app(OperatorWorkspace::class)->isReadOnly(),
+            // 2026-12-07 — the Add shift dialog's two checklists (several people × several days): the same real staff the
+            // grid shows, grouped by team, and the days to pick from; the batch bounds come from the service that enforces them.
+            'memberGroups' => $this->memberGroups($roster),
+            'pickDayGroups' => $this->pickDayGroups($property, $roster),
+            'maxDays' => ShiftRosterService::MAX_DAYS,
+            'maxShifts' => ShiftRosterService::MAX_SHIFTS,
         ]);
+    }
+
+    /**
+     * The Add shift dialog's team members: exactly the grid's rows (real roster staff, the department filter applied),
+     * grouped by team in the grid's own team order.
+     *
+     * @return list<array{label: string, people: list<array{id: string, name: string, role_label: string}>}>
+     */
+    private function memberGroups(RosterWeek $roster): array
+    {
+        $groups = [];
+        foreach ([StaffDepartment::FRONTDESK, StaffDepartment::HOUSEKEEPING, StaffDepartment::MANAGER] as $department) {
+            $people = [];
+            foreach ($roster->rows as $row) {
+                if ($row['staff']['department'] === $department) {
+                    $people[] = ['id' => $row['staff']['id'], 'name' => $row['staff']['name'], 'role_label' => $row['staff']['role_label']];
+                }
+            }
+            if ($people !== []) {
+                $groups[] = ['label' => StaffDepartment::label($department), 'people' => $people];
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * The days the Add shift dialog offers one by one: the week on screen and the {@see self::PICK_WEEKS} - 1 after it,
+     * grouped by week. A longer stretch is the dialog's date range (bounded by the service).
+     *
+     * @return list<array{label: string, days: list<array{date: string, label: string, today: bool}>}>
+     */
+    private function pickDayGroups(?Property $property, RosterWeek $roster): array
+    {
+        $first = (string) ($roster->days[0]['date'] ?? '');
+        if ($first === '') {
+            return [];
+        }
+
+        $today = CarbonImmutable::now($property !== null ? (string) ($property->timezone ?: 'UTC') : 'UTC')->toDateString();
+        $monday = CarbonImmutable::parse($first);
+        $groups = [];
+        for ($w = 0; $w < self::PICK_WEEKS; $w++) {
+            $start = $monday->addWeeks($w);
+            $days = [];
+            for ($i = 0; $i < 7; $i++) {
+                $day = $start->addDays($i);
+                $days[] = ['date' => $day->toDateString(), 'label' => $day->translatedFormat(LocalDate::pattern('D j M')), 'today' => $day->toDateString() === $today];
+            }
+            $groups[] = ['label' => __('livewire/operator/schedule.week_of', ['date' => $start->translatedFormat(LocalDate::pattern('j M'))]), 'days' => $days];
+        }
+
+        return $groups;
     }
 
     /**
