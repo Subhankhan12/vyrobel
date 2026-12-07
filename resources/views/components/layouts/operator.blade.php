@@ -473,7 +473,7 @@
            is what the body cells use and what the Guests list's header uses at the top of its flush card;
            with the 12px below it the capitals sit in the middle of the row. Scoped here: the other
            `.vy-utable` pages sit in padded cards or under a title and are correct as they are.
-           Compact density pads every card 14px (`body[data-density="compact"] .vy-card`, which out-specifies
+           The compact density pads every card 14px (`body[data-density="compact"] .vy-card`, which out-specifies
            the flush card's 0), so there the card's own padding already clears the header — kept unchanged. */
         .vy-res .vy-utable thead th { padding-top: 13px; }
         body[data-density="compact"] .vy-res .vy-utable thead th { padding-top: 0; }
