@@ -29,7 +29,7 @@ use App\Support\Inventory\RoomCapacity;
 use App\Support\Money\MoneyFormatter;
 use App\Support\Operator\CalendarReturn;
 use App\Support\Operator\OperatorWorkspace;
-use App\Support\Pricing\NightlyRate;
+use App\Support\Pricing\StayRoomCharge;
 use App\Support\Property\BookableProperties;
 use App\Support\Rates\SavedSeasonOffer;
 use App\Support\Schedule\BoardDate;
@@ -321,8 +321,9 @@ class ReservationRack extends Component
      * the dates and party (a GET "Check rack" — the guest's name stays in the tab); when the dates are valid we compute the
      * REAL bookable units via the certified {@see UnitAvailabilityService} (the SAME read the full form + the write path
      * use), the operator picks one, and Confirm is a POST to the certified {@see ReservationCreateController}
-     * → {@see AssignmentService::createBooking} (row-lock non-overlap). Nothing here writes; the modal never
-     * sends a price (the server re-derives the stay total). A night clicked on a unit's row opens it with that unit
+     * → {@see AssignmentService::createBooking} (row-lock non-overlap). Nothing here writes; the server re-derives the stay
+     * total — the one price the modal may send is a nightly rate typed for THIS booking by whoever manages rates (2026-12-07,
+     * checked and gated by the write, which writes no rate). A night clicked on a unit's row opens it with that unit
      * picked (`unit`, honoured only when it is free for the dates).
      *
      * @return array<string, mixed>
@@ -364,23 +365,37 @@ class ReservationRack extends Component
             ? app(UnitAvailabilityService::class)->availableRoomTypes($propertyId, $form['check_in'], $form['check_out'])
             : [];
         $priced = array_values(array_filter($offered, fn (array $rt): bool => $rt['priced'] === true && $rt['units'] !== []));
-        $ownPrices = $this->unitPrices($priced, $form['check_in'], $form['check_out']);
+        $ownPriced = $this->unitsWithOwnPrice($priced, $form['check_in'], $form['check_out']);
 
         $units = [];
         foreach ($priced as $rt) {
             $planId = (string) $rt['rate_plan_id'];
+            $currency = (string) $rt['currency'];
+            // the plan's own nights, read once — what every unit without a price of its own is charged, night by night
+            $planNights = StayRoomCharge::nights($planId, null, $form['check_in'], $form['check_out']);
             foreach ($rt['units'] as $u) {
-                // ⚠️ the unit's own price where it has one — exactly what the booking write charges (D18-5)
-                $totalMinor = $ownPrices[$planId][(string) $u['id']] ?? (int) $rt['price_minor'];
+                $unitId = (string) $u['id'];
+                // ⚠️⚠️ 2026-12-07 (the founder: "all existing rates configured in Rates & Availability are automatically retrieved and
+                //    displayed when clicking Check rack") — the stay's price AND its nightly rate, read through the ONE derivation the
+                //    booking write charges by ({@see StayRoomCharge::rack()}: the main plan, or the unit's own price where it has one).
+                $totalMinor = StayRoomCharge::rack($rt, $unitId, $form['check_in'], $form['check_out'])['total_minor'];
+                $spread = StayRoomCharge::spread(isset($ownPriced[$planId][$unitId])
+                    ? StayRoomCharge::nights($planId, $unitId, $form['check_in'], $form['check_out'])
+                    : $planNights);
                 $units[] = [
                     'room_type_id' => (string) $rt['room_type_id'],
                     'room_type_name' => (string) $rt['room_type_name'],
-                    'unit_id' => (string) $u['id'],
+                    'unit_id' => $unitId,
                     'unit_label' => (string) $u['code'],
                     'sleeps' => (int) $u['sleeps'],
-                    'currency' => (string) $rt['currency'],
+                    'currency' => $currency,
+                    'symbol' => MoneyFormatter::symbol($currency),
                     'total_minor' => $totalMinor,
-                    'total_display' => MoneyFormatter::display($totalMinor, (string) $rt['currency']),
+                    'total_display' => MoneyFormatter::display($totalMinor, $currency),
+                    // "€120.00 a night" (a range when the nights differ), and the booking-only rate box's starting figure — only
+                    // when every night has the same price: one price over nights that differ would be a figure nobody set
+                    'nightly_display' => $spread !== null ? StayRoomCharge::label($spread, $currency) : '',
+                    'nightly_input' => $spread !== null && $spread['uniform'] !== null ? StayRoomCharge::input($spread['uniform']) : '',
                 ];
             }
         }
@@ -390,6 +405,10 @@ class ReservationRack extends Component
         //    named as such: the full form cannot price it either (the review). ⚠️⚠️ And since his next report the same day ("it is
         //    not possible to do reservation" on the Calendar), it carries what fixes it from inside the dialog.
         $canSetPrice = (bool) auth()->user()?->can('rates.manage');
+        // ⚠️ 2026-12-07 — a nightly rate typed for THIS booking (whoever manages rates) rides "Check rack" like the stay's other boxes,
+        //    so it survives the round trip and a refresh. It is a price, never the guest's name (#28); read here the write's own way.
+        $rateParam = $q->query('rate');
+        $rateMinor = $canSetPrice && is_string($rateParam) ? StayRoomCharge::nightly($rateParam) : null;
         $planNames = RatePlan::query()->whereIn('id', array_values(array_filter(array_column($offered, 'rate_plan_id'))))->pluck('name', 'id')->all();
         $waiting = [];
         foreach ($offered as $rt) {
@@ -440,7 +459,10 @@ class ReservationRack extends Component
             'error' => is_string(session('calendar_dialog_error')) ? session('calendar_dialog_error') : null,
             'checked' => $dateProblem === null,
             'sources' => CalendarReturn::sourceLabels(),
-            'can_set_price' => (bool) auth()->user()?->can('rates.manage'),
+            'can_set_price' => $canSetPrice,
+            // the booking-only nightly rate as typed (checked), and its bound for the page's own check before Confirm
+            'rate' => $rateMinor !== null ? StayRoomCharge::input($rateMinor) : '',
+            'rate_max' => StayRoomCharge::MAX_NIGHTLY_MINOR,
             'adds_charges' => $addsCharges,
             'full_form_url' => route('app.reservations.create', ['check_in' => $form['check_in'], 'check_out' => $form['check_out']]),
         ];
@@ -578,14 +600,14 @@ class ReservationRack extends Component
     }
 
     /**
-     * Per-unit stay prices for the offered room types' plans, keyed plan → unit — one query finds the pairs that carry a
-     * per-unit price in the stay, then the booking write's own function prices each (the full form's way). A unit without
-     * one is absent and costs its plan's price.
+     * Which offered units carry a price of their own in the stay, keyed plan → unit → true — one query, so only those units have
+     * their nights read one by one (every other unit is charged its plan's nights). What each one costs is not decided here: that
+     * is {@see StayRoomCharge::rack()}, the booking write's own.
      *
      * @param  list<array<string, mixed>>  $roomTypes  priced room types from {@see UnitAvailabilityService::availableRoomTypes()}
-     * @return array<string, array<string, int>>
+     * @return array<string, array<string, true>>
      */
-    private function unitPrices(array $roomTypes, string $checkIn, string $checkOut): array
+    private function unitsWithOwnPrice(array $roomTypes, string $checkIn, string $checkOut): array
     {
         $planIds = array_values(array_filter(array_map(fn (array $rt): string => (string) $rt['rate_plan_id'], $roomTypes)));
         $unitIds = [];
@@ -606,15 +628,12 @@ class ReservationRack extends Component
             ->distinct()
             ->get(['rate_plan_id', 'unit_id']);
 
-        $prices = [];
+        $own = [];
         foreach ($pairs as $pair) {
-            $total = NightlyRate::stayTotalForUnit((string) $pair->rate_plan_id, (string) $pair->unit_id, $checkIn, $checkOut);
-            if ($total !== null) {
-                $prices[(string) $pair->rate_plan_id][(string) $pair->unit_id] = $total;
-            }
+            $own[(string) $pair->rate_plan_id][(string) $pair->unit_id] = true;
         }
 
-        return $prices;
+        return $own;
     }
 
     private function validDate(mixed $value): ?string

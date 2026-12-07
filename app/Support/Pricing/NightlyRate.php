@@ -112,6 +112,45 @@ final class NightlyRate
         return $price === null ? null : (int) $price;
     }
 
+    /**
+     * Every night of a stay, priced the way {@see forUnit()} prices one night (a unit's own price wins, else the type price) —
+     * or {@see forType()} when no unit is named. Two reads for the whole range instead of one or two per night, for the screens
+     * that show a stay's nightly rates before it is booked (2026-12-07). ⚠️ ADDITIVE and display-side: nothing on the charging
+     * path calls it; its parity with forUnit() night by night is pinned in `RackPricingTest`.
+     *
+     * @param  string  $checkOut  exclusive — stay nights are half-open [check_in, check_out)
+     * @return array<string, int|null> Y-m-d => minor units, NULL for a night with no price
+     */
+    public static function forStay(string $ratePlanId, ?string $unitId, string $checkIn, string $checkOut): array
+    {
+        $start = CarbonImmutable::parse($checkIn)->startOfDay();
+        $end = CarbonImmutable::parse($checkOut)->startOfDay();
+
+        $type = [];
+        foreach (RateCalendar::query()->where('rate_plan_id', $ratePlanId)
+            ->whereDate('date', '>=', $start->toDateString())->whereDate('date', '<', $end->toDateString())
+            ->toBase()->get(['date', 'price_minor']) as $row) {
+            $type[substr((string) $row->date, 0, 10)] = (int) $row->price_minor;
+        }
+
+        $own = [];
+        if ($unitId !== null) {
+            foreach (UnitRateOverride::query()->where('rate_plan_id', $ratePlanId)->where('unit_id', $unitId)
+                ->whereDate('date', '>=', $start->toDateString())->whereDate('date', '<', $end->toDateString())
+                ->toBase()->get(['date', 'price_minor']) as $row) {
+                $own[substr((string) $row->date, 0, 10)] = (int) $row->price_minor;
+            }
+        }
+
+        $nights = [];
+        for ($date = $start; $date->lt($end); $date = $date->addDay()) {
+            $day = $date->toDateString();
+            $nights[$day] = $own[$day] ?? $type[$day] ?? null;   // the same precedence as forUnit(): the unit's own, else the type's
+        }
+
+        return $nights;
+    }
+
     /** True when this unit carries its own price for that night (so a UI can say "overridden", not "cheaper"). */
     public static function hasOverride(string $ratePlanId, string $unitId, string $date): bool
     {

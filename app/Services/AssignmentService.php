@@ -112,11 +112,19 @@ class AssignmentService
      * one transaction. Each line: room_type_id, check_in, check_out, and optionally unit_id,
      * rate_plan_id, adults, children, price_minor, currency.
      *
+     * ⚠️ 2026-12-07 — and optionally `rate_override` (`rack_minor`, `nightly_minor`, `nights`): the line's price is a nightly
+     * rate typed for THIS booking, not the rack rate. It is an ACT recorded here (audit + domain event: who, the rack charge and
+     * the applied one), never a state stored anywhere a rate is read from. Its permission (`rates.manage`) is the caller's —
+     * `ReservationCreateController::store()` — like every route-level permission (#30); what is checked here is that the
+     * record is TRUE: the price written must be that nightly rate on every night of the line.
+     *
      * @param  array<string, mixed>  $reservationAttributes
      * @param  list<array<string, mixed>>  $lines
      */
     public function createBooking(array $reservationAttributes, array $lines): Reservation
     {
+        $rateOverrides = $this->rateOverrides($lines);
+
         $reservation = DB::transaction(function () use ($reservationAttributes, $lines): Reservation {
             $reservation = Reservation::create(array_merge([
                 'status' => 'confirmed',
@@ -147,7 +155,51 @@ class AssignmentService
             ...($reservation->terms_version !== null ? ['terms_version' => $reservation->terms_version] : []),
         ]);
 
+        // ⚠️ A RATE TYPED FOR THIS BOOKING, RECORDED — who (the recorder's actor), the rack charge it replaced and the charge
+        //    applied. Ids and amounts only: nothing about the guest (#28). Post-commit, like the booking's own events.
+        foreach ($rateOverrides as $override) {
+            $record = ['reference' => (string) $reservation->reference] + $override;
+            $this->domainEvents->record('reservation.rate_overridden', $reservation, $record);
+            $this->audit->record('reservation.rate_overridden', $reservation, ['price_minor' => $override['rack_minor']], $record);
+        }
+
         return $reservation->refresh();
+    }
+
+    /**
+     * The lines' booking-only nightly rates, each checked to be what its line is charged — so the audit row can never state a
+     * rate the line does not carry. A line without one is skipped; a malformed one is refused before anything is written.
+     *
+     * @param  list<array<string, mixed>>  $lines
+     * @return list<array<string, int|string>>
+     */
+    private function rateOverrides(array $lines): array
+    {
+        $out = [];
+        foreach ($lines as $line) {
+            $o = $line['rate_override'] ?? null;
+            if ($o === null) {
+                continue;
+            }
+            $nights = count($this->nights($line['check_in'], $line['check_out']));
+            $price = $line['price_minor'] ?? null;
+            if (! is_array($o) || ! is_int($o['rack_minor'] ?? null) || $o['rack_minor'] < 0 || ! is_int($o['nightly_minor'] ?? null)
+                || $o['nightly_minor'] <= 0 || ($o['nights'] ?? null) !== $nights || $price !== $o['nightly_minor'] * $nights) {
+                throw new InvalidArgumentException('A booking-only nightly rate must be a positive price on every night of its line.');
+            }
+            $out[] = array_filter([
+                'room_type_id' => (string) $line['room_type_id'],
+                'unit_id' => isset($line['unit_id']) ? (string) $line['unit_id'] : null,
+                'rate_plan_id' => isset($line['rate_plan_id']) ? (string) $line['rate_plan_id'] : null,
+                'nights' => $nights,
+                'rack_minor' => $o['rack_minor'],
+                'nightly_minor' => $o['nightly_minor'],
+                'applied_minor' => $price,
+                'currency' => isset($line['currency']) ? (string) $line['currency'] : null,
+            ], static fn ($v): bool => $v !== null);
+        }
+
+        return $out;
     }
 
     /**

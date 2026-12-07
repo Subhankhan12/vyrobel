@@ -13,6 +13,9 @@ return [
     'card_coming_soon' => 'Card payments are coming soon — take cash or bank transfer now, or record it later from the folio.',
     'no_payment_permission' => 'You don’t have permission to record a payment.',
     'invalid_payment_amount' => 'Enter a valid payment amount, e.g. 150 or 150.00.',
+    // a nightly rate typed for one booking (2026-12-07): only whoever manages rates may set one; :max is the highest allowed, e.g. €1,000,000.00
+    'nightly_rate_not_allowed' => 'Nothing was booked — only someone who manages rates can change a booking’s nightly rate. Book it at the rate shown.',
+    'invalid_nightly_rate' => 'Nothing was booked — enter the nightly rate as a price above zero and up to :max, e.g. 120 or 120.50.',
     'choose_override_reason' => 'Choose a reason from the list to book anyway.',
     'override_note_required' => 'Say why in the note — it’s needed when you choose Other.',
     'dates_restricted' => 'This booking wasn’t made — these dates are restricted. Book anyway with a reason below, or change the dates in step 1.',

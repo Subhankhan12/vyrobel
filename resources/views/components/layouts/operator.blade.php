@@ -1133,6 +1133,10 @@
         .vy-rnr-setprice .vy-btn { flex: none; height: 40px; }
         .vy-rnr-setprice .vy-btn:disabled { opacity: .55; cursor: default; }
         .vy-rnr-problem--tight, .vy-rnr-fine--tight { margin: 0; }
+        /* a nightly rate for this booking only (2026-12-07) — the rack rate above it, and what it changes said under it */
+        .vy-rnr-rate { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+        .vy-rnr-rate .vy-btn { flex: none; height: 40px; }
+        .vy-rnr-total-was { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--vy-muted); text-align: right; }
         .vy-rnr-others { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
         .vy-rnr-others-h { margin: 0 0 2px; font-size: 12.5px; font-weight: 600; color: var(--vy-ink); }
         .vy-rnr-other { display: flex; align-items: center; gap: 11px; width: 100%; padding: 12px 14px; border-radius: var(--vy-r-md); border: 1px solid rgba(120, 70, 40, 0.14); background: rgba(255, 255, 255, 0.72); font: inherit; color: var(--vy-ink); text-align: left; cursor: pointer; transition: border-color .14s, background .14s; }
@@ -1815,6 +1819,25 @@
         .vy-nr-money .vy-nr-input { padding-left: 27px; }
         .vy-nr-setprice .vy-nr-money .vy-nr-input { width: 140px; }
         .vy-nr-priceform { display: none; }
+        /* the rack for this stay, on this page (2026-12-07 — it was a link to the Calendar) */
+        .vy-nr-rack { margin: 4px 0 14px; }
+        .vy-nr-rack-scroll { overflow-x: auto; border: 1px solid var(--vy-hairline); border-radius: 14px; background: rgba(255, 255, 255, 0.55); }
+        .vy-nr-rack-scroll:focus-visible { outline: 2px solid var(--vy-accent); outline-offset: 2px; }
+        .vy-nr-rack-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+        .vy-nr-rack-table th, .vy-nr-rack-table td { padding: 8px 10px; border-bottom: 1px solid var(--vy-hairline); text-align: center; white-space: nowrap; vertical-align: top; }
+        .vy-nr-rack-table tbody tr:last-child th, .vy-nr-rack-table tbody tr:last-child td { border-bottom: 0; }
+        .vy-nr-rack-table thead th { font-size: 11.5px; font-weight: 600; color: var(--vy-muted); }
+        .vy-nr-rack-table th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; text-align: start; background: rgba(255, 252, 248, 0.96); }
+        .vy-nr-rack-table .is-weekend { background: rgba(232, 112, 58, 0.06); }
+        .vy-nr-rack-name { display: block; font-family: var(--vy-display); font-weight: 600; font-size: 13px; color: var(--vy-ink); }
+        .vy-nr-rack-units { display: block; font-size: 11.5px; font-weight: 400; color: var(--vy-faint); }
+        .vy-nr-rack-left { display: block; font-weight: 600; color: var(--vy-ink); }
+        .vy-nr-rack-price { display: block; color: var(--vy-muted); }
+        .vy-nr-rack-table td.is-full .vy-nr-rack-left { color: var(--vy-faint); }
+        /* a nightly rate for this booking only (rates.manage) */
+        .vy-nr-rate { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding: 14px 15px; border-radius: 12px; border: 1px solid var(--vy-hairline); background: rgba(255, 255, 255, 0.42); }
+        .vy-nr-rate .vy-nr-money .vy-nr-input { width: 140px; }
+        .vy-nr-rate .vy-nr-fine, .vy-nr-rate .vy-nr-miss { margin: 0; }
         /* who's staying */
         .vy-nr-seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.45); border: 1px solid var(--vy-glass-border); }
         .vy-nr-seg-i { padding: 7px 14px; border: 0; border-radius: 9px; background: none; font: 600 12.5px/1.2 var(--vy-sans); color: var(--vy-muted); cursor: pointer; }

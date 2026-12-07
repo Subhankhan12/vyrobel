@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Operator;
 
+use App\Support\Pricing\StayRoomCharge;
 use Illuminate\Http\Request;
 
 /**
@@ -78,6 +79,8 @@ final class CalendarReturn
             'adults' => $adults === false ? null : $adults,
             'source' => is_string($source) && array_key_exists($source, self::SOURCES) ? $source : null,
             'unit' => self::id($request->input('return_unit')),
+            // a nightly rate typed for this booking (2026-12-07) — a price, checked the booking write's way, or left out
+            'rate' => self::rate($request->input('return_rate')),
             'kept' => 1,
         ], fn ($v): bool => $v !== null));
     }
@@ -103,6 +106,14 @@ final class CalendarReturn
         [$y, $m, $d] = array_map('intval', explode('-', $value));
 
         return checkdate($m, $d, $y) ? $value : null;
+    }
+
+    /** A booking-only nightly rate as the dialog's box starts with it ("120.00"), or null when it is not a price. */
+    private static function rate(mixed $value): ?string
+    {
+        $minor = is_string($value) ? StayRoomCharge::nightly($value) : null;
+
+        return $minor !== null ? StayRoomCharge::input($minor) : null;
     }
 
     /** An id's shape (a ULID) — the Calendar checks the id itself against what it has. */

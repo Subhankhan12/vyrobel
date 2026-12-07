@@ -33,7 +33,7 @@ use App\Support\Money\MoneyInput;
 use App\Support\Notifications\BookingNotificationIntent;
 use App\Support\Operator\CalendarReturn;
 use App\Support\Operator\OperatorWorkspace;
-use App\Support\Pricing\NightlyRate;
+use App\Support\Pricing\StayRoomCharge;
 use App\Support\Property\PropertyContext;
 use App\Support\Reservations\ReservationExtras;
 use Carbon\CarbonImmutable;
@@ -52,6 +52,8 @@ use Illuminate\Support\Collection;
  *     the chosen room type must be offered for the dates AND priced, and the chosen unit must be in its free
  *     set. createBooking then re-checks under `SELECT … FOR UPDATE`, so a unit taken between the read and the
  *     write is rejected here and surfaced — never double-booked. This screen cannot weaken that guarantee.
+ *     ⚠️ 2026-12-07 — the ONE price a client may send is a nightly rate for this booking only (`nightly_rate`), and only
+ *     from someone who holds `rates.manage`; it replaces this booking's room charge and writes no rate ({@see store()}).
  *   • GUARD 2 — PII. A new guest's email/phone are written to the ENCRYPTED columns (the same real path
  *     BookingEngineService::book() uses); they are collected, never rendered back. The existing-guest picker
  *     ({@see NewReservation}) is NAME-only.
@@ -135,22 +137,45 @@ class ReservationCreateController extends Controller
         // Rate-plan selector — honor a chosen plan ONLY if it is a REAL, priced active plan of this room type
         // for these dates (its price is re-derived server-side by the availability read; a client-sent price or
         // plan is never trusted). Otherwise the default primary plan. No fabricated discount plans (#39).
-        $chosenPlan = collect($offered['plans'])->firstWhere('id', $this->text($request, 'rate_plan_id'));
-        $ratePlanId = is_array($chosenPlan) ? (string) $chosenPlan['id'] : (string) $offered['rate_plan_id'];
-        $roomChargeMinor = is_array($chosenPlan) ? (int) $chosenPlan['price_minor'] : (int) $offered['price_minor'];
-
+        //
         // ⚠️ D18-5 PHASE 2 — THE CHOSEN UNIT'S OWN PRICE, WHERE ONE EXISTS. This path is the one place a unit
         // is committed BEFORE the money: `$unitId` was validated against `$offered['units']` above, so by the
         // time we price, the guest's actual room is known. That is what makes a per-unit charge honest here
         // and still impossible on the storefront, which sells a room TYPE and assigns a unit afterwards.
+        // ⚠️ IT CAN ONLY RAISE ITS HAND, NEVER SHRUG: no unit price in the stay → the plan's figure, byte for byte.
         //
-        // ⚠️ IT CAN ONLY RAISE ITS HAND, NEVER SHRUG. `stayTotalForUnit` returns NULL when the unit carries no
-        // override for any night of the stay, and the line above stands untouched — so a booking on a unit
-        // nobody has priced individually is charged byte-for-byte what it was charged yesterday, derived-plan
-        // adjustments and all. Only an explicit per-unit price displaces it.
-        $perUnitMinor = NightlyRate::stayTotalForUnit($ratePlanId, $unitId, $checkIn, $checkOut);
-        if ($perUnitMinor !== null) {
-            $roomChargeMinor = $perUnitMinor;
+        // ⚠️ 2026-12-07 — these lines moved, unchanged, into ONE place ({@see StayRoomCharge::rack()}), which the Calendar's
+        //    dialog and the New reservation page now read too: what they show is what this charges.
+        $rack = StayRoomCharge::rack($offered, $unitId, $checkIn, $checkOut, $this->text($request, 'rate_plan_id'));
+        $ratePlanId = $rack['rate_plan_id'];
+        $roomChargeMinor = $rack['total_minor'];
+        $nights = (int) CarbonImmutable::parse($checkIn)->diffInDays(CarbonImmutable::parse($checkOut));
+
+        // ⚠️⚠️ A NIGHTLY RATE FOR THIS BOOKING ONLY (2026-12-07, the founder: "an editable price field … these price adjustments
+        //    apply exclusively to the individual reservation without affecting the original rates configured in Rates &
+        //    Availability"). One price on every night of the stay: it becomes this booking's room line and folio charge and
+        //    NOTHING ELSE — no rate_calendar row, no unit price, no season, no plan is written (RackPricingTest compares them).
+        //    ⚠️ A PRICE DECISION IS A RATES DECISION: `rates.manage`, the Rates write's own permission — checked here, before
+        //    anything is written, as `payments.record` is for a payment (a Front Desk or Reservation Agent books at the rack
+        //    rate; a forged field from them is refused, never quietly dropped). The page gates the field off the same rule.
+        //    A rate that comes to the rack charge is no override at all: nothing to record.
+        $rateOverride = null;
+        $typedNightly = $this->text($request, 'nightly_rate');
+        if ($typedNightly !== '') {
+            if ($request->user()?->can('rates.manage') !== true) {
+                return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.nightly_rate_not_allowed'));
+            }
+            $nightlyMinor = StayRoomCharge::nightly($typedNightly);
+            if ($nightlyMinor === null) {
+                return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.invalid_nightly_rate', [
+                    'max' => MoneyFormatter::display(StayRoomCharge::MAX_NIGHTLY_MINOR, $currency),
+                ]));
+            }
+            $overrideMinor = StayRoomCharge::overrideTotal($nightlyMinor, $nights);
+            if ($overrideMinor !== $roomChargeMinor) {
+                $rateOverride = ['rack_minor' => $roomChargeMinor, 'nightly_minor' => $nightlyMinor, 'nights' => $nights];
+                $roomChargeMinor = $overrideMinor;
+            }
         }
 
         $adults = max(1, min(30, (int) $request->input('adults', 1)));
@@ -241,7 +266,7 @@ class ReservationCreateController extends Controller
                     'children' => $children,
                     'price_minor' => $roomChargeMinor,
                     'currency' => $currency,
-                ] + $overrideLine],
+                ] + $overrideLine + ($rateOverride !== null ? ['rate_override' => $rateOverride] : [])],
             );
         } catch (RestrictionOverrideForbiddenException $e) {
             // ⚠️ Should be unreachable — the refusal only OFFERS the override to someone who can use it.
@@ -308,7 +333,6 @@ class ReservationCreateController extends Controller
         // recompute() derives the total from the append-only ledger, so room + extras + transfer − credit + tax
         // reconciles by construction (#17). Every extra is a real org-owned AddOn; taxes are the property's real
         // Tax records; the credit is the guest's REAL spendable wallet balance (never a fabricated figure).
-        $nights = (int) CarbonImmutable::parse($checkIn)->diffInDays(CarbonImmutable::parse($checkOut));
         $taxableExtrasMinor = $this->postExtras($request, $folios, $folio, (string) $roomType->property_id, $adults + $children, $nights, $currency);
         $creditMinor = $this->applyCreditIfRequested($request, app(GuestWalletService::class), $folio, $reservation, $guest, $currency);
         // The percentage-tax base = room (taxable) + taxable extras − credit; per-night/per-person taxes ignore it.

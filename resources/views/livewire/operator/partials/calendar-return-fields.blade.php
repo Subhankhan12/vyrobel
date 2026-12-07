@@ -14,6 +14,10 @@
     <input type="hidden" name="return_check_out" value="{{ $__rnr['form']['check_out'] }}">
     <input type="hidden" name="return_adults" value="{{ (int) $__rnr['form']['adults'] }}" x-bind:value="adults">
     <input type="hidden" name="return_source" value="{{ $__rnr['form']['source'] }}" x-bind:value="source">
+    @if ($__rnr['can_set_price'])
+        {{-- a nightly rate typed for this booking only (2026-12-07) — sent only when it differs from the rack rate --}}
+        <input type="hidden" name="return_rate" value="{{ $__rnr['rate'] }}" x-bind:value="edited() ? rate.trim() : ''">
+    @endif
     @if ($__rnr['clicked'] !== '')
         <input type="hidden" name="return_unit" value="{{ $__rnr['clicked'] }}">
     @endif

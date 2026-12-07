@@ -20,7 +20,12 @@
      lowest price and what is left; house rules say "Not set" rather than a rule nobody chose; no sentence promises what the
      product does not do (directions in the confirmation, an email to a guest with no address, a check-in code a guest
      cannot use). RAW-BLADE RULE: Alpine uses x-on:/x-bind (no `@click`); every `@` follows a space, a newline or a tag.
-     ⚠️ No double quote inside an attribute's script: the first one ends the attribute (the Calendar dialog lost 38 bindings that way). --}}
+     ⚠️ No double quote inside an attribute's script: the first one ends the attribute (the Calendar dialog lost 38 bindings that way).
+     ⚠️⚠️ 2026-12-07 (the founder: "clicking Check rack … incorrectly redirects the user to the Calendar page … the entire reservation
+     creation process must be completed directly from the Reservations page"; and "an editable price field … exclusively to the
+     individual reservation"). "Check rack" opens the rack for THIS stay on this page (it was a link to the Calendar); whoever manages
+     rates may type a nightly rate for this booking only — it starts at the rack rate, posts as `nightly_rate`, and the write checks
+     the permission and the amount again and never touches Rates & Availability (StayRoomCharge). --}}
 @php
     $__nrReadOnly = app(\App\Support\Operator\OperatorWorkspace::class)->isReadOnly();
     $__nrWizard = $hasProperty && $rooms['bookable'] > 0;   // the steps render (and their script) only when there is something to book
@@ -256,6 +261,9 @@
                     <input type="hidden" name="room_type_id" x-bind:value="roomTypeId">
                     <input type="hidden" name="unit_id" x-bind:value="unitId">
                     <input type="hidden" name="rate_plan_id" x-bind:value="ratePlanId">
+                    @if ($canSetPrice)
+                        <input type="hidden" name="nightly_rate" value="" x-bind:value="unitId !== '' &amp;&amp; rateEdited() ? nightlyRate.trim() : ''">
+                    @endif
                     <input type="hidden" name="transfer_trip" x-bind:value="transferTrip">
                     <input type="hidden" name="apply_credit" x-bind:value="applyCredit &amp;&amp; guestMode === 'existing' ? '1' : ''">
                     <input type="hidden" name="adults" x-bind:value="adults">
@@ -330,9 +338,46 @@
 
                             <div class="vy-nr-availhead">
                                 <h3 class="vy-nr-h3">{{ $datesValid ? __('livewire/operator/new-reservation.whats_free_dates', ['dates' => $datesLabel]) : __('livewire/operator/new-reservation.whats_free') }}</h3>
-                                {{-- opens in a new tab so the booking in progress is not lost --}}
-                                <a class="vy-nr-link" href="{{ route('app.calendar') }}" target="_blank" rel="noopener">{!! __('livewire/operator/new-reservation.check_the_rack') !!}</a>
+                                {{-- ⚠️⚠️ 2026-12-07 — the rack for this stay opens HERE. It was a link to the Calendar (a new tab), and the founder
+                                     read it as the booking sending him away: the whole booking is made on this page. --}}
+                                @if ($rack !== [])
+                                    <button type="button" class="vy-nr-textbtn" aria-controls="vy-nr-rack" aria-expanded="false" x-bind:aria-expanded="String(rackOpen)" x-on:click="rackOpen = ! rackOpen"
+                                            x-text="rackOpen ? @js(__('livewire/operator/new-reservation.hide_rack')) : @js(__('livewire/operator/new-reservation.check_rack'))">{{ __('livewire/operator/new-reservation.check_rack') }}</button>
+                                @endif
                             </div>
+                            @if ($rack !== [])
+                                {{-- The rack for these nights: each room type's rooms left to sell (the Calendar's own count) and that night's
+                                     price on its main plan, from Rates & Availability — read on the server, nothing typed here changes it. --}}
+                                <div id="vy-nr-rack" class="vy-nr-rack" x-show="rackOpen" x-cloak>
+                                    <div class="vy-nr-rack-scroll" role="region" tabindex="0" aria-label="{{ __('livewire/operator/new-reservation.rack_label', ['dates' => $datesLabel]) }}">
+                                        <table class="vy-nr-rack-table">
+                                            <caption class="vy-sr-only">{{ __('livewire/operator/new-reservation.rack_label', ['dates' => $datesLabel]) }}</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">{{ __('livewire/operator/new-reservation.rack_room_type') }}</th>
+                                                    @foreach ($rack[0]['nights'] as $__night)
+                                                        <th scope="col" class="{{ $__night['weekend'] ? 'is-weekend' : '' }}">{{ $__night['label'] }}</th>
+                                                    @endforeach
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($rack as $__row)
+                                                    <tr>
+                                                        <th scope="row"><span class="vy-nr-rack-name">{{ $__row['name'] }}</span> <span class="vy-nr-rack-units">{{ trans_choice('livewire/operator/new-reservation.rack_units', $__row['units'], ['count' => $__row['units']]) }}</span></th>
+                                                        @foreach ($__row['nights'] as $__night)
+                                                            <td class="{{ $__night['left'] > 0 ? 'is-open' : 'is-full' }}{{ $__night['weekend'] ? ' is-weekend' : '' }}">
+                                                                <span class="vy-nr-rack-left">{{ $__night['left'] > 0 ? trans_choice('livewire/operator/new-reservation.rack_left', $__night['left'], ['count' => $__night['left']]) : __('livewire/operator/new-reservation.rack_full') }}</span>
+                                                                <span class="vy-nr-rack-price">{{ $__night['price'] ?? __('livewire/operator/new-reservation.rack_no_price') }}</span>
+                                                            </td>
+                                                        @endforeach
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="vy-nr-fine">{{ __('livewire/operator/new-reservation.rack_fine') }}</p>
+                                </div>
+                            @endif
                             @unless ($datesValid)
                                 <p class="vy-nr-empty">{{ __('livewire/operator/new-reservation.pick_dates_first') }}</p>
                             @elseif ($tooLong)
@@ -429,6 +474,29 @@
                                 @empty
                                     <p class="vy-nr-empty">{{ __('livewire/operator/new-reservation.nothing_free', ['dates' => $datesLabel]) }}</p>
                                 @endforelse
+                                @if ($canSetPrice && collect($roomTypes)->contains('priced', true))
+                                    {{-- ⚠️⚠️ A NIGHTLY RATE FOR THIS BOOKING ONLY (2026-12-07) — for whoever manages rates (`rates.manage`; anyone else
+                                         books at the rack rate, and the write refuses a rate sent by anyone else). It starts at the chosen unit's
+                                         rack rate, is the same price on every night, and is sent only when it differs (the hidden `nightly_rate`
+                                         above): Rates & Availability is never written — the booking's line and folio carry it, and an audit row. --}}
+                                    <div class="vy-nr-rate" x-show="unitId !== ''" @if (($restored['unitId'] ?? '') === '') x-cloak @endif>
+                                        <div class="vy-nr-setprice-row">
+                                            <label class="vy-nr-label" for="vy-nr-nightly">{{ __('livewire/operator/new-reservation.nightly_rate_label') }}</label>
+                                            <span class="vy-nr-money">
+                                                <span class="vy-nr-money-sym" aria-hidden="true" x-text="symbol()">{{ $boot['symbol'] }}</span>
+                                                <input id="vy-nr-nightly" type="text" class="vy-nr-input" inputmode="decimal" autocomplete="off" maxlength="20" aria-describedby="vy-nr-nightly-fine"
+                                                       placeholder="{{ __('livewire/operator/new-reservation.price_placeholder') }}" x-model="nightlyRate">
+                                            </span>
+                                            <button type="button" class="vy-btn vy-btn--ghost" x-show="rateEdited() &amp;&amp; ratePrefill !== ''" x-cloak x-on:click="nightlyRate = ratePrefill">{{ __('livewire/operator/new-reservation.use_rack_rate') }}</button>
+                                        </div>
+                                        <p class="vy-nr-miss" x-show="rateEdited() &amp;&amp; rateMinor() === null" x-text="rateInvalid()" x-cloak role="alert"></p>
+                                        <p class="vy-nr-fine" id="vy-nr-nightly-fine">
+                                            <span x-text="rackTotalLine()"></span>
+                                            <span x-show="rateEdited() &amp;&amp; rateMinor() !== null" x-cloak x-text="bookingTotalLine()"></span>
+                                            {{ __('livewire/operator/new-reservation.booking_only') }}
+                                        </p>
+                                    </div>
+                                @endif
                             @endunless
                         <p class="vy-nr-miss" data-miss="1" x-show="blockedStep === 1 &amp;&amp; blocked !== ''" x-text="blocked" x-cloak role="alert"></p>
                     </section>
@@ -686,6 +754,7 @@
                          be a tax on a stay with no accommodation. --}}
                     <div class="vy-nr-lines">
                         <div class="vy-nr-line"><span>{{ $datesValid ? trans_choice('livewire/operator/new-reservation.accommodation_nights', $nights, ['count' => $nights]) : __('livewire/operator/new-reservation.accommodation') }}</span><span x-text="unitId ? fmt(roomMinor) : '—'">—</span></div>
+                        <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; rateEdited() &amp;&amp; rateMinor() !== null" x-cloak><span>{{ __('livewire/operator/new-reservation.rack_total_was_label') }}</span><span x-text="fmt(planPrice(ratePlanId))"></span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; extrasMinor() &gt; 0" x-cloak><span>{{ __('livewire/operator/new-reservation.line_extras') }}</span><span x-text="fmt(extrasMinor())"></span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; applyCredit &amp;&amp; guestMode === 'existing'" x-cloak><span>{{ __('livewire/operator/new-reservation.credit_title') }}</span><span class="vy-nr-line-note">{{ __('livewire/operator/new-reservation.credit_applied_on_confirm') }}</span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; taxMinor() &gt; 0" x-cloak><span>{{ __('livewire/operator/new-reservation.taxes') }}</span><span x-text="fmt(taxMinor())"></span></div>
@@ -799,6 +868,9 @@
                     ariaFull: @js(__('livewire/operator/new-reservation.aria_full')),
                     ariaCheckIn: @js(__('livewire/operator/new-reservation.aria_check_in')),
                     ariaCheckOut: @js(__('livewire/operator/new-reservation.aria_check_out')),
+                    rateInvalid: @js(__('livewire/operator/new-reservation.rate_invalid', ['max' => ':max'])),
+                    rackTotal: @js(__('livewire/operator/new-reservation.rack_total_line', ['amount' => ':amount'])),
+                    bookingTotal: @js(__('livewire/operator/new-reservation.booking_total_line', ['amount' => ':amount'])),
                 };
                 // dates people read, in the page's language (English keeps its day-month order)
                 const DATE_LOCALE = @js(app()->getLocale() === 'en' ? 'en-GB' : \App\Support\I18n\Locales::dateTag());
@@ -822,6 +894,8 @@
                     order: ORDER,
                     step: 1, blocked: '', blockedStep: 0, contactWarned: false, loadingDates: false, draftRestored: false,
                     roomTypeId: '', unitId: '', ratePlanId: '', roomMinor: 0,
+                    // the rack for this stay (shown on this page), and a nightly rate for this booking only (rates.manage)
+                    rackOpen: false, nightlyRate: '', ratePrefill: '',
                     adults: 2, children: 0,
                     guestMode: BOOT.searched ? 'existing' : 'new',
                     existingGuestId: '', existingGuestName: '', newFirst: '', newLast: '', newEmail: '',
@@ -838,6 +912,8 @@
                         if (BOOT.searched) { this.guestMode = 'existing'; }
                         KEPT.forEach((k) => this.$watch(k, () => { this.persist(); this.recheck(); }));
                         ['newFirst', 'newLast', 'newEmail', 'existingGuestId', 'overrideReason', 'overrideNote', 'payAmount', 'depositChoice'].forEach((k) => this.$watch(k, () => this.recheck()));
+                        // a typed nightly rate moves the stay's charge (and everything priced on it), and is kept like the rest
+                        this.$watch('nightlyRate', () => { this.roomMinor = this.chargeMinor(); this.persist(); this.recheck(); });
                         // ⚠️ A deposit or "full" amount follows the total while nobody has typed over it — it used to keep the
                         //    figure of the moment it was chosen, so "Full" could record less than the folio after a change.
                         this.$watch('totalMinor()', () => { if (this.depositChoice !== 'nothing' && this.payAmount === this.paySuggested) this.setDeposit(this.depositChoice); });
@@ -866,6 +942,7 @@
                         if (n === 1) {
                             if (! BOOT.datesValid) return T.missDates;
                             if (! this.unitId) return BOOT.waitingForPrice ? T.missUnitNoPrice : T.missUnit;
+                            if (this.rateEdited() && this.rateMinor() === null) return this.rateInvalid();
                         }
                         if (n === 2) {
                             if (this.guestMode === 'existing') return this.existingGuestId ? '' : T.missGuestPick;
@@ -949,7 +1026,36 @@
                     },
                     planName() { const p = this.plansFor().find((x) => x.id === this.ratePlanId); return p ? p.name : ''; },
                     pickPlan(planId) { this.ratePlanId = planId; this.reprice(); },
-                    reprice() { this.roomMinor = this.unitId ? this.planPrice(this.ratePlanId) : 0; },
+                    // ⚠️ The box follows the rack rate of what is picked, unless somebody typed their own — that is kept.
+                    reprice() {
+                        const typed = this.rateEdited();
+                        this.ratePrefill = this.prefillFor();
+                        if (! typed) this.nightlyRate = this.ratePrefill;
+                        this.roomMinor = this.chargeMinor();
+                    },
+                    // ── a nightly rate for THIS booking (rates.manage) — the same price on every night; the write checks it again ──
+                    // the rack rate the box starts at: the unit's own, else the plan's — '' when the stay's nights differ in price
+                    prefillFor() {
+                        const r = rt(this.roomTypeId);
+                        if (! r || ! this.unitId || ! BOOT.canOverride) return '';
+                        const own = (r.unitNightly[this.ratePlanId] || {})[this.unitId];
+                        if (own !== undefined) return own;
+                        const plan = r.planNightly[this.ratePlanId];
+                        return plan !== undefined ? plan : '';
+                    },
+                    rateMinor() { return window.vyLocalNumber.toMinor(this.nightlyRate, BOOT.rateMax); },
+                    rateEdited() {
+                        if (! BOOT.canOverride || this.nightlyRate.trim() === '') return false;
+                        return this.ratePrefill === '' || this.rateMinor() !== window.vyLocalNumber.toMinor(this.ratePrefill, BOOT.rateMax);
+                    },
+                    chargeMinor() {
+                        if (! this.unitId) return 0;
+                        const m = this.rateEdited() ? this.rateMinor() : null;
+                        return m !== null ? m * BOOT.nights : this.planPrice(this.ratePlanId);
+                    },
+                    rateInvalid() { return T.rateInvalid.replace(':max', () => this.fmt(BOOT.rateMax)); },
+                    rackTotalLine() { return this.unitId ? T.rackTotal.replace(':amount', () => this.fmt(this.planPrice(this.ratePlanId))) : ''; },
+                    bookingTotalLine() { const m = this.rateMinor(); return m !== null ? T.bookingTotal.replace(':amount', () => this.fmt(m * BOOT.nights)) : ''; },
                     pickGuest(id, name) { this.existingGuestId = id; this.existingGuestName = name; },
                     // DEC-r (2026-11-11): while a NEW guest's email is typed, ask the server (a POST — the email never travels in a URL) whether a guest
                     // already has it. The answer is NAMES only; the email is never shown back. The offer resets whenever the email changes.
@@ -1117,6 +1223,7 @@
                     snapshot() {
                         const d = { v: 4, propertyId: BOOT.propertyId, checkIn: BOOT.checkIn, checkOut: BOOT.checkOut, savedAt: Date.now() };
                         KEPT.forEach((k) => { d[k] = this[k]; });
+                        d.nightlyRate = this.rateEdited() ? this.nightlyRate : '';   // a typed rate only — an untyped box follows today's rack
                         return d;
                     },
                     persist() { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(this.snapshot())); } catch (e) { /* storage blocked — the wizard still works, it just forgets */ } },
@@ -1134,6 +1241,7 @@
                         this.roomTypeId = d.roomTypeId; this.unitId = d.unitId;
                         this.ratePlanId = r.plans.some((p) => p.id === d.ratePlanId) ? d.ratePlanId : r.defaultPlan;
                         this.reprice();
+                        if (BOOT.canOverride && typeof d.nightlyRate === 'string' && d.nightlyRate.trim() !== '') { this.nightlyRate = d.nightlyRate.slice(0, 20); this.roomMinor = this.chargeMinor(); }
                         if (d.guestMode === 'existing' || d.guestMode === 'new') this.guestMode = d.guestMode;
                         this.extras = Array.isArray(d.extras) ? d.extras.filter((id) => BOOT.extras.some((e) => e.id === id)) : [];
                         this.transferTrip = d.transferTrip === 'return' ? 'return' : 'one';
@@ -1145,6 +1253,8 @@
                         ['adults', 'children', 'guestMode', 'existingGuestId', 'existingGuestName', 'newFirst', 'newLast', 'extras', 'transferTrip', 'applyCredit', 'arrivalWindow', 'rulesAgreed']
                             .forEach((k) => { this[k] = s[k]; });
                         if (s.unitId && rt(s.roomTypeId)) { this.roomTypeId = s.roomTypeId; this.unitId = s.unitId; this.ratePlanId = s.ratePlanId; this.reprice(); }
+                        // the nightly rate that was typed for the refused booking (sent only when it differed from the rack)
+                        if (BOOT.canOverride && this.unitId && typeof s.nightlyRate === 'string' && s.nightlyRate !== '') { this.nightlyRate = s.nightlyRate; this.roomMinor = this.chargeMinor(); }
                         if (BOOT.canPay && (s.payMethod === 'cash' || s.payMethod === 'bank')) {
                             this.payMethod = s.payMethod; this.payAmount = s.payAmount;   // the amount just sent — kept as typed
                             this.depositChoice = this.toMinor(s.payAmount) === this.totalMinor() ? 'full' : 'deposit';

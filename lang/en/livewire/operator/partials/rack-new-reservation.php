@@ -61,6 +61,13 @@ return [
     'source' => 'Source',
     'pick_unit_above' => 'Pick a unit above',
     'room_only' => 'Room only — the property’s taxes and fees are added on the folio.',
+    // a nightly rate for this one booking (2026-12-07), shown to whoever manages rates; :rate is e.g. "€120.00 a night"
+    'nightly_rate_label' => 'Nightly rate for this booking',
+    'use_rack_rate' => 'Use the rack rate',
+    'rack_rate_line' => 'Rates & Availability: :rate.',
+    'booking_only' => 'A rate typed here changes this booking only — the rates on the Rates page stay as they are.',
+    // under the total when a rate was typed; :amount is the stay at the rack rate, e.g. €1,000.00
+    'rack_total_was' => 'At the rack rate: :amount',
     // :link is the "Open the full form" link
     'books_straight_away' => 'Books it straight away, as a new guest — no extras, payment or email from here; if a stay rule such as a minimum stay applies, the full form opens to sort it out. :link for those.',
     'booking_busy' => 'Booking…',

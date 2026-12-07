@@ -23,6 +23,7 @@ use App\Models\Tax;
 use App\Models\Unit;
 use App\Models\UnitRateOverride;
 use App\Services\AssignmentService;
+use App\Services\AvailabilityService;
 use App\Services\SeasonalRateService;
 use App\Services\UnitAvailabilityService;
 use App\Support\Countries;
@@ -34,6 +35,7 @@ use App\Support\I18n\LocalDate;
 use App\Support\Mail\MailSafetyGuard;
 use App\Support\Money\MoneyFormatter;
 use App\Support\Pricing\NightlyRate;
+use App\Support\Pricing\StayRoomCharge;
 use App\Support\Property\BookableProperties;
 use App\Support\Property\PropertyContext;
 use App\Support\QrSvg;
@@ -184,6 +186,11 @@ class NewReservation extends Component
         $nightly = $property !== null && $done === null && $rooms['bookable'] > 0 ? $this->nightlyCalendar($property, $today) : (object) [];
         $mailSends = MailSafetyGuard::sendingNow();   // the one question (shared with the Guests page since 2026-10-05)
         $canSetPrice = (bool) auth()->user()?->can('rates.manage');
+        // ⚠️⚠️ 2026-12-07 (the founder: "clicking Check rack … incorrectly redirects the user to the Calendar page … the entire
+        //    reservation creation process must be completed directly from the Reservations page"): the rack for THIS stay, shown
+        //    on this page — it was a link to the Calendar. Read only where the steps render, for valid dates.
+        $rack = $property !== null && $done === null && $datesValid && ! $tooLong && $rooms['bookable'] > 0
+            ? $this->stayRack($property, $checkIn, $checkOut) : [];
 
         return view('livewire.operator.new-reservation', [
             'viewer' => $this->viewer(),
@@ -209,6 +216,7 @@ class NewReservation extends Component
             'tooLong' => $tooLong,
             'maxNights' => UnitAvailabilityService::MAX_NIGHTS,
             'roomTypes' => $roomTypes,
+            'rack' => $rack,
             'canSetPrice' => $canSetPrice,
             'query' => $query,
             'guestMatches' => $guestMatches,
@@ -245,6 +253,9 @@ class NewReservation extends Component
                 'mailSends' => $mailSends,
                 'contactCleared' => (bool) session('new_reservation_contact_cleared'),
                 'roomTypes' => $this->bootRoomTypes($roomTypes),
+                // a nightly rate for THIS booking only (2026-12-07): whoever manages rates may type one; the write checks it again
+                'canOverride' => $canSetPrice,
+                'rateMax' => StayRoomCharge::MAX_NIGHTLY_MINOR,
                 'extras' => array_map(fn (array $e): array => ['id' => $e['id'], 'price' => $e['price_minor'], 'currency' => $e['currency'],
                     'taxable' => $e['taxable'], 'basis' => $e['basis']], $extras),
                 'taxes' => $taxes,
@@ -386,6 +397,21 @@ class NewReservation extends Component
 
         $nightly = $rt['priced'] && $planId !== '' ? $this->nightlyRange($planId, $checkIn, $checkOut) : null;
 
+        // ⚠️ 2026-12-07 — the booking-only nightly rate box starts at the rack rate, read night by night through the ONE derivation
+        //    the write charges by ({@see StayRoomCharge}); only when every night has the same price (else it starts empty).
+        $planNightly = [];
+        $unitNightly = [];
+        if ($rt['priced']) {
+            foreach ($plans as $p) {
+                $planNightly[$p['id']] = $this->uniformInput(StayRoomCharge::nights($p['id'], null, $checkIn, $checkOut));
+            }
+            foreach ($unitPrices as $pid => $byUnit) {
+                foreach (array_keys($byUnit) as $uid) {
+                    $unitNightly[$pid][$uid] = $this->uniformInput(StayRoomCharge::nights((string) $pid, (string) $uid, $checkIn, $checkOut));
+                }
+            }
+        }
+
         return [
             'room_type_id' => (string) $rt['room_type_id'],
             'name' => (string) $rt['room_type_name'],
@@ -409,6 +435,8 @@ class NewReservation extends Component
             // REAL active + priced rate plans for the selector (name + server-derived price). Never fabricated.
             'plans' => $plans,
             'unit_prices' => $unitPrices,
+            'plan_nightly' => $planNightly,
+            'unit_nightly' => $unitNightly,
             'units' => $units,
             'unit_count' => count($units),
         ];
@@ -628,7 +656,64 @@ class NewReservation extends Component
             'existingGuestHasEmail' => $existingHasEmail,
             'payMethod' => in_array($method, ['cash', 'bank'], true) ? $method : 'later',
             'payAmount' => $text('payment_amount', 20),
+            // the booking-only nightly rate as it was typed (2026-12-07) — a price, kept for whoever may set one
+            'nightlyRate' => auth()->user()?->can('rates.manage') === true ? $text('nightly_rate', 20) : '',
         ];
+    }
+
+    /**
+     * The nightly rate box's starting text for a stay's nights — "120.00" when every night has that price, '' when they differ
+     * or one has none (one price over nights that differ would be a figure nobody set).
+     *
+     * @param  array<string, int|null>  $nights
+     */
+    private function uniformInput(array $nights): string
+    {
+        $spread = StayRoomCharge::spread($nights);
+
+        return $spread !== null && $spread['uniform'] !== null ? StayRoomCharge::input($spread['uniform']) : '';
+    }
+
+    /**
+     * THE RACK FOR THIS STAY, on this page (2026-12-07 — "Check the rack" opened the Calendar in another tab, and the founder
+     * reads that as being sent away from the booking). Each room type of the property, night by night: the rooms it still has to
+     * sell (the Calendar's own header count, {@see AvailabilityService::availabilityRange()}) and that night's price on its main
+     * plan — the plan a stay is priced on ({@see StayRoomCharge::nights()}). Its units free for the whole stay are the list below
+     * it, from the same read as the booking. Nothing here is a second availability rule: a night with no row is said as 0.
+     *
+     * @return list<array{name: string, units: int, nights: list<array{date: string, label: string, weekend: bool, left: int, price: string|null}>}>
+     */
+    private function stayRack(Property $property, string $checkIn, string $checkOut): array
+    {
+        $availability = app(AvailabilityService::class);
+        $roomTypes = RoomType::query()->where('property_id', $property->getKey())
+            ->with(['defaultRatePlan', 'ratePlans' => fn ($q) => $q->where('is_active', true)->orderBy('created_at')])
+            ->orderBy('name')->get();
+
+        $rows = [];
+        foreach ($roomTypes as $roomType) {
+            $plan = $roomType->primaryRatePlan();
+            $prices = $plan !== null ? StayRoomCharge::nights((string) $plan->getKey(), null, $checkIn, $checkOut) : [];
+            $nights = [];
+            foreach ($availability->availabilityRange((string) $roomType->getKey(), $checkIn, $checkOut) as $date => $left) {
+                $day = CarbonImmutable::parse($date);
+                $price = $prices[$date] ?? null;
+                $nights[] = [
+                    'date' => $date,
+                    'label' => $day->translatedFormat(LocalDate::pattern('D j M')),
+                    'weekend' => in_array($day->dayOfWeekIso, [5, 6], true),   // Fri and Sat nights — the Rates page's weekend
+                    'left' => max(0, (int) $left),
+                    'price' => $price !== null && $plan !== null ? MoneyFormatter::display($price, (string) $plan->currency) : null,
+                ];
+            }
+            $rows[] = [
+                'name' => (string) $roomType->name,
+                'units' => Unit::query()->bookable()->where('room_type_id', $roomType->getKey())->count(),
+                'nights' => $nights,
+            ];
+        }
+
+        return $rows;
     }
 
     private function datesLabel(string $checkIn, string $checkOut, int $nights): string
@@ -742,6 +827,8 @@ class NewReservation extends Component
                 'price' => (int) $rt['price_minor'],
                 'plans' => array_map(fn (array $p): array => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price_minor']], $rt['plans']),
                 'unitPrices' => (object) $rt['unit_prices'],
+                'planNightly' => (object) $rt['plan_nightly'],
+                'unitNightly' => (object) $rt['unit_nightly'],
                 'units' => (object) $units,
             ];
         }
