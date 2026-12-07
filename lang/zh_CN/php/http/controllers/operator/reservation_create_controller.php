@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => '银行卡付款即将推出——请现在收取现金或银行转账，或稍后在账单中登记。',
     'no_payment_permission' => '您没有登记收款的权限。',
     'invalid_payment_amount' => '请输入有效的付款金额，例如：150 或 150.00。',
+    'nightly_rate_not_allowed' => '未创建任何预订——只有负责房价管理的人员才能更改预订的每晚房价。请按显示的房价预订。',
+    'invalid_nightly_rate' => '未创建任何预订——请输入大于零且不超过 :max 的每晚房价，例如：120 或 120.50。',
     'choose_override_reason' => '如需仍然预订，请从列表中选择原因。',
     'override_note_required' => '请在备注中说明原因——选择“其他”时必须填写。',
     'dates_restricted' => '未创建此预订——这些日期有限制。请在下方填写原因后仍然预订，或在第 1 步中更改日期。',

@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => '信用卡付款即將推出——請先收取現金或銀行轉帳，或稍後從帳單記錄收款。',
     'no_payment_permission' => '您沒有記錄收款的權限。',
     'invalid_payment_amount' => '請輸入有效的付款金額，例如：150 或 150.00。',
+    'nightly_rate_not_allowed' => '未建立任何訂房——只有負責房價的人員才能變更訂房的每晚房價。請依顯示的房價訂房。',
+    'invalid_nightly_rate' => '未建立任何訂房——請輸入大於零且不超過 :max 的每晚房價，例如：120 或 120.50。',
     'choose_override_reason' => '若仍要訂房，請從清單中選擇原因。',
     'override_note_required' => '請在備註中說明原因——選擇「其他」時必填。',
     'dates_restricted' => '尚未建立此訂房——這些日期有訂房限制。您可在下方填寫原因後仍要訂房，或在第 1 步變更日期。',

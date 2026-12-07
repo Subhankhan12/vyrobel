@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Os pagamentos com cartão estarão disponíveis em breve — receba agora em numerário ou por transferência bancária, ou registe o pagamento mais tarde a partir do folio.',
     'no_payment_permission' => 'Não tem permissão para registar um pagamento.',
     'invalid_payment_amount' => 'Introduza um valor de pagamento válido, p. ex. 150 ou 150,00.',
+    'nightly_rate_not_allowed' => 'Não foi feita nenhuma reserva — só quem gere as tarifas pode alterar a tarifa por noite de uma reserva. Reserve com a tarifa apresentada.',
+    'invalid_nightly_rate' => 'Não foi feita nenhuma reserva — introduza a tarifa por noite como um preço superior a zero e até :max, p. ex. 120 ou 120,50.',
     'choose_override_reason' => 'Escolha um motivo da lista para reservar mesmo assim.',
     'override_note_required' => 'Indique o motivo na nota — é obrigatória quando escolhe «Outro».',
     'dates_restricted' => 'Esta reserva não foi feita — estas datas têm restrições. Reserve mesmo assim indicando um motivo abaixo, ou altere as datas no passo 1.',

@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Kartenzahlungen sind bald verfügbar — nehmen Sie jetzt Bargeld oder eine Banküberweisung an, oder erfassen Sie die Zahlung später im Folio.',
     'no_payment_permission' => 'Sie haben keine Berechtigung, eine Zahlung zu erfassen.',
     'invalid_payment_amount' => 'Geben Sie einen gültigen Zahlungsbetrag ein, z. B. 150 oder 150.00.',
+    'nightly_rate_not_allowed' => 'Es wurde nichts gebucht — nur jemand, der Preise verwaltet, kann den Preis pro Nacht einer Buchung ändern. Buchen Sie zum angezeigten Preis.',
+    'invalid_nightly_rate' => 'Es wurde nichts gebucht — geben Sie den Preis pro Nacht als Betrag über null und bis höchstens :max ein, z. B. 120 oder 120.50.',
     'choose_override_reason' => 'Wählen Sie einen Grund aus der Liste, um trotzdem zu buchen.',
     'override_note_required' => 'Geben Sie den Grund in der Notiz an — bei „Sonstiges“ ist das erforderlich.',
     'dates_restricted' => 'Diese Buchung wurde nicht angelegt — für diesen Zeitraum gelten Einschränkungen. Buchen Sie trotzdem mit einem Grund unten, oder ändern Sie den Zeitraum in Schritt 1.',

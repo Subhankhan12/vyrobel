@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Kaartbetalingen komen binnenkort — ontvang de betaling nu contant of per bankoverschrijving, of registreer deze later vanuit de folio.',
     'no_payment_permission' => 'U hebt geen recht om een betaling te registreren.',
     'invalid_payment_amount' => 'Voer een geldig betalingsbedrag in, bijv. 150 of 150,00.',
+    'nightly_rate_not_allowed' => 'Er is niets geboekt — alleen iemand die tarieven beheert, kan het tarief per nacht van een reservering wijzigen. Boek tegen het getoonde tarief.',
+    'invalid_nightly_rate' => 'Er is niets geboekt — voer het tarief per nacht in als een prijs hoger dan nul en maximaal :max, bijv. 120 of 120,50.',
     'choose_override_reason' => 'Kies een reden uit de lijst om toch te boeken.',
     'override_note_required' => 'Geef in de notitie aan waarom — dat is verplicht als u “Anders” kiest.',
     'dates_restricted' => 'Deze reservering is niet aangemaakt — voor deze data gelden beperkingen. Boek toch met een reden hieronder, of wijzig de data in stap 1.',

@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'I pagamenti con carta saranno presto disponibili: incassare ora in contanti o con bonifico, oppure registrare il pagamento più tardi dal conto.',
     'no_payment_permission' => 'Non ha il permesso di registrare un pagamento.',
     'invalid_payment_amount' => 'Inserire un importo valido, ad es. 150 o 150,00.',
+    'nightly_rate_not_allowed' => 'Non è stato prenotato nulla: solo chi gestisce le tariffe può modificare la tariffa per notte di una prenotazione. Prenotare alla tariffa indicata.',
+    'invalid_nightly_rate' => 'Non è stato prenotato nulla: inserire la tariffa per notte come prezzo maggiore di zero e fino a :max, ad es. 120 o 120,50.',
     'choose_override_reason' => 'Selezionare un motivo dall’elenco per prenotare comunque.',
     'override_note_required' => 'Indicare il motivo nella nota: è obbligatoria quando si sceglie «Altro».',
     'dates_restricted' => 'La prenotazione non è stata creata: queste date sono soggette a restrizioni. Prenotare comunque indicando un motivo qui sotto, oppure modificare le date al passaggio 1.',

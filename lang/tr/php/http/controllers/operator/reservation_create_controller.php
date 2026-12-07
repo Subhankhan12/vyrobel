@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Kartla ödeme yakında geliyor — şimdilik nakit veya banka havalesi alın ya da ödemeyi daha sonra folyodan kaydedin.',
     'no_payment_permission' => 'Ödeme kaydetme yetkiniz yok.',
     'invalid_payment_amount' => 'Geçerli bir ödeme tutarı girin, örn. 150 veya 150,00.',
+    'nightly_rate_not_allowed' => 'Rezervasyon yapılmadı — bir rezervasyonun gecelik fiyatını yalnızca fiyatları yöneten biri değiştirebilir. Rezervasyonu gösterilen fiyatla yapın.',
+    'invalid_nightly_rate' => 'Rezervasyon yapılmadı — gecelik fiyatı sıfırdan büyük ve en fazla :max olacak şekilde girin, örn. 120 veya 120,50.',
     'choose_override_reason' => 'Yine de rezervasyon yapmak için listeden bir neden seçin.',
     'override_note_required' => 'Nedenini notta belirtin — “Diğer” seçildiğinde gereklidir.',
     'dates_restricted' => 'Rezervasyon yapılmadı — bu tarihlerde kısıtlama var. Aşağıda bir neden belirterek yine de rezervasyon yapın veya 1. adımda tarihleri değiştirin.',

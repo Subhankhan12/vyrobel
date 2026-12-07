@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Pembayaran kartu segera hadir — terima tunai atau transfer bank sekarang, atau catat nanti dari folio.',
     'no_payment_permission' => 'Anda tidak memiliki hak akses untuk mencatat pembayaran.',
     'invalid_payment_amount' => 'Masukkan jumlah pembayaran yang valid, contoh: 150 atau 150,00.',
+    'nightly_rate_not_allowed' => 'Tidak ada reservasi yang dibuat — hanya orang yang mengelola tarif yang dapat mengubah tarif per malam sebuah reservasi. Pesan dengan tarif yang ditampilkan.',
+    'invalid_nightly_rate' => 'Tidak ada reservasi yang dibuat — masukkan tarif per malam sebagai harga di atas nol dan paling tinggi :max, contoh: 120 atau 120,50.',
     'choose_override_reason' => 'Pilih alasan dari daftar untuk tetap memesan.',
     'override_note_required' => 'Tulis alasannya di catatan — wajib diisi jika Anda memilih “Lainnya”.',
     'dates_restricted' => 'Reservasi ini tidak dibuat — tanggal ini memiliki pembatasan. Tetap pesan dengan alasan di bawah, atau ubah tanggal di langkah 1.',

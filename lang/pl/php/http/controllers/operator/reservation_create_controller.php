@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Płatności kartą będą dostępne wkrótce – przyjmij teraz gotówkę lub przelew albo zarejestruj płatność później w folio.',
     'no_payment_permission' => 'Brak uprawnień do rejestrowania płatności.',
     'invalid_payment_amount' => 'Wpisz prawidłową kwotę płatności, np. 150 lub 150,00.',
+    'nightly_rate_not_allowed' => 'Nic nie zarezerwowano – cenę za noc w rezerwacji może zmienić tylko osoba zarządzająca cenami. Zarezerwuj po wyświetlonej cenie.',
+    'invalid_nightly_rate' => 'Nic nie zarezerwowano – wpisz cenę za noc większą od zera i nie wyższą niż :max, np. 120 lub 120,50.',
     'choose_override_reason' => 'Aby zarezerwować mimo ograniczeń, wybierz powód z listy.',
     'override_note_required' => 'Podaj powód w notatce – jest wymagana po wybraniu opcji „Inny”.',
     'dates_restricted' => 'Rezerwacja nie została utworzona – te daty mają ograniczenia. Zarezerwuj mimo to, podając powód poniżej, lub zmień daty w kroku 1.',

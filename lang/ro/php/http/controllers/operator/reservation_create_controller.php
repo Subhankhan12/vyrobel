@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Plățile cu cardul vor fi disponibile în curând — încasați acum în numerar sau prin transfer bancar ori înregistrați plata mai târziu din nota de plată.',
     'no_payment_permission' => 'Nu aveți permisiunea de a înregistra o plată.',
     'invalid_payment_amount' => 'Introduceți o sumă validă, de ex. 150 sau 150,00.',
+    'nightly_rate_not_allowed' => 'Nu s-a rezervat nimic — doar cineva care gestionează tarifele poate modifica tariful pe noapte al unei rezervări. Rezervați la tariful afișat.',
+    'invalid_nightly_rate' => 'Nu s-a rezervat nimic — introduceți tariful pe noapte ca preț mai mare decât zero și de cel mult :max, de ex. 120 sau 120,50.',
     'choose_override_reason' => 'Alegeți un motiv din listă pentru a rezerva oricum.',
     'override_note_required' => 'Explicați motivul în notă — este obligatorie când alegeți „Alt motiv”.',
     'dates_restricted' => 'Rezervarea nu a fost creată — aceste date au restricții. Rezervați oricum, cu un motiv mai jos, sau modificați datele la pasul 1.',

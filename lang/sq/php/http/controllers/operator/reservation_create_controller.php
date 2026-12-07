@@ -13,6 +13,8 @@ return [
     'card_coming_soon' => 'Pagesat me kartë vijnë së shpejti — arkëtoni tani para në dorë ose me transfertë bankare, ose evidentojeni më vonë nga llogaria e qëndrimit.',
     'no_payment_permission' => 'Nuk keni të drejtën për të evidentuar një pagesë.',
     'invalid_payment_amount' => 'Shkruani një shumë të vlefshme pagese, p.sh. 150 ose 150,00.',
+    'nightly_rate_not_allowed' => 'Nuk u rezervua asgjë — vetëm dikush që menaxhon tarifat mund të ndryshojë tarifën për natë të një rezervimi. Rezervojeni me tarifën e shfaqur.',
+    'invalid_nightly_rate' => 'Nuk u rezervua asgjë — shkruani tarifën për natë si një çmim mbi zero, maksimumi :max (p.sh. 120 ose 120,50).',
     'choose_override_reason' => 'Zgjidhni një arsye nga lista për të rezervuar gjithsesi.',
     'override_note_required' => 'Shpjegoni pse te shënimi — kërkohet kur zgjidhni «Tjetër».',
     'dates_restricted' => 'Ky rezervim nuk u krijua — këto data kanë kufizime. Rezervoni gjithsesi me një arsye më poshtë ose ndryshoni datat në hapin 1.',
