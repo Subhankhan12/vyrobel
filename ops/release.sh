@@ -6,6 +6,8 @@
 #   ops/release.sh status                 which release is live (READ from .release), which are retained
 #   ops/release.sh stage   rel_<X>        build the new release beside the live one (never touches the live one)
 #   ops/release.sh stage   rel_<X> --with-vendor   the same, AND rebuild vendor/ from composer.lock (only when the lock changed)
+#   ops/release.sh stage   rel_<X> --with-assets   the same, AND rebuild public/build from package-lock.json (only when
+#                                                  package.json / package-lock.json changed); both flags may be given together
 #   ops/release.sh recache rel_<X>        the SAME code, config + routes rebuilt from the .env as it is now (L14)
 #   ops/release.sh migrate rel_<X>        run PENDING migrations from the new release — ADDITIVE ONLY, checked
 #   ops/release.sh swap    rel_<X>        the one atomic step: repoint `current`
@@ -41,6 +43,23 @@
 #          digest after as before;
 #       6. rebuilds the package manifest (`package:discover`) and then the config and route caches, as every stage does.
 #     A failure anywhere stops BEFORE the swap; the live release and every rollback target keep their own vendor/.
+#   · ⚠️⚠️ THE DELIBERATE STEP FOR public/build IS `stage rel_<X> --with-assets` (D-NPM-ADVISORIES, 2026-12-07 — until then a
+#     package-lock.json change could not be released at all). It is NARROW on purpose: it accepts a package.json /
+#     package-lock.json change and nothing else — vite.config.*, resources/css/* and resources/js/* change what is BUILT and
+#     are still refused outright. The flag is refused when neither package file changed. What it does:
+#       1. in the same clean export of the commit being staged (after vendor/, when --with-vendor built one, so Tailwind's
+#          @source into vendor/ resolves): refuses if `npm audit --package-lock-only` still reports anything, then
+#          `npm ci` + `npm run build` — from the committed lock, never from the working folder's node_modules or public/build;
+#       2. refuses a build whose manifest names a file the build does not hold, and an archive holding macOS ._ files;
+#       3. uploads public/build as ONE archive, digest-checked;
+#       4. on the host: every built file goes into the NEW release rm-then-copy (a new inode; the hardlink the live release
+#          holds is never written through). Files only the live release has are LEFT in place, so a page rendered before the
+#          swap still finds its assets after it;
+#       5. proves it: each built file in the new release has a link count of 1; every file the new manifest names is there;
+#          every file of the live release's public/build is still in the new one, its hashed assets byte-identical; and
+#          the public/build of EVERY other release (the live one and every rollback target) has the same digest after as before.
+#     (Measured 2026-12-07: no served page loads public/build — only the unrouted welcome view uses @vite — so a rebuilt
+#     public/build changes nothing a visitor sees. The step still ships it, so what is on the host matches the lock in git.)
 set -euo pipefail
 
 HOST="u545270279@82.25.102.188"; PORT=65002; KEY="$HOME/.ssh/vyrobel_deploy"
@@ -64,13 +83,15 @@ status)
     ;;
 
 stage)
-    [[ "$NEW" =~ ^rel_[A-Z]+$ ]] || die "usage: stage rel_<LETTERS> [--with-vendor]"
-    WITH_VENDOR=0
-    case "${3:-}" in
-        '') ;;
-        --with-vendor) WITH_VENDOR=1 ;;
-        *) die "unknown option: $3 (the only one is --with-vendor)" ;;
-    esac
+    [[ "$NEW" =~ ^rel_[A-Z]+$ ]] || die "usage: stage rel_<LETTERS> [--with-vendor] [--with-assets]"
+    WITH_VENDOR=0; WITH_ASSETS=0
+    for opt in "${@:3}"; do
+        case "$opt" in
+            --with-vendor) WITH_VENDOR=1 ;;
+            --with-assets) WITH_ASSETS=1 ;;
+            *) die "unknown option: $opt (the only ones are --with-vendor and --with-assets)" ;;
+        esac
+    done
     cd "$REPO"
     [ -z "$(git status --porcelain)" ] || die "the working tree is not clean — stage only committed code"
     CUR="$(live_release)"; FROM="$(live_commit)"; TO="$(git rev-parse HEAD)"
@@ -117,19 +138,26 @@ stage)
     else
         say "drifted from git on the host: none"
     fi
-    LOCK_CHANGED=0; VFILES=0
+    LOCK_CHANGED=0; VFILES=0; NPM_CHANGED=0; AFILES=0
     while IFS= read -r f; do
         case "$f" in
             composer.json|composer.lock)
                 # ⚠️ VY-11 — still REFUSED unless the deliberate step was asked for by name (see the header).
                 [ "$WITH_VENDOR" = 1 ] || die "$f changed — vendor/ needs a deliberate rebuild: stage with --with-vendor (it builds vendor/ off-host from composer.lock and ships it with its own inodes); refusing to copy around it"
                 LOCK_CHANGED=1;;
-            package.json|package-lock.json|vite.config.*|resources/css/*|resources/js/*)
-                die "$f changed — public/build needs a deliberate rebuild step; refusing to copy around it";;
+            package.json|package-lock.json)
+                # ⚠️ D-NPM-ADVISORIES — REFUSED unless the deliberate step was asked for by name (see the header).
+                [ "$WITH_ASSETS" = 1 ] || die "$f changed — public/build needs a deliberate rebuild: stage with --with-assets (it builds public/build off-host from package-lock.json and ships it with its own inodes); refusing to copy around it"
+                NPM_CHANGED=1;;
+            vite.config.*|resources/css/*|resources/js/*)
+                # ⚠️ NOT covered by --with-assets: these change what is built, which needs its own review before any step ships it
+                die "$f changed — public/build needs a deliberate rebuild step (--with-assets covers a package.json / package-lock.json change only); refusing to copy around it";;
         esac
     done < <(cat "$WORK/changed" "$WORK/deleted")
     [ "$WITH_VENDOR" = 0 ] || [ "$LOCK_CHANGED" = 1 ] || die "--with-vendor was given but neither composer.json nor composer.lock changed since the live commit — nothing to rebuild; stage without it"
     [ "$WITH_VENDOR" = 0 ] || git cat-file -e "$TO:composer.lock" 2>/dev/null || die "the commit being staged has no composer.lock"
+    [ "$WITH_ASSETS" = 0 ] || [ "$NPM_CHANGED" = 1 ] || die "--with-assets was given but neither package.json nor package-lock.json changed since the live commit — nothing to rebuild; stage without it"
+    [ "$WITH_ASSETS" = 0 ] || git cat-file -e "$TO:package-lock.json" 2>/dev/null || die "the commit being staged has no package-lock.json"
     # Only what the app needs on the host: docs/ and tests/ are not deployed.
     grep -vE '^(docs/|tests/|\.github/)|\.md$' "$WORK/changed" > "$WORK/ship" || true
     say "files to ship: $(wc -l < "$WORK/ship" | tr -d ' ') · deleted: $(wc -l < "$WORK/deleted" | tr -d ' ')"
@@ -173,6 +201,45 @@ print(len(m), sum(1 for n in m if n.rsplit("/", 1)[-1].startswith("._")))' "$VTA
         [ "$VLOCAL" = "$VREMOTE" ] || die "vendor archive digest mismatch after upload"
         say "vendor: archive uploaded, sha256 matches (${VLOCAL:0:16}…)"
     fi
+    # ⚠️⚠️ D-NPM-ADVISORIES — THE DELIBERATE public/build REBUILD, OFF-HOST (only with --with-assets; see the header for why).
+    if [ "$WITH_ASSETS" = 1 ]; then
+        say "assets: building public/build off-host from package-lock.json at ${TO:0:8} …"
+        (cd "$WORK/newtree" && npm audit --package-lock-only >"$WORK/npm-audit.log" 2>&1) \
+            || { tail -n 25 "$WORK/npm-audit.log" >&2; die "npm audit still reports advisories for the lock being shipped"; }
+        rm -rf "$WORK/newtree/public/build" "$WORK/newtree/node_modules"
+        (cd "$WORK/newtree" && npm ci --no-audit --no-fund >"$WORK/npm.log" 2>&1 && npm run build >>"$WORK/npm.log" 2>&1) \
+            || { tail -n 25 "$WORK/npm.log" >&2; die "npm ci / npm run build failed in the clean export — nothing was uploaded"; }
+        # the manifest names every entry point and its css/assets: each must be a file the build holds
+        python3 - "$WORK/newtree/public/build" <<'PY' || die "the build's manifest names a file the build does not hold — nothing was uploaded"
+import json, os, sys
+root = sys.argv[1]
+names = set()
+for entry in json.load(open(os.path.join(root, 'manifest.json'))).values():
+    names.add(entry['file'])
+    names.update(entry.get('css', []))
+    names.update(entry.get('assets', []))
+missing = sorted(n for n in names if not os.path.isfile(os.path.join(root, n)))
+print('  assets: manifest names %d files, %d missing%s' % (len(names), len(missing), (': ' + ', '.join(missing)) if missing else ''))
+sys.exit(1 if missing else 0)
+PY
+        ATAR="$WORK/assets.tar.gz"
+        # no macOS metadata (the vendor step's measured trap, 2026-11-24): COPYFILE_DISABLE + --no-xattrs, then counted with a
+        # reader that does not fold ._ members away
+        COPYFILE_DISABLE=1 tar --no-xattrs -czf "$ATAR" -C "$WORK/newtree" public/build
+        ACOUNT="$(python3 -c 'import sys, tarfile
+m = [x.name for x in tarfile.open(sys.argv[1]).getmembers() if not x.isdir()]
+print(len(m), sum(1 for n in m if n.rsplit("/", 1)[-1].startswith("._")), sum(1 for n in m if n == "public/build/manifest.json"))' "$ATAR")" \
+            || die "could not read the assets archive back"
+        read -r AFILES AJUNK AMANIFEST <<< "$ACOUNT"
+        [ "$AJUNK" = 0 ] || die "the assets archive contains $AJUNK macOS ._ metadata files — refusing to upload it"
+        [ "$AMANIFEST" = 1 ] || die "the assets archive holds no public/build/manifest.json"
+        [ "$AFILES" -gt 1 ] || die "the assets archive lists too few files ($AFILES) to be a build"
+        ALOCAL="$(shasum -a 256 "$ATAR" | cut -d' ' -f1)"
+        scp -i "$KEY" -P "$PORT" -q "$ATAR" "$HOST:~/vy-release-assets.tar.gz"
+        AREMOTE="$(ssh_ 'sha256sum ~/vy-release-assets.tar.gz' | cut -d' ' -f1)"
+        [ "$ALOCAL" = "$AREMOTE" ] || die "assets archive digest mismatch after upload"
+        say "assets: $AFILES files built ($(grep -E 'vite v[0-9.]+' -o "$WORK/npm.log" | head -n 1)) · npm audit: $(tail -n 1 "$WORK/npm-audit.log") · archive uploaded, sha256 matches (${ALOCAL:0:16}…)"
+    fi
 
     LOCAL_SHA="$(shasum -a 256 "$TAR" | cut -d' ' -f1)"
     scp -i "$KEY" -P "$PORT" -q "$TAR" "$HOST:~/vy-release-payload.tar.gz"
@@ -214,6 +281,33 @@ print(len(m), sum(1 for n in m if n.rsplit("/", 1)[-1].startswith("._")))' "$VTA
         (cd $NEW && $PHP artisan package:discover >/dev/null)
         echo \"  ✓ vendor/ rebuilt from composer.lock — \$(ls $NEW/vendor | wc -l | tr -d ' ') top-level folders, $VFILES files (the archive's count; no ._ metadata), its own inodes; the live vendor/ is unchanged (installed.json digest before = after)\"
         rm -f ~/vy-release-vendor.tar.gz
+      fi
+      if [ $WITH_ASSETS = 1 ]; then
+        # ⚠️⚠️ D-NPM-ADVISORIES — the NEW release takes the new build file by file, rm-then-copy (new inodes: the live release's
+        #    hardlinks are never written through). What only the live build holds STAYS, so a page rendered before the swap still
+        #    finds its assets after it. Every other release's public/build is digested before and after, and must not move.
+        builds() { for d in rel_*; do [ \"\$d\" = $NEW ] && continue; if [ -d \"\$d/public/build\" ]; then printf '%s %s\n' \"\$d\" \"\$(cd \"\$d/public/build\" && find . -type f | LC_ALL=C sort | xargs -r sha256sum | sha256sum | cut -c1-64)\"; else printf '%s -\n' \"\$d\"; fi; done; }
+        builds > ~/vy-release-builds.before
+        rm -rf ~/vy-release-assets && mkdir -p ~/vy-release-assets
+        tar -xzf ~/vy-release-assets.tar.gz -C ~/vy-release-assets
+        [ \"\$(find ~/vy-release-assets -name '._*' | wc -l | tr -d ' ')\" = 0 ] || { echo '  ✗ the assets archive holds macOS ._ metadata files'; exit 1; }
+        (cd ~/vy-release-assets && find public/build -type f) > ~/vy-release-assets.list
+        [ \"\$(wc -l < ~/vy-release-assets.list | tr -d ' ')\" = $AFILES ] || { echo '  ✗ the unpacked build does not hold the archive count of files'; exit 1; }
+        while IFS= read -r f; do [ -n \"\$f\" ] || continue
+          mkdir -p \"$NEW/\$(dirname \"\$f\")\"; rm -f \"$NEW/\$f\"; cp -p ~/vy-release-assets/\"\$f\" \"$NEW/\$f\"
+          [ \"\$(stat -c %h \"$NEW/\$f\")\" = 1 ] || { echo \"  ✗ SHARED INODE in the new build: \$f\"; exit 1; }
+        done < ~/vy-release-assets.list
+        [ -f $CUR/public/build/manifest.json ] || { echo '  ✗ the live release has no public/build/manifest.json to keep'; exit 1; }
+        KEPT=0
+        while IFS= read -r f; do [ -n \"\$f\" ] || continue
+          [ -f \"$NEW/public/build/\$f\" ] || { echo \"  ✗ the new release lost the live build file \$f\"; exit 1; }
+          case \"\$f\" in ./assets/*) cmp -s \"$CUR/public/build/\$f\" \"$NEW/public/build/\$f\" || { echo \"  ✗ the live asset \$f differs in the new release\"; exit 1; };; esac
+          KEPT=\$((KEPT+1))
+        done < <(cd $CUR/public/build && find . -type f)
+        builds > ~/vy-release-builds.after
+        cmp -s ~/vy-release-builds.before ~/vy-release-builds.after || { echo '  ✗ the public/build of another release changed during this stage:'; diff ~/vy-release-builds.before ~/vy-release-builds.after | head -n 10; exit 1; }
+        echo \"  ✓ public/build rebuilt from package-lock.json — $AFILES built files, each its own inode; \$KEPT files of the live build ($CUR) still present, its hashed assets byte-identical; \$(grep -vc ' -\$' ~/vy-release-builds.after) other releases' public/build unchanged (digests before = after), the live one and every rollback target included\"
+        rm -rf ~/vy-release-assets ~/vy-release-assets.tar.gz ~/vy-release-assets.list ~/vy-release-builds.before ~/vy-release-builds.after
       fi
       cd $NEW
       $PHP artisan config:cache >/dev/null
