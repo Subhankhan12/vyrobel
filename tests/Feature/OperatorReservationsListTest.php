@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Operator\GuestsList;
 use App\Models\Guest;
 use App\Models\Membership;
 use App\Models\Owner;
@@ -7,6 +8,7 @@ use App\Models\Reservation;
 use App\Support\Reservations\ReservationStage;
 use Carbon\Carbon;
 use Dom\HTMLDocument;
+use Dom\Node;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -325,4 +327,31 @@ it('keeps the structure the header and search-pill styling select on', function 
     expect($doc->querySelectorAll('.vy-res .vy-card--flush .vy-utable thead th'))->toHaveCount(7)
         ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > svg.vy-search-ico'))->not->toBeNull()
         ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > input.vy-input[name="q"]'))->not->toBeNull();
+});
+
+// ── 11. THE PAGER IS UNDER THE ROWS — not where a <nav> inside <tbody> ends up ──────────────────
+// A <nav> is not allowed inside <tbody>, and the HTML parser does not drop it: it moves it to just BEFORE
+// the <table> ("foster parenting"). So when this list has a second page, the pager was drawn ABOVE the
+// column headers, against the flush card's left edge. Asserted on the tree the parser builds, because a
+// string search of the response sees the pager exactly where the template wrote it.
+// It must also sit OUTSIDE the horizontal scroller: the table is 720px wide, and a pager inside the scroller
+// would put its buttons off-screen on a 375px phone.
+it('draws the pager under the table and outside its scroller, never above the column headers', function () {
+    $s = seedScenario(GuestsList::PER_PAGE + 1);
+    for ($i = 0; $i <= GuestsList::PER_PAGE; $i++) {
+        listReservation($s, $i, 'confirmed', '2026-09-01', '2026-09-03');
+    }
+
+    $doc = HTMLDocument::createFromString(
+        (string) $this->actingAs(operatorUser($s))->get('/app/reservations')->assertOk()->getContent(),
+        LIBXML_NOERROR,
+    );
+
+    $table = $doc->querySelector('.vy-res .vy-card--flush table.vy-utable');
+    $pager = $doc->querySelector('.vy-res .vy-card--flush nav[data-vy-pager]');
+
+    expect($table)->not->toBeNull()
+        ->and($pager)->not->toBeNull()
+        ->and($table->compareDocumentPosition($pager) & Node::DOCUMENT_POSITION_FOLLOWING)->not->toBe(0)
+        ->and($doc->querySelector('.vy-res .vy-utable-wrap [data-vy-pager]'))->toBeNull();
 });

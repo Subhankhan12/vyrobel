@@ -214,12 +214,20 @@
                                     </td>
                                 </tr>
                             @endforeach
-
-                {{-- WAVE 3 — the realm's shared pager (GET links; carries ?stage=/?q=). --}}
-                <x-pager :paginator="$rows" :label="__('livewire/operator/reservations-list.pager_label')" />
                         </tbody>
                     </table>
                 </div>
+
+                {{-- WAVE 3 — the realm's shared pager (GET links; carries ?stage=/?q=). It used to sit INSIDE the
+                     tbody, where a nav is not allowed: the browser's parser moved it to just BEFORE the table, so a
+                     second page drew the pager above the column headers, against the card's left edge. Here it sits
+                     under the rows and OUTSIDE the scroller, so on a phone its buttons stay on screen while the
+                     720px table scrolls. The flush card has no padding, so this wrapper gives it the footer's 16px. --}}
+                @if ($rows->hasPages())
+                    <div style="padding: 0 16px 13px;">
+                        <x-pager :paginator="$rows" :label="__('livewire/operator/reservations-list.pager_label')" />
+                    </div>
+                @endif
 
                 {{-- The ordering claim below is the one this code actually keeps (check-in desc, then ULID
                      desc) — the design claimed "most recent first" and implemented no sort at all. --}}
