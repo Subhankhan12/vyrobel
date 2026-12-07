@@ -238,3 +238,22 @@ it('guards publishing a review behind an explicit confirmation', function () {
         ->and($html)->toContain('visible to the property and to other travellers')
         ->and($html)->toContain('data-guard-submit');
 });
+
+it('shows a neutral cleanliness compliment and preserves the review tag stored by older clients', function () {
+    $s = seedScenario(1);
+    $guest = revGuest($s['guest'], 'review-tag@example.test');
+    $stay = revCompletedBook($s, $guest, $s['units'][0]);
+    $url = route('guest.review', $stay->getKey());
+
+    $this->actingAs($guest, 'guest')->get($url)
+        ->assertOk()
+        ->assertSeeText('Spotlessly clean')
+        ->assertSee('value="Spotless villa"', false)
+        ->assertDontSeeText('Spotless villa');
+
+    $this->post(route('guest.review.submit', $stay->getKey()), ['rating' => 5, 'tags' => ['Spotless villa']])
+        ->assertRedirect(route('guest.trips'));
+
+    expect(Review::withoutGlobalScopes()->where('organization_id', $s['org']->getKey())->where('reservation_id', $stay->getKey())->firstOrFail()->tags)->toBe(['Spotless villa']);
+    $this->get($url)->assertOk()->assertSeeText('Spotlessly clean')->assertDontSeeText('Spotless villa');
+});

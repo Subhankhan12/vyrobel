@@ -67,7 +67,7 @@ class CancellationMail extends Mailable
             with: [
                 'guestName' => GuestName::display($r->leadGuest),
                 'reference' => (string) $r->reference,
-                'propertyName' => (string) ($r->property->name ?? __('php/mail/cancellation_mail.your_stay')),
+                'propertyName' => trim((string) $r->property?->name),
                 'stay' => $checkIn->translatedFormat(LocalDate::pattern('j M')).' – '.$checkOut->translatedFormat(LocalDate::pattern('j M Y')),
                 'nights' => $nights,
                 'guests' => $this->guestsLabel($r),
@@ -134,7 +134,7 @@ class CancellationMail extends Mailable
 
         return EmailTemplateResolver::for((string) $r->organization_id, 'cancellation', [
             'first_name' => $first !== '' ? $first : __('php/mail/cancellation_mail.there'),
-            'unit' => (string) ($r->property->name ?? __('php/mail/cancellation_mail.your_stay')),
+            'unit' => trim((string) $r->property?->name),
             'reference' => (string) $r->reference,
         ]);
     }

@@ -42,9 +42,7 @@ class ReviewRequestMail extends Mailable
     {
         $r = $this->reservation->loadMissing(['leadGuest', 'property', 'reservationUnits.unit']);
 
-        $unit = $r->reservationUnits->first()?->unit;
-        $unitName = $unit !== null ? trim((string) ($unit->name ?: $unit->code)) : '';
-        $unitName = $unitName !== '' ? $unitName : (string) ($r->property->name ?? __('php/mail/review_request_mail.your_unit'));
+        $unitName = EmailTemplateResolver::unitName($r);
 
         $checkIn = Carbon::parse($r->check_in);
         $checkOut = Carbon::parse($r->check_out);
@@ -65,7 +63,7 @@ class ReviewRequestMail extends Mailable
             view: 'emails.review-request',
             with: [
                 'guestName' => GuestName::display($r->leadGuest),
-                'propertyName' => (string) ($r->property->name ?? __('php/mail/review_request_mail.your_stay')),
+                'propertyName' => trim((string) $r->property?->name),
                 'brand' => $this->brandFor($r->property),
                 'unitName' => $unitName,
                 'reference' => (string) $r->reference,
@@ -94,7 +92,7 @@ class ReviewRequestMail extends Mailable
 
         return EmailTemplateResolver::for((string) $r->organization_id, 'review-request', [
             'first_name' => $first !== '' ? $first : __('php/mail/review_request_mail.there'),
-            'unit' => $unitName ?? (string) ($r->property->name ?? __('php/mail/review_request_mail.your_unit')),
+            'unit' => $unitName ?? trim((string) $r->property?->name),
             'nights' => $nights ?? '',
             'reference' => (string) $r->reference,
         ]);

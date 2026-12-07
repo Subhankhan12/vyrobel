@@ -7,7 +7,7 @@
 @section('footer_reason', 'booking')
 
 @section('title', __('emails/cancellation.title'))
-@section('preheader', __('emails/cancellation.preheader', ['reference' => $reference, 'property' => $propertyName]))
+@section('preheader', __($propertyName !== '' ? 'emails/cancellation.preheader' : 'emails/cancellation.preheader_unnamed', ['reference' => $reference, 'property' => $propertyName]))
 
 @section('content')
     <p style="margin:0 0 6px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#B4443A;">{{ __('emails/cancellation.eyebrow') }}</p>
@@ -18,7 +18,7 @@
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #EFE3D9; border-radius:12px; margin:0 0 16px;">
         <tr>
             <td style="padding:14px 16px;">
-                <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; color:#5F5853; text-decoration:line-through;">{{ $propertyName }} · {{ $stay }}</span><br>
+                <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; color:#5F5853; text-decoration:line-through;">@if ($propertyName !== ''){{ $propertyName }} · @endif{{ $stay }}</span><br>
                 <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; color:#6C645F;">{{ trans_choice('emails/cancellation.nights', $nights, ['count' => $nights]) }} · {{ $guests }} · {{ $reference }}</span>
             </td>
         </tr>
@@ -67,5 +67,5 @@
         </tr></table>
     @endif
 
-    <p style="margin:0; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:13px; line-height:1.55; color:#5F5853;">{!! __('emails/cancellation.help_html', ['url' => e($messagesUrl), 'property' => e($propertyName)]) !!}</p>
+    <p style="margin:0; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:13px; line-height:1.55; color:#5F5853;">{!! __($propertyName !== '' ? 'emails/cancellation.help_html' : 'emails/cancellation.help_html_unnamed', ['url' => e($messagesUrl), 'property' => e($propertyName)]) !!}</p>
 @endsection

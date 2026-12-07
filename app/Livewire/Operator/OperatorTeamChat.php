@@ -60,6 +60,7 @@ class OperatorTeamChat extends Component
             : null;
         $teammates = $reader->teammates($user);
         $unread = $reader->unreadTotal($user);
+        $uploadLimits = ChatFiles::limits();
 
         return view('livewire.operator.team-chat', $common + [
             'support' => false,
@@ -96,8 +97,9 @@ class OperatorTeamChat extends Component
                 'limits' => [
                     'files' => TeamChatFiles::MAX_FILES,
                     // this server's own ceilings — each file, and one message altogether (ChatFiles::limits())
-                    'mb' => ChatFiles::limits()['mb'],
-                    'post' => ChatFiles::limits()['post_bytes'],
+                    'mb' => $uploadLimits['mb'],
+                    'post' => $uploadLimits['post_bytes'],
+                    'fileBytes' => $uploadLimits['file_bytes'],
                     'voice' => TeamChatFiles::MAX_VOICE_SECONDS,
                     'body' => 5000,
                     'accept' => '.'.str_replace(',', ',.', TeamChatFiles::FILE_EXTENSIONS),

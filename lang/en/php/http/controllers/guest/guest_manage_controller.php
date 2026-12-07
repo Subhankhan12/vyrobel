@@ -3,7 +3,6 @@
 // app/Http/Controllers/Guest/GuestManageController.php — the guest's manage-booking page (date change, add-ons, cancellation).
 
 return [
-    'your_stay' => 'Your stay',
     'stay_closed' => 'That booking has already closed, so there is nothing left to change. Its dates and folio are still here to look at.',
     'date_change_sent' => 'Date-change request sent — we’ll confirm the new dates and any price difference.',
     'extras_requested' => 'Extras requested — the property will confirm and add them to your booking.',

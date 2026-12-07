@@ -1927,6 +1927,19 @@ FULL · render 929 pages × 10 languages 0 problems · 63 pages × 7 languages f
 
 **THE REMAINING CHECK (2026-12-03; read-only — no code, no deploy, no push):** asked to compare the 24 November audit and the 25 November report with the code and the memory and show only what remains. Re-checked in code: VY-10, VY-12, VY-19 … VY-22 open; the 7 smaller items open. Found new: false claims on the public solution and feature pages (a leftover named attribution under empty quote space on the three solution pages — confirmed in a local render; the apartments arrival timeline; the villas page's repair-approval and recurring-job claims; channel and inbox claims), "Last updated" printing today's date, 11 Symfony advisories dated 25 November, 4 build-tool npm advisories, and a Liveness schedule that GitHub runs far less often than set. The test suite was not run (another project's gate on the shared MySQL). A new private "what remains" page replaces the register for reading (the register's account was not reachable). Work moves to Codex. Later the same day, while writing the first Codex task prompt (kept outside the repo): a wider grep of the public views found more channel, card-payment and repair-approval claims (OPEN D-SITE-CHANNEL-CLAIMS, D-SITE-VILLAS), and the release tool's refusal of `package*.json` changes was noted on D-NPM-ADVISORIES. Read-only apart from these notes.
 
+
+### 2026-12-03 · Small local fixes
+
+**Verified locally on `codex/batch-1`.**
+
+- **D-INAPP-CHANNEL-IN-MANUAL-FORM** — Manual privacy intake now uses one channel list in the form and the validator. The route and the Playwright control fixture both preserve the label for an app-created request. Two mutations were caught.
+- **D-ADMIN-COMBO** — The admin fields now use the shared select engine. MCP Playwright checked search, the country flag, keyboard selection, touch, and adding and removing an audience member. Four new mutations were caught.
+- **D-OWNER-VILLA-COLUMN** — The English review tag now reads “Spotlessly clean.” Existing reviews and forms keep the same stored value. Rendered guest and owner samples and the route tests cover the change.
+- **D-I18N-FALLBACK-NAMES** — Whole-sentence translations cover missing names in the portals, email and notifications. Route and mail tests check named and unnamed paths and saved templates. MCP Playwright checked German case and English guest wording. Thirteen new mutations were caught.
+- **D-UPLOAD-LIMITS** — Ordinary message attachments and voice notes now use the same per-file limit. The combined request limit still applies. The isolated Playwright fixture passed 19 boundary checks at each of two widths. Eight new mutations were caught.
+- **D-STAGE-DRIFT-NOTICE** — The drift manifest omits Markdown files excluded from the release payload. The regression compared the filters without running the release tool. One new mutation was caught.
+- **D-DEC4** — The public privacy notice now draws its cleanup periods from existing policy. It distinguishes the written financial record period from automatic deletion. The remaining policy choices stay open. The public route passed at both Playwright widths.
+
 ## 2 · Mistakes to learn from (each one cited above)
 
 - **Briefs were wrong, often.** "No queue worker" (CLOSE 01 → REPAIR 01). "Type a token" was really 2 packages plus

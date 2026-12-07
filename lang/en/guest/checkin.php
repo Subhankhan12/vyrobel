@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Not checked in yet',
     'heading' => 'Online check-in',
     'subheading' => 'Two minutes now — we’ll email your arrival details and door code before you travel, so you can head straight to :property.',
+    'subheading_unnamed' => 'Check in online before you travel.',
     'stat_done' => 'Done',
     'stat_three_steps' => '3 steps',
     'stat_check_in' => 'Check-in',

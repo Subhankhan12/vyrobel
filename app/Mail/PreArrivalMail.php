@@ -57,9 +57,7 @@ class PreArrivalMail extends Mailable
         $asOf = $this->asOf ?? $checkIn->copy()->subDays(ArrivalPack::leadDays($r->property));
         $pack = ArrivalPack::for($r, $asOf);
 
-        $unit = $r->reservationUnits->first()?->unit;
-        $unitName = $unit !== null ? trim((string) ($unit->name ?: $unit->code)) : '';
-        $unitName = $unitName !== '' ? $unitName : (string) ($r->property->name ?? __('php/mail/pre_arrival_mail.your_unit'));
+        $unitName = EmailTemplateResolver::unitName($r);
 
         // The REAL outstanding balance (shared FolioTotals) — the "pay now to skip the desk" line shows ONLY when
         // money is genuinely owed; never a fabricated figure.
@@ -75,7 +73,7 @@ class PreArrivalMail extends Mailable
             view: 'emails.pre-arrival',
             with: [
                 'guestName' => GuestName::display($r->leadGuest),
-                'propertyName' => (string) ($r->property->name ?? __('php/mail/pre_arrival_mail.your_stay')),
+                'propertyName' => trim((string) $r->property?->name),
                 'brand' => $this->brandFor($r->property),
                 'unitName' => $unitName,
                 'reference' => (string) $r->reference,
@@ -124,7 +122,7 @@ class PreArrivalMail extends Mailable
 
         return EmailTemplateResolver::for((string) $r->organization_id, 'pre-arrival', [
             'first_name' => $first !== '' ? $first : __('php/mail/pre_arrival_mail.there'),
-            'unit' => $unitName ?? (string) ($r->property->name ?? __('php/mail/pre_arrival_mail.your_unit')),
+            'unit' => $unitName ?? trim((string) $r->property?->name),
             'nights' => $nights ?? '',
             'reference' => (string) $r->reference,
             'balance' => $balance ?? '',

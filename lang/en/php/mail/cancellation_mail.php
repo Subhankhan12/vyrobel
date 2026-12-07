@@ -3,8 +3,6 @@
 // app/Mail/CancellationMail.php — the guest's cancellation email: the text the Mailable builds around the template.
 
 return [
-    // stands in for the property name when there is none
-    'your_stay' => 'your stay',
     // stands in for the guest's first name in the template's greeting
     'there' => 'there',
     // where a refund goes (no card number is stored)

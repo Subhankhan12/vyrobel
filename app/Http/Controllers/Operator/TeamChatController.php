@@ -103,12 +103,14 @@ final class TeamChatController extends Controller
         }
 
         // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words
-        $mb = ChatFiles::limits()['mb'];
+        $limits = ChatFiles::limits();
+        $mb = $limits['mb'];
+        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
         $data = Validator::make($request->all(), [
             'body' => ['nullable', 'string'],
             'files' => ['nullable', 'array', 'max:'.TeamChatFiles::MAX_FILES],
-            'files.*' => ['file', 'max:'.($mb * 1024), 'mimes:'.TeamChatFiles::FILE_EXTENSIONS],
-            'voice' => ['nullable', 'file', 'max:'.($mb * 1024), 'mimes:'.TeamChatFiles::VOICE_EXTENSIONS],
+            'files.*' => ['file', $fileSize, 'mimes:'.TeamChatFiles::FILE_EXTENSIONS],
+            'voice' => ['nullable', 'file', $fileSize, 'mimes:'.TeamChatFiles::VOICE_EXTENSIONS],
             'voice_seconds' => ['nullable', 'integer'],
         ], [
             'files.max' => __('php/http/controllers/operator/team_chat_controller.files_max', ['limit' => TeamChatFiles::MAX_FILES]),

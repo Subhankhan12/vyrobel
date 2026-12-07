@@ -305,3 +305,17 @@ it('withholds the arrival secrets from the ArrivalPack DATA outside the window, 
         ->and($inside['door_code'])->toBe('447291')
         ->and($inside['wifi_ssid'])->toBe('SeasideGuest');
 });
+
+it('welcomes the guest by their own name when the property has no usable display name', function () {
+    $s = seedScenario(1);
+    $guest = arrGuest($s['guest'], 'unnamed-stay@example.test');
+    $stay = arrBook($s, $guest, $s['units'][0]);
+    $s['property']->update(['name' => '  ']);
+
+    $this->actingAs($guest, 'guest')->get(route('guest.arrival', $stay->getKey()))
+        ->assertOk()->assertSeeText('Welcome, Ada');
+    $this->get(route('guest.checkin', $stay->getKey()))
+        ->assertOk()->assertSeeText('Check in online before you travel.');
+    $this->get(route('guest.extras', $stay->getKey()))
+        ->assertOk()->assertSeeText('Add a few extras to your stay');
+});

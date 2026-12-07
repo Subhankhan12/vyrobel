@@ -5,7 +5,7 @@
     <a class="vy-link" href="{{ route('guest.reservation', $reservationId) }}" style="font-size:12.5px;color:var(--vy-accent-text);text-decoration:none">{{ __('guest/arrival.back_to_booking') }}</a>
 
     <div class="vy-eyebrow" style="margin-top:12px;color:var(--vy-accent-text)">{{ __('guest/arrival.eyebrow') }}</div>
-    <h1 class="vy-h1" style="margin-top:4px">{{ __('guest/arrival.heading', ['property' => $property, 'first_name' => $firstName]) }}</h1>
+    <h1 class="vy-h1" style="margin-top:4px">{{ __($property !== '' ? 'guest/arrival.heading' : 'guest/arrival.heading_unnamed', ['property' => $property, 'first_name' => $firstName]) }}</h1>
     <p class="vy-lead" style="margin-bottom:12px">{{ __('guest/arrival.lead', ['date' => $checkIn]) }}</p>
     <a class="vy-btn vy-btn--ghost" href="{{ route('guest.arrival.pdf', $reservationId) }}" style="display:inline-flex;align-items:center;gap:7px;margin-bottom:16px">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>

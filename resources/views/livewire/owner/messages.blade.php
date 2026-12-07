@@ -106,6 +106,7 @@
             'max' => \App\Support\Messaging\ChatFiles::MAX_FILES,
             'mb' => $uploadLimits['mb'],
             'post' => $uploadLimits['post_bytes'],
+            'fileBytes' => $uploadLimits['file_bytes'],
             'tooMany' => trans_choice('livewire/operator/operator-inbox.too_many_files', \App\Support\Messaging\ChatFiles::MAX_FILES, ['count' => \App\Support\Messaging\ChatFiles::MAX_FILES]),
             'tooLarge' => __('livewire/operator/operator-inbox.file_too_large', ['name' => ':name', 'mb' => $uploadLimits['mb']]),
             'over' => __('livewire/operator/operator-inbox.files_over_limit', ['mb' => (int) floor($uploadLimits['post_bytes'] / 1048576)]),
@@ -432,7 +433,7 @@
             const list = Array.from((input && input.files) || []);
             if (list.length > cfg.max) return cfg.tooMany;
             for (const f of list) {
-                if (f.size > cfg.mb * 1048576) return cfg.tooLarge.replace(':name', () => f.name);
+                if (f.size > cfg.fileBytes) return cfg.tooLarge.replace(':name', () => f.name);
             }
             if (list.reduce((n, f) => n + f.size, 0) > cfg.post) return cfg.over;
             return '';

@@ -65,7 +65,7 @@ class GuestExtrasController extends Controller
         return view('guest.extras', [
             'reservationId' => (string) $model->getKey(),
             'reference' => (string) $model->reference,
-            'property' => (string) ($model->property->name ?? __('php/http/controllers/guest/guest_extras_controller.your_stay')),
+            'property' => trim((string) $model->property?->name),
             'currency' => $currency,
             'vatRate' => $vatRate,
             'catalog' => $catalog,

@@ -247,3 +247,15 @@ it('keeps the agreement document free of the pre-AA greys', function () {
     expect($html)->not->toContain('#8A8079')
         ->and($html)->not->toContain('#A69A92');
 });
+
+it('uses the right German case in each sentence when the operator name is blank', function () {
+    $s = seedScenario(1);
+    $owner = agreementOwner($s, 0, ['effective_from' => '2026-01-01']);
+    $s['org']->update(['name' => '   ']);
+    $owner['user']->update(['locale' => 'de']);
+
+    $this->actingAs($owner['user'])->get('/owner/agreement')
+        ->assertOk()
+        ->assertSeeText('Ihre Konditionen mit Ihrer Verwaltung')
+        ->assertSeeText('Ihre Verwaltung betreut 1 Einheit');
+});

@@ -13,8 +13,6 @@ return [
     'source_walk_in' => 'Walk-in',
     'source_corporate' => 'Corporate',
     'source_agent' => 'Travel agent',
-    // the done screen: who scans the check-in code, when the guest has no name (starts a sentence, lower case as before)
-    'the_guest' => 'the guest',
     // a room type's nightly price over the stay — one price, or the lowest–highest when the nights differ
     'a_night' => ':amount a night',
     'a_night_range' => ':low–:high a night',

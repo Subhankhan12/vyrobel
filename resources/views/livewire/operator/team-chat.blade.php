@@ -943,7 +943,7 @@
                         const ext = (file.name.split('.').pop() || '').toLowerCase();
                         const image = PICTURES.includes(file.type);
                         if (!image && !DOCS.includes(ext)) { this.error = T.wrongFileType; continue; }
-                        if (file.size > this.limits.mb * 1048576) { this.error = T.fileTooBig.replace(':mb', () => String(this.limits.mb)).replace(':name', () => file.name); continue; }
+                        if (file.size > this.limits.fileBytes) { this.error = T.fileTooBig.replace(':mb', () => String(this.limits.mb)).replace(':name', () => file.name); continue; }
                         this.pending.push({ key: 'f' + (++tempSeq), file, name: file.name, kind: image ? 'image' : 'file', preview: image ? URL.createObjectURL(file) : null });
                     }
                     this.$nextTick(() => this.$refs.text && this.$refs.text.focus());
@@ -1202,7 +1202,7 @@
                     this.rec = Object.assign(IDLE_REC(), { state: 'starting' });
                     let started;
                     try {
-                        started = await window.VyRecorder.start({ limit: this.limits.voice, onTick: (n) => { if (recToken === mine) this.rec.seconds = n; } });
+                        started = await window.VyRecorder.start({ limit: this.limits.voice, fileLimitBytes: this.limits.fileBytes, onTick: (n) => { if (recToken === mine) this.rec.seconds = n; } });
                     } catch (e) {
                         if (recToken === mine) { this.rec = IDLE_REC(); this.error = e.message; }
                         return;
@@ -1213,6 +1213,7 @@
                     started.finished.then((r) => {
                         if (recToken !== mine || this.rec.state !== 'recording') return;
                         if (!r) { this.rec = IDLE_REC(); this.error = T.nothingRecorded; return; }
+                        if (r.error) { this.rec = IDLE_REC(); this.error = r.error; return; }
                         this.rec = { state: 'ready', seconds: r.seconds, url: URL.createObjectURL(r.blob), mime: r.mime, blob: r.blob };
                     });
                 },

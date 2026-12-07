@@ -6,7 +6,7 @@
 @section('footer_reason', 'booking')
 
 @section('title', __('emails/review-request.page_title'))
-@section('preheader', __('emails/review-request.preheader', ['unit' => $unitName]))
+@section('preheader', __($unitName !== '' ? 'emails/review-request.preheader' : 'emails/review-request.preheader_unnamed', ['unit' => $unitName]))
 
 @section('content')
     <p style="margin:0 0 6px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#C2410C;">{{ __('emails/review-request.eyebrow') }}</p>
@@ -81,7 +81,7 @@
             <tr>
                 <td style="padding:12px 16px; border-bottom:1px solid #F2E8DF;">
                     <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; color:#5F5853;">{{ __('emails/review-request.unit') }}</span>
-                    <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; color:#2B2320; float:right;">{{ $unitName }}</span>
+                    <span style="font-family:'Inter',Arial,Helvetica,sans-serif; font-size:14px; color:#2B2320; float:right;">{{ $unitName !== '' ? $unitName : __('php/mail/review_request_mail.your_unit') }}</span>
                 </td>
             </tr>
             <tr>

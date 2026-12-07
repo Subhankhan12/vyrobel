@@ -59,12 +59,14 @@ class InboxActionController extends Controller
         }
 
         // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words
-        $mb = ChatFiles::limits()['mb'];
+        $limits = ChatFiles::limits();
+        $mb = $limits['mb'];
+        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
         $check = Validator::make($request->all(), [
             'body' => ['nullable', 'string', 'max:5000'],
             'attachments' => ['nullable', 'array', 'max:'.ChatFiles::MAX_FILES],
-            'attachments.*' => ['file', 'max:'.($mb * 1024), 'mimes:'.ChatFiles::FILE_EXTENSIONS],
-            'voice' => ['nullable', 'file', 'max:'.($mb * 1024), 'mimes:'.ChatFiles::VOICE_EXTENSIONS],
+            'attachments.*' => ['file', $fileSize, 'mimes:'.ChatFiles::FILE_EXTENSIONS],
+            'voice' => ['nullable', 'file', $fileSize, 'mimes:'.ChatFiles::VOICE_EXTENSIONS],
             'voice_seconds' => ['nullable', 'integer'],
         ], [
             'body.max' => __('php/http/controllers/operator/inbox_action_controller.body_max'),

@@ -55,32 +55,25 @@ final class ChatFiles
      * sending — past PHP's ceiling the files would arrive as nothing and the refusal would name the wrong cause (the
      * independent review, 2026-10-06).
      *
-     * @return array{mb: int, post_bytes: int}
+     * @return array{file_bytes: int, mb: int|float, post_bytes: int}
      */
     public static function limits(): array
     {
-        $upload = self::iniBytes((string) ini_get('upload_max_filesize'));
+        $upload = ini_parse_quantity((string) ini_get('upload_max_filesize'));
         $file = $upload > 0 ? min(self::MAX_KB * 1024, $upload) : self::MAX_KB * 1024;
-        $post = self::iniBytes((string) ini_get('post_max_size'));
+        $post = ini_parse_quantity((string) ini_get('post_max_size'));
 
         return [
-            'mb' => max(1, intdiv($file, 1048576)),
+            'file_bytes' => $file,
+            'mb' => $file / 1048576,
             'post_bytes' => $post > 0 ? max(0, $post - 65536) : PHP_INT_MAX,
         ];
     }
 
-    /** "8M" → bytes ("0" or nothing: no limit → 0). */
-    private static function iniBytes(string $value): int
+    /** Laravel validates uploaded files in KiB, including fractional KiB for a byte-sized PHP limit. */
+    public static function maxFileRule(int $fileBytes): string
     {
-        $value = trim($value);
-        $n = (int) $value;
-
-        return match (strtolower(substr($value, -1))) {
-            'g' => $n * 1073741824,
-            'm' => $n * 1048576,
-            'k' => $n * 1024,
-            default => $n,
-        };
+        return 'max:'.($fileBytes / 1024);
     }
 
     /** A file's size, short. */

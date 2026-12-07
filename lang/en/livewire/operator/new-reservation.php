@@ -11,9 +11,13 @@ return [
     'self_check_in_code' => 'Self check-in code',
     // under the QR code; :guest is the guest's name (or "the guest"), :time the property's check-in time
     'qr_sub_from' => ':guest scans to open online check-in from :time — in the guest portal (they sign in first). No check-in code is stored here.',
+    'qr_sub_from_unnamed' => 'The guest scans to open online check-in from :time — in the guest portal (they sign in first). No check-in code is stored here.',
     'qr_sub' => ':guest scans to open online check-in — in the guest portal (they sign in first). No check-in code is stored here.',
+    'qr_sub_unnamed' => 'The guest scans to open online check-in — in the guest portal (they sign in first). No check-in code is stored here.',
     'no_email_can_add' => ':guest can check in online once they have an email address — add one on their guest profile.',
+    'no_email_can_add_unnamed' => 'The guest can check in online once they have an email address — add one on their guest profile.',
     'no_email_cannot_add' => ':guest can check in online once they have an email address — someone who manages guests can add one on their profile.',
+    'no_email_cannot_add_unnamed' => 'The guest can check in online once they have an email address — someone who manages guests can add one on their profile.',
     'open_guest_profile' => 'Open their guest profile',
     'view_reservation' => 'View reservation',
     // the button that starts another booking

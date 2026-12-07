@@ -10,6 +10,9 @@ return [
     'your_stay' => 'your stay',
     // :property · dates (· nights) — one key per night count shape, because the feed records a key, not a choice
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights night',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights night',
     'context_nights' => ':property · :check_in – :check_out · :nights nights',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights nights',
 ];

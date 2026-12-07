@@ -31,7 +31,9 @@ class PrivacyRequest extends Model
 
     public const SUBJECTS = ['account_holder' => 'A Vyrobel account holder', 'relayed_guest' => 'A hotel’s guest (relayed — the hotel is the controller)'];
 
-    public const CHANNELS = ['email' => 'Email', 'letter' => 'Letter', 'phone' => 'Phone', 'hotel' => 'Relayed by the hotel', 'in_app' => 'In the app'];
+    public const MANUAL_CHANNELS = ['email' => 'Email', 'letter' => 'Letter', 'phone' => 'Phone', 'hotel' => 'Relayed by the hotel'];
+
+    public const CHANNELS = self::MANUAL_CHANNELS + ['in_app' => 'In the app'];
 
     public const STATUSES = ['received' => 'Received', 'in_progress' => 'In progress', 'completed' => 'Completed', 'refused' => 'Refused'];
 

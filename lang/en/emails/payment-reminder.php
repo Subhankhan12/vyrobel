@@ -5,6 +5,7 @@
 return [
     'page_title' => 'A balance is due before your stay',
     'preheader' => 'A balance of :balance is due before your stay at :unit.',
+    'preheader_unnamed' => 'A balance of :balance is due before your stay.',
     'eyebrow' => 'Before you arrive',
     'total_stay' => 'Total stay',
     'paid_so_far' => 'Paid so far',

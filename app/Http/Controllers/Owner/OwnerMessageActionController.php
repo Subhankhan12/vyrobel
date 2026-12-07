@@ -45,12 +45,14 @@ class OwnerMessageActionController extends Controller
      */
     private function attachmentRules(): array
     {
-        $mb = ChatFiles::limits()['mb'];
+        $limits = ChatFiles::limits();
+        $mb = $limits['mb'];
+        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
 
         return [
             'rules' => [
                 'attachments' => ['nullable', 'array', 'max:'.ChatFiles::MAX_FILES],
-                'attachments.*' => ['file', 'max:'.($mb * 1024), 'mimes:'.ChatFiles::FILE_EXTENSIONS],
+                'attachments.*' => ['file', $fileSize, 'mimes:'.ChatFiles::FILE_EXTENSIONS],
             ],
             // the Inbox's own sentences (already said in every language) — one wording for one refusal
             'messages' => [

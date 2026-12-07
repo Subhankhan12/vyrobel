@@ -57,10 +57,10 @@
                 {{-- ⚠️ The "from HH:MM" clause is OMITTED when the property has published no check-in time,
                      rather than inventing one (D8-2). One expression, not @if: Livewire wraps a directive in
                      [if BLOCK] markers, which splits composed text in the delivered HTML. --}}
-                <div class="vy-nr-qrsub">{{ $done['check_in_time'] !== null ? __('livewire/operator/new-reservation.qr_sub_from', ['guest' => $done['guest'], 'time' => $done['check_in_time']]) : __('livewire/operator/new-reservation.qr_sub', ['guest' => $done['guest']]) }}</div>
+                <div class="vy-nr-qrsub">{{ $done['instructions'] }}</div>
             @else
                 {{-- ⚠️ 2026-10-04 — the guest portal is claimed BY EMAIL: without an address the QR led nowhere, so it is not drawn. --}}
-                <p class="vy-nr-doneno">{{ $done['guest_url'] !== null ? __('livewire/operator/new-reservation.no_email_can_add', ['guest' => $done['guest']]) : __('livewire/operator/new-reservation.no_email_cannot_add', ['guest' => $done['guest']]) }}</p>
+                <p class="vy-nr-doneno">{{ $done['instructions'] }}</p>
                 @if ($done['guest_url'] !== null)
                     <a class="vy-nr-link" href="{{ $done['guest_url'] }}">{{ __('livewire/operator/new-reservation.open_guest_profile') }}</a>
                 @endif

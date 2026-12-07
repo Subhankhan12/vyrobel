@@ -58,7 +58,7 @@ class PrivacyController extends Controller
             'subject_kind' => ['required', Rule::in(array_keys(PrivacyRequest::SUBJECTS))],
             'email' => ['required_if:subject_kind,account_holder', 'nullable', 'email'],
             'organization_id' => ['required_if:subject_kind,relayed_guest', 'nullable', 'string'],
-            'channel' => ['required', Rule::in(array_keys(PrivacyRequest::CHANNELS))],
+            'channel' => ['required', Rule::in(array_keys(PrivacyRequest::MANUAL_CHANNELS))],
             'received_on' => ['required', 'date', 'before_or_equal:today'],
         ], ConsoleFields::messages(), ConsoleFields::names());
         $reason = AdminReason::from($request);

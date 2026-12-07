@@ -205,11 +205,13 @@ it('⚠️ downloads a file under its own words and the type its bytes earned �
 it('tells the size this server takes — ours, or PHP\'s own ceiling when lower — in the refusal and on the page', function () {
     // ⚠️ 🔬 this Mac's PHP takes 2 MB a file and 8 MB a request (PHP's defaults): "up to 10 MB" was not true here
     $mb = ChatFiles::limits()['mb'];
-    $upload = (int) ini_get('upload_max_filesize');   // "2M" → 2 (M is the unit the Mac and the host use)
-    expect($mb)->toBe($upload > 0 ? min(10, $upload) : 10);
+    $upload = ini_parse_quantity((string) ini_get('upload_max_filesize'));
+    $applicationCap = ChatFiles::MAX_KB * 1024;
+    $fileBytes = $upload > 0 ? min($applicationCap, $upload) : $applicationCap;
+    expect($mb)->toBe($fileBytes / 1048576);
 
     $s = iaWorld();
-    expect((string) $this->actingAs($s['desk'])->get(route('app.inbox.team'))->assertOk()->getContent())->toContain('"mb":'.$mb.',"post":');
+    expect((string) $this->actingAs($s['desk'])->get(route('app.inbox.team'))->assertOk()->getContent())->toContain('"mb":'.json_encode($mb, JSON_THROW_ON_ERROR).',"post":');
     iaReply($s, (string) $s['thread']->id, ['attachments' => [UploadedFile::fake()->create('big.pdf', ($mb * 1024) + 1, 'application/pdf')]])
         ->assertStatus(422)->assertJsonPath('message', 'Each file can be up to '.$mb.' MB.');
 });

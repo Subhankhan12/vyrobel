@@ -99,7 +99,7 @@ stage)
     #    too, at the new commit. The server's copies come from git through the deploy — never a hand copy.
     mkdir -p "$WORK/tree"
     git archive "$FROM" -- app bootstrap config database public resources routes ops artisan | tar -x -C "$WORK/tree"
-    (cd "$WORK/tree" && find . -type f ! -path './bootstrap/cache/*' ! -path './public/build/*' ! -path './resources/css/*' ! -path './resources/js/*' -print0 \
+    (cd "$WORK/tree" && find . -type f ! -path './bootstrap/cache/*' ! -path './public/build/*' ! -path './resources/css/*' ! -path './resources/js/*' ! -name '*.md' -print0 \
         | xargs -0 shasum -a 256) > "$WORK/manifest"
     [ "$(wc -l < "$WORK/manifest" | tr -d ' ')" -gt 1000 ] || die "the drift manifest lists too few files to be the application"
     scp -i "$KEY" -P "$PORT" -q "$WORK/manifest" "$HOST:~/vy-release-drift.manifest"

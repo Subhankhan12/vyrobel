@@ -273,7 +273,7 @@ class NewReservation extends Component
      * check-in URL: a convenience deep-link (the guest still authenticates), never a fabricated code or a
      * check-in that bypasses the guest guard.
      *
-     * @return array{ref: string, guest: string, qr: string|null, can_sign_in: bool, guest_url: string|null, check_in_time: string|null, show_url: string, create_url: string, property: string}|null
+     * @return array{ref: string, instructions: string, qr: string|null, can_sign_in: bool, guest_url: string|null, show_url: string, create_url: string, property: string}|null
      */
     private function done(): ?array
     {
@@ -306,15 +306,23 @@ class NewReservation extends Component
         //    ({@see \App\Http\Controllers\Guest\GuestClaimController}): for a guest with no address the code led nowhere. Only
         //    whether there is one is read here — the address itself is never put on the page (#28).
         $canSignIn = $guest !== null && trim((string) $guest->email) !== '';
+        $guestUrl = ! $canSignIn && $guest !== null && (bool) auth()->user()?->can('guests.manage') ? route('app.guests.show', $guest->getKey()) : null;
+        if ($canSignIn) {
+            $message = $checkInTime === null ? 'qr_sub' : 'qr_sub_from';
+        } else {
+            $message = $guestUrl === null ? 'no_email_cannot_add' : 'no_email_can_add';
+        }
+        if ($guestName === '') {
+            $message .= '_unnamed';
+        }
 
         return [
             'ref' => (string) $reservation->reference,
-            'guest' => $guestName !== '' ? $guestName : __('php/livewire/operator/new_reservation.the_guest'),   // NAME only (#28)
+            'instructions' => __('livewire/operator/new-reservation.'.$message, ['guest' => $guestName, 'time' => $checkInTime ?? '']),
             'qr' => $canSignIn ? QrSvg::of(route('guest.checkin', $reservation->getKey()), 190) : null,
             'can_sign_in' => $canSignIn,
             // where an email is added — the guest's profile (contact details live only on the Guests pages, #28), for whoever may open it
-            'guest_url' => ! $canSignIn && $guest !== null && (bool) auth()->user()?->can('guests.manage') ? route('app.guests.show', $guest->getKey()) : null,
-            'check_in_time' => $checkInTime,
+            'guest_url' => $guestUrl,
             'show_url' => route('app.reservations.show', $reservation->getKey()),
             'create_url' => route('app.reservations.create'),
             'property' => (string) ($property->name ?? ''),

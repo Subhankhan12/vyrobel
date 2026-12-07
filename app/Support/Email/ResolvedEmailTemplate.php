@@ -68,6 +68,10 @@ final class ResolvedEmailTemplate
             return $value;
         }
 
+        if ($catalogField === 'message' && ($this->vars['unit'] ?? null) === '' && isset($this->catalog['message_without_unit'])) {
+            return (string) $this->catalog['message_without_unit'];
+        }
+
         return (string) ($this->catalog[$catalogField] ?? '');
     }
 
@@ -75,7 +79,8 @@ final class ResolvedEmailTemplate
     private function merge(string $text): string
     {
         foreach ($this->vars as $key => $value) {
-            $text = str_replace('{'.$key.'}', (string) $value, $text);
+            $value = $key === 'unit' && $value === '' ? '—' : (string) $value;
+            $text = str_replace('{'.$key.'}', $value, $text);
         }
 
         return $text;

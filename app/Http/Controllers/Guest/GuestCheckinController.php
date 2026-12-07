@@ -70,7 +70,7 @@ class GuestCheckinController extends Controller
         return view('guest.checkin', [
             'reservation' => (string) $model->getKey(),
             'reference' => (string) $model->reference,
-            'property' => (string) ($model->property->name ?? __('php/http/controllers/guest/guest_checkin_controller.your_stay')),
+            'property' => trim((string) $model->property?->name),
             'guestName' => GuestName::display($guest),          // SELF — the authed guest's own name
             'firstName' => (string) $guest->first_name,
             'lastName' => (string) $guest->last_name,

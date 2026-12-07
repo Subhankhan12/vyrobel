@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Back to booking',
     'heading' => 'Manage your booking',
     'subheading' => ':property · :check_in → :check_out. Changes are confirmed by the property — we’ll message you the moment they are.',
+    'subheading_unnamed' => ':check_in → :check_out. Changes are confirmed by the property — we’ll message you the moment they are.',
     'pending_requests' => 'Pending requests',
     'pending_badge' => 'Pending',
     'pending_note' => 'Nothing has changed on your booking yet — a request is confirmed by the property first.',

@@ -1,7 +1,7 @@
 {{-- VOICE NOTES, SHARED (2026-10-06) — the one recorder and the one player, used by team chat and by the Inbox's replies to
      guests and owners, so the two can never record or play differently.
 
-     `window.VyRecorder.start({ limit, onTick })` asks for the microphone (allowed on the two Messages pages only —
+     `window.VyRecorder.start({ limit, fileLimitBytes, onTick })` asks for the microphone (allowed on the two Messages pages only —
      SecurityHeaders) and records: Opus in WebM where the browser can (Chrome, Firefox), MP4 where it cannot (Safari). It
      resolves to a controller — `stop()`, `cancel()`, and `finished` (the recording, or null when cancelled or empty) — or
      throws an Error whose message is the sentence to show. `Alpine.data('vyVoice', file)` is a voice note's player: one
@@ -15,7 +15,7 @@
 
         window.VyRecorder = {
             supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
-            async start({ limit, onTick }) {
+            async start({ limit, fileLimitBytes, onTick }) {
                 if (!this.supported()) throw new Error(@js(__('partials/chat-media.unsupported')));
                 let stream;
                 try {
@@ -36,6 +36,11 @@
                         if (cancelled) { resolve(null); return; }
                         const type = recorder.mimeType || mime || 'audio/webm';
                         const blob = new Blob(chunks, { type });
+                        if (blob.size > fileLimitBytes) {
+                            const error = @js(__('php/http/controllers/operator/inbox_action_controller.voice_too_big', ['mb' => ':mb'])).replace(':mb', () => String(fileLimitBytes / 1048576));
+                            resolve({ error });
+                            return;
+                        }
                         resolve(blob.size ? { blob, mime: type, seconds: Math.max(1, seconds) } : null);
                     };
                 });

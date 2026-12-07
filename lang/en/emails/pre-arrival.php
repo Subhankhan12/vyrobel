@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Your stay is ready',
     'preheader' => 'Your self check-in for :unit — door code, directions and wifi inside.',
+    'preheader_unnamed' => 'Your self check-in — door code, directions and wifi inside.',
     'eyebrow' => 'You’re nearly here',
     'door_code_label' => 'Your door code',
     'works_from' => 'Works from :date · same code all stay',

@@ -57,9 +57,7 @@ class PaymentReminderMail extends Mailable
         $folio = Folio::query()->where('reservation_id', $r->getKey())->first();
         $totals = $folio !== null ? FolioTotals::for($folio) : null;
 
-        $unit = $r->reservationUnits->first()?->unit;
-        $unitName = $unit !== null ? trim((string) ($unit->name ?: $unit->code)) : '';
-        $unitName = $unitName !== '' ? $unitName : (string) ($r->property->name ?? __('php/mail/payment_reminder_mail.your_unit'));
+        $unitName = EmailTemplateResolver::unitName($r);
 
         $balanceDisplay = MoneyFormatter::display($this->balanceMinor, $currency);
         $tpl = $this->template($unitName, $balanceDisplay);
@@ -69,7 +67,7 @@ class PaymentReminderMail extends Mailable
             with: [
                 'guestName' => GuestName::display($r->leadGuest),
                 'reference' => (string) $r->reference,
-                'propertyName' => (string) ($r->property->name ?? __('php/mail/payment_reminder_mail.your_stay')),
+                'propertyName' => trim((string) $r->property?->name),
                 'unitName' => $unitName,
                 'arriving' => Carbon::parse($r->check_in)->translatedFormat(LocalDate::pattern('D, j M Y')),
                 'total' => $totals !== null ? MoneyFormatter::display($totals['charges_minor'], $currency) : null,
@@ -96,7 +94,7 @@ class PaymentReminderMail extends Mailable
 
         return EmailTemplateResolver::for((string) $r->organization_id, 'payment-reminder', [
             'first_name' => $first !== '' ? $first : __('php/mail/payment_reminder_mail.there'),
-            'unit' => $unitName ?? (string) ($r->property->name ?? __('php/mail/payment_reminder_mail.your_unit')),
+            'unit' => $unitName ?? trim((string) $r->property?->name),
             'reference' => (string) $r->reference,
             'balance' => $balance ?? MoneyFormatter::display($this->balanceMinor, (string) $r->currency),
         ]);

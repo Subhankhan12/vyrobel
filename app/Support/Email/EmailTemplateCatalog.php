@@ -22,7 +22,7 @@ final class EmailTemplateCatalog
      *
      * @return array<string, array{
      *   label: string, trigger: string, channel: string, preview: string,
-     *   subject: string, heading: string, message: string, button: string,
+     *   subject: string, heading: string, message: string, message_without_unit?: string, button: string,
      *   vars: list<string>, blocks: array<string, array{label: string, default: bool}>
      * }>
      */
@@ -38,6 +38,7 @@ final class EmailTemplateCatalog
                 'subject' => (string) __('php/support/email/email_template_catalog.booking_confirmation_subject'),
                 'heading' => (string) __('php/support/email/email_template_catalog.booking_confirmation_heading'),
                 'message' => (string) __('php/support/email/email_template_catalog.booking_confirmation_message'),
+                'message_without_unit' => (string) __('php/support/email/email_template_catalog.booking_confirmation_message_without_unit'),
                 'button' => (string) __('php/support/email/email_template_catalog.booking_confirmation_button'),
                 'vars' => ['guest_name', 'first_name', 'unit', 'nights', 'reference'],
                 'blocks' => [
@@ -54,6 +55,7 @@ final class EmailTemplateCatalog
                 'subject' => (string) __('php/support/email/email_template_catalog.cancellation_subject'),
                 'heading' => (string) __('php/support/email/email_template_catalog.cancellation_heading'),
                 'message' => (string) __('php/support/email/email_template_catalog.cancellation_message'),
+                'message_without_unit' => (string) __('php/support/email/email_template_catalog.cancellation_message_without_unit'),
                 'button' => (string) __('php/support/email/email_template_catalog.cancellation_button'),
                 'vars' => ['first_name', 'unit', 'reference'],
                 'blocks' => [
@@ -69,6 +71,7 @@ final class EmailTemplateCatalog
                 'subject' => (string) __('php/support/email/email_template_catalog.pre_arrival_subject'),
                 'heading' => (string) __('php/support/email/email_template_catalog.pre_arrival_heading'),
                 'message' => (string) __('php/support/email/email_template_catalog.pre_arrival_message'),
+                'message_without_unit' => (string) __('php/support/email/email_template_catalog.pre_arrival_message_without_unit'),
                 'button' => (string) __('php/support/email/email_template_catalog.pre_arrival_button'),
                 'vars' => ['first_name', 'unit', 'nights', 'reference', 'balance'],
                 'blocks' => [
@@ -87,6 +90,7 @@ final class EmailTemplateCatalog
                 'subject' => (string) __('php/support/email/email_template_catalog.payment_reminder_subject'),
                 'heading' => (string) __('php/support/email/email_template_catalog.payment_reminder_heading'),
                 'message' => (string) __('php/support/email/email_template_catalog.payment_reminder_message'),
+                'message_without_unit' => (string) __('php/support/email/email_template_catalog.payment_reminder_message_without_unit'),
                 'button' => (string) __('php/support/email/email_template_catalog.payment_reminder_button'),
                 'vars' => ['first_name', 'unit', 'reference', 'balance'],
                 'blocks' => [
@@ -117,6 +121,7 @@ final class EmailTemplateCatalog
                 'subject' => (string) __('php/support/email/email_template_catalog.review_request_subject'),
                 'heading' => (string) __('php/support/email/email_template_catalog.review_request_heading'),
                 'message' => (string) __('php/support/email/email_template_catalog.review_request_message'),
+                'message_without_unit' => (string) __('php/support/email/email_template_catalog.review_request_message_without_unit'),
                 'button' => (string) __('php/support/email/email_template_catalog.review_request_button'),
                 'vars' => ['first_name', 'unit', 'nights', 'reference'],
                 'blocks' => [

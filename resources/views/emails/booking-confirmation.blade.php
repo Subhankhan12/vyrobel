@@ -8,7 +8,7 @@
 @section('footer_reason', 'booking')
 
 @section('title', __('emails/booking-confirmation.title'))
-@section('preheader', __('emails/booking-confirmation.preheader', ['property' => $propertyName, 'check_in' => $checkIn, 'check_out' => $checkOut]))
+@section('preheader', __($propertyName !== '' ? 'emails/booking-confirmation.preheader' : 'emails/booking-confirmation.preheader_unnamed', ['property' => $propertyName, 'check_in' => $checkIn, 'check_out' => $checkOut]))
 
 @section('content')
     <p style="margin:0 0 6px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#C2410C;">{{ __('emails/booking-confirmation.eyebrow') }}</p>
@@ -81,7 +81,11 @@
     {{-- Host signature --}}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F8F1EA; border-radius:12px; margin:20px 0 0;">
         <tr>
-            <td style="padding:14px 16px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:13px; color:#2B2320;">{!! __('emails/booking-confirmation.questions_html', ['url' => e($messagesUrl)]) !!}<br><span style="font-size:11.5px; color:#5F5853;">{{ __('emails/booking-confirmation.signature', ['property' => $propertyName]) }}</span></td>
+            <td style="padding:14px 16px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:13px; color:#2B2320;">{!! __('emails/booking-confirmation.questions_html', ['url' => e($messagesUrl)]) !!}
+                @if ($propertyName !== '')
+                    <br><span style="font-size:11.5px; color:#5F5853;">{{ __('emails/booking-confirmation.signature', ['property' => $propertyName]) }}</span>
+                @endif
+            </td>
         </tr>
     </table>
 

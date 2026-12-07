@@ -7,7 +7,7 @@
 
 @section('title', __('emails/pre-arrival.page_title'))
 {{-- VY-06 — the preheader promises "door code … inside"; it is printed only when the code really is. --}}
-@section('preheader', $doorCode ? __('emails/pre-arrival.preheader', ['unit' => $unitName]) : '')
+@section('preheader', $doorCode ? __($unitName !== '' ? 'emails/pre-arrival.preheader' : 'emails/pre-arrival.preheader_unnamed', ['unit' => $unitName]) : '')
 
 @section('content')
     <p style="margin:0 0 6px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#C2410C;">{{ __('emails/pre-arrival.eyebrow') }}</p>

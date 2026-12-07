@@ -56,7 +56,7 @@ class GuestManageController extends Controller
         return view('guest.manage', [
             'reservation' => (string) $model->getKey(),
             'reference' => (string) $model->reference,
-            'property' => (string) ($model->property->name ?? __('php/http/controllers/guest/guest_manage_controller.your_stay')),
+            'property' => trim((string) $model->property?->name),
             'checkIn' => CarbonImmutable::parse($model->check_in)->translatedFormat(LocalDate::pattern('D, j M Y')),
             'checkOut' => CarbonImmutable::parse($model->check_out)->translatedFormat(LocalDate::pattern('D, j M Y')),
             'newCheckIn' => $newCheckIn,

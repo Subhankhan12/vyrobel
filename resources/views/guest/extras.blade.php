@@ -28,7 +28,7 @@
 
     <div class="vy-eyebrow" style="margin-top:12px;color:var(--vy-green-text)">{{ __('guest/extras.nothing_to_pay_now') }}</div>
     <h1 class="vy-h1" style="margin-top:4px">{{ __('guest/extras.heading') }}</h1>
-    <p class="vy-lead" style="margin-bottom:16px">{{ __('guest/extras.lead', ['property' => $property]) }}</p>
+    <p class="vy-lead" style="margin-bottom:16px">{{ __($property !== '' ? 'guest/extras.lead' : 'guest/extras.lead_unnamed', ['property' => $property]) }}</p>
 
     @if (session('status'))
         <div class="vy-card" style="margin-bottom:14px;border-left:3px solid var(--vy-accent-3);font-size:13px;color:var(--vy-ink)">{{ session('status') }}</div>

@@ -59,7 +59,7 @@ class BookingConfirmationMail extends Mailable
             with: [
                 'guestName' => GuestName::display($r->leadGuest),
                 'reference' => (string) $r->reference,
-                'propertyName' => (string) ($r->property->name ?? __('php/mail/booking_confirmation_mail.your_stay')),
+                'propertyName' => trim((string) $r->property?->name),
                 'checkIn' => $checkIn->translatedFormat(LocalDate::pattern('D, j M Y')),
                 'checkOut' => $checkOut->translatedFormat(LocalDate::pattern('D, j M Y')),
                 'checkInTime' => $this->timeLabel($r->property?->check_in_time, true),
@@ -170,7 +170,7 @@ class BookingConfirmationMail extends Mailable
         return EmailTemplateResolver::for((string) $r->organization_id, 'booking-confirmation', [
             'guest_name' => GuestName::display($guest),
             'first_name' => $first !== '' ? $first : __('php/mail/booking_confirmation_mail.there'),
-            'unit' => (string) ($r->property->name ?? __('php/mail/booking_confirmation_mail.your_stay')),
+            'unit' => trim((string) $r->property?->name),
             'nights' => (string) max(1, (int) Carbon::parse($r->check_in)->diffInDays(Carbon::parse($r->check_out))),
             'reference' => (string) $r->reference,
         ]);

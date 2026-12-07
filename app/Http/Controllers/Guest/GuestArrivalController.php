@@ -37,7 +37,7 @@ class GuestArrivalController extends Controller
         return view('guest.arrival', [
             'reservationId' => (string) $model->getKey(),
             'reference' => (string) $model->reference,
-            'property' => (string) ($model->property->name ?? __('php/http/controllers/guest/guest_arrival_controller.your_stay')),
+            'property' => trim((string) $model->property?->name),
             'firstName' => (string) ($this->guest()->first_name ?: __('php/http/controllers/guest/guest_arrival_controller.greeting_fallback')),
             'checkIn' => CarbonImmutable::parse($model->check_in)->translatedFormat(LocalDate::pattern('D, j M Y')),
             'pack' => ArrivalPack::for($model, ArrivalPack::today($model->property)),   // VY-32: the property's day, not the server's

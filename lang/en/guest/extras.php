@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Nothing to pay now',
     'heading' => 'Enhance your stay',
     'lead' => 'Add a few extras to :property — everything settles to your booking, nothing to pay at the door.',
+    'lead_unnamed' => 'Add a few extras to your stay — everything settles to your booking, nothing to pay at the door.',
     'your_extras' => 'Your extras',
     'extras_fallback' => 'Extras',
     'added_to_booking' => 'Added to your booking',

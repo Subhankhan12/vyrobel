@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Email;
 
 use App\Models\EmailTemplate;
+use App\Models\Reservation;
 use App\Models\Scopes\OrganizationScope;
 use App\Support\I18n\Locales;
 
@@ -21,6 +22,19 @@ final class EmailTemplateResolver
     public static function for(?string $organizationId, string $key, array $vars = []): ResolvedEmailTemplate
     {
         return new ResolvedEmailTemplate(EmailTemplateCatalog::get($key), self::row($organizationId, $key), $vars);
+    }
+
+    /** The first assigned unit's published name or code, then the property's name. */
+    public static function unitName(Reservation $reservation): string
+    {
+        $unit = $reservation->reservationUnits->first()?->unit;
+        foreach ([$unit?->name, $unit?->code, $reservation->property?->name] as $name) {
+            if (is_string($name) && trim($name) !== '') {
+                return trim($name);
+            }
+        }
+
+        return '';
     }
 
     /** Whether the email is enabled for this org — a missing row = ON (the default). OFF stops the send. */

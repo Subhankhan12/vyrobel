@@ -164,3 +164,12 @@ it('re-reads an older row of a SUBCLASS through its parent\'s texts — the gues
     expect($legacy->invoke(null, 'App\\Notifications\\Guest\\GuestBookingConfirmedNotification', 'Seaside · 5 Oct 2026 – 8 Oct 2026 · 3 nights'))
         ->toStartWith('XX Seaside · ');
 });
+
+it('translates the historical cleanliness tag without renaming user-written tags', function () {
+    expect(ReviewTag::labels(['Spotless villa', 'Spotless', 'Noise']))
+        ->toBe(['Spotlessly clean', 'Spotless', 'Noise']);
+
+    app()->setLocale('de');
+    expect(ReviewTag::labels(['Spotless villa', 'Spotless']))
+        ->toBe(['Makellos sauber', 'Spotless']);
+});

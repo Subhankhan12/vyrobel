@@ -147,7 +147,7 @@ class OwnerAgreement extends Component
         $id = app(TenantContext::class)->id();
         $name = $id === null ? null : Organization::query()->whereKey($id)->value('name');
 
-        return is_string($name) && $name !== '' ? $name : __('php/livewire/owner/owner_agreement.your_operator');
+        return trim((string) $name);
     }
 
     /**

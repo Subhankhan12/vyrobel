@@ -108,7 +108,7 @@
                     <span class="ci-pill pending"><span class="dot"></span>{{ __('guest/checkin.pill_not_checked_in') }}</span>
                 @endif
                 <h1 class="ci-title">{{ __('guest/checkin.heading') }}</h1>
-                <p class="ci-sub">{{ __('guest/checkin.subheading', ['property' => $property]) }}</p>
+                <p class="ci-sub">{{ __($property !== '' ? 'guest/checkin.subheading' : 'guest/checkin.subheading_unnamed', ['property' => $property]) }}</p>
             </div>
         </div>
         <div class="ci-stats">
@@ -238,7 +238,7 @@
             <div class="ci-side">
                 <div class="ci-side-card">
                     <div class="ci-side-h"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"></path><path d="M6 10.5V20h12v-9.5"></path></svg></span><span class="t">{{ __('guest/checkin.your_stay') }}</span></div>
-                    <div class="ci-kv"><span class="k">{{ __('guest/checkin.property') }}</span><span class="v">{{ $property }}</span></div>
+                    <div class="ci-kv"><span class="k">{{ __('guest/checkin.property') }}</span><span class="v">{{ $property !== '' ? $property : __('php/http/controllers/guest/guest_checkin_controller.your_stay') }}</span></div>
                     <div class="ci-kv"><span class="k">{{ __('guest/checkin.dates') }}</span><span class="v">{{ trans_choice('guest/checkin.dates_value', $nights, ['date' => $checkInShort, 'count' => $nights]) }}</span></div>
                     <div class="ci-kv"><span class="k">{{ __('guest/checkin.guests') }}</span><span class="v">{{ $children > 0 ? __('guest/checkin.adults_and_children', ['adults' => trans_choice('guest/checkin.adults', $adults, ['count' => $adults]), 'children' => trans_choice('guest/checkin.children', $children, ['count' => $children])]) : trans_choice('guest/checkin.adults', $adults, ['count' => $adults]) }}</span></div>
                     <div class="ci-kv"><span class="k">{{ __('guest/checkin.reservation') }}</span><span class="v">{{ $reference }}</span></div>

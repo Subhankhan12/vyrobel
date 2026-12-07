@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Back to booking',
     'eyebrow' => 'Arrival info',
     'heading' => 'Welcome to :property, :first_name',
+    'heading_unnamed' => 'Welcome, :first_name',
     'lead' => 'Everything you need for a smooth arrival on :date.',
     'save_printable_guide' => 'Save printable guide',
     'getting_here' => 'Getting here',

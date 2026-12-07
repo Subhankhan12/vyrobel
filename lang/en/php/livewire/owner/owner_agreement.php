@@ -3,7 +3,6 @@
 // app/Livewire/Owner/OwnerAgreement.php — the labels the owner Agreement page's class builds (not the contract wording).
 
 return [
-    'your_operator' => 'your operator',
     'management_fee' => 'Management fee',
     'rate_of_booking_revenue' => ':rate of booking revenue',
     'payout_schedule' => 'Payout schedule',

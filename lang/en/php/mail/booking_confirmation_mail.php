@@ -3,8 +3,6 @@
 // app/Mail/BookingConfirmationMail.php — the guest's booking confirmation: the text the Mailable builds around the template.
 
 return [
-    // stands in for the property name when there is none
-    'your_stay' => 'your stay',
     // stands in for the guest's first name in the template's greeting
     'there' => 'there',
     'check_in_from' => 'from :time',

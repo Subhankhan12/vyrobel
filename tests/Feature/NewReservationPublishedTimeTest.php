@@ -168,3 +168,17 @@ it('leaves the housekeeping board deriving ready_by from the same published time
     // And the property really does hold it (fixture is not vacuous).
     expect((string) Property::query()->whereKey($f['s']['property']->id)->value('check_in_time'))->toStartWith('14:00');
 });
+
+it('uses a complete sentence for an unnamed guest on either path through the confirmation panel', function () {
+    $f = nrtSetup(NRT_PUBLISHED_IN, null);
+    $reservation = nrtReservation($f);
+    $guest = $f['s']['guest'];
+    $guest->update(['first_name' => null, 'last_name' => '  ']);
+    $url = '/app/reservations/create?created='.$reservation->getKey();
+
+    $this->actingAs($f['user'])->withSession($f['session'])->get($url)
+        ->assertOk()->assertSeeText('The guest scans to open online check-in from 14:00');
+
+    $guest->update(['email' => null]);
+    $this->get($url)->assertOk()->assertSeeText('The guest can check in online once they have an email address');
+});

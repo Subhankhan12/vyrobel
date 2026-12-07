@@ -26,14 +26,15 @@ function a05Select(string $html, string ...$attributes): bool
 it('every console page carries the field system exactly once — the signed-in shell', function () {
     $html = (string) $this->actingAs(platformAdmin(), 'admin')->get(route('admin.customers.index'))->assertOk()->getContent();
 
-    expect(substr_count($html, 'window.__vyAdminFields = true'))->toBe(1)
-        ->and(substr_count($html, '.ad-combo-panel {'))->toBe(1);
+    expect(substr_count($html, 'window.VyAdminSelectText = {'))->toBe(1)
+        ->and(substr_count($html, 'window.VySelect = {'))->toBe(1);
 });
 
 it('the sign-in page carries it too — the other layout', function () {
     $html = (string) $this->get(route('admin.login'))->assertOk()->getContent();
 
-    expect(substr_count($html, 'window.__vyAdminFields = true'))->toBe(1);
+    expect(substr_count($html, 'window.VyAdminSelectText = {'))->toBe(1)
+        ->and(substr_count($html, 'window.VySelect = {'))->toBe(1);
 });
 
 it('every organisation list and the country list is searchable — and each still posts its native field', function () {
@@ -83,4 +84,22 @@ it('⚠️ an announcement aimed at chosen organisations is never quietly widene
     // and the notice says who it went to
     $this->actingAs($admin, 'admin')->post(route('admin.announcements.store'), $base + ['audience' => 'chosen', 'organization_ids' => [(string) $org->id]])
         ->assertSessionHasNoErrors()->assertSessionHas('admin_notice', fn (string $n): bool => str_contains($n, 'to 1 chosen organisation'));
+});
+
+it('uses the shared choice handler for the searchable country, organisation and announcement fields', function () {
+    $admin = (string) file_get_contents(resource_path('views/admin/partials/fields.blade.php'));
+    $engine = (string) file_get_contents(resource_path('views/components/vy-selects.blade.php'));
+
+    expect($admin)->not->toContain('function enhance(select)')
+        ->and($admin)->not->toContain('function choose(index)')
+        ->and($engine)->toContain("D.querySelectorAll('select[data-searchable]')")
+        ->toContain('else open(select);')
+        ->toContain("if (select.multiple) { list.setAttribute('aria-multiselectable', 'true'); }")
+        ->toContain('option.selected = !option.selected;')
+        ->toContain('st.select.options[r.index].selected')
+        ->toContain("select.hasAttribute('data-flags')")
+        ->toContain("flag.textContent = flags && o ? flagOf(o.value) : ''")
+        ->toContain("input.addEventListener('input'")
+        ->toContain('fold(st.q.trim())')
+        ->toContain('if (row && st.list.contains(row)) choose(Number(row.dataset.i))');
 });

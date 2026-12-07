@@ -122,31 +122,13 @@
     :is(.vy-gl-menu, .vy-ov-menu).is-up { animation-name: vysInUp; }
     :is(.vy-menu-item, .vy-gl-menu-item, .vy-ov-menu-item, .vy-st-menu-item, .vy-rep-menu-item) { border-radius: 9px; min-height: 38px; }
     :is(.vy-menu-item, .vy-gl-menu-item, .vy-ov-menu-item, .vy-st-menu-item, .vy-rep-menu-item):is(:hover, :focus-visible) { background: rgba(232, 112, 58, .10); outline: none; }
-    /* ── The console's searchable drop-down (ADMIN 05's field system: its checklist and flags stay its own) in the same panel:
-       the surface, 38px rows, the tint, and the chosen row's tick at the left. Stronger selectors, so that file is untouched. */
-    /* Each console card is a backdrop-filter layer, so the next card down painted over an open list (the last organisation read
-       faded through it). The card with the open list is lifted above its neighbours while it is open. */
+    /* The console keeps its closed-field treatment. Its open list uses the same panel and rows as every other select. */
     .ad-card:has(.ad-combo-trigger[aria-expanded="true"]) { position: relative; z-index: 5; }
-    /* ⚠️ The panel is named [class~="ad-combo-panel"] here: the console's own test counts that class's rule to prove its field
-       system prints exactly once, and this is a second, deliberate block — not that system printed twice. */
-    .ad-combo [class~="ad-combo-panel"] {
-        border-radius: 14px; border: 1px solid rgba(255, 255, 255, .9); background: #FFFCF8;
-        box-shadow: 0 24px 56px rgba(110, 55, 20, .20), 0 3px 10px rgba(110, 55, 20, .08), inset 0 1px 0 rgba(255, 255, 255, .7);
-        padding: 8px 6px 6px; animation: vysIn .14s cubic-bezier(.2, .8, .2, 1);
-    }
-    .ad-combo .ad-combo-search { margin: 0 2px; width: calc(100% - 4px); border-color: rgba(232, 112, 58, .28); background-color: #fff; }
-    .ad-combo .ad-combo-list { margin-top: 6px; scrollbar-width: thin; scrollbar-color: rgba(194, 65, 12, .35) transparent; }
-    .ad-combo .ad-combo-option { min-height: 38px; padding: 0 10px; border-radius: 9px; gap: 9px; font-weight: 400; }
-    .ad-combo .ad-combo-option.is-active { background: rgba(232, 112, 58, .10); }
-    .ad-combo .ad-combo-option[aria-selected="true"] { font-weight: 600; }
-    .ad-combo .ad-combo-list:not([aria-multiselectable="true"]) .ad-combo-option::before {
-        content: ""; flex: none; width: 15px; height: 15px; visibility: hidden; background: no-repeat center / 15px 15px
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2410C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-    }
-    .ad-combo .ad-combo-list:not([aria-multiselectable="true"]) .ad-combo-option[aria-selected="true"]::before { visibility: visible; }
-    .ad-combo .ad-combo-list:not([aria-multiselectable="true"]) .ad-combo-option[aria-selected="true"]::after { content: none; }
+    .vys-panel .vys-search-input { min-width: 0; flex: 1; border: 0; background: transparent; color: inherit; font: inherit; }
+    .vys-search:focus-within { outline: 2px solid rgba(232, 112, 58, .45); }
+    .vys-list[aria-multiselectable="true"] .vys-tick { visibility: visible; box-sizing: border-box; width: 18px; height: 18px; border: 1.5px solid rgba(120, 86, 64, .38); border-radius: 5px; color: transparent; }
+    .vys-list[aria-multiselectable="true"] .vys-opt[aria-selected="true"] .vys-tick { background: rgb(194, 65, 12); border-color: transparent; color: white; }
     @media (prefers-reduced-motion: reduce) {
-        .ad-combo [class~="ad-combo-panel"] { animation: none; }
         .vys-panel, :is(.vy-acct-menu, .vy-gl-menu, .vy-ov-menu, .vy-st-menu, .vy-rep-menu, [data-vy-bell] > [role="menu"]) { animation: none; }
         .vys-caret { animation: none; } select:not([multiple]):not([data-native]) { transition: none; }
     }
@@ -158,6 +140,114 @@
 
     var D = document, W = window, uid = 0, pointer = 'mouse', st = null, TICK = 'M5 12.5l4.5 4.5L19 7.5';
     var clocks = {};
+
+    var enhancedFields = new WeakMap();
+    const flagOf = (code) => /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 127397 + c.charCodeAt(0))) : '';
+    const fold = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const fill = (text, values) => text.replace(/:([a-z_]+)/g, (match, key) => (key in values ? values[key] : match));
+
+    // A compact trigger for the console's explicitly searchable native fields. All choices use open() and choose() below.
+    function enhanceField(select) {
+        if (enhancedFields.has(select) || !W.VyAdminSelectText || select.hasAttribute('data-native') || select.closest('[data-native-selects]')) return;
+        const t = W.VyAdminSelectText;
+        const chosenText = (n, list) => fill(t.chosen[n < 200 ? n : 100 + (n % 100)], { count: String(n), list: list });
+        const id = 'adc' + (++uid);
+        const multi = select.multiple;
+        const flags = select.hasAttribute('data-flags');
+        const label = select.id ? document.querySelector('label[for="' + CSS.escape(select.id) + '"]') : null;
+        const name = select.getAttribute('aria-label') || (label ? label.textContent.trim() : t.choose);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ad-combo';
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.id = id + '-trigger';
+        trigger.className = 'ad-input ad-combo-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+        const flag = document.createElement('span');
+        flag.className = 'ad-combo-flag';
+        flag.setAttribute('aria-hidden', 'true');
+        const value = document.createElement('span');
+        value.className = 'ad-combo-value';
+        const count = document.createElement('span');
+        count.className = 'ad-combo-count';
+        count.setAttribute('aria-hidden', 'true');
+        trigger.append(flag, value, count);
+
+        // a required field left empty says so HERE — the browser's own bubble would point at the hidden native select
+        const error = document.createElement('p');
+        error.className = 'ad-field-error';
+        error.id = id + '-error';
+        error.setAttribute('role', 'alert');
+        error.hidden = true;
+        wrap.append(trigger, error);
+
+        function paintTrigger() {
+            trigger.disabled = select.disabled;
+            if (!error.hidden && select.validity.valid) {
+                error.hidden = true;
+                trigger.removeAttribute('aria-invalid');
+                trigger.removeAttribute('aria-describedby');
+            }
+            if (multi) {
+                const chosen = [...select.selectedOptions].map((c) => c.textContent.trim());
+                value.textContent = chosen.length ? chosen.join(', ') : (select.dataset.placeholder || t.noneChosen);
+                value.classList.toggle('is-placeholder', !chosen.length);
+                count.textContent = chosen.length > 1 ? String(chosen.length) : '';
+                trigger.setAttribute('aria-label', fill(t.trigger, { name: name, value: chosen.length ? chosenText(chosen.length, chosen.join(', ')) : value.textContent }));
+                return;
+            }
+            const o = select.options[select.selectedIndex];
+            const empty = !o || o.value === '';
+            value.textContent = o ? o.textContent.trim() : '';
+            value.classList.toggle('is-placeholder', empty);
+            trigger.setAttribute('aria-label', fill(t.trigger, { name: name, value: value.textContent }));
+            flag.textContent = flags && o ? flagOf(o.value) : '';
+        }
+
+        trigger.addEventListener('click', () => {
+            if (st && st.select === select) close(true);
+            else open(select);
+        });
+        trigger.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                open(select);
+            }
+        });
+        select.addEventListener('change', paintTrigger);
+        select.addEventListener('invalid', (e) => {
+            e.preventDefault();
+            error.textContent = select.validationMessage || t.chooseOption;
+            error.hidden = false;
+            trigger.setAttribute('aria-invalid', 'true');
+            trigger.setAttribute('aria-describedby', error.id);
+            const first = select.form ? select.form.querySelector('input:invalid, select:invalid, textarea:invalid') : select;
+            if (first === select) trigger.focus();
+        });
+        if (select.form) select.form.addEventListener('reset', () => setTimeout(paintTrigger));
+
+        // ── the swap: the native select moves inside, hidden, and stays the field the form posts ──
+        const home = select.parentNode;
+        try {
+            home.insertBefore(wrap, select);
+            wrap.insertBefore(select, trigger);
+            select.classList.add('ad-combo-native');
+            select.tabIndex = -1;
+            select.setAttribute('aria-hidden', 'true');
+            if (label) label.htmlFor = trigger.id;
+            paintTrigger();
+        } catch (e) {
+            if (wrap.parentNode) { wrap.parentNode.insertBefore(select, wrap); wrap.remove(); }
+            select.classList.remove('ad-combo-native');
+            select.removeAttribute('tabindex');
+            select.removeAttribute('aria-hidden');
+            if (label) label.htmlFor = select.id;
+            throw e;
+        }
+        enhancedFields.set(select, { trigger, name, paintTrigger });
+    }
 
     function clock(zone, at) {
         if (! zone) { return ''; }
@@ -187,13 +277,13 @@
         var out = [];
         for (var i = 0; i < select.options.length; i++) {
             var o = select.options[i], parent = o.parentElement, grouped = parent && parent.tagName === 'OPTGROUP';
-            if (o.hidden) { continue; }
+            if (o.hidden || (enhancedFields.has(select) && (o.disabled || (grouped && parent.disabled)))) { continue; }
             var hint = o.getAttribute('data-hint') || '', label = o.getAttribute('data-label') || o.text;
             out.push({
                 index: o.index, value: o.value, label: label, hint: hint, clock: o.getAttribute('data-clock') || '',
                 group: grouped ? parent.label : (o.getAttribute('data-group') || ''),
                 disabled: o.disabled || (grouped && parent.disabled),
-                keywords: (o.getAttribute('data-keywords') || (label + ' ' + o.value + ' ' + hint)).toLowerCase()
+                keywords: fold(o.getAttribute('data-keywords') || (label + ' ' + o.value + ' ' + hint))
             });
         }
         return out;
@@ -203,7 +293,7 @@
     function searchable(select, rows) {
         var s = select.getAttribute('data-search');
         if (s === 'off') { return false; }
-        if (s !== null) { return true; }
+        if (s !== null || enhancedFields.has(select)) { return true; }
         return rows.length > 8 && ! rows.every(function (r) { return /^\d+$/.test(r.label.trim()); });
     }
 
@@ -221,12 +311,35 @@
         list.id = id + '-vys-list'; list.setAttribute('role', 'listbox'); list.tabIndex = -1;
         var labelled = select.getAttribute('aria-labelledby') || select.getAttribute('data-labelledby') || (select.labels && select.labels[0] && select.labels[0].id) || '';
         if (labelled) { list.setAttribute('aria-labelledby', labelled); } else { list.setAttribute('aria-label', select.getAttribute('aria-label') || select.name || @js(__('components/vy-selects.options_label'))); }
-        var canSearch = searchable(select, rows), text = null;
+        var field = enhancedFields.get(select), control = field ? field.trigger : select;
+        if (field) { list.setAttribute('aria-label', field.name); }
+        if (select.multiple) { list.setAttribute('aria-multiselectable', 'true'); }
+        var canSearch = searchable(select, rows), text = null, input = null;
         if (canSearch) {
             var box = el('div', 'vys-search');
             box.appendChild(svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'));
-            text = el('span', 'vys-search-text is-empty', select.getAttribute('data-search-placeholder') || @js(__('components/vy-selects.search_placeholder')));
-            box.appendChild(text); box.appendChild(el('span', 'vys-caret'));
+            if (field) {
+                input = el('input', 'vys-search-input');
+                input.type = 'search';
+                input.autocomplete = 'off';
+                input.placeholder = W.VyAdminSelectText.search;
+                input.setAttribute('role', 'combobox');
+                input.setAttribute('aria-label', fill(W.VyAdminSelectText.searchNamed, { name: field.name.toLowerCase() }));
+                input.setAttribute('aria-expanded', 'true');
+                input.setAttribute('aria-controls', list.id);
+                input.setAttribute('aria-autocomplete', 'list');
+                input.addEventListener('input', function () {
+                    if (!st || st.input !== input) return;
+                    st.q = input.value;
+                    draw();
+                    activate(firstEnabled(0, 1), true);
+                    place();
+                });
+                box.appendChild(input);
+            } else {
+                text = el('span', 'vys-search-text is-empty', select.getAttribute('data-search-placeholder') || @js(__('components/vy-selects.search_placeholder')));
+                box.appendChild(text); box.appendChild(el('span', 'vys-caret'));
+            }
             panel.appendChild(box);
         }
         panel.appendChild(list);
@@ -234,17 +347,18 @@
         if (select.hasAttribute('data-suggest-device-zone')) {
             try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; device = rows.filter(function (r) { return r.value === tz; })[0] || null; } catch (e) {}
         }
-        st = { select: select, id: id, panel: panel, list: list, text: text, rows: rows, shown: rows, searchable: canSearch, q: '', active: -1,
+        st = { select: select, control: control, input: input, id: id, panel: panel, list: list, text: text, rows: rows, shown: rows, searchable: canSearch, q: '', active: -1,
                device: device, typed: '', typedAt: 0, home: home(select), empty: select.getAttribute('data-empty') || @js(__('components/vy-selects.empty_text')),
                placeholder: select.getAttribute('data-search-placeholder') || @js(__('components/vy-selects.search_placeholder')) };
         st.home.appendChild(panel);
-        select.setAttribute('aria-expanded', 'true');
-        select.setAttribute('aria-controls', list.id);
+        control.setAttribute('aria-expanded', 'true');
+        control.setAttribute('aria-controls', list.id);
         draw();
         var at = -1;
         for (var i = 0; i < st.shown.length; i++) { if (st.shown[i].index === select.selectedIndex) { at = i; break; } }
         place();
         activate(at >= 0 ? at : firstEnabled(0, 1), true);
+        if (input) { input.focus({ preventScroll: true }); }
         if (seed) { type(seed); }
         W.addEventListener('scroll', onScroll, true);
         W.addEventListener('resize', place);
@@ -252,20 +366,21 @@
 
     function close(refocus) {
         if (! st) { return; }
-        var s = st.select;
-        st.panel.remove();
+        var s = st.control, panel = st.panel;
+        st = null;  // Removing a focused search input can dispatch focusout synchronously.
+        panel.remove();
+        s.removeAttribute('aria-controls');
         s.setAttribute('aria-expanded', 'false');
         s.removeAttribute('aria-activedescendant');
         W.removeEventListener('scroll', onScroll, true);
         W.removeEventListener('resize', place);
-        st = null;
         if (refocus) { try { s.focus({ preventScroll: true }); } catch (e) {} }
     }
 
     function onScroll(e) { if (st && ! st.panel.contains(e.target)) { place(); } }
 
     function draw() {
-        var words = st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var words = fold(st.q.trim()).split(/\s+/).filter(Boolean);
         st.shown = words.length ? st.rows.filter(function (r) { return words.every(function (w) { return r.keywords.indexOf(w) !== -1; }); }) : st.rows;
         var frag = D.createDocumentFragment(), group = null, now = new Date();
         if (st.device && st.device.index !== st.select.selectedIndex && ! st.q) {
@@ -282,15 +397,20 @@
             if (r.group && r.group !== group) { group = r.group; var h = el('li', 'vys-group', group); h.setAttribute('role', 'presentation'); frag.appendChild(h); }
             var o = el('li', 'vys-opt');
             o.id = st.id + '-vys-o-' + i; o.setAttribute('role', 'option'); o.setAttribute('data-i', String(i));
-            o.setAttribute('aria-selected', r.index === st.select.selectedIndex ? 'true' : 'false');
+            o.setAttribute('aria-selected', st.select.options[r.index].selected ? 'true' : 'false');
             if (r.disabled) { o.setAttribute('aria-disabled', 'true'); }
             o.appendChild(svg('<path d="' + TICK + '"/>', 'vys-tick'));
+            if (st.select.hasAttribute('data-flags')) {
+                var flag = el('span', 'ad-combo-flag', flagOf(r.value));
+                flag.setAttribute('aria-hidden', 'true');
+                o.appendChild(flag);
+            }
             o.appendChild(el('span', 'vys-opt-label', r.label));
             if (r.hint) { o.appendChild(el('span', 'vys-opt-hint', r.hint)); }
             if (r.clock) { var c = el('span', 'vys-opt-time', clock(r.clock, now)); c.setAttribute('data-clock', r.clock); o.appendChild(c); }
             frag.appendChild(o);
         });
-        if (! st.shown.length) { var e = el('li', 'vys-empty', st.empty); e.setAttribute('role', 'presentation'); frag.appendChild(e); }
+        if (! st.shown.length) { var e = el('li', 'vys-empty', st.input ? fill(W.VyAdminSelectText.nothing, { filter: st.q }) : st.empty); e.setAttribute('role', 'presentation'); frag.appendChild(e); }
         st.list.replaceChildren(frag);
         if (st.text) { st.text.textContent = st.q || st.placeholder; st.text.classList.toggle('is-empty', ! st.q); }
     }
@@ -304,9 +424,10 @@
         var prev = st.list.querySelector('.vys-opt.is-active'); if (prev) { prev.classList.remove('is-active'); }
         st.active = i;
         var row = i >= 0 ? st.list.querySelector('[data-i="' + i + '"]') : null;
-        if (! row) { st.select.removeAttribute('aria-activedescendant'); return; }
+        var focus = st.input || st.select;
+        if (! row) { focus.removeAttribute('aria-activedescendant'); return; }
         row.classList.add('is-active');
-        st.select.setAttribute('aria-activedescendant', row.id);
+        focus.setAttribute('aria-activedescendant', row.id);
         // ⚠️ LAYOUT offsets, never screen rects: the panel opens with a 98.5% scale, and a rect read mid-animation is short.
         if (centre) { st.list.scrollTop = (row.offsetTop - st.list.offsetTop) - (st.list.clientHeight - row.offsetHeight) / 2; }
         else {
@@ -330,10 +451,17 @@
     function choose(i) {
         var r = st && st.shown[i];
         if (! r || r.disabled) { return; }
-        var s = st.select, changed = s.selectedIndex !== r.index;
-        close(true);
+        var s = st.select, changed = s.multiple || s.selectedIndex !== r.index;
+        if (s.multiple) {
+            var option = s.options[r.index];
+            option.selected = !option.selected;
+            draw();
+            activate(i, false);
+        } else {
+            close(true);
+            if (changed) { s.selectedIndex = r.index; }
+        }
         if (changed) {
-            s.selectedIndex = r.index;
             s.dispatchEvent(new Event('input', { bubbles: true }));
             s.dispatchEvent(new Event('change', { bubbles: true }));
         }
@@ -354,7 +482,7 @@
     /** Fixed to the field, in viewport terms — corrected when the panel's home is a transformed or filtered dialog. */
     function place() {
         if (! st) { return; }
-        var r = st.select.getBoundingClientRect(), gap = 6, edge = 8, p = st.panel;
+        var r = st.control.getBoundingClientRect(), gap = 6, edge = 8, p = st.panel;
         var clip = { top: 0, bottom: W.innerHeight, left: 0, right: W.innerWidth };
         if (st.home !== D.body) {
             var h = st.home.getBoundingClientRect();
@@ -403,6 +531,11 @@
     D.addEventListener('mousedown', function (e) {
         var t = e.target;
         if (st && st.panel.contains(t)) {
+            if (st.input) {
+                // A real search input keeps paste, composition, touch and its caret. Options activate on click.
+                if (t.closest('.vys-opt')) e.preventDefault();
+                return;
+            }
             e.preventDefault();   // focus stays on the select
             var dev = t.closest('[data-vys-device]');
             if (dev) { for (var k = 0; k < st.shown.length; k++) { if (st.shown[k] === st.device) { choose(k); return; } } return; }
@@ -418,8 +551,14 @@
             open(t);
             return;
         }
-        if (st && t !== st.select) { close(false); }
+        if (st && t !== st.select && !st.control.contains(t)) { close(false); }
     }, true);
+
+    D.addEventListener('click', function (e) {
+        if (!st || !st.input) return;
+        var row = e.target.closest('.vys-opt');
+        if (row && st.list.contains(row)) choose(Number(row.dataset.i));
+    });
 
     D.addEventListener('mousemove', function (e) {
         if (! st) { return; }
@@ -429,9 +568,10 @@
 
     D.addEventListener('keydown', function (e) {
         var t = e.target;
-        if (! eligible(t)) { return; }
+        var editing = st && st.input === t;
+        if ((!editing && !eligible(t)) || e.isComposing) { return; }
         var printable = e.key.length === 1 && ! e.metaKey && ! e.ctrlKey && ! e.altKey;
-        if (! st || st.select !== t) {
+        if (!editing && (!st || st.select !== t)) {
             if (['ArrowDown', 'ArrowUp', 'Enter', ' '].indexOf(e.key) !== -1 || printable) {
                 e.preventDefault();
                 open(t, printable && e.key !== ' ' ? e.key : '');
@@ -447,16 +587,29 @@
             case 'End': e.preventDefault(); activate(firstEnabled(st.shown.length - 1, -1), false); break;
             case 'Enter': e.preventDefault(); choose(st.active); break;
             case 'Escape': e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); close(true); break;
-            case 'Tab': close(false); break;
-            case 'Backspace': if (st.searchable) { e.preventDefault(); st.q = st.q.slice(0, -1); draw(); activate(firstEnabled(0, 1), true); } break;
-            default: if (printable) { e.preventDefault(); type(e.key); }
+            case 'Tab': close(!!editing); break;
+            case 'Backspace': if (!editing && st.searchable) { e.preventDefault(); st.q = st.q.slice(0, -1); draw(); activate(firstEnabled(0, 1), true); } break;
+            default: if (!editing && printable) { e.preventDefault(); type(e.key); }
         }
     }, true);
 
-    D.addEventListener('focusout', function (e) { if (st && e.target === st.select && ! st.panel.contains(e.relatedTarget)) { close(false); } }, true);
+    D.addEventListener('focusout', function (e) {
+        if (st && e.target === (st.input || st.select) && e.relatedTarget !== st.control && !st.panel.contains(e.relatedTarget)) close(false);
+    }, true);
     D.addEventListener('change', function (e) { if (e.target && e.target.tagName === 'SELECT') { deco(e.target); } }, true);
 
-    function boot() { D.querySelectorAll('.vys-rich > select').forEach(deco); }
+    function boot() {
+        D.querySelectorAll('.vys-rich > select').forEach(deco);
+        D.querySelectorAll('select[data-searchable]').forEach(function (select) {
+            try { enhanceField(select); } catch (error) { console.error(error); }
+        });
+    }
+    W.addEventListener('pageshow', function (event) {
+        if (event.persisted) D.querySelectorAll('select[data-searchable]').forEach(function (select) {
+            var field = enhancedFields.get(select);
+            if (field) field.paintTrigger();
+        });
+    });
     if (D.readyState === 'loading') { D.addEventListener('DOMContentLoaded', boot); } else { boot(); }
     setInterval(tick, 15000);
     // ⚠️ An x-model sets a select's value with no event (a dialog opening on a property, say), so a rich field's hint and clock

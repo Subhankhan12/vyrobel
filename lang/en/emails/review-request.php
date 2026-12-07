@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Rate your stay',
     'preheader' => 'A quick rating of your stay at :unit would mean the world.',
+    'preheader_unnamed' => 'A quick rating of your stay would mean the world.',
     'eyebrow' => 'Your feedback',
     'how_rate' => 'How would you rate your stay?',
     'rate_star' => 'Rate :rating out of 5 stars',

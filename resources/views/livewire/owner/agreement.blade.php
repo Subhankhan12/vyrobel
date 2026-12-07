@@ -30,7 +30,7 @@
     {{-- ══ Header ══ --}}
     <div class="vy-fade" style="margin-bottom:20px">
         <h1 style="font-family:Sora,sans-serif;font-weight:600;font-size:26px;margin:0">{{ __('livewire/owner/agreement.heading') }}</h1>
-        <p style="font-size:13.5px;color:var(--vy-ink);margin:6px 0 0">{{ __('livewire/owner/agreement.subheading', ['operator' => $operatorName]) }}</p>
+        <p style="font-size:13.5px;color:var(--vy-ink);margin:6px 0 0">{{ __($operatorName !== '' ? 'livewire/owner/agreement.subheading' : 'livewire/owner/agreement.subheading_unnamed', ['operator' => $operatorName]) }}</p>
     </div>
 
     <div class="vy-cols">
@@ -44,7 +44,7 @@
                             <span class="vy-eyebrow">{{ __('livewire/owner/agreement.active_agreement') }}</span>
                             <div style="font-family:Sora,sans-serif;font-weight:600;font-size:19px;margin-top:4px">{{ __('livewire/owner/agreement.full_service') }}</div>
                             <p style="font-size:12.5px;color:rgba(255,255,255,.68);margin:8px 0 0;line-height:1.5">
-                                {{ trans_choice('livewire/owner/agreement.manages_villas', $active['unit_count'], ['count' => $active['unit_count'], 'operator' => $operatorName]) }}
+                                {{ trans_choice($operatorName !== '' ? 'livewire/owner/agreement.manages_villas' : 'livewire/owner/agreement.manages_villas_unnamed', $active['unit_count'], ['count' => $active['unit_count'], 'operator' => $operatorName]) }}
                             </p>
 
                             <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:22px">

@@ -37,7 +37,7 @@
 
       <div style="margin-top:28px;padding:18px 20px;border:1px solid rgba(178,106,8,.35);background:rgba(255,248,235,.75);border-radius:12px;">
         <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--vy-ink);"><strong>Draft — pending legal review.</strong> This page is written from an audited inventory of what the software actually does. It has <strong>not</strong> been reviewed by a lawyer and is not legal advice. Three things are still outstanding and are named at the bottom of this page rather than glossed over.</p>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated {{ now()->format('j F Y') }}.</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated 7 December 2026.</p>
       </div>
     </section>
 
@@ -65,8 +65,19 @@
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">4 · Where it lives, and for how long</h2>
       <p style="color:var(--vy-muted);">Vyrobel runs on shared hosting provided by Hostinger, and the database sits with it. <strong>We make no data-residency commitment yet</strong> — choosing a region is a decision that has not been taken, and we would rather say so than imply otherwise.</p>
       <p style="color:var(--vy-muted);">On encryption, precisely: traffic to the site is encrypted in transit (HTTPS, enforced). At rest, <strong>encryption is applied at the application level to specific sensitive columns</strong> — guest email addresses and phone numbers among them — and is <strong>not</strong> whole-disk or whole-database encryption. Guest names, stay dates and reservation details are not in that encrypted set.</p>
-      <p style="color:var(--vy-muted);">Two retention rules are implemented and run daily: an erased guest's personal details are removed after a <strong>14-day</strong> reversible window, and uploaded identity documents are purged after <strong>30 days</strong>. That 30-day window is a product default, not a per-country legal period.</p>
-      <p style="color:var(--vy-muted);"><em>Pending, and stated plainly:</em> most other categories have <strong>no retention rule yet</strong>. A period has to be chosen and then built, in that order, and we will not print a period the software does not enforce.</p>
+      @php($retentionWindows = \App\Support\Retention\RetentionPolicy::windows())
+      <p style="color:var(--vy-muted);">A guest who requests account erasure has <strong>{{ \App\Services\GuestDeletionService::GRACE_DAYS }} days</strong> to cancel the request before their personal details are removed. Uploaded check-in ID documents are normally cleared once checkout is more than <strong>30 days</strong> in the past. The daily cleanup also covers bookings that were cancelled, marked as a no-show or deleted.</p>
+      <p style="color:var(--vy-muted);">Our scheduled cleanup covers the following records.</p>
+      <ul style="color:var(--vy-muted);padding-left:20px;">
+        <li>Failed background jobs become eligible for removal {{ $retentionWindows['failed_jobs']['days'] }} days after failure.</li>
+        <li>Stored sessions become eligible after {{ $retentionWindows['sessions']['days'] }} days of inactivity.</li>
+        <li>Sign-in activity is kept for {{ \App\Models\LoginActivity::RETENTION_DAYS }} days. In-app notifications are eligible for removal {{ $retentionWindows['notifications']['days'] }} days after creation.</li>
+        <li>Export-download records are eligible after {{ $retentionWindows['export_downloads']['days'] }} days and assistant usage records after {{ $retentionWindows['llm_usage']['days'] }} days.</li>
+        <li>Provider event records are eligible after {{ $retentionWindows['webhook_events']['days'] }} days and reconciliation-run records after {{ $retentionWindows['reconciliation_runs']['days'] }} days.</li>
+        <li>Email delivery log entries are eligible after {{ $retentionWindows['mail_send_log']['days'] }} days.</li>
+      </ul>
+      <p style="color:var(--vy-muted);">The written retention period for covered financial records, including folios, payments and payouts, is <strong>{{ \App\Support\Retention\RetentionDecisions::FINANCIAL_RECORDS_YEARS }} years</strong>. These records have no automatic expiry.</p>
+      <p style="color:var(--vy-muted);">Periods for stored conversations, contacts on abandoned booking enquiries, and IP addresses and browser details in audit records are still pending.</p>
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">5 · Who else processes it</h2>
       <p style="color:var(--vy-muted);">Today the product can transmit data to:</p>

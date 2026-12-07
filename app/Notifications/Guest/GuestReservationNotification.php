@@ -77,7 +77,7 @@ abstract class GuestReservationNotification extends FeedNotification
         return EmailTemplateResolver::for((string) $r->organization_id, $this->templateKey(), array_merge([
             'guest_name' => GuestName::display($guest),
             'first_name' => $first !== '' ? $first : __('php/notifications/guest/guest_reservation_notification.there'),
-            'unit' => (string) ($r->property->name ?? __('php/notifications/guest/guest_reservation_notification.your_stay')),
+            'unit' => trim((string) $r->property?->name),
             'nights' => (string) max(1, $this->nights()),
             'reference' => (string) $r->reference,
         ], $this->extraVars()))->subject();
@@ -95,18 +95,27 @@ abstract class GuestReservationNotification extends FeedNotification
         $out = Carbon::parse((string) $r->check_out);
         $nights = $this->nights();
 
+        $property = trim((string) $r->property?->name);
         $params = [
-            'property' => (string) ($r->property->name ?? __('php/notifications/guest/guest_reservation_notification.your_stay')),
             'check_in' => FeedParams::date($in, 'j M Y'),
             'check_out' => FeedParams::date($out, 'j M Y'),
         ];
 
-        // ⚠️ I18N-01 — one key per shape (FeedNotification::t() records a key, not a plural choice).
-        return match (true) {
-            $nights === 1 => $this->t('context', 'php/notifications/guest/guest_reservation_notification.context_one_night', $params + ['nights' => $nights]),
-            $nights > 1 => $this->t('context', 'php/notifications/guest/guest_reservation_notification.context_nights', $params + ['nights' => $nights]),
-            default => $this->t('context', 'php/notifications/guest/guest_reservation_notification.context', $params),
+        $key = match (true) {
+            $nights === 1 => 'context_one_night',
+            $nights > 1 => 'context_nights',
+            default => 'context',
         };
+        if ($nights > 0) {
+            $params['nights'] = $nights;
+        }
+        if ($property === '') {
+            $key .= '_unnamed';
+        } else {
+            $params['property'] = $property;
+        }
+
+        return $this->t('context', 'php/notifications/guest/guest_reservation_notification.'.$key, $params);
     }
 
     protected function nights(): int

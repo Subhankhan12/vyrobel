@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Mail\BookingConfirmationMail;
 use App\Mail\ReviewRequestMail;
 use App\Models\EmailTemplate;
 use App\Models\Organization;
+use App\Notifications\Guest\GuestBookingConfirmedNotification;
 use App\Services\EmailTemplateService;
 use App\Support\Email\EmailTemplateCatalog;
 use App\Support\Email\EmailTemplateResolver;
+use App\Support\Notifications\FeedParams;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 
@@ -66,4 +69,67 @@ it('⚠️⚠️ saving the editor unchanged stores NO words — the default sta
     // a real edit is still kept, word for word
     app(EmailTemplateService::class)->save($org, 'review-request', ['heading' => 'We loved having you'], null);
     expect($row->fresh()->heading)->toBe('We loved having you');
+});
+
+it('renders name-free guest mail and preserves the operator’s edited sentence when a name is missing', function () {
+    $s = i18nTplScenario();
+    $stay = book($s, ['unit_id' => $s['units'][0]->id]);
+    $stay->setRelation('property', null);
+    $mail = new BookingConfirmationMail($stay);
+    $render = fn () => html_entity_decode(strip_tags($mail->render()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    expect($render())->toContain('Your booking is confirmed. We can’t wait')
+        ->toContain('Your stay is confirmed')->not->toContain('the your stay team');
+
+    app(EmailTemplateService::class)->save((string) $s['org']->getKey(), 'booking-confirmation', [
+        'subject' => 'Property: {unit} / {reference}', 'message' => 'Our exact words about booking {reference}.',
+    ], null);
+    expect($mail->envelope()->subject)->toBe('Property: — / '.$stay->reference)
+        ->and($render())->toContain('Our exact words about booking '.$stay->reference.'.');
+});
+
+it('keeps a missing property out of stored feed parameters while preserving typed dates and night counts', function () {
+    $s = i18nTplScenario();
+    $stay = book($s, ['unit_id' => $s['units'][0]->id]);
+    $stay->setRelation('property', null);
+    $row = (new GuestBookingConfirmedNotification($stay))->toArray($s['guest']);
+    [$key, $params] = $row['i18n']['context'];
+
+    expect($params)->not->toHaveKey('property')
+        ->and($params['nights'])->toBe(2)
+        ->and($params['check_in'])->toHaveKey('@date')
+        ->and($row['context'])->toContain('2 nights')->not->toContain(':property');
+    app()->setLocale('de');
+    expect(__($key, FeedParams::say($params)))->toContain('2 Nächte');
+});
+
+it('uses name-free defaults for each unit-bearing message and preserves explicit overrides per field', function () {
+    $s = i18nTplScenario();
+    $stay = book($s, ['unit_id' => $s['units'][0]->id]);
+    $stay->loadMissing(['reservationUnits.unit', 'property']);
+    $unit = $stay->reservationUnits->firstOrFail()->unit;
+    $unit->name = 'Sea Room';
+    $unit->code = 'U-812';
+    $intro = fn () => (new ReviewRequestMail($stay))->content()->with['intro'];
+    expect($intro())->toContain('hosting you at Sea Room');
+    $unit->name = '  ';
+    expect($intro())->toContain('hosting you at U-812');
+    $unit->code = '';
+    expect($intro())->toContain('hosting you at '.$s['property']->name);
+    $stay->setRelation('property', null);
+    expect($intro())->toStartWith('It was a real pleasure hosting you.');
+
+    $prefixes = [
+        'booking-confirmation' => 'Your booking is confirmed.',
+        'cancellation' => 'Hi Ada, we’re confirming that your booking R-123 has been cancelled.',
+        'payment-reminder' => 'There’s a balance left to pay on your booking.',
+        'pre-arrival' => 'Here are the arrival details for your booking.',
+        'review-request' => 'It was a real pleasure hosting you.',
+    ];
+    foreach ($prefixes as $key => $prefix) {
+        $vars = ['unit' => '', 'first_name' => 'Ada', 'reference' => 'R-123'];
+        expect(EmailTemplateResolver::for(null, $key, $vars)->message())->toStartWith($prefix);
+        $vars['unit'] = 'Coral Suites';
+        expect(EmailTemplateResolver::for(null, $key, $vars)->message())->toContain('Coral Suites');
+    }
 });

@@ -328,9 +328,12 @@
                         @else
                             {{-- (2026-10-06) pictures, documents and a voice note where the other side can open them — an owner's portal, a
                                  guest's own account (Direct) — and sent without a reload; without JavaScript it is the plain form it was. --}}
-                            @php $carriesFiles = $active['is_owner_thread'] || $active['is_direct']; @endphp
+                            @php
+                                $carriesFiles = $active['is_owner_thread'] || $active['is_direct'];
+                                $uploadLimits = \App\Support\Messaging\ChatFiles::limits();
+                            @endphp
                             <form method="POST" action="{{ route('app.inbox.reply', $active['id']) }}" class="vy-composer-form" enctype="multipart/form-data"
-                                  x-data="vyInboxComposer({{ \Illuminate\Support\Js::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'mb' => \App\Support\Messaging\ChatFiles::limits()['mb'], 'post' => \App\Support\Messaging\ChatFiles::limits()['post_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS]) }})"
+                                  x-data="vyInboxComposer({{ \Illuminate\Support\Js::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'mb' => $uploadLimits['mb'], 'post' => $uploadLimits['post_bytes'], 'fileBytes' => $uploadLimits['file_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS]) }})"
                                   @submit="submit($event)">
                                 @csrf
                                 @php $replyWord = $active['is_direct'] ? __('livewire/operator/operator-inbox.reply_placeholder_direct') : __('livewire/operator/operator-inbox.reply_placeholder_channel', ['channel' => $active['channel_label']]); @endphp
@@ -811,7 +814,7 @@
                         this.error = '';
                         for (const file of Array.from(e.target.files || [])) {
                             if (this.pending.length >= cfg.max) { this.error = @js(trans_choice('livewire/operator/operator-inbox.too_many_files', \App\Support\Messaging\ChatFiles::MAX_FILES, ['count' => \App\Support\Messaging\ChatFiles::MAX_FILES])); break; }
-                            if (file.size > cfg.mb * 1048576) { this.error = @js(__('livewire/operator/operator-inbox.file_too_large', ['name' => ':name', 'mb' => ':mb'])).replace(':name', () => file.name).replace(':mb', () => cfg.mb); continue; }
+                            if (file.size > cfg.fileBytes) { this.error = @js(__('livewire/operator/operator-inbox.file_too_large', ['name' => ':name', 'mb' => ':mb'])).replace(':name', () => file.name).replace(':mb', () => cfg.mb); continue; }
                             this.pending.push({ key: 'f' + (++seq), file, name: file.name, preview: PICTURES.includes(file.type) ? URL.createObjectURL(file) : null });
                         }
                         e.target.value = '';   // the files travel in the list above, never twice
@@ -838,7 +841,7 @@
                         this.rec = Object.assign(IDLE(), { state: 'starting' });
                         let started;
                         try {
-                            started = await window.VyRecorder.start({ limit: cfg.voice, onTick: (n) => { if (recToken === mine) this.rec.seconds = n; } });
+                            started = await window.VyRecorder.start({ limit: cfg.voice, fileLimitBytes: cfg.fileBytes, onTick: (n) => { if (recToken === mine) this.rec.seconds = n; } });
                         } catch (err) {
                             if (recToken === mine) { this.rec = IDLE(); this.error = err.message; }
                             return;
@@ -849,6 +852,7 @@
                         started.finished.then((r) => {
                             if (recToken !== mine || this.rec.state !== 'recording') return;   // cancelled, or a newer one
                             if (!r) { this.rec = IDLE(); this.error = @js(__('livewire/operator/operator-inbox.nothing_recorded')); return; }
+                            if (r.error) { this.rec = IDLE(); this.error = r.error; return; }
                             this.rec = { state: 'ready', seconds: r.seconds, url: URL.createObjectURL(r.blob), mime: r.mime, blob: r.blob };
                         });
                     },
