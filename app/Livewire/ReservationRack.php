@@ -378,7 +378,8 @@ class ReservationRack extends Component
                 // ⚠️⚠️ 2026-12-07 (the founder: "all existing rates configured in Rates & Availability are automatically retrieved and
                 //    displayed when clicking Check rack") — the stay's price AND its nightly rate, read through the ONE derivation the
                 //    booking write charges by ({@see StayRoomCharge::rack()}: the main plan, or the unit's own price where it has one).
-                $totalMinor = StayRoomCharge::rack($rt, $unitId, $form['check_in'], $form['check_out'])['total_minor'];
+                //    The batch read above already knows which units have a price of their own: the rest are not asked one by one.
+                $totalMinor = StayRoomCharge::rack($rt, $unitId, $form['check_in'], $form['check_out'], '', isset($ownPriced[$planId][$unitId]))['total_minor'];
                 $spread = StayRoomCharge::spread(isset($ownPriced[$planId][$unitId])
                     ? StayRoomCharge::nights($planId, $unitId, $form['check_in'], $form['check_out'])
                     : $planNights);

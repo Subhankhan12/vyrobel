@@ -93,7 +93,7 @@ return [
         'file' => $rack,
         // re-anchored 2026-12-07 (dec07-rack-pricing): the permission is read once, into $canSetPrice, which `can_set_price` carries
         'old' => "        \$canSetPrice = (bool) auth()->user()?->can('rates.manage');",
-        'new' => "        \$canSetPrice = true;",
+        'new' => '        $canSetPrice = true;',
         'tests' => [['file' => $test, 'filter' => 'says a room type has no price yet']],
     ],
     [
@@ -126,7 +126,7 @@ return [
         'name' => 'a unit\'s own price is hidden behind the room type\'s again',
         'file' => $rack,
         // re-anchored 2026-12-07 (dec07-rack-pricing): the unit's own price is now read through StayRoomCharge::rack(), the write's own
-        'old' => "                \$totalMinor = StayRoomCharge::rack(\$rt, \$unitId, \$form['check_in'], \$form['check_out'])['total_minor'];",
+        'old' => "                \$totalMinor = StayRoomCharge::rack(\$rt, \$unitId, \$form['check_in'], \$form['check_out'], '', isset(\$ownPriced[\$planId][\$unitId]))['total_minor'];",
         'new' => "                \$totalMinor = (int) \$rt['price_minor'];",
         'tests' => [['file' => $test, 'filter' => 'shows a unit’s own price']],
     ],

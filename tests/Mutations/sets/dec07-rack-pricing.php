@@ -36,16 +36,18 @@ return [
         'id' => 'RACK-PRICE-M4',
         'name' => 'A typed rate leaves no audit row',
         'file' => 'app/Services/AssignmentService.php',
-        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], \$record);",
+        // re-anchored 2026-12-07 (the review): the audit row is now written inside the booking's transaction
+        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference] + \$override);",
         'new' => '// (no audit row)',
-        'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate']],
+        'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate'], ['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'keeps the record of a typed rate with its booking']],
     ],
     [
         'id' => 'RACK-PRICE-M5',
         'name' => 'The rate-override record carries the guest (#28)',
         'file' => 'app/Services/AssignmentService.php',
-        'old' => "\$record = ['reference' => (string) \$reservation->reference] + \$override;",
-        'new' => "\$record = ['reference' => (string) \$reservation->reference, 'guest' => (string) \$reservation->lead_guest_id] + \$override;",
+        // re-anchored 2026-12-07 (the review): the audit row's record, now written inside the transaction (M19 is the event's)
+        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference] + \$override);",
+        'new' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference, 'guest' => (string) \$reservation->lead_guest_id] + \$override);",
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate']],
     ],
     [
@@ -151,5 +153,29 @@ return [
         'old' => "'nightlyRate' => auth()->user()?->can('rates.manage') === true ? \$text('nightly_rate', 20) : '',",
         'new' => "'nightlyRate' => '',",
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'brings a refused booking']],
+    ],
+    [
+        'id' => 'RACK-PRICE-M19',
+        'name' => 'The rate-override business event carries the guest (#28)',
+        'file' => 'app/Services/AssignmentService.php',
+        'old' => "\$this->domainEvents->record('reservation.rate_overridden', \$reservation, ['reference' => (string) \$reservation->reference] + \$override);",
+        'new' => "\$this->domainEvents->record('reservation.rate_overridden', \$reservation, ['reference' => (string) \$reservation->reference, 'guest' => (string) \$reservation->lead_guest_id] + \$override);",
+        'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate']],
+    ],
+    [
+        'id' => 'RACK-PRICE-M20',
+        'name' => 'The Calendar dialog skips a unit\'s own price (the batch read is ignored)',
+        'file' => 'app/Livewire/ReservationRack.php',
+        'old' => "\$form['check_out'], '', isset(\$ownPriced[\$planId][\$unitId]))['total_minor'];",
+        'new' => "\$form['check_out'], '', false)['total_minor'];",
+        'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'shows a unit’s own price']],
+    ],
+    [
+        'id' => 'RACK-PRICE-M21',
+        'name' => 'The Calendar dialog asks for a unit\'s own price once per free unit again',
+        'file' => 'app/Support/Pricing/StayRoomCharge.php',
+        'old' => '$own = $ownPriceInStay === false ? null : NightlyRate::stayTotalForUnit(',
+        'new' => '$own = NightlyRate::stayTotalForUnit(',
+        'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'asks once which units have a price of their own']],
     ],
 ];

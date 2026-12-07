@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Events\DomainEventRecorded;
 use App\Models\AuditEvent;
 use App\Models\DomainEvent;
 use App\Models\FolioItem;
@@ -21,6 +22,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Permission\PermissionRegistrar;
 
@@ -409,4 +411,52 @@ it('⚠️ still takes a booking made on the Calendar back to the Calendar — a
     ]))->assertRedirect(route('app.calendar', ['start' => '2026-09-01', 'days' => 7]))->assertSessionHas('calendar_created');
 
     expect((int) Reservation::query()->where('organization_id', $s['org']->id)->latest('created_at')->firstOrFail()->total_minor)->toBe(45000);
+});
+
+// ── The review's two fixes (2026-12-07, before any browser) ────────────────────────────────────────────────────────
+
+it('⚠️ asks once which units have a price of their own — never once per free unit on the Calendar dialog', function () {
+    // 🔬 found in review: the dialog asked `unit_rate_overrides` once for EVERY free unit; a 120-unit property paid 120 queries
+    $overrideReads = function (int $units): int {
+        $s = rpScenario($units);
+        $user = operatorUser($s, [], 'Front Desk');
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        rpCalendar($user, RP_DIALOG);
+        $n = count(array_filter(DB::getQueryLog(), fn (array $q): bool => str_contains((string) $q['query'], 'unit_rate_overrides')));
+        DB::disableQueryLog();
+
+        return $n;
+    };
+
+    $one = $overrideReads(1);
+    expect($one)->toBeGreaterThan(0)              // the batch read is really there
+        ->and($overrideReads(6))->toBe($one);     // …and does not grow with the units
+});
+
+it('⚠️⚠️ keeps the record of a typed rate with its booking — even when a listener of the confirmed booking fails', function () {
+    // 🔬 found in review: the record was written AFTER the confirmed booking's synchronous listeners; one that threw left a
+    //    committed booking at the typed price with no record of who typed it
+    $s = rpScenario();
+    Event::listen(DomainEventRecorded::class, function (DomainEventRecorded $e): void {
+        if ($e->domainEvent->event_type === 'reservation.confirmed') {
+            throw new RuntimeException('a listener failed');
+        }
+    });
+
+    expect(fn () => app(AssignmentService::class)->createBooking(
+        ['property_id' => (string) $s['property']->id, 'lead_guest_id' => $s['guest']->id, 'source' => 'direct', 'currency' => 'EUR',
+            'check_in' => RP_CI, 'check_out' => RP_CO, 'adults' => 2, 'children' => 0],
+        [['room_type_id' => $s['roomType']->id, 'unit_id' => $s['units'][0]->id, 'rate_plan_id' => $s['ratePlan']->id,
+            'check_in' => RP_CI, 'check_out' => RP_CO, 'price_minor' => 45000, 'currency' => 'EUR',
+            'rate_override' => ['rack_minor' => 36000, 'nightly_minor' => 15000, 'nights' => 3]]],
+    ))->toThrow(RuntimeException::class, 'a listener failed');
+
+    // the booking committed at the typed price (the listener ran after the commit) — and its record is there with it
+    $r = Reservation::query()->where('organization_id', $s['org']->id)->latest('created_at')->firstOrFail();
+    expect((int) ReservationUnit::query()->where('reservation_id', $r->id)->value('price_minor'))->toBe(45000);
+    $audit = AuditEvent::query()->where('action', 'reservation.rate_overridden')->where('subject_id', $r->id)->first();
+    expect($audit)->not->toBeNull()
+        ->and($audit->after)->toMatchArray(['rack_minor' => 36000, 'nightly_minor' => 15000, 'applied_minor' => 45000]);
+    expect(DomainEvent::query()->where('event_type', 'reservation.rate_overridden')->where('subject_id', $r->id)->exists())->toBeTrue();
 });

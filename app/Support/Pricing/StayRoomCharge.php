@@ -33,9 +33,12 @@ final class StayRoomCharge
      *
      * @param  array<string, mixed>  $offered  one PRICED room type from {@see UnitAvailabilityService::availableRoomTypes()}
      * @param  string  $chosenPlanId  a plan the person chose — honoured only when it is one of the room type's priced plans
+     * @param  bool|null  $ownPriceInStay  FALSE when the caller already knows, from one query over every unit, that this unit has no
+     *                                     price of its own in the stay — the plan's figure then stands without a query per unit (the
+     *                                     Calendar dialog lists every free unit). NULL: look.
      * @return array{rate_plan_id: string, total_minor: int}
      */
-    public static function rack(array $offered, string $unitId, string $checkIn, string $checkOut, string $chosenPlanId = ''): array
+    public static function rack(array $offered, string $unitId, string $checkIn, string $checkOut, string $chosenPlanId = '', ?bool $ownPriceInStay = null): array
     {
         $chosen = null;
         foreach ((array) ($offered['plans'] ?? []) as $plan) {
@@ -48,7 +51,7 @@ final class StayRoomCharge
         $total = $chosen !== null ? (int) $chosen['price_minor'] : (int) $offered['price_minor'];
 
         // ⚠️ D18-5 — the unit's OWN price, where one exists in the stay; NULL keeps the plan's figure byte for byte
-        $own = NightlyRate::stayTotalForUnit($planId, $unitId, $checkIn, $checkOut);
+        $own = $ownPriceInStay === false ? null : NightlyRate::stayTotalForUnit($planId, $unitId, $checkIn, $checkOut);
 
         return ['rate_plan_id' => $planId, 'total_minor' => $own ?? $total];
     }

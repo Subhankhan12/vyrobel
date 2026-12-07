@@ -125,7 +125,7 @@ class AssignmentService
     {
         $rateOverrides = $this->rateOverrides($lines);
 
-        $reservation = DB::transaction(function () use ($reservationAttributes, $lines): Reservation {
+        $reservation = DB::transaction(function () use ($reservationAttributes, $lines, $rateOverrides): Reservation {
             $reservation = Reservation::create(array_merge([
                 'status' => 'confirmed',
                 'booked_at' => now(),
@@ -143,10 +143,22 @@ class AssignmentService
 
             $this->recordStatusHistory($reservation, null, (string) $reservation->status);
 
+            // ⚠️ A RATE TYPED FOR THIS BOOKING — its AUDIT row is written WITH the booking, in this transaction: a booking at a
+            //    typed rate is never committed without the record of who typed it, the rack charge it replaced and the charge
+            //    applied (the review, 2026-12-07: written after the post-commit listeners, a listener that threw left the price
+            //    and no record). Ids and amounts only — nothing about the guest (#28).
+            foreach ($rateOverrides as $override) {
+                $this->audit->record('reservation.rate_overridden', $reservation, ['price_minor' => $override['rack_minor']], ['reference' => (string) $reservation->reference] + $override);
+            }
+
             return $reservation;
         });
 
-        // Post-commit (locks already released).
+        // Post-commit (locks already released). The override's business event goes FIRST, ahead of the listeners that
+        // `reservation.confirmed` wakes; it wakes none of its own.
+        foreach ($rateOverrides as $override) {
+            $this->domainEvents->record('reservation.rate_overridden', $reservation, ['reference' => (string) $reservation->reference] + $override);
+        }
         $this->domainEvents->record('reservation.confirmed', $reservation, ['reference' => $reservation->reference]);
         $this->audit->record('reservation.created', $reservation, null, [
             'reference' => $reservation->reference,
@@ -154,14 +166,6 @@ class AssignmentService
             // BOOKING TERMS (2026-11-14): WHICH terms the guest accepted — a version hash only, never the text and never anything about the guest.
             ...($reservation->terms_version !== null ? ['terms_version' => $reservation->terms_version] : []),
         ]);
-
-        // ⚠️ A RATE TYPED FOR THIS BOOKING, RECORDED — who (the recorder's actor), the rack charge it replaced and the charge
-        //    applied. Ids and amounts only: nothing about the guest (#28). Post-commit, like the booking's own events.
-        foreach ($rateOverrides as $override) {
-            $record = ['reference' => (string) $reservation->reference] + $override;
-            $this->domainEvents->record('reservation.rate_overridden', $reservation, $record);
-            $this->audit->record('reservation.rate_overridden', $reservation, ['price_minor' => $override['rack_minor']], $record);
-        }
 
         return $reservation->refresh();
     }
