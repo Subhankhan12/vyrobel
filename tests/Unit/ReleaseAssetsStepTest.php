@@ -66,9 +66,10 @@ it('⚠️ refuses a package-lock.json change without --with-assets, and names t
 });
 
 it('⚠️ accepts a package.json / package-lock.json change with --with-assets', function () {
-    [$exit, $out] = releaseChangedFiles(['package.json', 'package-lock.json', 'resources/views/welcome.blade.php'], vendor: false, assets: true);
-
-    expect($exit)->toBe(0)->and($out)->toBe('OK lock=0 npm=1');
+    // Exit and output asserted together, so a refusal names its own reason (GitHub's checks: git first refused the
+    // container-mounted checkout as another user's, and only "1 is identical to 0" was printed).
+    expect(releaseChangedFiles(['package.json', 'package-lock.json', 'resources/views/welcome.blade.php'], vendor: false, assets: true))
+        ->toBe([0, 'OK lock=0 npm=1']);
 });
 
 it('⚠️ stays narrow: what changes the build itself is refused even with --with-assets', function (string $path) {
@@ -87,8 +88,7 @@ it('keeps --with-vendor its own refusal, and takes both flags together', functio
     [$exit, $out] = releaseChangedFiles(['composer.lock', 'package-lock.json'], vendor: false, assets: true);
     expect($exit)->toBe(1)->and($out)->toContain('DIE: composer.lock changed')->toContain('--with-vendor');
 
-    [$exit, $out] = releaseChangedFiles(['composer.lock', 'package-lock.json'], vendor: true, assets: true);
-    expect($exit)->toBe(0)->and($out)->toBe('OK lock=1 npm=1');
+    expect(releaseChangedFiles(['composer.lock', 'package-lock.json'], vendor: true, assets: true))->toBe([0, 'OK lock=1 npm=1']);
 });
 
 it('reads both flags, in either order, and refuses an unknown one', function () {

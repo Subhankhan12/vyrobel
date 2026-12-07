@@ -172,6 +172,12 @@ jobs:
           php artisan passport:keys --force
           # A second schema for the seed gate, so it never touches the suite's database.
           mysql -h "$DB_HOST" -u root -e 'CREATE DATABASE IF NOT EXISTS vyrobel;'
+          # ⚠️ 2026-12-07 — git must trust the checkout. The workspace is mounted into this container under the runner's
+          # user, and actions/checkout trusts it only in a temporary HOME it removes afterwards, so a later `git` here
+          # refuses it as another user's ("dubious ownership"). ReleaseAssetsStepTest is the first test that calls git
+          # (`git cat-file -e`, as ops/release.sh does); without this line it failed here and passed on the Mac.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git cat-file -e HEAD:package-lock.json && git cat-file -e HEAD:composer.lock
 
       # ══ GATE 0 — THE RUNTIME ITSELF ═══════════════════════════════════════════════════════════════
       # ⚠️ FIRST, and deliberately so. Every gate below is only as meaningful as the machine it ran on.
