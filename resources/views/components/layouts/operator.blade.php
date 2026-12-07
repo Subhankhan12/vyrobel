@@ -527,7 +527,7 @@
            `.vy-card` is a containing block for fixed things (its backdrop-filter), so a scrolling card would clip the list.
            `margin-block: auto` centres the card while it fits and lets it start at the top (all of it reachable) when not. */
         .vy-sch-dlg-backdrop { overflow-y: auto; overscroll-behavior: contain; }
-        .vy-sch-dlg { width: min(460px, 94vw); box-sizing: border-box; margin-block: auto; }
+        .vy-sch-dlg { width: min(460px, 100%); box-sizing: border-box; margin-block: auto; }   /* 100% of the backdrop's padded area: 94vw overran its 20px padding on a phone (2.5px right, 20px left at 375) */
         .vy-sch-dlg .vy-field { margin-bottom: 14px; }
         .vy-sch-dlg fieldset.vy-field { border: 0; padding: 0; min-width: 0; }
         .vy-sch-dlg legend.vy-field-label { padding: 0; }
