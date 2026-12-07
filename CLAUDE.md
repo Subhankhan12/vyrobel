@@ -7,8 +7,11 @@ It runs on Laravel 13 · PHP 8.4 · **MariaDB 11.8.9 on production** (MySQL 8 lo
 roles in teams mode · ULIDs · Pest. **Live and public on https://vyrobel.com, with 0 customers** (15 internal test
 organisations). The map is `docs/memory/SYSTEMS.md`.
 
-**LATEST (2026-11-25, late morning) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_CX @ 0521e7fc`**: the
-register's smaller items (14 of 17) — the property list reaches the Inbox, reviews and groups (`PropertyScope::threads|reviews|group`);
+**LATEST (2026-12-07) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_CZ @ 84fef4c8`**: the Codex small jobs
+(7 items; D-DEC4's public notice only), his four fixes (the rack prices and a one-booking nightly price; the Reservations list
+headers; Check rack inside New reservation; bulk Add shift), the hotels card, and the security updates (Symfony, the build
+tools, the passkey libraries). ⚠️ `rel_CY` failed on the host (no `/dev/fd`) and was removed, never live. Before it, **`rel_CX
+@ 0521e7fc`** (2026-11-25): the register's smaller items (14 of 17) — the property list reaches the Inbox, reviews and groups (`PropertyScope::threads|reviews|group`);
 guest sign-in picks the account whose password matches; the storefront's Max price is per night; pausing or deleting a room that
 unassigned bookings need is refused (`RoomCapacity::ifPaused`); check-in waits for "inspected" when inspection-first is on; automatic
 no-shows skip channel bookings; owners' request photos private; the ping URL kept out of the log; `ops/release.sh` drops `._` files.

@@ -821,6 +821,11 @@ drop/rename/change) → `swap rel_X` → `ops/public-checks.sh` → prune by han
 `stage` refuses a dirty tree, an already-live HEAD, and composer/package/vite/resources css/js changes. Its pass lines:
 `✓ every shipped file has its own inode — the live release is untouched`, `.release = <HEAD>`, and
 `.env → ../../public_html/.env · shared file mode 600` (git: script).
+⚠️ **`--with-vendor` / `--with-assets` (2026-12-07):** a composer.lock change needs `--with-vendor`, a package.json /
+package-lock.json change `--with-assets` (public/build built off-host; vite.config, resources/css|js still refused). ⚠️⚠️ **THE HOST HAS
+NO `/dev/fd`: no process substitution in any script that runs there.** `rel_CY`'s stage passed in a sandbox on the Mac and failed on the
+host ("/dev/fd/63: No such file or directory"); it was removed, never live, and `84fef4c8` reads list files instead (V 2026-12-07,
+`ReleaseAssetsStepTest` holds the stage's host script free of it). **A sandbox on the Mac proves the logic, not the host's shell.**
 ⚠️ **Byte-for-byte live check (ADMIN 06 #6, committed 2026-09-29):** `stage` now builds a sha256 manifest
 of the deployable files (app bootstrap config database public resources routes ops artisan). It excludes bootstrap/cache, public/build
 and resources/css|js; vendor/, `.env` and storage/ are not in it. The manifest is built at the LIVE commit, and
