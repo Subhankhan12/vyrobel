@@ -11,7 +11,11 @@ declare(strict_types=1);
 //   · the flag is refused when no package file changed (nothing to rebuild), as --with-vendor is for the lock;
 //   · --with-vendor keeps its own refusal, and both flags may be given together, in either order.
 // The host half (rm-then-copy, link counts, every other release's public/build unchanged) was exercised end to end against a
-// sandbox copy of the release layout on 2026-12-07 and then on the real stage; its lines are checked for presence below.
+// sandbox copy of the release layout ON THE MAC on 2026-12-07; its lines are checked for presence below.
+// ⚠️ The sandbox could not see the host's shell: the first real stage (rel_CY, 2026-12-07) failed on the host at a loop fed by
+//    process substitution — the host has no /dev/fd — after the new build was copied and before any check of the live one
+//    (nothing live changed: every other release's public/build matched its before-digest). The host script now reads list
+//    files only, tested below.
 
 function releaseScript(): string
 {
@@ -106,8 +110,26 @@ it('keeps the host half of the step: new inodes, the live build kept, every othe
     expect($script)
         ->toContain('rm -f \"$NEW/\$f\"; cp -p ~/vy-release-assets/\"\$f\" \"$NEW/\$f\"')
         ->toContain('[ \"\$(stat -c %h \"$NEW/\$f\")\" = 1 ]')
-        ->toContain('done < <(cd $CUR/public/build && find . -type f)')
+        ->toContain('(cd $CUR/public/build && find . -type f) > ~/vy-release-livebuild.list')
+        ->toContain('done < ~/vy-release-livebuild.list')
+        ->toContain('[ \$KEPT -gt 0 ] ||')
         ->toContain('cmp -s ~/vy-release-builds.before ~/vy-release-builds.after ||')
         ->toContain('npm audit --package-lock-only')
         ->toContain('COPYFILE_DISABLE=1 tar --no-xattrs -czf "$ATAR" -C "$WORK/newtree" public/build');
+});
+
+it('⚠️ keeps process substitution out of the stage\'s host script — the host has no /dev/fd', function () {
+    // The script that runs ON THE HOST is the one double-quoted string handed to ssh_ after the payload upload.
+    expect(preg_match('#ssh_ "set -euo pipefail\n\h*cd ~/\$ROOT/releases\n(.*?)\n\h*rm -rf ~/vy-release-stage [^\n]*"\n#s', releaseScript(), $m))->toBe(1);
+    $host = $m[1];
+
+    // The cut is the right one and holds the steps that matter (a wrong cut would pass on nothing).
+    expect($host)
+        ->toContain('cp -al $CUR $NEW')
+        ->toContain('tar -xzf ~/vy-release-assets.tar.gz -C ~/vy-release-assets')
+        ->toContain('done < ~/vy-release-livebuild.list');
+
+    // 🔬 2026-12-07: a loop fed by `< <(…)` passed in the sandbox on the Mac and failed on the host
+    //    ('/dev/fd/63: No such file or directory'). A list file works on both.
+    expect(substr_count($host, '<('))->toBe(0);
 });

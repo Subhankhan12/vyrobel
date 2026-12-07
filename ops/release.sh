@@ -298,16 +298,20 @@ print(len(m), sum(1 for n in m if n.rsplit("/", 1)[-1].startswith("._")), sum(1 
           [ \"\$(stat -c %h \"$NEW/\$f\")\" = 1 ] || { echo \"  ✗ SHARED INODE in the new build: \$f\"; exit 1; }
         done < ~/vy-release-assets.list
         [ -f $CUR/public/build/manifest.json ] || { echo '  ✗ the live release has no public/build/manifest.json to keep'; exit 1; }
+        # ⚠️ 2026-12-07 — NO process substitution in this host script: the host has no /dev/fd, so a loop fed by one failed there
+        #    ('/dev/fd/63: No such file or directory') after passing in a sandbox on the Mac. A list file, as the steps above use.
+        (cd $CUR/public/build && find . -type f) > ~/vy-release-livebuild.list
         KEPT=0
         while IFS= read -r f; do [ -n \"\$f\" ] || continue
           [ -f \"$NEW/public/build/\$f\" ] || { echo \"  ✗ the new release lost the live build file \$f\"; exit 1; }
           case \"\$f\" in ./assets/*) cmp -s \"$CUR/public/build/\$f\" \"$NEW/public/build/\$f\" || { echo \"  ✗ the live asset \$f differs in the new release\"; exit 1; };; esac
           KEPT=\$((KEPT+1))
-        done < <(cd $CUR/public/build && find . -type f)
+        done < ~/vy-release-livebuild.list
+        [ \$KEPT -gt 0 ] || { echo '  ✗ the live build list was empty — nothing was checked'; exit 1; }
         builds > ~/vy-release-builds.after
         cmp -s ~/vy-release-builds.before ~/vy-release-builds.after || { echo '  ✗ the public/build of another release changed during this stage:'; diff ~/vy-release-builds.before ~/vy-release-builds.after | head -n 10; exit 1; }
         echo \"  ✓ public/build rebuilt from package-lock.json — $AFILES built files, each its own inode; \$KEPT files of the live build ($CUR) still present, its hashed assets byte-identical; \$(grep -vc ' -\$' ~/vy-release-builds.after) other releases' public/build unchanged (digests before = after), the live one and every rollback target included\"
-        rm -rf ~/vy-release-assets ~/vy-release-assets.tar.gz ~/vy-release-assets.list ~/vy-release-builds.before ~/vy-release-builds.after
+        rm -rf ~/vy-release-assets ~/vy-release-assets.tar.gz ~/vy-release-assets.list ~/vy-release-livebuild.list ~/vy-release-builds.before ~/vy-release-builds.after
       fi
       cd $NEW
       $PHP artisan config:cache >/dev/null

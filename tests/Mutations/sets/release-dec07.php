@@ -47,6 +47,22 @@ return [
         'tests' => [['file' => 'tests/Unit/ReleaseAssetsStepTest.php', 'filter' => 'keeps the host half of the step']],
     ],
     [
+        'id' => 'REL-ASSETS-M6',
+        'name' => 'The host script feeds the live-build loop by process substitution again (the host has no /dev/fd)',
+        'file' => 'ops/release.sh',
+        'old' => 'done < ~/vy-release-livebuild.list',
+        'new' => 'done < <(cd $CUR/public/build && find . -type f)',
+        'tests' => [['file' => 'tests/Unit/ReleaseAssetsStepTest.php', 'filter' => 'keeps process substitution out']],
+    ],
+    [
+        'id' => 'REL-ASSETS-M7',
+        'name' => 'An empty live-build list passes as if every live file had been checked',
+        'file' => 'ops/release.sh',
+        'old' => '[ \$KEPT -gt 0 ] ||',
+        'new' => 'true ||',
+        'tests' => [['file' => 'tests/Unit/ReleaseAssetsStepTest.php', 'filter' => 'keeps the host half of the step']],
+    ],
+    [
         'id' => 'HOTELS-CALC-M1',
         'name' => 'The hotels card promises the calculator again',
         'file' => 'resources/views/marketing/for-hotels.blade.php',
