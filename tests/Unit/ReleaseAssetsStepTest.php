@@ -74,7 +74,7 @@ it('⚠️ accepts a package.json / package-lock.json change with --with-assets'
 it('⚠️ stays narrow: what changes the build itself is refused even with --with-assets', function (string $path) {
     [$exit, $out] = releaseChangedFiles(['package-lock.json', $path], vendor: false, assets: true);
 
-    expect($exit)->toBe(1)->and($out)->toContain("DIE: {$path} changed")->toContain('covers a package.json / package-lock.json change only');
+    expect($exit)->toBe(1)->and($out)->toContain('DIE: '.$path.' changed')->toContain('covers a package.json / package-lock.json change only');
 })->with(['vite.config.js', 'resources/css/app.css', 'resources/js/app.js']);
 
 it('⚠️ refuses --with-assets when no package file changed — nothing to rebuild', function () {
