@@ -170,8 +170,10 @@
         </div>
         <div data-reveal="right" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 22px; padding: 32px 30px;">
           <h3 style="margin: 0 0 12px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: var(--vy-ink);">What would you keep?</h3>
-          <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.66; color: var(--vy-muted);">Work out what your current commission bill would look like if direct became the default channel.</p>
-          <x-marketing.nav-link key="home" fragment="#calculator" style="display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 12px 28px rgba(194,65,12,.3); transition: transform .2s ease;">Open the calculator</x-marketing.nav-link>
+          {{-- 2026-12-07 (his word: "Open the calculator" led to "the calculator is coming"): the commission calculator is not built,
+               so this card no longer sends anyone to it. It offers the same honest action as the calculator's own placeholder. --}}
+          <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.66; color: var(--vy-muted);">Tell us your rooms, your rates and the commission you pay the booking sites today, and we will work out with you what direct bookings could keep.</p>
+          <x-marketing.nav-link key="contact" fragment="#demo" style="display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 12px 28px rgba(194,65,12,.3); transition: transform .2s ease;">Ask us for your number</x-marketing.nav-link>
         </div>
       </div>
     </section>
