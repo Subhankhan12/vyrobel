@@ -464,15 +464,22 @@ class ScheduleController extends Controller
      */
     private function bulkSavedLines(ShiftBatchResult $result): array
     {
-        $key = 'php/http/controllers/operator/schedule_controller.';
+        // ⚠️ Each key written out whole: the translation tools (lang:todo, the export) find a key by its literal text, so a
+        //    key built from a prefix reads to them as unused — and would never reach a translator.
+        $said = [
+            [$result->added, fn (int $n): string => trans_choice('php/http/controllers/operator/schedule_controller.bulk_added', $n, ['count' => $n])],
+            [$result->changed, fn (int $n): string => trans_choice('php/http/controllers/operator/schedule_controller.bulk_changed', $n, ['count' => $n])],
+            [$result->unchanged, fn (int $n): string => trans_choice('php/http/controllers/operator/schedule_controller.bulk_unchanged', $n, ['count' => $n])],
+            [$result->cleared, fn (int $n): string => trans_choice('php/http/controllers/operator/schedule_controller.bulk_cleared', $n, ['count' => $n])],
+        ];
         $lines = [];
-        foreach (['bulk_added' => $result->added, 'bulk_changed' => $result->changed, 'bulk_unchanged' => $result->unchanged, 'bulk_cleared' => $result->cleared] as $sentence => $count) {
+        foreach ($said as [$count, $sentence]) {
             if ($count > 0) {
-                $lines[] = trans_choice($key.$sentence, $count, ['count' => $count]);
+                $lines[] = $sentence($count);
             }
         }
 
-        return $lines !== [] ? $lines : [__($key.'bulk_nothing_to_clear')];
+        return $lines !== [] ? $lines : [__('php/http/controllers/operator/schedule_controller.bulk_nothing_to_clear')];
     }
 
     /**

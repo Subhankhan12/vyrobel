@@ -53,11 +53,8 @@ return [
     'modal_change_shift' => 'Change shift',
     'team_member' => 'Team member',
     'choose' => 'Choose…',
-    // the dialog's date field
-    'day_field' => 'Day',
     'shift_field' => 'Shift',
     'off_hint' => '“Off” clears the shift. A working shift can’t land on an approved-leave day.',
-    'save_shift' => 'Save shift',
     // 2026-12-07 — the dialog chooses SEVERAL team members and SEVERAL days (picked one by one, or a range) in one save
     'team_members' => 'Team members',
     // a quick choice under the team list: ticks every team member shown
