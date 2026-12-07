@@ -466,6 +466,17 @@
         /* This wireframe's stat tile is tighter than the Dashboard's; scoped, not pushed at the token. */
         .vy-res .vy-dash-kpi { padding: 15px 18px; }
         .vy-res .vy-dk-val { font-size: 26px; }
+        /* The column headers (2026-12-07, the founder's "clipped at the top"). The shared `.vy-utable thead th`
+           has NO top padding (0 14px 12px) because it was drawn for a card that pads itself (22px). This list's
+           table is the FIRST thing in a FLUSH card — `.vy-card--flush` is padding 0 + overflow hidden + 20px
+           corners — so GUEST … BALANCE DUE sat ~3px under the card's top edge, inside its corner curves. 13px
+           is what the body cells use and what the Guests list's header uses at the top of its flush card;
+           with the 12px below it the capitals sit in the middle of the row. Scoped here: the other
+           `.vy-utable` pages sit in padded cards or under a title and are correct as they are.
+           Compact density pads every card 14px (`body[data-density="compact"] .vy-card`, which out-specifies
+           the flush card's 0), so there the card's own padding already clears the header — kept unchanged. */
+        .vy-res .vy-utable thead th { padding-top: 13px; }
+        body[data-density="compact"] .vy-res .vy-utable thead th { padding-top: 0; }
         /* ---- Housekeeping (.vy-hk) -----------------------------------------------------------------
            The design's status strip is a row of standalone COUNT PILLS, not cards: a 9px dot, the
            status word, then the tally in the display face. Sizing per the prototype (9px 16px, pill
@@ -536,8 +547,16 @@
            An OPT-IN modifier on the shared .vy-input-group, defined ONCE. Three wireframes specify it
            (Reservations, Guests, Housekeeping); writing it per-page would be three copies of one rule,
            which is exactly how the drift this project keeps consolidating starts.
-           The form stays a GET form — a search is a scope-dependent read (#20). */
-        .vy-input-group--pill { align-items: center; gap: 0; padding: 3px 4px 3px 15px; border-radius: var(--vy-r-pill); background: var(--vy-glass); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid var(--vy-glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+           The form stays a GET form — a search is a scope-dependent read (#20).
+           ⚠️ THE DOUBLED CLASS IS LOAD-BEARING (2026-12-07, the founder's "misaligned search icon" on
+           /app/reservations). The base `.vy-input-group { gap: 8px; align-items: stretch }` is declared
+           ~1,000 lines BELOW this block at the SAME specificity, so a single-class modifier here LOSES both
+           properties by order. That happened when this rule was generalised from `.vy-res .vy-input-group`
+           (two classes, which won) to a one-class modifier (3bf9c024): `stretch` put the 14px magnifier — an
+           item with a definite height, so it is not stretched — at the TOP of the pill instead of its
+           middle, and the 8px gap returned. Out-specified, not reordered (same rule as `.vy-seg.vy-seg--inline`).
+           Today only the Reservations list uses this modifier. */
+        .vy-input-group.vy-input-group--pill { align-items: center; gap: 0; padding: 3px 4px 3px 15px; border-radius: var(--vy-r-pill); background: var(--vy-glass); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid var(--vy-glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65); }
         .vy-input-group--pill:focus-within { border-color: var(--vy-accent-border); }
         .vy-input-group--pill .vy-search-ico { flex: none; margin-right: 9px; color: var(--vy-muted); }
         .vy-input-group--pill .vy-input { flex: 1; min-width: 0; border: none; background: transparent; box-shadow: none; padding: 7px 0; font-size: 13px; }

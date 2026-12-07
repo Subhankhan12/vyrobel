@@ -6,6 +6,7 @@ use App\Models\Owner;
 use App\Models\Reservation;
 use App\Support\Reservations\ReservationStage;
 use Carbon\Carbon;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -302,4 +303,26 @@ it('searches by reference and guest name, and never renders or queries guest con
     // an unrelated term does.
     $this->actingAs($staff)->get('/app/reservations?q=ada@analytical.example')
         ->assertOk()->assertDontSee('Ada Lovelace')->assertSee('No reservations match');
+});
+
+// ── 10. THE HOOKS THE PAGE'S STYLING SELECTS ON — read as the browser builds the page ───────────
+// The founder's 2026-12-07 report (the column headers clipped at the top, the magnifier off-centre in the
+// search box) was fixed in the operator layout's CSS, and that CSS selects on THIS page's structure:
+// `.vy-res .vy-utable thead th` (the header's top padding) and `.vy-input-group.vy-input-group--pill`, whose
+// `align-items: center` only centres its DIRECT children. A view change that dropped either hook would undo
+// the fix silently — nothing else here would notice. ⚠️ This cannot see pixels: the browser check is what
+// proves the result looks right. This keeps the selectors attached to the page they were written for.
+it('keeps the structure the header and search-pill styling select on', function () {
+    $s = seedScenario(1);
+    listReservation($s, 0, 'confirmed', '2026-09-01', '2026-09-03');
+
+    // HTML5 tree construction — the parser rules a browser applies, not a string search.
+    $doc = HTMLDocument::createFromString(
+        (string) $this->actingAs(operatorUser($s))->get('/app/reservations')->assertOk()->getContent(),
+        LIBXML_NOERROR,
+    );
+
+    expect($doc->querySelectorAll('.vy-res .vy-card--flush .vy-utable thead th'))->toHaveCount(7)
+        ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > svg.vy-search-ico'))->not->toBeNull()
+        ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > input.vy-input[name="q"]'))->not->toBeNull();
 });
