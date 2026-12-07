@@ -263,17 +263,20 @@ it('replaces existing shifts like the single add and says what changed', functio
     $this->actingAs($s['manager']);
     $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-28'), ShiftType::DAY);
     $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-29'), ShiftType::LATE);
+    $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-30'), ShiftType::LATE);
 
+    // ⚠️ ONE changed and TWO already set, never one of each: with equal counts a swap of "changed" and "already set"
+    //    prints the same two lines, and SCHED-BULK-M6 stayed green (2026-12-07, the release's mutation run).
     bulkShiftPost($this, $s['manager'], $s['propertyB'], [
-        'user_ids' => [$s['desk']->id], 'dates' => ['2026-07-28', '2026-07-29', '2026-07-30'], 'shift_type' => ShiftType::LATE,
+        'user_ids' => [$s['desk']->id], 'dates' => ['2026-07-28', '2026-07-29', '2026-07-30', '2026-07-31'], 'shift_type' => ShiftType::LATE,
     ])->assertSessionHas('schedule_status', '1 shift added.')
-        ->assertSessionHas('schedule_status_more', ['1 existing shift changed.', '1 shift was already set that way.']);
-    expect(bulkShiftsOf($s['propertyB'], $s['desk']))->toBe(['2026-07-28 late', '2026-07-29 late', '2026-07-30 late']);
+        ->assertSessionHas('schedule_status_more', ['1 existing shift changed.', '2 shifts were already set that way.']);
+    expect(bulkShiftsOf($s['propertyB'], $s['desk']))->toBe(['2026-07-28 late', '2026-07-29 late', '2026-07-30 late', '2026-07-31 late']);
 
     bulkShiftPost($this, $s['manager'], $s['propertyB'], [
         'user_ids' => [$s['desk']->id], 'day_mode' => 'range', 'from' => '2026-07-27', 'to' => '2026-07-29', 'shift_type' => ShiftType::OFF,
     ])->assertSessionHas('schedule_status', '2 shifts cleared.');
-    expect(bulkShiftsOf($s['propertyB'], $s['desk']))->toBe(['2026-07-30 late']);
+    expect(bulkShiftsOf($s['propertyB'], $s['desk']))->toBe(['2026-07-30 late', '2026-07-31 late']);
 });
 
 // ── 9. BOUNDED — 31 days and 200 shifts at most, checked on the server ───────────────────────────────────────────
