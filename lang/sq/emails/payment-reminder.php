@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Keni një detyrim të mbetur para qëndrimit tuaj',
     'preheader' => 'Para qëndrimit tuaj në njësinë :unit keni një detyrim të mbetur: :balance.',
+    'preheader_unnamed' => 'Para qëndrimit tuaj keni një detyrim të mbetur: :balance.',
     'eyebrow' => 'Para mbërritjes',
     'total_stay' => 'Totali i qëndrimit',
     'paid_so_far' => 'Paguar deri tani',

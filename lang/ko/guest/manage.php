@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 예약으로 돌아가기',
     'heading' => '예약 관리',
     'subheading' => ':property · :check_in → :check_out. 변경 사항은 숙소에서 확인하며, 확인되는 즉시 메시지로 알려 드립니다.',
+    'subheading_unnamed' => ':check_in → :check_out. 변경 사항은 숙소에서 확인하며, 확인되는 즉시 메시지로 알려 드립니다.',
     'pending_requests' => '대기 중인 요청',
     'pending_badge' => '대기 중',
     'pending_note' => '아직 예약에 변경된 내용은 없습니다. 요청은 먼저 숙소의 확인을 거칩니다.',

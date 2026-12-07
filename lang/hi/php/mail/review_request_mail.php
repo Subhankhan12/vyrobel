@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'आपके कमरे',
-    'your_stay' => 'आपका ठहराव',
     'stay_line' => '{1}:dates · :count रात|[2,*]:dates · :count रातें',
     'there' => 'जी',
 ];

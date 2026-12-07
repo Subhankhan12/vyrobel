@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Zurück zur Buchung',
     'eyebrow' => 'Anreiseinfos',
     'heading' => 'Willkommen bei :property, :first_name',
+    'heading_unnamed' => 'Willkommen, :first_name',
     'lead' => 'Alles, was Sie für eine reibungslose Anreise am :date brauchen.',
     'save_printable_guide' => 'Druckversion speichern',
     'getting_here' => 'Anfahrt',

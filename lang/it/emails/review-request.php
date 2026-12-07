@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Valuti il Suo soggiorno',
     'preheader' => 'Una rapida valutazione del Suo soggiorno presso :unit per noi sarebbe preziosissima.',
+    'preheader_unnamed' => 'Una rapida valutazione del Suo soggiorno per noi sarebbe preziosissima.',
     'eyebrow' => 'La Sua opinione',
     'how_rate' => 'Come valuta il Suo soggiorno?',
     'rate_star' => 'Valutazione: :rating su 5 stelle',

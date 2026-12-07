@@ -6,7 +6,7 @@ return [
     'your_stay' => 'اقامت شما',
     'stay_dates' => ':from تا :to',
     'thanks' => 'از نظر شما سپاسگزاریم — قدردان لطف شما هستیم.',
-    'tag_spotless_villa' => 'ویلای کاملاً تمیز',
+    'tag_spotless_villa' => 'تمیزی بی‌نقص',
     'tag_easy_check_in' => 'پذیرش آسان',
     'tag_great_location' => 'موقعیت عالی',
     'tag_fast_replies' => 'پاسخ‌گویی سریع',

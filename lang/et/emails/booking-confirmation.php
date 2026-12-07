@@ -5,6 +5,7 @@
 return [
     'title' => 'Teie broneering on kinnitatud',
     'preheader' => 'Teie viibimine majutusasutuses :property on kinnitatud — :check_in kuni :check_out.',
+    'preheader_unnamed' => 'Teie viibimine on kinnitatud — :check_in kuni :check_out',
     'eyebrow' => 'Broneering kinnitatud',
     'check_in' => 'Saabumine',
     'check_out' => 'Lahkumine',

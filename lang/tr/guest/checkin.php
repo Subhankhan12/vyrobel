@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Henüz check-in yapılmadı',
     'heading' => 'Online check-in',
     'subheading' => 'Şimdi iki dakikanızı ayırın — seyahatinizden önce varış bilgilerinizi ve kapı kodunuzu e-postayla gönderelim, siz de doğrudan :property tesisine gidin.',
+    'subheading_unnamed' => 'Yolculuğunuzdan önce çevrim içi giriş işleminizi tamamlayın.',
     'stat_done' => 'Tamamlandı',
     'stat_three_steps' => '3 adım',
     'stat_check_in' => 'Check-in',

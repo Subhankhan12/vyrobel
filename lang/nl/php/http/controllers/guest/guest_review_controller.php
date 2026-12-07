@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Uw verblijf',
     'stay_dates' => ':from – :to',
     'thanks' => 'Bedankt voor uw beoordeling — we waarderen het.',
-    'tag_spotless_villa' => 'Brandschone villa',
+    'tag_spotless_villa' => 'Brandschoon',
     'tag_easy_check_in' => 'Makkelijk inchecken',
     'tag_great_location' => 'Geweldige locatie',
     'tag_fast_replies' => 'Snelle antwoorden',

@@ -3,7 +3,6 @@
 // I18N-01 — ar translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'إقامتك',
     'there' => 'عزيزي',
     'refund_method' => 'طريقة الدفع الأصلية',
     'adults' => '{0} :count بالغين|بالغ واحد|بالغان|:count بالغين|:count بالغًا|:count بالغ',

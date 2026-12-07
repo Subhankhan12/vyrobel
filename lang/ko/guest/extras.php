@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => '지금 결제할 금액 없음',
     'heading' => '더 즐거운 숙박을 위해',
     'lead' => ':property에서의 숙박에 추가 서비스를 더해 보세요. 모든 금액은 예약에 합산되며 현장에서 결제하실 필요가 없습니다.',
+    'lead_unnamed' => '숙박에 추가 서비스를 더해 보세요. 모든 금액은 예약에 합산되며 현장에서 결제하실 필요가 없습니다.',
     'your_extras' => '선택한 추가 서비스',
     'extras_fallback' => '추가 서비스',
     'added_to_booking' => '예약에 추가됨',

@@ -6,6 +6,9 @@ return [
     'there' => 'поштовани госте',
     'your_stay' => 'ваш смештај',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights ноћ',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights ноћ',
     'context_nights' => ':property · :check_in – :check_out · ноћи: :nights',
+    'context_nights_unnamed' => ':check_in – :check_out · ноћи: :nights',
 ];

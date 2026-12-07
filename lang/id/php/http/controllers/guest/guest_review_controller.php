@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Masa inap Anda',
     'stay_dates' => ':from – :to',
     'thanks' => 'Terima kasih atas ulasan Anda — kami sangat menghargainya.',
-    'tag_spotless_villa' => 'Vila sangat bersih',
+    'tag_spotless_villa' => 'Sangat bersih',
     'tag_easy_check_in' => 'Check-in mudah',
     'tag_great_location' => 'Lokasi strategis',
     'tag_fast_replies' => 'Balasan cepat',

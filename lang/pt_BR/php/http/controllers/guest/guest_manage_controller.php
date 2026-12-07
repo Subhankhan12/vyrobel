@@ -3,7 +3,6 @@
 // I18N-01 — pt_BR translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Sua estadia',
     'stay_closed' => 'Essa reserva já foi encerrada, então não há mais nada para alterar. As datas e o fólio continuam aqui para consulta.',
     'date_change_sent' => 'Solicitação de alteração de datas enviada — vamos confirmar as novas datas e qualquer diferença de preço.',
     'extras_requested' => 'Extras solicitados — a propriedade vai confirmar e adicioná-los à sua reserva.',

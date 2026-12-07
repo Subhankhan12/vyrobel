@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Kembali ke reservasi',
     'eyebrow' => 'Info kedatangan',
     'heading' => 'Selamat datang di :property, :first_name',
+    'heading_unnamed' => 'Selamat datang, :first_name',
     'lead' => 'Semua yang Anda perlukan untuk kedatangan yang lancar pada :date.',
     'save_printable_guide' => 'Simpan panduan cetak',
     'getting_here' => 'Cara menuju ke sini',

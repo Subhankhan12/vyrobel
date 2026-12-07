@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'ウォークイン',
     'source_corporate' => '法人',
     'source_agent' => '旅行会社',
-    'the_guest' => 'ゲスト',
     'a_night' => '1泊:amount',
     'a_night_range' => '1泊:low〜:high',
     'dates_label' => '{1}:from → :to · :count泊|[0,*]:from → :to · :count泊',

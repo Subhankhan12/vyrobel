@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Pa rezervim',
     'source_corporate' => 'Kompani',
     'source_agent' => 'Agjenci udhëtimi',
-    'the_guest' => 'vizitori',
     'a_night' => ':amount / natë',
     'a_night_range' => ':low–:high / natë',
     'dates_label' => '{1}:from → :to · :count natë|[0,*]:from → :to · :count netë',

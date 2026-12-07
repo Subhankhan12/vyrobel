@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Kõik on teie saabumiseks valmis',
     'preheader' => 'Iseseisev sisseregistreerimine majutusüksusesse :unit — sees on uksekood, juhised ja Wi-Fi.',
+    'preheader_unnamed' => 'Iseseisev sisseregistreerimine — sees on uksekood, juhised ja Wi-Fi.',
     'eyebrow' => 'Olete peaaegu kohal',
     'door_code_label' => 'Teie uksekood',
     'works_from' => 'Kehtib alates :date · sama kood kogu viibimise ajal',

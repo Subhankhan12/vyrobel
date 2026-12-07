@@ -5,6 +5,7 @@
 return [
     'page_title' => '为您的住宿评分',
     'preheader' => '若您能为在 :unit 的住宿快速评个分，我们将不胜感激。',
+    'preheader_unnamed' => '若您能花一点时间为本次住宿评分，我们将不胜感激。',
     'eyebrow' => '您的反馈',
     'how_rate' => '您如何评价这次住宿？',
     'rate_star' => '评为 :rating 星（满分 5 星）',

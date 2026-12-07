@@ -6,6 +6,9 @@ return [
     'there' => 'hea külaline',
     'your_stay' => 'teie viibimine',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights öö',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights öö',
     'context_nights' => ':property · :check_in – :check_out · :nights ööd',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights ööd',
 ];

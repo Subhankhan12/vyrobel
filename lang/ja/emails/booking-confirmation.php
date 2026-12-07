@@ -5,6 +5,7 @@
 return [
     'title' => 'ご予約が確定しました',
     'preheader' => ':propertyでのご宿泊が確定しました（:check_in〜:check_out）。',
+    'preheader_unnamed' => 'ご宿泊が確定しました（:check_in〜:check_out）。',
     'eyebrow' => 'ご予約確定',
     'check_in' => 'チェックイン',
     'check_out' => 'チェックアウト',

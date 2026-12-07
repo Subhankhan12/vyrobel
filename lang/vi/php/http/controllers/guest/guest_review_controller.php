@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Kỳ lưu trú của bạn',
     'stay_dates' => ':from – :to',
     'thanks' => 'Cảm ơn bạn đã gửi đánh giá — chúng tôi rất trân trọng.',
-    'tag_spotless_villa' => 'Biệt thự sạch sẽ',
+    'tag_spotless_villa' => 'Sạch tinh tươm',
     'tag_easy_check_in' => 'Nhận phòng dễ dàng',
     'tag_great_location' => 'Vị trí tuyệt vời',
     'tag_fast_replies' => 'Phản hồi nhanh',

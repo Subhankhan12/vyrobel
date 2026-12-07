@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Ваше пребывание',
     'stay_dates' => ':from – :to',
     'thanks' => 'Спасибо за отзыв — мы это ценим.',
-    'tag_spotless_villa' => 'Безупречно чистая вилла',
+    'tag_spotless_villa' => 'Безупречная чистота',
     'tag_easy_check_in' => 'Удобный заезд',
     'tag_great_location' => 'Отличное расположение',
     'tag_fast_replies' => 'Быстрые ответы',

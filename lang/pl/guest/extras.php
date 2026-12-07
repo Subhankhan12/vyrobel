@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Nic do zapłaty teraz',
     'heading' => 'Uprzyjemnij pobyt',
     'lead' => 'Dodaj usługi dodatkowe w obiekcie :property – wszystko zostanie doliczone do rezerwacji, bez płacenia na miejscu.',
+    'lead_unnamed' => 'Dodaj usługi dodatkowe – wszystko zostanie doliczone do rezerwacji, bez płacenia na miejscu.',
     'your_extras' => 'Wybrane dodatki',
     'extras_fallback' => 'Dodatki',
     'added_to_booking' => 'Dodano do rezerwacji',

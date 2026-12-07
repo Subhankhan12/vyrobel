@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Terug naar reservering',
     'eyebrow' => 'Aankomstinformatie',
     'heading' => 'Welkom bij :property, :first_name',
+    'heading_unnamed' => 'Welkom, :first_name',
     'lead' => 'Alles wat u nodig hebt voor een vlotte aankomst op :date.',
     'save_printable_guide' => 'Afdrukbare gids opslaan',
     'getting_here' => 'Bereikbaarheid',

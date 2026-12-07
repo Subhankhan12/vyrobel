@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'วอล์กอิน',
     'source_corporate' => 'ลูกค้าองค์กร',
     'source_agent' => 'บริษัทนำเที่ยว',
-    'the_guest' => 'ผู้เข้าพัก',
     'a_night' => ':amount ต่อคืน',
     'a_night_range' => ':low–:high ต่อคืน',
     'dates_label' => '{1}:from → :to · :count คืน|[0,*]:from → :to · :count คืน',

@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'phòng của bạn',
-    'your_stay' => 'kỳ lưu trú của bạn',
     'stay_line' => '{1}:dates · :count đêm|[0,*]:dates · :count đêm',
     'there' => 'bạn',
 ];

@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Walk-in',
     'source_corporate' => 'Empresa',
     'source_agent' => 'Agencia de viajes',
-    'the_guest' => 'el huésped',
     'a_night' => ':amount por noche',
     'a_night_range' => ':low–:high por noche',
     'dates_label' => '{1} :from → :to · :count noche|[0,*] :from → :to · :count noches',

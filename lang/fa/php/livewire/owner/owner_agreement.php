@@ -3,7 +3,6 @@
 // I18N-01 — fa translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'مدیریت اقامتگاه',
     'management_fee' => 'حق مدیریت',
     'rate_of_booking_revenue' => 'به میزان :rate از درآمد رزروها',
     'payout_schedule' => 'زمان‌بندی واریز',

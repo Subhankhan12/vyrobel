@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => '未チェックイン',
     'heading' => 'オンラインチェックイン',
     'subheading' => '今2分ほどで完了します。ご出発前にご到着案内とドアの暗証番号をメールでお送りしますので、:propertyへ直接お越しいただけます。',
+    'subheading_unnamed' => 'ご出発前にオンラインチェックインをお済ませください。',
     'stat_done' => '完了',
     'stat_three_steps' => '3ステップ',
     'stat_check_in' => 'チェックイン',

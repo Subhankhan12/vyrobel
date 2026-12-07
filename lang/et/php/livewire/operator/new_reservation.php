@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Ilma broneeringuta',
     'source_corporate' => 'Ettevõte',
     'source_agent' => 'Reisiagent',
-    'the_guest' => 'Külaline',
     'a_night' => ':amount öö kohta',
     'a_night_range' => ':low–:high öö kohta',
     'dates_label' => '{1}:from → :to · :count öö|[0,*]:from → :to · :count ööd',

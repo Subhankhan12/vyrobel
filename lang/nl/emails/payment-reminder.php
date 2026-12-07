@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Er staat een bedrag open vóór uw verblijf',
     'preheader' => 'Er staat een bedrag van :balance open vóór uw verblijf in :unit.',
+    'preheader_unnamed' => 'Er staat een bedrag van :balance open vóór uw verblijf.',
     'eyebrow' => 'Vóór uw aankomst',
     'total_stay' => 'Totaal verblijf',
     'paid_so_far' => 'Tot nu toe betaald',

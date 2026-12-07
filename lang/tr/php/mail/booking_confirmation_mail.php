@@ -3,7 +3,6 @@
 // I18N-01 — tr translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'konaklamanız',
     'there' => 'değerli misafirimiz',
     'check_in_from' => 'saat :time itibarıyla',
     'check_out_by' => 'en geç saat :time',

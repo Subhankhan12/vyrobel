@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Noch nicht eingecheckt',
     'heading' => 'Online-Check-in',
     'subheading' => 'Zwei Minuten jetzt — wir senden Ihnen Ihre Anreisedetails und den Türcode vor Ihrer Reise per E-Mail, damit Sie direkt zu :property kommen können.',
+    'subheading_unnamed' => 'Checken Sie vor Ihrer Reise online ein.',
     'stat_done' => 'Erledigt',
     'stat_three_steps' => '3 Schritte',
     'stat_check_in' => 'Check-in',

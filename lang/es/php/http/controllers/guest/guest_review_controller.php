@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Su estancia',
     'stay_dates' => ':from – :to',
     'thanks' => 'Gracias por su reseña. Se lo agradecemos mucho.',
-    'tag_spotless_villa' => 'Villa impecable',
+    'tag_spotless_villa' => 'Limpieza impecable',
     'tag_easy_check_in' => 'Check-in sencillo',
     'tag_great_location' => 'Excelente ubicación',
     'tag_fast_replies' => 'Respuestas rápidas',

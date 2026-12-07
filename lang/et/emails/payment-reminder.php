@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Enne viibimist on teil tasumata summa',
     'preheader' => 'Tasumata summa :balance tuleb tasuda enne teie viibimist majutusüksuses :unit.',
+    'preheader_unnamed' => 'Tasumata summa :balance tuleb tasuda enne teie viibimist.',
     'eyebrow' => 'Enne saabumist',
     'total_stay' => 'Viibimine kokku',
     'paid_so_far' => 'Seni tasutud',

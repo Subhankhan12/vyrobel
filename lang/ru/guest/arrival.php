@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Назад к бронированию',
     'eyebrow' => 'Информация о заезде',
     'heading' => 'Добро пожаловать в :property, :first_name',
+    'heading_unnamed' => 'Добро пожаловать, :first_name',
     'lead' => 'Всё, что нужно для спокойного заезда. Дата заезда: :date.',
     'save_printable_guide' => 'Сохранить памятку для печати',
     'getting_here' => 'Как добраться',

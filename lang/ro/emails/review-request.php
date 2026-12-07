@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Evaluați-vă sejurul',
     'preheader' => 'O evaluare rapidă a sejurului la :unit ar însemna enorm pentru noi.',
+    'preheader_unnamed' => 'O evaluare rapidă a sejurului ar însemna enorm pentru noi.',
     'eyebrow' => 'Părerea dumneavoastră',
     'how_rate' => 'Ce notă dați sejurului?',
     'rate_star' => 'Evaluare cu :rating din 5 stele',

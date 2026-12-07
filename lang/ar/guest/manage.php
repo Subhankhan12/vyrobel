@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '→ العودة إلى الحجز',
     'heading' => 'إدارة حجزك',
     'subheading' => ':property · :check_in ← :check_out. يؤكد مكان الإقامة التغييرات — وسنراسلك فور تأكيدها.',
+    'subheading_unnamed' => ':check_in ← :check_out. يؤكد مكان الإقامة التغييرات — وسنراسلك فور تأكيدها.',
     'pending_requests' => 'الطلبات قيد الانتظار',
     'pending_badge' => 'قيد الانتظار',
     'pending_note' => 'لم يتغير شيء في حجزك بعد — يجب أن يؤكد مكان الإقامة الطلب أولًا.',

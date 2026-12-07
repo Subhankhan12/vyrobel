@@ -3,7 +3,6 @@
 // I18N-01 — nl translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'uw exploitant',
     'management_fee' => 'Beheervergoeding',
     'rate_of_booking_revenue' => ':rate van de reserveringsopbrengst',
     'payout_schedule' => 'Uitbetalingsschema',

@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Konaklamanız hazır',
     'preheader' => ':unit birimi için kendi kendine check-in bilgileriniz — kapı kodu, yol tarifi ve Wi-Fi bilgileri içeride.',
+    'preheader_unnamed' => 'Kendi kendine check-in bilgileriniz — kapı kodu, yol tarifi ve Wi-Fi bilgileri içeride.',
     'eyebrow' => 'Neredeyse geldiniz',
     'door_code_label' => 'Kapı kodunuz',
     'works_from' => ':date tarihinden itibaren geçerli · konaklama boyunca aynı kod',

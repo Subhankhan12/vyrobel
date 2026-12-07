@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Belum check-in',
     'heading' => 'Check-in online',
     'subheading' => 'Dua menit sekarang — kami akan mengirimkan detail kedatangan dan kode pintu lewat email sebelum Anda berangkat, sehingga Anda bisa langsung menuju :property.',
+    'subheading_unnamed' => 'Lakukan check-in online sebelum berangkat.',
     'stat_done' => 'Selesai',
     'stat_three_steps' => '3 langkah',
     'stat_check_in' => 'Check-in',

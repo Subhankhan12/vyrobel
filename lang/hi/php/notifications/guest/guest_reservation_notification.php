@@ -6,6 +6,9 @@ return [
     'there' => 'जी',
     'your_stay' => 'आपका ठहराव',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights रात',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights रात',
     'context_nights' => ':property · :check_in – :check_out · :nights रातें',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights रातें',
 ];

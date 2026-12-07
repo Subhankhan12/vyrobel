@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Saldo da pagare prima del Suo soggiorno',
     'preheader' => 'Saldo dovuto prima del Suo soggiorno presso :unit: :balance.',
+    'preheader_unnamed' => 'Saldo dovuto prima del Suo soggiorno: :balance.',
     'eyebrow' => 'Prima del Suo arrivo',
     'total_stay' => 'Totale soggiorno',
     'paid_so_far' => 'Già pagato',

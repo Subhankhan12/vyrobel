@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'phòng của bạn',
-    'your_stay' => 'kỳ lưu trú của bạn',
     'there' => 'bạn',
 ];

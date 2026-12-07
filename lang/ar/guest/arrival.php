@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '→ العودة إلى الحجز',
     'eyebrow' => 'معلومات الوصول',
     'heading' => 'مرحبًا بك في :property، :first_name',
+    'heading_unnamed' => 'مرحبًا بك، :first_name',
     'lead' => 'كل ما تحتاج إليه لوصول سلس يوم :date.',
     'save_printable_guide' => 'حفظ الدليل للطباعة',
     'getting_here' => 'الوصول إلى المكان',

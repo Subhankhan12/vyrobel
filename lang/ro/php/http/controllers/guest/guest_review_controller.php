@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Sejurul dumneavoastră',
     'stay_dates' => ':from – :to',
     'thanks' => 'Vă mulțumim pentru recenzie — o apreciem.',
-    'tag_spotless_villa' => 'Vilă impecabilă',
+    'tag_spotless_villa' => 'Curățenie impecabilă',
     'tag_easy_check_in' => 'Check-in ușor',
     'tag_great_location' => 'Locație excelentă',
     'tag_fast_replies' => 'Răspunsuri rapide',

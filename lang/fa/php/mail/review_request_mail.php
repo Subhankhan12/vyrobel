@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'واحد شما',
-    'your_stay' => 'اقامت شما',
     'stay_line' => '{1}اقامت: :dates · :count شب|[0,*]اقامت: :dates · :count شب',
     'there' => 'مهمان گرامی',
 ];

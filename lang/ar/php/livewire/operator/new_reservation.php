@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'بدون حجز مسبق',
     'source_corporate' => 'الشركات',
     'source_agent' => 'وكيل سفر',
-    'the_guest' => 'الضيف',
     'a_night' => ':amount لليلة',
     'a_night_range' => ':low–:high لليلة',
     'dates_label' => '{0} :from ← :to · :count ليالٍ|:from ← :to · ليلة واحدة|:from ← :to · ليلتان|:from ← :to · :count ليالٍ|:from ← :to · :count ليلةً|:from ← :to · :count ليلة',

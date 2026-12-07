@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Tiene un saldo pendiente antes de su estancia',
     'preheader' => 'Tiene un saldo pendiente de :balance antes de su estancia en :unit.',
+    'preheader_unnamed' => 'Tiene un saldo pendiente de :balance antes de su estancia.',
     'eyebrow' => 'Antes de llegar',
     'total_stay' => 'Total de la estancia',
     'paid_so_far' => 'Pagado hasta ahora',

@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← ご予約に戻る',
     'heading' => 'ご予約の管理',
     'subheading' => ':property · :check_in → :check_out。変更は宿泊施設が確認します。確認され次第、メッセージでお知らせします。',
+    'subheading_unnamed' => ':check_in → :check_out。変更は宿泊施設が確認します。確認され次第、メッセージでお知らせします。',
     'pending_requests' => '確認待ちのリクエスト',
     'pending_badge' => '確認待ち',
     'pending_note' => 'ご予約内容はまだ変更されていません。リクエストは宿泊施設の確認後に反映されます。',

@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Check-in pendiente',
     'heading' => 'Check-in online',
     'subheading' => 'Dos minutos ahora y, antes de su viaje, le enviaremos por correo electrónico los datos de llegada y el código de la puerta para que pueda ir directamente a :property.',
+    'subheading_unnamed' => 'Haga el check-in en línea antes de viajar.',
     'stat_done' => 'Completado',
     'stat_three_steps' => '3 pasos',
     'stat_check_in' => 'Check-in',

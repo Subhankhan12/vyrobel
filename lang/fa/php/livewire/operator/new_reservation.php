@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'مراجعه حضوری',
     'source_corporate' => 'شرکتی',
     'source_agent' => 'آژانس مسافرتی',
-    'the_guest' => 'مهمان',
     'a_night' => 'هر شب :amount',
     'a_night_range' => 'هر شب :low تا :high',
     'dates_label' => '{1}از :from تا :to · :count شب|[0,*]از :from تا :to · :count شب',

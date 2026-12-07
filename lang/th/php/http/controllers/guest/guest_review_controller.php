@@ -6,7 +6,7 @@ return [
     'your_stay' => 'การเข้าพักของคุณ',
     'stay_dates' => ':from – :to',
     'thanks' => 'ขอบคุณสำหรับรีวิวของคุณ — เราขอบคุณเป็นอย่างยิ่ง',
-    'tag_spotless_villa' => 'ห้องพักสะอาดเอี่ยม',
+    'tag_spotless_villa' => 'สะอาดเอี่ยม',
     'tag_easy_check_in' => 'เช็กอินง่าย',
     'tag_great_location' => 'ทำเลดีเยี่ยม',
     'tag_fast_replies' => 'ตอบกลับเร็ว',

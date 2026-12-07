@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Chưa nhận phòng',
     'heading' => 'Nhận phòng trực tuyến',
     'subheading' => 'Chỉ mất hai phút — chúng tôi sẽ gửi email thông tin đến nơi và mã cửa trước chuyến đi, để bạn có thể đến thẳng :property.',
+    'subheading_unnamed' => 'Hãy nhận phòng trực tuyến trước chuyến đi.',
     'stat_done' => 'Xong',
     'stat_three_steps' => '3 bước',
     'stat_check_in' => 'Nhận phòng',

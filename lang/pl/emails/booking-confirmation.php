@@ -5,6 +5,7 @@
 return [
     'title' => 'Państwa rezerwacja jest potwierdzona',
     'preheader' => 'Państwa pobyt w obiekcie :property jest potwierdzony: od :check_in do :check_out.',
+    'preheader_unnamed' => 'Państwa pobyt jest potwierdzony: od :check_in do :check_out',
     'eyebrow' => 'Rezerwacja potwierdzona',
     'check_in' => 'Zameldowanie',
     'check_out' => 'Wymeldowanie',

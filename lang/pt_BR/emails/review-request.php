@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Avalie sua estadia',
     'preheader' => 'Uma avaliação rápida da sua estadia na unidade :unit significaria muito para nós.',
+    'preheader_unnamed' => 'Uma avaliação rápida da sua estadia significaria muito para nós.',
     'eyebrow' => 'Sua opinião',
     'how_rate' => 'Como você avalia sua estadia?',
     'rate_star' => 'Dar :rating de 5 estrelas',

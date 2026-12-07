@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Check-in pas encore effectué',
     'heading' => 'Check-in en ligne',
     'subheading' => 'Deux minutes maintenant — nous vous enverrons par e-mail vos infos d’arrivée et votre code d’accès avant votre voyage, pour que vous alliez directement à :property.',
+    'subheading_unnamed' => 'Enregistrez-vous en ligne avant votre départ.',
     'stat_done' => 'Terminé',
     'stat_three_steps' => '3 étapes',
     'stat_check_in' => 'Check-in',

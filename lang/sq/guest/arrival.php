@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Kthehu te rezervimi',
     'eyebrow' => 'Informacion për mbërritjen',
     'heading' => 'Mirë se vini te :property, :first_name',
+    'heading_unnamed' => 'Mirë se vini, :first_name',
     'lead' => 'Gjithçka që ju nevojitet për një mbërritje të qetë. Mbërritja: :date.',
     'save_printable_guide' => 'Ruaj udhëzuesin për printim',
     'getting_here' => 'Si të vini këtu',

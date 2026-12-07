@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Walk-in',
     'source_corporate' => 'Zakelijk',
     'source_agent' => 'Reisbureau',
-    'the_guest' => 'de gast',
     'a_night' => ':amount per nacht',
     'a_night_range' => ':low–:high per nacht',
     'dates_label' => '{1} :from → :to · :count nacht|[0,*] :from → :to · :count nachten',

@@ -5,6 +5,7 @@
 return [
     'title' => 'თქვენი ჯავშანი დადასტურებულია',
     'preheader' => 'თქვენი ჯავშანი დადასტურებულია: „:property“, :check_in – :check_out.',
+    'preheader_unnamed' => 'თქვენი ჯავშანი დადასტურებულია: :check_in – :check_out',
     'eyebrow' => 'ჯავშანი დადასტურებულია',
     'check_in' => 'ჩამოსვლა',
     'check_out' => 'გამგზავრება',

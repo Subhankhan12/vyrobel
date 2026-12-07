@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Beoordeel uw verblijf',
     'preheader' => 'Een korte beoordeling van uw verblijf in :unit zou ons enorm helpen.',
+    'preheader_unnamed' => 'Een korte beoordeling van uw verblijf zou ons enorm helpen.',
     'eyebrow' => 'Uw feedback',
     'how_rate' => 'Hoe beoordeelt u uw verblijf?',
     'rate_star' => ':rating van 5 sterren geven',

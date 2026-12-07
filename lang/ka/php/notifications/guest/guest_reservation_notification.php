@@ -6,6 +6,9 @@ return [
     'there' => 'ძვირფასო სტუმარო',
     'your_stay' => 'თქვენი ყოფნა',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights ღამე',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights ღამე',
     'context_nights' => ':property · :check_in – :check_out · :nights ღამე',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights ღამე',
 ];

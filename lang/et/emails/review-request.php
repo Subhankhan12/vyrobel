@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Hinnake oma viibimist',
     'preheader' => 'Teie kiire hinnang viibimisele majutusüksuses :unit oleks meile väga oluline.',
+    'preheader_unnamed' => 'Teie kiire hinnang viibimisele oleks meile väga oluline.',
     'eyebrow' => 'Teie tagasiside',
     'how_rate' => 'Kuidas hindate oma viibimist?',
     'rate_star' => 'Hinnang: :rating / 5 tärni',

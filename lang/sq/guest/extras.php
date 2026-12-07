@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Asgjë për të paguar tani',
     'heading' => 'Pasuroni qëndrimin tuaj',
     'lead' => 'Shtoni disa shërbime shtesë për qëndrimin tuaj në strukturën :property — gjithçka shtohet në rezervimin tuaj, asgjë për të paguar në derë.',
+    'lead_unnamed' => 'Shtoni disa shërbime shtesë për qëndrimin tuaj — gjithçka shtohet në rezervimin tuaj, asgjë për të paguar në derë.',
     'your_extras' => 'Shërbimet tuaja shtesë',
     'extras_fallback' => 'Shtesat',
     'added_to_booking' => 'Shtuar në rezervimin tuaj',

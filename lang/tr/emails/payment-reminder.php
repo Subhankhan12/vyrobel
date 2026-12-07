@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Konaklamanızdan önce ödenecek bir bakiye var',
     'preheader' => ':unit birimindeki konaklamanızdan önce :balance tutarında bir bakiyenin ödenmesi gerekiyor.',
+    'preheader_unnamed' => 'Konaklamanızdan önce :balance tutarında bir bakiyenin ödenmesi gerekiyor.',
     'eyebrow' => 'Varışınızdan önce',
     'total_stay' => 'Konaklama toplamı',
     'paid_so_far' => 'Şimdiye kadar ödenen',

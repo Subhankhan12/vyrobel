@@ -5,6 +5,7 @@
 return [
     'title' => 'Rezervasyonunuz onaylandı',
     'preheader' => ':property tesisindeki konaklamanız onaylandı — :check_in – :check_out.',
+    'preheader_unnamed' => 'Konaklamanız onaylandı — :check_in – :check_out',
     'eyebrow' => 'Rezervasyon onaylandı',
     'check_in' => 'Giriş',
     'check_out' => 'Çıkış',

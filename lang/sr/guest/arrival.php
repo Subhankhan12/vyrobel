@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Назад на резервацију',
     'eyebrow' => 'Информације о доласку',
     'heading' => 'Добро дошли у објекат :property, :first_name',
+    'heading_unnamed' => 'Добро дошли, :first_name',
     'lead' => 'Датум доласка: :date – ево свега што вам треба за безбрижан долазак.',
     'save_printable_guide' => 'Сачувај водич за штампу',
     'getting_here' => 'Како стићи',

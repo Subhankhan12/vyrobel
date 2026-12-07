@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Kembali ke reservasi',
     'heading' => 'Kelola reservasi Anda',
     'subheading' => ':property · :check_in → :check_out. Perubahan dikonfirmasi oleh properti — kami akan mengirimi Anda pesan begitu perubahan dikonfirmasi.',
+    'subheading_unnamed' => ':check_in → :check_out. Perubahan dikonfirmasi oleh properti — kami akan mengirimi Anda pesan begitu perubahan dikonfirmasi.',
     'pending_requests' => 'Permintaan yang menunggu',
     'pending_badge' => 'Menunggu',
     'pending_note' => 'Belum ada yang berubah pada reservasi Anda — permintaan harus dikonfirmasi oleh properti terlebih dahulu.',

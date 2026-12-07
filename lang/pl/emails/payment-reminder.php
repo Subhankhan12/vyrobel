@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Saldo do zapłaty przed pobytem',
     'preheader' => 'Przed pobytem w jednostce :unit do zapłaty pozostaje saldo: :balance.',
+    'preheader_unnamed' => 'Przed pobytem do zapłaty pozostaje saldo: :balance.',
     'eyebrow' => 'Przed przyjazdem',
     'total_stay' => 'Łączny koszt pobytu',
     'paid_so_far' => 'Zapłacono dotychczas',

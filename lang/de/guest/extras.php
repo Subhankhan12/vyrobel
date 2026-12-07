@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Jetzt nichts zu bezahlen',
     'heading' => 'Mehr aus Ihrem Aufenthalt machen',
     'lead' => 'Ergänzen Sie Ihren Aufenthalt bei :property um ein paar Extras — alles wird über Ihre Buchung abgerechnet, an der Tür ist nichts zu bezahlen.',
+    'lead_unnamed' => 'Ergänzen Sie Ihren Aufenthalt um ein paar Extras — alles wird über Ihre Buchung abgerechnet, an der Tür ist nichts zu bezahlen.',
     'your_extras' => 'Ihre Extras',
     'extras_fallback' => 'Extras',
     'added_to_booking' => 'Zu Ihrer Buchung hinzugefügt',

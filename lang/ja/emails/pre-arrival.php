@@ -5,6 +5,7 @@
 return [
     'page_title' => 'ご宿泊の準備が整いました',
     'preheader' => ':unitのセルフチェックイン案内です。ドアの暗証番号、道順、Wi-Fi情報をご確認ください。',
+    'preheader_unnamed' => 'セルフチェックイン案内です。ドアの暗証番号、道順、Wi-Fi情報をご確認ください。',
     'eyebrow' => 'ご到着まであと少しです',
     'door_code_label' => 'ドアの暗証番号',
     'works_from' => ':dateから使用可能 · ご宿泊中は同じ暗証番号です',

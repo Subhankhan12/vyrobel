@@ -3,7 +3,6 @@
 // I18N-01 — sr translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Ваш боравак',
     'stay_closed' => 'Та резервација је већ затворена, па нема шта да се мења. Датуми и рачун за боравак су и даље доступни за преглед.',
     'date_change_sent' => 'Захтев за промену датума је послат – објекат ће потврдити нове датуме и евентуалну разлику у цени.',
     'extras_requested' => 'Додатне услуге су затражене – објекат ће их потврдити и додати вашој резервацији.',

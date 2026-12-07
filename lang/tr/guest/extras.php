@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Şimdi ödenecek bir şey yok',
     'heading' => 'Konaklamanızı zenginleştirin',
     'lead' => ':property tesisindeki konaklamanıza birkaç ekstra ekleyin — hepsi rezervasyonunuza işlenir, kapıda ödenecek bir şey olmaz.',
+    'lead_unnamed' => 'Konaklamanıza birkaç ekstra ekleyin — hepsi rezervasyonunuza işlenir, kapıda ödenecek bir şey olmaz.',
     'your_extras' => 'Ekstralarınız',
     'extras_fallback' => 'Ekstralar',
     'added_to_booking' => 'Rezervasyonunuza eklendi',

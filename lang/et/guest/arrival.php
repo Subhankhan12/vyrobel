@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Tagasi broneeringu juurde',
     'eyebrow' => 'Saabumisinfo',
     'heading' => ':first_name, tere tulemast majutusasutusse :property',
+    'heading_unnamed' => ':first_name, tere tulemast',
     'lead' => 'Kõik, mida vajate, et :date sujuvalt kohale jõuda.',
     'save_printable_guide' => 'Salvesta prinditav juhend',
     'getting_here' => 'Kuidas kohale jõuda',

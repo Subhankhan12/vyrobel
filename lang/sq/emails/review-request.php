@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Vlerësoni qëndrimin tuaj',
     'preheader' => 'Një vlerësim i shpejtë i qëndrimit tuaj (:unit) do të kishte shumë vlerë për ne.',
+    'preheader_unnamed' => 'Një vlerësim i shpejtë i qëndrimit tuaj do të kishte shumë vlerë për ne.',
     'eyebrow' => 'Mendimi juaj',
     'how_rate' => 'Si do ta vlerësonit qëndrimin tuaj?',
     'rate_star' => 'Vlerësimi: :rating nga 5 yje',

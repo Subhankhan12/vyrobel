@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Bez rezerwacji',
     'source_corporate' => 'Firmowa',
     'source_agent' => 'Biuro podróży',
-    'the_guest' => 'gość',
     'a_night' => ':amount za noc',
     'a_night_range' => ':low–:high za noc',
     'dates_label' => '{1}:from → :to · :count noc|:from → :to · :count noce|:from → :to · :count nocy',

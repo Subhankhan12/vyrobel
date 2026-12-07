@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Vor Ihrem Aufenthalt ist ein Betrag offen',
     'preheader' => 'Vor Ihrem Aufenthalt in :unit ist ein offener Betrag von :balance fällig.',
+    'preheader_unnamed' => 'Vor Ihrem Aufenthalt ist ein offener Betrag von :balance fällig.',
     'eyebrow' => 'Vor Ihrer Anreise',
     'total_stay' => 'Aufenthalt gesamt',
     'paid_so_far' => 'Bisher bezahlt',

@@ -3,7 +3,6 @@
 // I18N-01 — ro translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'administratorul',
     'management_fee' => 'Onorariu de administrare',
     'rate_of_booking_revenue' => ':rate din veniturile din rezervări',
     'payout_schedule' => 'Program de viramente',

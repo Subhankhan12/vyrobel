@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Check-in neefectuat încă',
     'heading' => 'Check-in online',
     'subheading' => 'Două minute acum — vă trimitem prin e-mail detaliile de sosire și codul ușii înainte de călătorie, ca să puteți merge direct la :property.',
+    'subheading_unnamed' => 'Faceți check-in online înainte de călătorie.',
     'stat_done' => 'Gata',
     'stat_three_steps' => '3 pași',
     'stat_check_in' => 'Check-in',

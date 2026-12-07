@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'sua unidade',
-    'your_stay' => 'sua estadia',
     'stay_line' => '{1} :dates · :count noite|[0,*] :dates · :count noites',
     'there' => 'hóspede',
 ];

@@ -3,7 +3,6 @@
 // I18N-01 — id translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'pengelola Anda',
     'management_fee' => 'Biaya pengelolaan',
     'rate_of_booking_revenue' => ':rate dari penghasilan reservasi',
     'payout_schedule' => 'Jadwal pencairan',

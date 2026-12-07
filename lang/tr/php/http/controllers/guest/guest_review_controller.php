@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Konaklamanız',
     'stay_dates' => ':from – :to',
     'thanks' => 'Değerlendirmeniz için teşekkür ederiz — bizim için çok değerli.',
-    'tag_spotless_villa' => 'Tertemiz villa',
+    'tag_spotless_villa' => 'Tertemiz',
     'tag_easy_check_in' => 'Kolay check-in',
     'tag_great_location' => 'Harika konum',
     'tag_fast_replies' => 'Hızlı yanıtlar',

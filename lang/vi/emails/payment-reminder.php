@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Còn khoản cần thanh toán trước kỳ lưu trú',
     'preheader' => 'Còn :balance cần thanh toán trước kỳ lưu trú của bạn tại :unit.',
+    'preheader_unnamed' => 'Còn :balance cần thanh toán trước kỳ lưu trú của bạn.',
     'eyebrow' => 'Trước khi bạn đến',
     'total_stay' => 'Tổng kỳ lưu trú',
     'paid_so_far' => 'Đã thanh toán',

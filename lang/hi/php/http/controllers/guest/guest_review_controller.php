@@ -6,7 +6,7 @@ return [
     'your_stay' => 'आपका ठहराव',
     'stay_dates' => ':from – :to',
     'thanks' => 'आपके रिव्यू के लिए धन्यवाद — हम इसकी सराहना करते हैं।',
-    'tag_spotless_villa' => 'एकदम साफ़-सुथरा विला',
+    'tag_spotless_villa' => 'बेदाग़ साफ़-सफ़ाई',
     'tag_easy_check_in' => 'आसान चेक-इन',
     'tag_great_location' => 'बेहतरीन लोकेशन',
     'tag_fast_replies' => 'जल्दी जवाब',

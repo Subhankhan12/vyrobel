@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Quay lại đặt phòng',
     'eyebrow' => 'Thông tin đến nơi',
     'heading' => 'Chào mừng :first_name đến với :property',
+    'heading_unnamed' => 'Chào mừng :first_name',
     'lead' => 'Mọi thứ bạn cần để đến nơi suôn sẻ vào :date.',
     'save_printable_guide' => 'Lưu bản hướng dẫn để in',
     'getting_here' => 'Cách đến nơi',

@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Обратно към резервацията',
     'eyebrow' => 'Информация за пристигане',
     'heading' => 'Добре дошли в обект :property, :first_name',
+    'heading_unnamed' => 'Добре дошли, :first_name',
     'lead' => 'Всичко необходимо за спокойно пристигане на :date.',
     'save_printable_guide' => 'Запазване на версия за печат',
     'getting_here' => 'Как да стигнете',

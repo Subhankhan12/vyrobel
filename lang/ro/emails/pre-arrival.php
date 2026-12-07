@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Sejurul dumneavoastră este pregătit',
     'preheader' => 'Check-in autonom pentru unitatea :unit — codul ușii, indicațiile și datele Wi-Fi sunt în acest e-mail.',
+    'preheader_unnamed' => 'Check-in autonom — codul ușii, indicațiile și datele Wi-Fi sunt în acest e-mail.',
     'eyebrow' => 'Aproape ați ajuns',
     'door_code_label' => 'Codul ușii',
     'works_from' => 'Funcționează din :date · același cod pe tot sejurul',

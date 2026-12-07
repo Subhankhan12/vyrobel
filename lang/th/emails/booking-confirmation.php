@@ -5,6 +5,7 @@
 return [
     'title' => 'การจองของคุณได้รับการยืนยันแล้ว',
     'preheader' => 'การเข้าพักของคุณที่ :property ได้รับการยืนยันแล้ว — :check_in ถึง :check_out',
+    'preheader_unnamed' => 'การเข้าพักของคุณได้รับการยืนยันแล้ว — :check_in ถึง :check_out',
     'eyebrow' => 'ยืนยันการจองแล้ว',
     'check_in' => 'เช็กอิน',
     'check_out' => 'เช็กเอาต์',

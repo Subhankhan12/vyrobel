@@ -3,7 +3,6 @@
 // I18N-01 — ka translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'თქვენი ყოფნა',
     'stay_closed' => 'ეს ჯავშანი უკვე დასრულებულია, ამიტომ შესაცვლელი აღარაფერია. მისი თარიღები და ხარჯების ჩამონათვალი კვლავ ხელმისაწვდომია სანახავად.',
     'date_change_sent' => 'თარიღების შეცვლის მოთხოვნა გაიგზავნა – ახალ თარიღებს და ფასის სხვაობას დაგიდასტურებთ.',
     'extras_requested' => 'დამატებითი მომსახურება მოთხოვნილია – მასპინძელი დაადასტურებს და თქვენს ჯავშანს დაამატებს.',

@@ -3,7 +3,6 @@
 // I18N-01 — fa translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'اقامت شما',
     'there' => 'مهمان گرامی',
     'refund_method' => 'روش پرداخت اولیه شما',
     'adults' => '{1}:count بزرگسال|[0,*]:count بزرگسال',

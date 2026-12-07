@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'ваш номер',
-    'your_stay' => 'ваше пребывание',
     'stay_line' => '{1}:dates · :count ночь|:dates · :count ночи|:dates · :count ночей',
     'there' => 'уважаемый гость',
 ];

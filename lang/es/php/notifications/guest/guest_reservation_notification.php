@@ -6,6 +6,9 @@ return [
     'there' => 'huésped',
     'your_stay' => 'su alojamiento',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights noche',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights noche',
     'context_nights' => ':property · :check_in – :check_out · :nights noches',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights noches',
 ];

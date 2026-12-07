@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 예약으로 돌아가기',
     'eyebrow' => '도착 안내',
     'heading' => ':first_name님, :property에 오신 것을 환영합니다',
+    'heading_unnamed' => ':first_name님, 환영합니다',
     'lead' => ':date에 편안하게 도착하시는 데 필요한 모든 정보입니다.',
     'save_printable_guide' => '인쇄용 안내서 저장',
     'getting_here' => '오시는 길',

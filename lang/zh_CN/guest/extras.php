@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => '现在无需付款',
     'heading' => '提升您的住宿体验',
     'lead' => '为您在 :property 的住宿添加附加服务——所有款项均计入您的预订，到店时无需付款。',
+    'lead_unnamed' => '为您的住宿添加附加服务——所有款项均计入您的预订，到店时无需付款。',
     'your_extras' => '您的附加服务',
     'extras_fallback' => '附加服务',
     'added_to_booking' => '已添加到您的预订',

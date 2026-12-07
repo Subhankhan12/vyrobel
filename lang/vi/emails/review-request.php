@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Đánh giá kỳ lưu trú của bạn',
     'preheader' => 'Một lượt đánh giá nhanh cho kỳ lưu trú của bạn tại :unit sẽ rất có ý nghĩa với chúng tôi.',
+    'preheader_unnamed' => 'Một lượt đánh giá nhanh cho kỳ lưu trú của bạn sẽ rất có ý nghĩa với chúng tôi.',
     'eyebrow' => 'Ý kiến của bạn',
     'how_rate' => 'Bạn đánh giá kỳ lưu trú của mình thế nào?',
     'rate_star' => 'Đánh giá :rating trên 5 sao',

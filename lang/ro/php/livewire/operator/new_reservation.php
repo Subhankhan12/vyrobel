@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Fără rezervare',
     'source_corporate' => 'Companie',
     'source_agent' => 'Agenție de turism',
-    'the_guest' => 'oaspetele',
     'a_night' => ':amount / noapte',
     'a_night_range' => ':low–:high / noapte',
     'dates_label' => '{1}:from → :to · :count noapte|:from → :to · :count nopți|:from → :to · :count de nopți',

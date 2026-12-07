@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Înapoi la rezervare',
     'eyebrow' => 'Informații pentru sosire',
     'heading' => 'Bun venit la :property, :first_name',
+    'heading_unnamed' => 'Bun venit, :first_name',
     'lead' => 'Tot ce vă trebuie pentru o sosire fără griji pe :date.',
     'save_printable_guide' => 'Salvare ghid pentru imprimare',
     'getting_here' => 'Cum ajungeți',

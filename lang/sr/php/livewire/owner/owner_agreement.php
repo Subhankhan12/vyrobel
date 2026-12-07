@@ -3,7 +3,6 @@
 // I18N-01 — sr translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'Ваша управљачка компанија',
     'management_fee' => 'Накнада за управљање',
     'rate_of_booking_revenue' => ':rate прихода од резервација',
     'payout_schedule' => 'Распоред исплата',

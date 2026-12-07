@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Без резервация',
     'source_corporate' => 'Корпоративна',
     'source_agent' => 'Туристическа агенция',
-    'the_guest' => 'Гостът',
     'a_night' => ':amount на нощувка',
     'a_night_range' => ':low–:high / нощувка',
     'dates_label' => '{1}:from → :to · :count нощувка|[0,*]:from → :to · :count нощувки',

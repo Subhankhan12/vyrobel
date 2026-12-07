@@ -3,7 +3,6 @@
 // I18N-01 — nl translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Uw verblijf',
     'stay_closed' => 'Die reservering is al afgesloten, dus er valt niets meer te wijzigen. De data en de folio kunt u hier nog bekijken.',
     'date_change_sent' => 'Verzoek om datumwijziging verstuurd — we bevestigen de nieuwe data en een eventueel prijsverschil.',
     'extras_requested' => 'Extra’s aangevraagd — de accommodatie bevestigt ze en voegt ze toe aan uw reservering.',

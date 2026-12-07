@@ -5,6 +5,7 @@
 return [
     'title' => 'Reservasi Anda telah dikonfirmasi',
     'preheader' => 'Masa inap Anda di :property telah dikonfirmasi — :check_in hingga :check_out.',
+    'preheader_unnamed' => 'Masa inap Anda telah dikonfirmasi — :check_in hingga :check_out',
     'eyebrow' => 'Reservasi dikonfirmasi',
     'check_in' => 'Check-in',
     'check_out' => 'Check-out',

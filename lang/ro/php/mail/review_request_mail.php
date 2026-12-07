@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'unitatea dumneavoastră',
-    'your_stay' => 'sejurul dumneavoastră',
     'stay_line' => '{1}:dates · :count noapte|:dates · :count nopți|:dates · :count de nopți',
     'there' => 'stimate oaspete',
 ];

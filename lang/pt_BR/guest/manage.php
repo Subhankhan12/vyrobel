@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Voltar para a reserva',
     'heading' => 'Gerencie sua reserva',
     'subheading' => ':property · :check_in → :check_out. As alterações são confirmadas pela propriedade — avisaremos você por mensagem assim que forem confirmadas.',
+    'subheading_unnamed' => ':check_in → :check_out. As alterações são confirmadas pela propriedade — avisaremos você por mensagem assim que forem confirmadas.',
     'pending_requests' => 'Solicitações pendentes',
     'pending_badge' => 'Pendente',
     'pending_note' => 'Nada mudou na sua reserva ainda — toda solicitação é confirmada primeiro pela propriedade.',

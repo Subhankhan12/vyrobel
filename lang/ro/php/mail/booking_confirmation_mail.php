@@ -3,7 +3,6 @@
 // I18N-01 — ro translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'sejurul dumneavoastră',
     'there' => 'stimate oaspete',
     'check_in_from' => 'de la ora :time',
     'check_out_by' => 'până la ora :time',

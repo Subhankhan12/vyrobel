@@ -5,6 +5,7 @@
 return [
     'title' => 'Đặt phòng của bạn đã được xác nhận',
     'preheader' => 'Kỳ lưu trú của bạn tại :property đã được xác nhận — từ :check_in đến :check_out.',
+    'preheader_unnamed' => 'Kỳ lưu trú của bạn đã được xác nhận — từ :check_in đến :check_out',
     'eyebrow' => 'Đã xác nhận đặt phòng',
     'check_in' => 'Nhận phòng',
     'check_out' => 'Trả phòng',

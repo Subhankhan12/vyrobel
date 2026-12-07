@@ -3,7 +3,6 @@
 // I18N-01 — ka translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'თქვენი მართვის კომპანია',
     'management_fee' => 'მართვის საფასური',
     'rate_of_booking_revenue' => 'ჯავშნების შემოსავლის :rate',
     'payout_schedule' => 'გადარიცხვების განრიგი',

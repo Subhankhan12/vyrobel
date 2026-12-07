@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Terug naar reservering',
     'heading' => 'Uw reservering beheren',
     'subheading' => ':property · :check_in → :check_out. Wijzigingen worden door de accommodatie bevestigd — we sturen u een bericht zodra dat is gebeurd.',
+    'subheading_unnamed' => ':check_in → :check_out. Wijzigingen worden door de accommodatie bevestigd — we sturen u een bericht zodra dat is gebeurd.',
     'pending_requests' => 'Openstaande verzoeken',
     'pending_badge' => 'In afwachting',
     'pending_note' => 'Er is nog niets aan uw reservering veranderd — een verzoek wordt eerst door de accommodatie bevestigd.',

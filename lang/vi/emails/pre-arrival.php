@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Kỳ lưu trú của bạn đã sẵn sàng',
     'preheader' => 'Thông tin tự nhận phòng cho :unit — bên trong có mã cửa, chỉ đường và Wi-Fi.',
+    'preheader_unnamed' => 'Thông tin tự nhận phòng — bên trong có mã cửa, chỉ đường và Wi-Fi.',
     'eyebrow' => 'Bạn sắp đến nơi rồi',
     'door_code_label' => 'Mã cửa của bạn',
     'works_from' => 'Có hiệu lực từ :date · dùng cùng một mã suốt kỳ lưu trú',

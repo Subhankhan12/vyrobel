@@ -5,6 +5,7 @@
 return [
     'title' => 'تم تأكيد حجزك',
     'preheader' => 'تم تأكيد إقامتك في :property — من :check_in إلى :check_out.',
+    'preheader_unnamed' => 'تم تأكيد إقامتك — من :check_in إلى :check_out',
     'eyebrow' => 'تم تأكيد الحجز',
     'check_in' => 'تسجيل الوصول',
     'check_out' => 'تسجيل المغادرة',

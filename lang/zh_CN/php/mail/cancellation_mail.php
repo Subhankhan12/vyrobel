@@ -3,7 +3,6 @@
 // I18N-01 — zh_CN translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => '您的住宿',
     'there' => '宾客',
     'refund_method' => '您的原付款方式',
     'adults' => '{1}:count 位成人|[0,*]:count 位成人',

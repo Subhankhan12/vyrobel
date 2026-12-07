@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 返回訂房',
     'eyebrow' => '抵達資訊',
     'heading' => ':first_name，歡迎來到 :property',
+    'heading_unnamed' => ':first_name，歡迎您',
     'lead' => '順利於 :date 抵達所需的一切資訊。',
     'save_printable_guide' => '儲存可列印指南',
     'getting_here' => '交通方式',

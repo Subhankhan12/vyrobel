@@ -5,6 +5,7 @@
 return [
     'title' => 'आपकी बुकिंग कन्फ़र्म हो गई है',
     'preheader' => ':property में आपका ठहराव कन्फ़र्म हो गया है — :check_in से :check_out तक।',
+    'preheader_unnamed' => 'आपका ठहराव कन्फ़र्म हो गया है — :check_in से :check_out तक।',
     'eyebrow' => 'बुकिंग कन्फ़र्म',
     'check_in' => 'चेक-इन',
     'check_out' => 'चेक-आउट',

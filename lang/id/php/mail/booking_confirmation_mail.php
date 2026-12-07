@@ -3,7 +3,6 @@
 // I18N-01 — id translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'masa inap Anda',
     'there' => 'Tamu',
     'check_in_from' => 'mulai :time',
     'check_out_by' => 'hingga :time',

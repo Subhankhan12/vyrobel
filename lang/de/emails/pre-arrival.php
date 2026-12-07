@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Ihr Aufenthalt ist vorbereitet',
     'preheader' => 'Ihr Self-Check-in für :unit — Türcode, Anfahrt und WLAN finden Sie hier.',
+    'preheader_unnamed' => 'Ihr Self-Check-in — Türcode, Anfahrt und WLAN finden Sie hier.',
     'eyebrow' => 'Bald sind Sie da',
     'door_code_label' => 'Ihr Türcode',
     'works_from' => 'Gültig ab :date · derselbe Code für den ganzen Aufenthalt',

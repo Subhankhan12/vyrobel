@@ -3,7 +3,6 @@
 // I18N-01 — fa translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'اقامت شما',
     'stay_closed' => 'این رزرو قبلاً بسته شده است، بنابراین چیزی برای تغییر باقی نمانده است. تاریخ‌ها و حساب اقامت آن همچنان برای مشاهده در دسترس است.',
     'date_change_sent' => 'درخواست تغییر تاریخ ارسال شد — تاریخ‌های جدید و هرگونه تفاوت قیمت را تأیید می‌کنیم.',
     'extras_requested' => 'خدمات اضافی درخواست شد — اقامتگاه آن‌ها را تأیید می‌کند و به رزرو شما اضافه می‌کند.',

@@ -3,7 +3,6 @@
 // I18N-01 — th translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'ผู้บริหารจัดการ',
     'management_fee' => 'ค่าบริหารจัดการ',
     'rate_of_booking_revenue' => ':rate ของรายได้จากการจอง',
     'payout_schedule' => 'กำหนดการจ่ายเงิน',

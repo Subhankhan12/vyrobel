@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Nog niet ingecheckt',
     'heading' => 'Online inchecken',
     'subheading' => 'Het kost u nu twee minuten — vóór uw reis mailen we uw aankomstgegevens en deurcode, zodat u meteen naar :property kunt.',
+    'subheading_unnamed' => 'Check vóór uw reis online in.',
     'stat_done' => 'Klaar',
     'stat_three_steps' => '3 stappen',
     'stat_check_in' => 'Check-in',

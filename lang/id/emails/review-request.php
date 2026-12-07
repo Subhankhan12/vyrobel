@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Beri nilai masa inap Anda',
     'preheader' => 'Nilai singkat untuk masa inap Anda di :unit akan sangat berarti bagi kami.',
+    'preheader_unnamed' => 'Nilai singkat untuk masa inap Anda akan sangat berarti bagi kami.',
     'eyebrow' => 'Masukan Anda',
     'how_rate' => 'Berapa nilai Anda untuk masa inap ini?',
     'rate_star' => 'Beri nilai :rating dari 5 bintang',

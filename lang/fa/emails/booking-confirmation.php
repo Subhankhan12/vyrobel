@@ -5,6 +5,7 @@
 return [
     'title' => 'رزرو شما تأیید شد',
     'preheader' => 'اقامت شما در :property تأیید شد — :check_in تا :check_out.',
+    'preheader_unnamed' => 'اقامت شما تأیید شد — :check_in تا :check_out',
     'eyebrow' => 'رزرو تأیید شد',
     'check_in' => 'ورود',
     'check_out' => 'خروج',

@@ -6,7 +6,7 @@ return [
     'your_stay' => 'ご宿泊先',
     'stay_dates' => ':from〜:to',
     'thanks' => 'クチコミを投稿いただき、ありがとうございます。',
-    'tag_spotless_villa' => '清潔なヴィラ',
+    'tag_spotless_villa' => '隅々まで清潔',
     'tag_easy_check_in' => 'スムーズなチェックイン',
     'tag_great_location' => '立地が良い',
     'tag_fast_replies' => '返信が早い',

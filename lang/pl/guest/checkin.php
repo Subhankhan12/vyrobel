@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Jeszcze bez zameldowania',
     'heading' => 'Zameldowanie online',
     'subheading' => 'Dwie minuty teraz – przed podróżą wyślemy e-mailem informacje o przyjeździe i kod do drzwi, aby mogli Państwo udać się prosto do obiektu :property.',
+    'subheading_unnamed' => 'Prosimy zameldować się online przed podróżą.',
     'stat_done' => 'Gotowe',
     'stat_three_steps' => '3 kroki',
     'stat_check_in' => 'Zameldowanie',

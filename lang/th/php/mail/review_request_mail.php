@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'ห้องพักของคุณ',
-    'your_stay' => 'การเข้าพักของคุณ',
     'stay_line' => '{1}:dates · :count คืน|[0,*]:dates · :count คืน',
     'there' => 'คุณลูกค้า',
 ];

@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Konaklamanızı değerlendirin',
     'preheader' => ':unit birimindeki konaklamanızı kısaca değerlendirmeniz bizim için çok değerli.',
+    'preheader_unnamed' => 'Konaklamanızı kısaca değerlendirmeniz bizim için çok değerli.',
     'eyebrow' => 'Görüşleriniz',
     'how_rate' => 'Konaklamanızı nasıl değerlendirirsiniz?',
     'rate_star' => '5 üzerinden :rating yıldız ver',

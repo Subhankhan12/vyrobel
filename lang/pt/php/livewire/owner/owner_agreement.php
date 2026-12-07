@@ -3,7 +3,6 @@
 // I18N-01 — pt translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'a sua entidade gestora',
     'management_fee' => 'Taxa de gestão',
     'rate_of_booking_revenue' => ':rate da receita das reservas',
     'payout_schedule' => 'Calendário de transferências',

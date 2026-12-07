@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Un solde est dû avant votre séjour',
     'preheader' => 'Un solde de :balance est dû avant votre séjour dans :unit.',
+    'preheader_unnamed' => 'Un solde de :balance est dû avant votre séjour.',
     'eyebrow' => 'Avant votre arrivée',
     'total_stay' => 'Total du séjour',
     'paid_so_far' => 'Déjà payé',

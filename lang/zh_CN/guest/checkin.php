@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => '尚未办理入住',
     'heading' => '在线办理入住',
     'subheading' => '只需两分钟——我们会在您出行前通过邮件发送到店信息和门锁密码，让您直接前往 :property。',
+    'subheading_unnamed' => '请在出发前在线办理入住。',
     'stat_done' => '已完成',
     'stat_three_steps' => '3 步',
     'stat_check_in' => '办理入住',

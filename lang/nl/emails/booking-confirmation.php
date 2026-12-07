@@ -5,6 +5,7 @@
 return [
     'title' => 'Uw reservering is bevestigd',
     'preheader' => 'Uw verblijf bij :property is bevestigd — :check_in tot :check_out.',
+    'preheader_unnamed' => 'Uw verblijf is bevestigd — :check_in tot :check_out',
     'eyebrow' => 'Reservering bevestigd',
     'check_in' => 'Check-in',
     'check_out' => 'Check-out',

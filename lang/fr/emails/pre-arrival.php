@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Votre séjour est prêt',
     'preheader' => 'Votre arrivée autonome pour :unit : code d’accès, itinéraire et Wi-Fi dans cet e-mail.',
+    'preheader_unnamed' => 'Votre arrivée autonome : code d’accès, itinéraire et Wi-Fi dans cet e-mail.',
     'eyebrow' => 'Vous y êtes presque',
     'door_code_label' => 'Votre code d’accès',
     'works_from' => 'Valable dès :date · même code pendant tout le séjour',

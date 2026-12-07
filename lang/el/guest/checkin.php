@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Δεν έχει γίνει ακόμη check-in',
     'heading' => 'Online check-in',
     'subheading' => 'Δύο λεπτά τώρα — θα σας στείλουμε με email τα στοιχεία άφιξης και τον κωδικό πόρτας πριν ταξιδέψετε, ώστε να πάτε κατευθείαν στο κατάλυμα :property.',
+    'subheading_unnamed' => 'Κάντε online check-in πριν ταξιδέψετε.',
     'stat_done' => 'Ολοκληρώθηκε',
     'stat_three_steps' => '3 βήματα',
     'stat_check_in' => 'Check-in',

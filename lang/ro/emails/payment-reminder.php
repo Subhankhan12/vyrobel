@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Aveți un rest de plată înainte de sejur',
     'preheader' => 'Aveți de plătit :balance înainte de sejurul în unitatea :unit.',
+    'preheader_unnamed' => 'Înainte de începerea sejurului, aveți de plătit :balance.',
     'eyebrow' => 'Înainte de sosire',
     'total_stay' => 'Total sejur',
     'paid_so_far' => 'Plătit până acum',

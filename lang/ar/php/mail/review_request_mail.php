@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'وحدتك',
-    'your_stay' => 'إقامتك',
     'stay_line' => '{0} :dates · :count ليالٍ|:dates · ليلة واحدة|:dates · ليلتان|:dates · :count ليالٍ|:dates · :count ليلةً|:dates · :count ليلة',
     'there' => 'عزيزي',
 ];

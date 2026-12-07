@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Khách vãng lai',
     'source_corporate' => 'Doanh nghiệp',
     'source_agent' => 'Đại lý du lịch',
-    'the_guest' => 'khách',
     'a_night' => ':amount / đêm',
     'a_night_range' => ':low–:high / đêm',
     'dates_label' => '{1}:from → :to · :count đêm|[0,*]:from → :to · :count đêm',

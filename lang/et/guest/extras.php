@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Praegu pole vaja midagi maksta',
     'heading' => 'Täiendage oma viibimist',
     'lead' => 'Lisage oma viibimisele majutusasutuses :property mõni lisateenus — kõik arveldatakse teie broneeringu kaudu, kohapeal pole vaja midagi maksta.',
+    'lead_unnamed' => 'Lisage oma viibimisele mõni lisateenus — kõik arveldatakse teie broneeringu kaudu, kohapeal pole vaja midagi maksta.',
     'your_extras' => 'Teie lisateenused',
     'extras_fallback' => 'Lisateenused',
     'added_to_booking' => 'Lisatud teie broneeringule',

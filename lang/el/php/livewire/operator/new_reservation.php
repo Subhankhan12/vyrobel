@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Χωρίς κράτηση',
     'source_corporate' => 'Εταιρική',
     'source_agent' => 'Ταξιδιωτικό γραφείο',
-    'the_guest' => 'Ο επισκέπτης',
     'a_night' => ':amount / διανυκτέρευση',
     'a_night_range' => ':low–:high / διανυκτέρευση',
     'dates_label' => '{1}:from → :to · :count διανυκτέρευση|[0,*]:from → :to · :count διανυκτερεύσεις',

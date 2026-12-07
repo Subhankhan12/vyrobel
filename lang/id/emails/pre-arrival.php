@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Masa inap Anda sudah siap',
     'preheader' => 'Check-in mandiri Anda untuk :unit — kode pintu, petunjuk arah, dan wifi ada di email ini.',
+    'preheader_unnamed' => 'Check-in mandiri Anda — kode pintu, petunjuk arah, dan wifi ada di email ini.',
     'eyebrow' => 'Sebentar lagi Anda tiba',
     'door_code_label' => 'Kode pintu Anda',
     'works_from' => 'Berlaku mulai :date · kode yang sama selama masa inap',

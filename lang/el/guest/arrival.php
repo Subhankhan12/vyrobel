@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Επιστροφή στην κράτηση',
     'eyebrow' => 'Πληροφορίες άφιξης',
     'heading' => 'Καλώς ήρθατε στο κατάλυμα :property, :first_name',
+    'heading_unnamed' => 'Καλώς ήρθατε, :first_name',
     'lead' => 'Όλα όσα χρειάζεστε για μια άνετη άφιξη. Ημερομηνία άφιξης: :date.',
     'save_printable_guide' => 'Αποθήκευση οδηγού για εκτύπωση',
     'getting_here' => 'Πώς θα έρθετε',

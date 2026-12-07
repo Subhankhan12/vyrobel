@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Wróć do rezerwacji',
     'heading' => 'Zarządzaj rezerwacją',
     'subheading' => ':property · :check_in → :check_out. Zmiany potwierdza obiekt – damy znać, gdy tylko to nastąpi.',
+    'subheading_unnamed' => ':check_in → :check_out. Zmiany potwierdza obiekt – damy znać, gdy tylko to nastąpi.',
     'pending_requests' => 'Oczekujące prośby',
     'pending_badge' => 'Oczekuje',
     'pending_note' => 'W rezerwacji jeszcze nic się nie zmieniło – każdą prośbę najpierw potwierdza obiekt.',

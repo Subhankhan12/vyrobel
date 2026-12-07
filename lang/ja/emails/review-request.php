@@ -5,6 +5,7 @@
 return [
     'page_title' => 'ご宿泊の評価',
     'preheader' => ':unitでのご宿泊について、簡単な評価をいただけますと大変うれしく思います。',
+    'preheader_unnamed' => 'ご宿泊について、簡単な評価をいただけますと大変うれしく思います。',
     'eyebrow' => 'ご感想',
     'how_rate' => 'ご宿泊はいかがでしたか？',
     'rate_star' => '5つ星中:ratingで評価',

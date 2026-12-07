@@ -3,7 +3,6 @@
 // I18N-01 — ro translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Sejurul dumneavoastră',
     'stay_closed' => 'Această rezervare este deja închisă, deci nu mai este nimic de modificat. Datele și nota de plată rămân aici pentru consultare.',
     'date_change_sent' => 'Solicitarea de modificare a datelor a fost trimisă — vă vom confirma noile date și eventuala diferență de preț.',
     'extras_requested' => 'Servicii suplimentare solicitate — proprietatea le va confirma și le va adăuga la rezervare.',

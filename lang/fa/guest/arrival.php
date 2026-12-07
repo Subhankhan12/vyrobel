@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '→ بازگشت به رزرو',
     'eyebrow' => 'اطلاعات ورود',
     'heading' => 'به :property خوش آمدید، :first_name',
+    'heading_unnamed' => 'خوش آمدید، :first_name',
     'lead' => 'هر آنچه برای ورودی آسوده در تاریخ :date نیاز دارید.',
     'save_printable_guide' => 'ذخیره راهنمای قابل چاپ',
     'getting_here' => 'مسیر رسیدن',

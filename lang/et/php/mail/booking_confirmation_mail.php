@@ -3,7 +3,6 @@
 // I18N-01 — et translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'teie viibimine',
     'there' => 'hea külaline',
     'check_in_from' => 'alates :time',
     'check_out_by' => 'kuni :time',

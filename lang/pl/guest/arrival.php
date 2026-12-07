@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Wróć do rezerwacji',
     'eyebrow' => 'Informacje o przyjeździe',
     'heading' => 'Witamy w obiekcie :property, :first_name',
+    'heading_unnamed' => 'Witamy, :first_name',
     'lead' => 'Wszystko, czego potrzeba do sprawnego przyjazdu w dniu :date.',
     'save_printable_guide' => 'Zapisz przewodnik do druku',
     'getting_here' => 'Dojazd',

@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Qëndrimi juaj është gati',
     'preheader' => 'Check-in i pavarur për njësinë :unit — brenda gjeni kodin e derës, udhëzimet dhe të dhënat e Wi-Fi.',
+    'preheader_unnamed' => 'Check-in i pavarur — brenda gjeni kodin e derës, udhëzimet dhe të dhënat e Wi-Fi.',
     'eyebrow' => 'Pothuajse keni mbërritur',
     'door_code_label' => 'Kodi i derës suaj',
     'works_from' => 'Vlen nga: :date · i njëjti kod për gjithë qëndrimin',

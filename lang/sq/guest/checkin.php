@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Ende pa check-in',
     'heading' => 'Check-in online',
     'subheading' => 'Dy minuta tani — do t’ju dërgojmë me email detajet e mbërritjes dhe kodin e derës para udhëtimit, që të shkoni direkt te :property.',
+    'subheading_unnamed' => 'Kryeni check-in online para udhëtimit.',
     'stat_done' => 'U krye',
     'stat_three_steps' => '3 hapa',
     'stat_check_in' => 'Check-in',

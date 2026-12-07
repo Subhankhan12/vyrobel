@@ -3,7 +3,6 @@
 // I18N-01 — sq translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'kompania juaj administruese',
     'management_fee' => 'Tarifa e administrimit',
     'rate_of_booking_revenue' => ':rate e të hyrave nga rezervimet',
     'payout_schedule' => 'Orari i derdhjeve',

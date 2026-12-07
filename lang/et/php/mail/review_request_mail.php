@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'teie majutusüksus',
-    'your_stay' => 'teie viibimine',
     'stay_line' => '{1}:dates · :count öö|[0,*]:dates · :count ööd',
     'there' => 'hea külaline',
 ];

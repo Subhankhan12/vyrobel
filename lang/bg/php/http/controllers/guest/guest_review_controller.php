@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Вашият престой',
     'stay_dates' => ':from – :to',
     'thanks' => 'Благодарим ви за отзива – ценим го.',
-    'tag_spotless_villa' => 'Безупречно чиста единица',
+    'tag_spotless_villa' => 'Безупречна чистота',
     'tag_easy_check_in' => 'Лесно настаняване',
     'tag_great_location' => 'Страхотно местоположение',
     'tag_fast_replies' => 'Бързи отговори',

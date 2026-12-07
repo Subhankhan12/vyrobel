@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Kthehu te rezervimi',
     'heading' => 'Menaxhoni rezervimin tuaj',
     'subheading' => ':property · :check_in → :check_out. Ndryshimet konfirmohen nga struktura akomoduese — do t’ju shkruajmë sapo të konfirmohen.',
+    'subheading_unnamed' => ':check_in → :check_out. Ndryshimet konfirmohen nga struktura akomoduese — do t’ju shkruajmë sapo të konfirmohen.',
     'pending_requests' => 'Kërkesat në pritje',
     'pending_badge' => 'Në pritje',
     'pending_note' => 'Ende nuk ka ndryshuar asgjë në rezervimin tuaj — kërkesa konfirmohet fillimisht nga struktura akomoduese.',

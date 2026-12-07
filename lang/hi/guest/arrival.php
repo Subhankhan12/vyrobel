@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← बुकिंग पर वापस जाएँ',
     'eyebrow' => 'आगमन जानकारी',
     'heading' => ':property में आपका स्वागत है :first_name',
+    'heading_unnamed' => ':first_name, आपका स्वागत है',
     'lead' => ':date को आसान आगमन के लिए आपको जो कुछ चाहिए, सब यहाँ है।',
     'save_printable_guide' => 'प्रिंट करने लायक गाइड सहेजें',
     'getting_here' => 'यहाँ कैसे पहुँचें',

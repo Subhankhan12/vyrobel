@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Bewerten Sie Ihren Aufenthalt',
     'preheader' => 'Eine kurze Bewertung Ihres Aufenthalts in :unit würde uns sehr viel bedeuten.',
+    'preheader_unnamed' => 'Eine kurze Bewertung Ihres Aufenthalts würde uns sehr viel bedeuten.',
     'eyebrow' => 'Ihr Feedback',
     'how_rate' => 'Wie würden Sie Ihren Aufenthalt bewerten?',
     'rate_star' => 'Mit :rating von 5 Sternen bewerten',

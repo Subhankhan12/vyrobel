@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Quay lại đặt phòng',
     'heading' => 'Quản lý đặt phòng của bạn',
     'subheading' => ':property · :check_in → :check_out. Mọi thay đổi đều do chỗ nghỉ xác nhận — chúng tôi sẽ nhắn tin cho bạn ngay khi được xác nhận.',
+    'subheading_unnamed' => ':check_in → :check_out. Mọi thay đổi đều do chỗ nghỉ xác nhận — chúng tôi sẽ nhắn tin cho bạn ngay khi được xác nhận.',
     'pending_requests' => 'Yêu cầu đang chờ',
     'pending_badge' => 'Đang chờ',
     'pending_note' => 'Đặt phòng của bạn chưa có gì thay đổi — mỗi yêu cầu cần được chỗ nghỉ xác nhận trước.',

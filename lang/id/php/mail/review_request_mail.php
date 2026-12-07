@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'unit Anda',
-    'your_stay' => 'masa inap Anda',
     'stay_line' => '{1}:dates · :count malam|[0,*]:dates · :count malam',
     'there' => 'Tamu',
 ];

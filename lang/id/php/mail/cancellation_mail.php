@@ -3,7 +3,6 @@
 // I18N-01 — id translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'masa inap Anda',
     'there' => 'Tamu',
     'refund_method' => 'metode pembayaran awal Anda',
     'adults' => '{1}:count dewasa|[0,*]:count dewasa',

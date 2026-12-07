@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Voltar para a reserva',
     'eyebrow' => 'Informações de chegada',
     'heading' => 'Boas-vindas a :property, :first_name',
+    'heading_unnamed' => 'Boas-vindas, :first_name',
     'lead' => 'Tudo o que você precisa para uma chegada tranquila em :date.',
     'save_printable_guide' => 'Salvar guia para impressão',
     'getting_here' => 'Como chegar',

@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'وحدتك',
-    'your_stay' => 'إقامتك',
     'there' => 'عزيزي',
 ];

@@ -3,7 +3,6 @@
 // I18N-01 — it translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'il Suo soggiorno',
     'there' => 'ospite',
     'refund_method' => 'metodo di pagamento originale',
     'adults' => '{1} :count adulto|[0,*] :count adulti',

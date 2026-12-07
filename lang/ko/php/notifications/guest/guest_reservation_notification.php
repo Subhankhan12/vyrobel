@@ -6,6 +6,9 @@ return [
     'there' => '고객',
     'your_stay' => '예약하신 숙소',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights박',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights박',
     'context_nights' => ':property · :check_in – :check_out · :nights박',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights박',
 ];

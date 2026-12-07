@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Không cần thanh toán ngay',
     'heading' => 'Nâng tầm kỳ lưu trú',
     'lead' => 'Thêm một vài dịch vụ cho kỳ lưu trú tại :property — mọi khoản đều được tính vào đặt phòng của bạn, không cần thanh toán khi đến.',
+    'lead_unnamed' => 'Thêm một vài dịch vụ cho kỳ lưu trú — mọi khoản đều được tính vào đặt phòng của bạn, không cần thanh toán khi đến.',
     'your_extras' => 'Dịch vụ thêm của bạn',
     'extras_fallback' => 'Dịch vụ thêm',
     'added_to_booking' => 'Đã thêm vào đặt phòng',

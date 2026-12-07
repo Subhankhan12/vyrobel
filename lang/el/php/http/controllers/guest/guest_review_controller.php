@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Η διαμονή σας',
     'stay_dates' => ':from – :to',
     'thanks' => 'Ευχαριστούμε για την κριτική σας — την εκτιμούμε.',
-    'tag_spotless_villa' => 'Πεντακάθαρη βίλα',
+    'tag_spotless_villa' => 'Άψογη καθαριότητα',
     'tag_easy_check_in' => 'Εύκολο check-in',
     'tag_great_location' => 'Εξαιρετική τοποθεσία',
     'tag_fast_replies' => 'Γρήγορες απαντήσεις',

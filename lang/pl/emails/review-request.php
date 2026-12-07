@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Oceń pobyt',
     'preheader' => 'Krótka ocena pobytu w jednostce :unit bardzo nam pomoże.',
+    'preheader_unnamed' => 'Krótka ocena pobytu bardzo nam pomoże.',
     'eyebrow' => 'Państwa opinia',
     'how_rate' => 'Jak oceniają Państwo swój pobyt?',
     'rate_star' => 'Ocena: :rating na 5 gwiazdek',

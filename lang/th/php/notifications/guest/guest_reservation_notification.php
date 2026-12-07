@@ -6,6 +6,9 @@ return [
     'there' => 'คุณลูกค้า',
     'your_stay' => 'การเข้าพักของคุณ',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights คืน',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights คืน',
     'context_nights' => ':property · :check_in – :check_out · :nights คืน',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights คืน',
 ];

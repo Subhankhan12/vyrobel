@@ -5,6 +5,7 @@
 return [
     'page_title' => '숙박 전에 결제하실 잔액이 있습니다',
     'preheader' => ':unit 숙박 전에 결제하실 잔액은 :balance입니다.',
+    'preheader_unnamed' => '숙박 전에 결제하실 잔액은 :balance입니다.',
     'eyebrow' => '도착하시기 전에',
     'total_stay' => '총 숙박 요금',
     'paid_so_far' => '결제 완료 금액',

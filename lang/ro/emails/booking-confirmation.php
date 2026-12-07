@@ -5,6 +5,7 @@
 return [
     'title' => 'Rezervarea dumneavoastră este confirmată',
     'preheader' => 'Sejurul dumneavoastră la :property este confirmat — din :check_in până la :check_out.',
+    'preheader_unnamed' => 'Sejurul dumneavoastră este confirmat — din :check_in până la :check_out',
     'eyebrow' => 'Rezervare confirmată',
     'check_in' => 'Sosire',
     'check_out' => 'Plecare',

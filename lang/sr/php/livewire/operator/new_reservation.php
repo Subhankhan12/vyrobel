@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Без резервације',
     'source_corporate' => 'Корпоративна',
     'source_agent' => 'Туристичка агенција',
-    'the_guest' => 'без имена',
     'a_night' => ':amount по ноћењу',
     'a_night_range' => ':low–:high по ноћењу',
     'dates_label' => '{1}:from → :to · :count ноћ|:from → :to · :count ноћи|:from → :to · :count ноћи',

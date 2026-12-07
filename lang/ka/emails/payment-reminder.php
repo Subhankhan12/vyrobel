@@ -5,6 +5,7 @@
 return [
     'page_title' => 'ყოფნამდე გადასახდელი თანხა გაქვთ',
     'preheader' => 'ყოფნამდე გადასახდელი თანხა: :balance (:unit).',
+    'preheader_unnamed' => 'ყოფნამდე გადასახდელი თანხა: :balance.',
     'eyebrow' => 'ჩამოსვლამდე',
     'total_stay' => 'ყოფნის ღირებულება',
     'paid_so_far' => 'უკვე გადახდილი',

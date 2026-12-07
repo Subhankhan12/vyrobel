@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← ご予約に戻る',
     'eyebrow' => 'ご到着案内',
     'heading' => ':first_name様、:propertyへようこそ',
+    'heading_unnamed' => ':first_name様、ようこそ',
     'lead' => ':dateのご到着をスムーズにするための情報をまとめました。',
     'save_printable_guide' => '印刷用ガイドを保存',
     'getting_here' => 'アクセス',

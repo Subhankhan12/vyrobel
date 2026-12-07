@@ -5,6 +5,7 @@
 return [
     'page_title' => '숙박 준비가 완료되었습니다',
     'preheader' => ':unit 셀프 체크인 안내 — 도어락 비밀번호, 오시는 길, 와이파이 정보가 들어 있습니다.',
+    'preheader_unnamed' => '셀프 체크인 안내 — 도어락 비밀번호, 오시는 길, 와이파이 정보가 들어 있습니다.',
     'eyebrow' => '곧 도착하시네요',
     'door_code_label' => '도어락 비밀번호',
     'works_from' => ':date부터 사용 가능 · 숙박 기간 내내 같은 비밀번호',

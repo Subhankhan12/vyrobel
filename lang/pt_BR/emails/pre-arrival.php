@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Sua estadia está pronta',
     'preheader' => 'Seu check-in autônomo na unidade :unit — código da porta, como chegar e Wi-Fi neste e-mail.',
+    'preheader_unnamed' => 'Seu check-in autônomo — código da porta, como chegar e Wi-Fi neste e-mail.',
     'eyebrow' => 'Você está quase chegando',
     'door_code_label' => 'Seu código da porta',
     'works_from' => 'Válido a partir de :date · o mesmo código durante toda a estadia',

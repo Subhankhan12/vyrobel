@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 返回预订',
     'eyebrow' => '到店信息',
     'heading' => '尊敬的 :first_name，欢迎入住 :property',
+    'heading_unnamed' => ':first_name，欢迎您',
     'lead' => '为您 :date 顺利到店准备的全部信息。',
     'save_printable_guide' => '保存可打印指南',
     'getting_here' => '交通指引',

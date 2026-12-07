@@ -5,6 +5,7 @@
 return [
     'page_title' => '為您的住宿評分',
     'preheader' => '花一點時間為您在 :unit 的住宿評分，對我們意義重大。',
+    'preheader_unnamed' => '花一點時間為您的住宿評分，對我們意義重大。',
     'eyebrow' => '您的意見回饋',
     'how_rate' => '您會如何評價這次住宿？',
     'rate_star' => '評分 :rating 顆星（滿分 5 顆星）',

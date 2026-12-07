@@ -3,7 +3,6 @@
 // I18N-01 — zh_TW translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => '您的代管方',
     'management_fee' => '管理費',
     'rate_of_booking_revenue' => '訂房收入的 :rate',
     'payout_schedule' => '撥款週期',

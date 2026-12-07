@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'वॉक-इन',
     'source_corporate' => 'कॉर्पोरेट',
     'source_agent' => 'ट्रैवल एजेंट',
-    'the_guest' => 'मेहमान',
     'a_night' => ':amount प्रति रात',
     'a_night_range' => ':low–:high प्रति रात',
     'dates_label' => '{1}:from → :to · :count रात|[2,*]:from → :to · :count रातें',

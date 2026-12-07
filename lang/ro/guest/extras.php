@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Nimic de plată acum',
     'heading' => 'Personalizați-vă sejurul',
     'lead' => 'Adăugați câteva servicii suplimentare pentru sejurul la :property — totul se trece pe rezervare, nimic de plătit la sosire.',
+    'lead_unnamed' => 'Adăugați câteva servicii suplimentare pentru sejurul dumneavoastră — totul se trece pe rezervare, nimic de plătit la sosire.',
     'your_extras' => 'Suplimentele dumneavoastră',
     'extras_fallback' => 'Servicii suplimentare',
     'added_to_booking' => 'Adăugat la rezervare',

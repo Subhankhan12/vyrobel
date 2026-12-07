@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => 'Veel sisse registreerimata',
     'heading' => 'Sisseregistreerimine veebis',
     'subheading' => 'Kaks minutit nüüd — saadame teile enne reisi e-postiga saabumisinfo ja uksekoodi, et saaksite minna otse majutusasutusse :property.',
+    'subheading_unnamed' => 'Registreerige end veebis sisse enne reisi.',
     'stat_done' => 'Valmis',
     'stat_three_steps' => '3 sammu',
     'stat_check_in' => 'Sisseregistreerimine',

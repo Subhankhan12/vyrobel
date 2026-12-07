@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'თქვენი ერთეული',
-    'your_stay' => 'თქვენი ყოფნა',
     'stay_line' => '{1}:dates · :count ღამე|[0,*]:dates · :count ღამე',
     'there' => 'ძვირფასო სტუმარო',
 ];

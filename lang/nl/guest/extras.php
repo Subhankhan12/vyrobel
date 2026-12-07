@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Nu niets te betalen',
     'heading' => 'Maak uw verblijf compleet',
     'lead' => 'Voeg een paar extra’s toe aan uw verblijf in :property — alles wordt met uw reservering verrekend, u betaalt niets aan de deur.',
+    'lead_unnamed' => 'Voeg een paar extra’s toe aan uw verblijf — alles wordt met uw reservering verrekend, u betaalt niets aan de deur.',
     'your_extras' => 'Uw extra’s',
     'extras_fallback' => 'Extra’s',
     'added_to_booking' => 'Toegevoegd aan uw reservering',

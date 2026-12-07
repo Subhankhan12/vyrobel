@@ -6,6 +6,9 @@ return [
     'there' => '宾客',
     'your_stay' => '您的住宿',
     'context' => ':property · :check_in 至 :check_out',
+    'context_unnamed' => ':check_in 至 :check_out',
     'context_one_night' => ':property · :check_in 至 :check_out · :nights 晚',
+    'context_one_night_unnamed' => ':check_in 至 :check_out · :nights 晚',
     'context_nights' => ':property · :check_in 至 :check_out · :nights 晚',
+    'context_nights_unnamed' => ':check_in 至 :check_out · :nights 晚',
 ];

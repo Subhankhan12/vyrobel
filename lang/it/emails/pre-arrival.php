@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Il Suo soggiorno è pronto',
     'preheader' => 'Il Suo check-in autonomo per :unit: codice della porta, indicazioni e Wi-Fi in questa e-mail.',
+    'preheader_unnamed' => 'Il Suo check-in autonomo: codice della porta, indicazioni e Wi-Fi in questa e-mail.',
     'eyebrow' => 'Ci siamo quasi',
     'door_code_label' => 'Codice della porta',
     'works_from' => 'Valido da: :date · stesso codice per tutto il soggiorno',

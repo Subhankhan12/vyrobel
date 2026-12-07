@@ -3,7 +3,6 @@
 // I18N-01 — vi translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'đơn vị quản lý',
     'management_fee' => 'Phí quản lý',
     'rate_of_booking_revenue' => ':rate thu nhập từ đặt phòng',
     'payout_schedule' => 'Lịch chi trả',

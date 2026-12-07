@@ -6,6 +6,9 @@ return [
     'there' => 'αγαπητέ επισκέπτη',
     'your_stay' => 'η διαμονή σας',
     'context' => ':property · :check_in – :check_out',
+    'context_unnamed' => ':check_in – :check_out',
     'context_one_night' => ':property · :check_in – :check_out · :nights διανυκτέρευση',
+    'context_one_night_unnamed' => ':check_in – :check_out · :nights διανυκτέρευση',
     'context_nights' => ':property · :check_in – :check_out · :nights διανυκτερεύσεις',
+    'context_nights_unnamed' => ':check_in – :check_out · :nights διανυκτερεύσεις',
 ];

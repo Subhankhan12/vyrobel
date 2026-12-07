@@ -3,7 +3,6 @@
 // I18N-01 — ja translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => '管理会社',
     'management_fee' => '管理料',
     'rate_of_booking_revenue' => '予約収益の:rate',
     'payout_schedule' => '送金スケジュール',

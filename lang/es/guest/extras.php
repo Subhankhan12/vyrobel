@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Nada que pagar ahora',
     'heading' => 'Mejore su estancia',
     'lead' => 'Agregue algunos extras a su estancia en :property: todo se carga a su reserva y no tendrá que pagar nada a la llegada.',
+    'lead_unnamed' => 'Agregue algunos extras a su estancia: todo se carga a su reserva y no tendrá que pagar nada a la llegada.',
     'your_extras' => 'Sus extras',
     'extras_fallback' => 'Extras',
     'added_to_booking' => 'Agregado a su reserva',

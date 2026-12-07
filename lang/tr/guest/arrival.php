@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Rezervasyona dön',
     'eyebrow' => 'Varış bilgileri',
     'heading' => ':property tesisine hoş geldiniz, :first_name',
+    'heading_unnamed' => 'Hoş geldiniz, :first_name',
     'lead' => ':date tarihindeki sorunsuz bir varış için ihtiyacınız olan her şey.',
     'save_printable_guide' => 'Yazdırılabilir rehberi kaydet',
     'getting_here' => 'Ulaşım',

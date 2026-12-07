@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => '現在無須付款',
     'heading' => '提升住宿體驗',
     'lead' => '為您在 :property 的住宿加購一些項目——全部計入您的訂房，抵達時無須另外付款。',
+    'lead_unnamed' => '為您的住宿加購一些項目——全部計入您的訂房，抵達時無須另外付款。',
     'your_extras' => '您的加購項目',
     'extras_fallback' => '加購項目',
     'added_to_booking' => '已加入您的訂房',

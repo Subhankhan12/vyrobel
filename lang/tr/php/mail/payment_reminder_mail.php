@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'biriminiz',
-    'your_stay' => 'konaklamanız',
     'there' => 'değerli misafirimiz',
 ];

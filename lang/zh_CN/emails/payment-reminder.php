@@ -5,6 +5,7 @@
 return [
     'page_title' => '住宿前需支付余额',
     'preheader' => '您在 :unit 的住宿前需支付余额 :balance。',
+    'preheader_unnamed' => '入住前还需支付余额 :balance。',
     'eyebrow' => '到店前须知',
     'total_stay' => '住宿总额',
     'paid_so_far' => '已付金额',

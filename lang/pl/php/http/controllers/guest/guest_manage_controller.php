@@ -3,7 +3,6 @@
 // I18N-01 — pl translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Państwa pobyt',
     'stay_closed' => 'Ta rezerwacja jest już zamknięta, więc nie można w niej nic zmienić. Jej daty i rachunek za pobyt są nadal dostępne do wglądu.',
     'date_change_sent' => 'Wysłano prośbę o zmianę terminu – potwierdzimy nowe daty i ewentualną różnicę w cenie.',
     'extras_requested' => 'Wysłano prośbę o usługi dodatkowe – obiekt je potwierdzi i doda do rezerwacji.',

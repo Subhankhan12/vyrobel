@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'ჯავშნის გარეშე',
     'source_corporate' => 'კორპორატიული',
     'source_agent' => 'ტურისტული აგენტი',
-    'the_guest' => 'სტუმარი',
     'a_night' => ':amount / ღამე',
     'a_night_range' => ':low–:high / ღამე',
     'dates_label' => '{1}:from → :to · :count ღამე|[0,*]:from → :to · :count ღამე',

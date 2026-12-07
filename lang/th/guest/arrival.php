@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← กลับไปที่การจอง',
     'eyebrow' => 'ข้อมูลก่อนเข้าพัก',
     'heading' => ':first_name ยินดีต้อนรับสู่ :property',
+    'heading_unnamed' => 'ยินดีต้อนรับคุณ :first_name',
     'lead' => 'ทุกสิ่งที่คุณต้องรู้เพื่อการมาถึงที่ราบรื่นในวันที่ :date',
     'save_printable_guide' => 'บันทึกคู่มือสำหรับพิมพ์',
     'getting_here' => 'วิธีเดินทางมาที่พัก',

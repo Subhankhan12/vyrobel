@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Walk-in',
     'source_corporate' => 'Korporat',
     'source_agent' => 'Agen perjalanan',
-    'the_guest' => 'Tamu',
     'a_night' => ':amount per malam',
     'a_night_range' => ':low–:high per malam',
     'dates_label' => '{1}:from → :to · :count malam|[0,*]:from → :to · :count malam',

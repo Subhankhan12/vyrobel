@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 返回訂房',
     'heading' => '管理您的訂房',
     'subheading' => ':property · :check_in → :check_out。變更需經住宿方確認——確認後我們會立即傳送訊息通知您。',
+    'subheading_unnamed' => ':check_in → :check_out。變更需經住宿方確認——確認後我們會立即傳送訊息通知您。',
     'pending_requests' => '待處理的申請',
     'pending_badge' => '待處理',
     'pending_note' => '您的訂房尚未有任何變更——申請須先經住宿方確認。',

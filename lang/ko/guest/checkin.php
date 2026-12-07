@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => '아직 체크인 전',
     'heading' => '온라인 체크인',
     'subheading' => '지금 2분이면 됩니다. 출발 전에 도착 안내와 도어락 비밀번호를 이메일로 보내 드리므로 :property까지 바로 가실 수 있습니다.',
+    'subheading_unnamed' => '출발 전에 온라인 체크인을 완료하세요.',
     'stat_done' => '완료',
     'stat_three_steps' => '3단계',
     'stat_check_in' => '체크인',

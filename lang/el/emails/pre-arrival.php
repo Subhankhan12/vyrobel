@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Η διαμονή σας είναι έτοιμη',
     'preheader' => 'Self check-in για τη μονάδα :unit — κωδικός πόρτας, οδηγίες πρόσβασης και Wi-Fi σε αυτό το email.',
+    'preheader_unnamed' => 'Self check-in — κωδικός πόρτας, οδηγίες πρόσβασης και Wi-Fi σε αυτό το email.',
     'eyebrow' => 'Σχεδόν φτάσατε',
     'door_code_label' => 'Ο κωδικός της πόρτας σας',
     'works_from' => 'Ισχύει από: :date · ίδιος κωδικός για όλη τη διαμονή',

@@ -5,6 +5,7 @@
 return [
     'title' => 'Ваша резервација је потврђена',
     'preheader' => 'Ваш боравак у објекту :property је потврђен – од :check_in до :check_out',
+    'preheader_unnamed' => 'Ваш боравак је потврђен – од :check_in до :check_out',
     'eyebrow' => 'Резервација је потврђена',
     'check_in' => 'Долазак',
     'check_out' => 'Одлазак',

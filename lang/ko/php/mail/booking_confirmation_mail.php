@@ -3,7 +3,6 @@
 // I18N-01 — ko translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => '예약하신 숙소',
     'there' => '고객',
     'check_in_from' => ':time부터',
     'check_out_by' => ':time까지',

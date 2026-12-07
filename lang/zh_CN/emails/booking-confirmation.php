@@ -5,6 +5,7 @@
 return [
     'title' => '您的预订已确认',
     'preheader' => '您在 :property 的住宿已确认——:check_in 至 :check_out。',
+    'preheader_unnamed' => '您的住宿已确认——:check_in 至 :check_out。',
     'eyebrow' => '预订已确认',
     'check_in' => '入住',
     'check_out' => '退房',

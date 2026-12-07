@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'unit Anda',
-    'your_stay' => 'masa inap Anda',
     'there' => 'Tamu',
 ];

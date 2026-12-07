@@ -3,7 +3,6 @@
 // I18N-01 — ko translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => '예약하신 숙소',
     'stay_closed' => '이미 종료된 예약이므로 더 이상 변경할 내용이 없습니다. 날짜와 폴리오는 여기에서 계속 확인하실 수 있습니다.',
     'date_change_sent' => '날짜 변경 요청을 보냈습니다 — 새 날짜와 요금 차액을 확인해 드리겠습니다.',
     'extras_requested' => '추가 서비스를 요청했습니다 — 숙소에서 확인한 후 예약에 추가해 드립니다.',

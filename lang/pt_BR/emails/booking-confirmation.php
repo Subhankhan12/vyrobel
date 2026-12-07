@@ -5,6 +5,7 @@
 return [
     'title' => 'Sua reserva está confirmada',
     'preheader' => 'Sua estadia em :property está confirmada — de :check_in a :check_out.',
+    'preheader_unnamed' => 'Sua estadia está confirmada — de :check_in a :check_out',
     'eyebrow' => 'Reserva confirmada',
     'check_in' => 'Check-in',
     'check_out' => 'Check-out',

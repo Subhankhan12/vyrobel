@@ -5,6 +5,7 @@
 return [
     'page_title' => 'رصيد مستحق قبل إقامتك',
     'preheader' => 'رصيد بقيمة :balance مستحق قبل إقامتك في :unit.',
+    'preheader_unnamed' => 'رصيد بقيمة :balance مستحق قبل إقامتك.',
     'eyebrow' => 'قبل وصولك',
     'total_stay' => 'إجمالي الإقامة',
     'paid_so_far' => 'المدفوع حتى الآن',

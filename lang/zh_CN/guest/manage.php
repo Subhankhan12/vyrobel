@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← 返回预订',
     'heading' => '管理您的预订',
     'subheading' => ':property · :check_in → :check_out。变更需经酒店确认——确认后我们会第一时间给您发消息。',
+    'subheading_unnamed' => ':check_in → :check_out。变更需经酒店确认——确认后我们会第一时间给您发消息。',
     'pending_requests' => '待处理的申请',
     'pending_badge' => '待处理',
     'pending_note' => '您的预订尚未发生任何变更——申请需先经酒店确认。',

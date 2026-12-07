@@ -3,7 +3,6 @@
 // I18N-01 — ru translation of lang/en/php/http/controllers/guest/guest_manage_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'Ваше пребывание',
     'stay_closed' => 'Это бронирование уже закрыто, менять больше нечего. Даты и фолио по-прежнему доступны для просмотра.',
     'date_change_sent' => 'Запрос на изменение дат отправлен — мы подтвердим новые даты и возможную разницу в цене.',
     'extras_requested' => 'Доп. услуги запрошены — объект размещения подтвердит их и добавит к бронированию.',

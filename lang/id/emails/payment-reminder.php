@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Sisa tagihan perlu dibayar sebelum masa inap Anda',
     'preheader' => 'Sisa tagihan sebesar :balance perlu dibayar sebelum masa inap Anda di :unit.',
+    'preheader_unnamed' => 'Sisa tagihan sebesar :balance perlu dibayar sebelum masa inap Anda.',
     'eyebrow' => 'Sebelum Anda tiba',
     'total_stay' => 'Total masa inap',
     'paid_so_far' => 'Sudah dibayar',

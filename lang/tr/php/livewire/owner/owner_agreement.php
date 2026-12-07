@@ -3,7 +3,6 @@
 // I18N-01 — tr translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'işletmeniz',
     'management_fee' => 'Yönetim ücreti',
     'rate_of_booking_revenue' => 'Rezervasyon geliri üzerinden :rate',
     'payout_schedule' => 'Hakediş takvimi',

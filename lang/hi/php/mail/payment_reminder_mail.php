@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'आपके कमरे',
-    'your_stay' => 'आपका ठहराव',
     'there' => 'जी',
 ];

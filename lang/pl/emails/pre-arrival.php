@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Wszystko gotowe na Państwa pobyt',
     'preheader' => 'Samodzielne zameldowanie w jednostce :unit – w środku kod do drzwi, wskazówki dojazdu i Wi-Fi.',
+    'preheader_unnamed' => 'Samodzielne zameldowanie – w środku kod do drzwi, wskazówki dojazdu i Wi-Fi.',
     'eyebrow' => 'Już prawie na miejscu',
     'door_code_label' => 'Kod do drzwi',
     'works_from' => 'Działa od :date · ten sam kod przez cały pobyt',

@@ -6,7 +6,7 @@ return [
     'your_stay' => 'თქვენი ყოფნა',
     'stay_dates' => ':from – :to',
     'thanks' => 'გმადლობთ თქვენი შეფასებისთვის – ამას დიდად ვაფასებთ.',
-    'tag_spotless_villa' => 'უნაკლოდ სუფთა ვილა',
+    'tag_spotless_villa' => 'უნაკლო სისუფთავე',
     'tag_easy_check_in' => 'მარტივი ჩასახლება',
     'tag_great_location' => 'შესანიშნავი მდებარეობა',
     'tag_fast_replies' => 'სწრაფი პასუხები',

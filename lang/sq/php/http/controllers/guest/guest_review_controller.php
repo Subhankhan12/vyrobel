@@ -6,7 +6,7 @@ return [
     'your_stay' => 'Qëndrimi juaj',
     'stay_dates' => ':from – :to',
     'thanks' => 'Faleminderit për vlerësimin tuaj — e çmojmë shumë.',
-    'tag_spotless_villa' => 'Vilë tejet e pastër',
+    'tag_spotless_villa' => 'Pastërti e përkryer',
     'tag_easy_check_in' => 'Check-in i lehtë',
     'tag_great_location' => 'Vendndodhje e shkëlqyer',
     'tag_fast_replies' => 'Përgjigje të shpejta',

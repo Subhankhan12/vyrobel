@@ -5,6 +5,7 @@
 return [
     'title' => 'Rezervimi juaj u konfirmua',
     'preheader' => 'Qëndrimi juaj në strukturën :property u konfirmua — :check_in → :check_out.',
+    'preheader_unnamed' => 'Qëndrimi juaj u konfirmua — :check_in → :check_out',
     'eyebrow' => 'Rezervimi u konfirmua',
     'check_in' => 'Mbërritja',
     'check_out' => 'Largimi',

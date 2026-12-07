@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Без бронирования',
     'source_corporate' => 'Корпоративное',
     'source_agent' => 'Турагент',
-    'the_guest' => 'без имени',
     'a_night' => ':amount за ночь',
     'a_night_range' => ':low–:high за ночь',
     'dates_label' => '{1}:from → :to · :count ночь|:from → :to · :count ночи|:from → :to · :count ночей',

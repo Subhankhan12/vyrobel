@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Înapoi la rezervare',
     'heading' => 'Gestionați rezervarea',
     'subheading' => ':property · :check_in → :check_out. Modificările sunt confirmate de proprietate — vă trimitem un mesaj imediat ce sunt confirmate.',
+    'subheading_unnamed' => ':check_in → :check_out. Modificările sunt confirmate de proprietate — vă trimitem un mesaj imediat ce sunt confirmate.',
     'pending_requests' => 'Solicitări în așteptare',
     'pending_badge' => 'În așteptare',
     'pending_note' => 'Încă nu s-a schimbat nimic în rezervare — o solicitare este confirmată mai întâi de proprietate.',

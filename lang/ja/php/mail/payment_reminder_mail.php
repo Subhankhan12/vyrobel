@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'ご宿泊の客室',
-    'your_stay' => 'ご宿泊先',
     'there' => 'お客',
 ];

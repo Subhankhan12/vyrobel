@@ -5,6 +5,7 @@
 return [
     'page_title' => '入住前尚有待付金額',
     'preheader' => '您入住 :unit 前，尚有 :balance 待付金額。',
+    'preheader_unnamed' => '您入住前，尚有 :balance 待付金額。',
     'eyebrow' => '抵達前須知',
     'total_stay' => '住宿總額',
     'paid_so_far' => '已付金額',

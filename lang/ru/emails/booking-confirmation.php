@@ -5,6 +5,7 @@
 return [
     'title' => 'Ваше бронирование подтверждено',
     'preheader' => 'Ваше пребывание в объекте :property подтверждено — с :check_in по :check_out.',
+    'preheader_unnamed' => 'Ваше пребывание подтверждено — с :check_in по :check_out',
     'eyebrow' => 'Бронирование подтверждено',
     'check_in' => 'Заезд',
     'check_out' => 'Выезд',

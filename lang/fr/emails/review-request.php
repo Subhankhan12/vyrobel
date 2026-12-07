@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Notez votre séjour',
     'preheader' => 'Une note rapide pour votre séjour dans :unit nous ferait très plaisir.',
+    'preheader_unnamed' => 'Une note rapide pour votre séjour nous ferait très plaisir.',
     'eyebrow' => 'Votre avis',
     'how_rate' => 'Quelle note donneriez-vous à votre séjour ?',
     'rate_star' => 'Noter :rating sur 5 étoiles',

@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => 'Państwa jednostka',
-    'your_stay' => 'Państwa pobyt',
     'there' => 'Państwu',
 ];

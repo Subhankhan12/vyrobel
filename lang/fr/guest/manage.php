@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Retour à la réservation',
     'heading' => 'Gérer votre réservation',
     'subheading' => ':property · :check_in → :check_out. Les modifications sont confirmées par l’établissement — nous vous écrirons dès qu’elles le seront.',
+    'subheading_unnamed' => ':check_in → :check_out. Les modifications sont confirmées par l’établissement — nous vous écrirons dès qu’elles le seront.',
     'pending_requests' => 'Demandes en attente',
     'pending_badge' => 'En attente',
     'pending_note' => 'Rien n’a encore changé sur votre réservation — une demande doit d’abord être confirmée par l’établissement.',

@@ -11,7 +11,6 @@ return [
     'source_walk_in' => '워크인',
     'source_corporate' => '기업 고객',
     'source_agent' => '여행사',
-    'the_guest' => '고객',
     'a_night' => '1박 :amount',
     'a_night_range' => '1박 :low–:high',
     'dates_label' => '{1}:from → :to · :count박|[0,*]:from → :to · :count박',

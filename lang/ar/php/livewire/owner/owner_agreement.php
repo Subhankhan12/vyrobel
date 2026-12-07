@@ -3,7 +3,6 @@
 // I18N-01 — ar translation of lang/en/php/livewire/owner/owner_agreement.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_operator' => 'المشغل',
     'management_fee' => 'رسوم الإدارة',
     'rate_of_booking_revenue' => ':rate من إيرادات الحجوزات',
     'payout_schedule' => 'جدول التحويلات',

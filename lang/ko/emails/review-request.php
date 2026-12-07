@@ -5,6 +5,7 @@
 return [
     'page_title' => '숙박 평가',
     'preheader' => ':unit에서의 숙박을 간단히 평가해 주시면 큰 힘이 됩니다.',
+    'preheader_unnamed' => '숙박을 간단히 평가해 주시면 큰 힘이 됩니다.',
     'eyebrow' => '고객님의 의견',
     'how_rate' => '이번 숙박은 어떠셨나요?',
     'rate_star' => '별 5개 중 :rating개로 평가',

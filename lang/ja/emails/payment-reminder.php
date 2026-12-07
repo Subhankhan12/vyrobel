@@ -5,6 +5,7 @@
 return [
     'page_title' => 'ご宿泊前にお支払いいただく残額があります',
     'preheader' => ':unitでのご宿泊前に、残額:balanceのお支払いをお願いいたします。',
+    'preheader_unnamed' => 'ご宿泊前に、残額:balanceのお支払いをお願いいたします。',
     'eyebrow' => 'ご到着前に',
     'total_stay' => 'ご宿泊合計',
     'paid_so_far' => 'お支払い済み額',

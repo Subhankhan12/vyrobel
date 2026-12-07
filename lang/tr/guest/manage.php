@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Rezervasyona dön',
     'heading' => 'Rezervasyonunuzu yönetin',
     'subheading' => ':property · :check_in → :check_out. Değişiklikler tesis tarafından onaylanır — onaylandığı anda size mesaj göndereceğiz.',
+    'subheading_unnamed' => ':check_in → :check_out. Değişiklikler tesis tarafından onaylanır — onaylandığı anda size mesaj göndereceğiz.',
     'pending_requests' => 'Bekleyen talepler',
     'pending_badge' => 'Beklemede',
     'pending_note' => 'Rezervasyonunuzda henüz hiçbir şey değişmedi — bir talep önce tesis tarafından onaylanır.',

@@ -3,7 +3,6 @@
 // I18N-01 — sq translation of lang/en/php/mail/booking_confirmation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => 'qëndrimi juaj',
     'there' => 'i nderuar vizitor',
     'check_in_from' => 'nga ora :time',
     'check_out_by' => 'deri në orën :time',

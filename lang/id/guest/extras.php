@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Tidak ada yang perlu dibayar sekarang',
     'heading' => 'Lengkapi masa inap Anda',
     'lead' => 'Tambahkan beberapa layanan tambahan untuk masa inap di :property — semuanya ditagihkan ke reservasi Anda, tidak ada yang perlu dibayar di tempat.',
+    'lead_unnamed' => 'Tambahkan beberapa layanan tambahan untuk masa inap — semuanya ditagihkan ke reservasi Anda, tidak ada yang perlu dibayar di tempat.',
     'your_extras' => 'Layanan tambahan Anda',
     'extras_fallback' => 'Layanan tambahan',
     'added_to_booking' => 'Ditambahkan ke reservasi Anda',

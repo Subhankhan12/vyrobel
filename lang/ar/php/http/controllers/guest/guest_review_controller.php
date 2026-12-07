@@ -6,7 +6,7 @@ return [
     'your_stay' => 'إقامتك',
     'stay_dates' => 'من :from إلى :to',
     'thanks' => 'شكرًا على تقييمك — نقدر ذلك كثيرًا.',
-    'tag_spotless_villa' => 'فيلا نظيفة تمامًا',
+    'tag_spotless_villa' => 'نظافة مثالية',
     'tag_easy_check_in' => 'تسجيل وصول سهل',
     'tag_great_location' => 'موقع رائع',
     'tag_fast_replies' => 'ردود سريعة',

@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Tagasi broneeringu juurde',
     'heading' => 'Hallake oma broneeringut',
     'subheading' => ':property · :check_in → :check_out. Muudatused kinnitab majutusasutus — anname teile kohe teada, kui need on kinnitatud.',
+    'subheading_unnamed' => ':check_in → :check_out. Muudatused kinnitab majutusasutus — anname teile kohe teada, kui need on kinnitatud.',
     'pending_requests' => 'Ootel taotlused',
     'pending_badge' => 'Ootel',
     'pending_note' => 'Teie broneeringus pole veel midagi muutunud — majutusasutus peab taotluse esmalt kinnitama.',

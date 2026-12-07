@@ -3,7 +3,6 @@
 // I18N-01 — ko translation of lang/en/php/mail/cancellation_mail.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'your_stay' => '예약하신 숙소',
     'there' => '고객',
     'refund_method' => '원래 결제 수단',
     'adults' => '{1}성인 :count명|[0,*]성인 :count명',

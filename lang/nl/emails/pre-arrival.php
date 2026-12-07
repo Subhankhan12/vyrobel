@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Uw verblijf staat klaar',
     'preheader' => 'Zelf inchecken bij :unit — deurcode, routebeschrijving en wifi in deze e-mail.',
+    'preheader_unnamed' => 'Zelf inchecken — deurcode, routebeschrijving en wifi in deze e-mail.',
     'eyebrow' => 'U bent er bijna',
     'door_code_label' => 'Uw deurcode',
     'works_from' => 'Werkt vanaf :date · dezelfde code tijdens uw hele verblijf',

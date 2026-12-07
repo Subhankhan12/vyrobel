@@ -6,7 +6,7 @@ return [
     'your_stay' => '您的住宿',
     'stay_dates' => ':from 至 :to',
     'thanks' => '感謝您的評價——我們非常感激。',
-    'tag_spotless_villa' => '別墅一塵不染',
+    'tag_spotless_villa' => '一塵不染',
     'tag_easy_check_in' => '入住很方便',
     'tag_great_location' => '地點絕佳',
     'tag_fast_replies' => '回覆迅速',

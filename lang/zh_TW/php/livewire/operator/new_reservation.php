@@ -11,7 +11,6 @@ return [
     'source_walk_in' => '現場散客',
     'source_corporate' => '企業客戶',
     'source_agent' => '旅行社',
-    'the_guest' => '房客',
     'a_night' => '每晚 :amount',
     'a_night_range' => '每晚 :low–:high',
     'dates_label' => '{1}:from → :to · :count 晚|[0,*]:from → :to · :count 晚',

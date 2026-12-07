@@ -5,6 +5,7 @@
 return [
     'title' => 'आपकी बुकिंग रद्द कर दी गई है',
     'preheader' => ':property में आपकी बुकिंग :reference रद्द कर दी गई है।',
+    'preheader_unnamed' => 'आपकी बुकिंग :reference रद्द कर दी गई है।',
     'eyebrow' => 'बुकिंग रद्द',
     'nights' => '{1}:count रात|[2,*]:count रातें',
     'reason_html' => 'कारण: <em style="color:#2B2320;">:reason</em>',
@@ -14,4 +15,5 @@ return [
     'no_refund_body' => 'यह बुकिंग नॉन-रिफ़ंडेबल थी। अगर आपको कोई भुगतान वापस मिलना है, तो हम उसे अलग से कन्फ़र्म करेंगे।',
     'return_offer' => 'जब आपकी योजना पक्की हो जाए, तो हमें आपकी मेज़बानी करके खुशी होगी। अगली बार सबसे अच्छे रेट के लिए सीधे हमसे बुक करें।',
     'help_html' => 'रद्दीकरण में कुछ ठीक नहीं लग रहा? बस <a href=":url" style="color:#C2410C; text-decoration:underline;">हमें संदेश भेजें</a> — :property टीम आपकी मदद के लिए यहाँ है।',
+    'help_html_unnamed' => 'रद्दीकरण में कुछ ठीक नहीं लग रहा? बस <a href=":url" style="color:#C2410C; text-decoration:underline;">हमें संदेश भेजें</a>।',
 ];

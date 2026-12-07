@@ -9,6 +9,7 @@ return [
     'pill_not_checked_in' => '尚未入住',
     'heading' => '線上辦理入住',
     'subheading' => '現在只要兩分鐘——我們會在您出發前以電子郵件寄送抵達資訊與門鎖密碼，讓您直接前往 :property。',
+    'subheading_unnamed' => '請在出發前線上辦理入住。',
     'stat_done' => '已完成',
     'stat_three_steps' => '3 個步驟',
     'stat_check_in' => '辦理入住',

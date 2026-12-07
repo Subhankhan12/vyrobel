@@ -4,7 +4,6 @@
 
 return [
     'your_unit' => 'Państwa jednostka',
-    'your_stay' => 'Państwa pobyt',
     'stay_line' => '{1}:dates · :count noc|:dates · :count noce|:dates · :count nocy',
     'there' => 'Państwu',
 ];

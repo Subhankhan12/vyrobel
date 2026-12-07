@@ -8,6 +8,7 @@ return [
     'nothing_to_pay_now' => 'Rien à payer maintenant',
     'heading' => 'Agrémentez votre séjour',
     'lead' => 'Ajoutez quelques extras à votre séjour chez :property — tout est ajouté à votre réservation, rien à payer sur place.',
+    'lead_unnamed' => 'Ajoutez quelques extras à votre séjour — tout est ajouté à votre réservation, rien à payer sur place.',
     'your_extras' => 'Vos extras',
     'extras_fallback' => 'Extras',
     'added_to_booking' => 'Ajouté à votre réservation',

@@ -11,7 +11,6 @@ return [
     'source_walk_in' => 'Walk-in',
     'source_corporate' => 'Kurumsal',
     'source_agent' => 'Seyahat acentesi',
-    'the_guest' => 'misafir',
     'a_night' => 'Gecelik :amount',
     'a_night_range' => 'Gecelik :low–:high',
     'dates_label' => '{1} :from → :to · :count gece|[0,*] :from → :to · :count gece',

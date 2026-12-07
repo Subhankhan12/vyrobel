@@ -5,6 +5,7 @@
 return [
     'page_title' => '您的住宿已准备就绪',
     'preheader' => ':unit 的自助入住信息——内含门锁密码、路线和 WiFi。',
+    'preheader_unnamed' => '自助入住信息——内含门锁密码、路线和 WiFi。',
     'eyebrow' => '您即将到店',
     'door_code_label' => '您的门锁密码',
     'works_from' => '自 :date 起生效 · 整个住宿期间密码不变',

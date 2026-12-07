@@ -4,6 +4,5 @@
 
 return [
     'your_unit' => '您的房间',
-    'your_stay' => '您的住宿',
     'there' => '宾客',
 ];

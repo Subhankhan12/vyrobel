@@ -7,6 +7,7 @@ return [
     'back_to_booking' => '← Torna alla prenotazione',
     'heading' => 'Gestisci la prenotazione',
     'subheading' => ':property · :check_in → :check_out. Le modifiche vengono confermate dalla struttura: Le scriveremo non appena lo saranno.',
+    'subheading_unnamed' => ':check_in → :check_out. Le modifiche vengono confermate dalla struttura: Le scriveremo non appena lo saranno.',
     'pending_requests' => 'Richieste in attesa',
     'pending_badge' => 'In attesa',
     'pending_note' => 'Sulla Sua prenotazione non è ancora cambiato nulla: ogni richiesta deve prima essere confermata dalla struttura.',

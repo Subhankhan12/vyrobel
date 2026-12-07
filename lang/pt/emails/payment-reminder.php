@@ -5,6 +5,7 @@
 return [
     'page_title' => 'Tem um valor em dívida antes da sua estadia',
     'preheader' => 'Tem um valor em dívida de :balance antes da sua estadia na unidade :unit.',
+    'preheader_unnamed' => 'Tem um valor em dívida de :balance antes da sua estadia.',
     'eyebrow' => 'Antes de chegar',
     'total_stay' => 'Total da estadia',
     'paid_so_far' => 'Pago até agora',
