@@ -7,7 +7,7 @@ It runs on Laravel 13 · PHP 8.4 · **MariaDB 11.8.9 on production** (MySQL 8 lo
 roles in teams mode · ULIDs · Pest. **Live and public on https://vyrobel.com, with 0 customers** (15 internal test
 organisations). The map is `docs/memory/SYSTEMS.md`.
 
-**LATEST (2026-12-07) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_CZ @ 84fef4c8`**: the Codex small jobs
+**LATEST (2026-12-08) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_DA @ cb113993`**: Release 1 of his 8 December list (the rack follow-ups, the owner's special-rate line, the schedule and upload fixes, the Reservations and Roles alignment, the invite-email statuses). **Release 2 is next — Stripe (two key sets + one switch, his keys), push, Channex channels** (`briefs/LIST-2026-12-08.md`, OPEN's 2026-12-08 block). Before it, **`rel_CZ @ 84fef4c8`**: the Codex small jobs
 (7 items; D-DEC4's public notice only), his four fixes (the rack prices and a one-booking nightly price; the Reservations list
 headers; Check rack inside New reservation; bulk Add shift), the hotels card, and the security updates (Symfony, the build
 tools, the passkey libraries). ⚠️ `rel_CY` failed on the host (no `/dev/fd`) and was removed, never live. Before it, **`rel_CX
