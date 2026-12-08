@@ -563,6 +563,10 @@ it('⚠️⚠️ offers a room type with no price on the New reservation page �
         ->and($rt['unpriced'])->toBeTrue()
         ->and((array) $rt['rack'])->toBe([]);
 
+    // ⚠️ 2026-12-08 (seen in the browser): the summary's "At the rack rate" line waits for a price in Rates — it read "€0.00"
+    expect(rpWizard(operatorUser($s, [], 'Hotel Manager'), $stay))
+        ->toMatch('~x-show="[^"]*! unpriced\(\)"[^>]*><span>'.preg_quote(e(__('livewire/operator/new-reservation.rack_total_was_label')), '~').'</span>~');
+
     $desk = rpBoot(rpWizard(operatorUser($s, [], 'Front Desk'), $stay));
     expect($desk['roomTypes'][$s['roomType']->id] ?? null)->toBeNull();
 });

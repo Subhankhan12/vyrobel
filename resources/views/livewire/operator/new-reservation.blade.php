@@ -780,7 +780,9 @@
                          be a tax on a stay with no accommodation. --}}
                     <div class="vy-nr-lines">
                         <div class="vy-nr-line"><span>{{ $datesValid ? trans_choice('livewire/operator/new-reservation.accommodation_nights', $nights, ['count' => $nights]) : __('livewire/operator/new-reservation.accommodation') }}</span><span x-text="unitId ? fmt(roomMinor) : '—'">—</span></div>
-                        <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; rateEdited() &amp;&amp; rateMinor() !== null" x-cloak><span>{{ __('livewire/operator/new-reservation.rack_total_was_label') }}</span><span x-text="fmt(planPrice(ratePlanId))"></span></div>
+                        {{-- ⚠️ 2026-12-08 — never on a room type with no price in Rates: there is no rack rate to compare, and the
+                             line read "At the rack rate €0.00" — a usual price of nothing. Found in the browser, not by a test. --}}
+                        <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; rateEdited() &amp;&amp; rateMinor() !== null &amp;&amp; ! unpriced()" x-cloak><span>{{ __('livewire/operator/new-reservation.rack_total_was_label') }}</span><span x-text="fmt(planPrice(ratePlanId))"></span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; extrasMinor() &gt; 0" x-cloak><span>{{ __('livewire/operator/new-reservation.line_extras') }}</span><span x-text="fmt(extrasMinor())"></span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; applyCredit &amp;&amp; guestMode === 'existing'" x-cloak><span>{{ __('livewire/operator/new-reservation.credit_title') }}</span><span class="vy-nr-line-note">{{ __('livewire/operator/new-reservation.credit_applied_on_confirm') }}</span></div>
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; taxMinor() &gt; 0" x-cloak><span>{{ __('livewire/operator/new-reservation.taxes') }}</span><span x-text="fmt(taxMinor())"></span></div>

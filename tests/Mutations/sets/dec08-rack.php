@@ -129,4 +129,12 @@ return [
         'new' => "\$rack[\$pid][\$uid] = StayRoomCharge::rack(\$rt, \$uid, \$checkIn, \$checkOut, \$pid, false)['total_minor'] + 100;",
         'tests' => [['file' => $t, 'filter' => 'shows on the New reservation page the same nightly rates and total']],
     ],
+    [
+        'id' => 'DEC08-RACK-M15',
+        'name' => 'The summary says "At the rack rate €0.00" on a room type with no price in Rates',
+        'file' => 'resources/views/livewire/operator/new-reservation.blade.php',
+        'old' => 'rateMinor() !== null &amp;&amp; ! unpriced()" x-cloak>',
+        'new' => 'rateMinor() !== null" x-cloak>',
+        'tests' => [['file' => $t, 'filter' => 'offers a room type with no price on the New reservation page']],
+    ],
 ];
