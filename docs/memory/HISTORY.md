@@ -1961,6 +1961,17 @@ FULL · render 929 pages × 10 languages 0 problems · 63 pages × 7 languages f
   - My own "wait until no `lang:todo` runs" loops matched their own command line (`pgrep -f`) and would never have ended. Bracket the pattern (`[l]ang:todo`).
   - **A symmetric fixture hides a swapped branch.** The bulk-schedule test had one shift "changed" and one "already set". SCHED-BULK-M6 swapped them, and the same two lines printed. The release's mutation run found it; the reviews had not. Make the counts unequal.
 
+### 2026-12-08 · After-check of rel_CZ (read-only — no code, no deploy)
+
+**His words (2026-12-08):** the previous report pasted back; "I'm not sure if there is anything more that is remaining and that was running. Please check this carefully, and if there is anything that is remaining from those tasks or something in the background job or something, please complete that as well."
+- **Running (V):** nothing of Vyrobel — no suite, no `artisan serve`, MariaDB stopped, MySQL alone on 3306. The `caffeinate`, the `phpunit` and the MySQL on 33457 belong to another project's session, left alone. The two "background command completed" notices were the last pass's own CI waits.
+- **GitHub (V):** `main` `888dde46` on both sides; run 47894946033 green (Parity image + Gates) — not yet in the memory, because `888dde46` IS the memory commit; recorded now (STATE).
+- **Production (V):** `rel_CZ` → `84fef4c8` from `.release`; `rel_CY` gone; six public addresses 200 from outside; the log has no error line after 08:08 UTC on 12-07 and no file for 12-08 (08:32 UTC).
+- **Corrected:** the 12-07 blip's 10 lines are 8 `[2002]` + 2 `break-glass:expire` exit 1, not "all [2002]" (STATE, OPEN).
+- **Found:** D-REMAINS-PAGE-STALE (OPEN) — the 3 December "what remains" page is on another account and was not updated after `rel_CZ`.
+- **Not done, on purpose (his go):** the five small agent items from 12-07 (D-RACK-REFUSAL-RETURN, D-RACK-TOTAL-COPY, D-SCHEDULE-BULK-NITS, D-MATCHER-GUARD-CURLY, D-UPLOAD-MESSAGE-WORDING) — recorded as open, never asked for, and each would need both engines' gates and a release; the leftover local test databases, branches and worktrees (deleting is his call).
+- **Mine:** the last report listed his five rack questions but not the five small items OPEN holds for the agent. A report's "what still waits" should read OPEN's whole block, not only the founder's half.
+
 ## 2 · Mistakes to learn from (each one cited above)
 
 - **Briefs were wrong, often.** "No queue worker" (CLOSE 01 → REPAIR 01). "Type a token" was really 2 packages plus
