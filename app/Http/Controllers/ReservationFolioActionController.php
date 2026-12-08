@@ -5,20 +5,31 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Exceptions\Folio\RefundExceedsPaymentException;
+use App\Exceptions\Payments\OperatorNotReadyForPaymentsException;
+use App\Mail\PaymentReminderMail;
 use App\Models\CompanyAccount;
+use App\Models\Organization;
 use App\Models\Payment;
 use App\Models\PaymentAuthorization;
 use App\Models\Reservation;
 use App\Services\CompanyAccountService;
 use App\Services\FolioService;
+use App\Services\OperatorConnectService;
+use App\Support\Email\EmailTemplateResolver;
+use App\Support\Email\GuestEmailPreferences;
+use App\Support\Folio\FolioTotals;
 use App\Support\Money\Money;
+use App\Support\Money\MoneyFormatter;
 use App\Support\Money\MoneyInput;
+use App\Support\Payments\FolioCardPage;
 use App\Support\Property\PropertyScope;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
 use RuntimeException;
+use Throwable;
 
 /**
  * Reservation folio money actions — REAL, append-only, driven from the styled Reservation Detail
@@ -41,20 +52,20 @@ class ReservationFolioActionController extends Controller
         $validated = $request->validate([
             'amount' => ['required'],
             // Batch C · GATE 3 — the method selector: cash / bank transfer record NOW (manual gateway);
-            // card is charged via Stripe (test-mode) and is deferred to the live-key flip.
+            // card (Release 2 · A8) makes a Stripe payment link for the guest — nothing is recorded until Stripe says it is paid.
             'method' => ['required', Rule::in(['cash', 'bank_transfer', 'card'])],
             // The per-submit idempotency nonce — a double-click / re-submit records ONCE.
             'idempotency_key' => ['required', 'string', 'max:64'],
+            'email_guest' => ['nullable', 'boolean'],
         ]);
-
-        if ($validated['method'] === 'card') {
-            // 🔒 NOT a live charge in the build: on-desk card is the account-gated Stripe seam.
-            return $this->afterPayment($request, $model->id, __('php/http/controllers/reservation_folio_action_controller.card_not_live'));
-        }
 
         $minor = $this->parseAmountMinor($validated['amount']);
         if ($minor <= 0) {
             return $this->afterPayment($request, $model->id, __('php/http/controllers/reservation_folio_action_controller.payment_amount_invalid'));
+        }
+
+        if ($validated['method'] === 'card') {
+            return $this->cardLink($model, $folios, $minor, (bool) ($validated['email_guest'] ?? false));
         }
 
         $folio = $folios->openFolio($model);
@@ -67,6 +78,103 @@ class ReservationFolioActionController extends Controller
         );
 
         return $this->afterPayment($request, $model->id, __('php/http/controllers/reservation_folio_action_controller.payment_recorded'));
+    }
+
+    /**
+     * ⚠️⚠️ Release 2 · A8 (his answer of 2026-12-08: "desk card = a Stripe payment link") — a card payment at the desk is a
+     * Stripe payment page for the guest, opened through the ONE folio card-page path ({@see FolioCardPage}: never two payable
+     * pages for a folio, the same amount reuses the open page, the pending payment is found by its own id). Nothing is recorded as
+     * paid here: the money is counted only when Stripe's webhook confirms it, for the amount and currency expected (A4).
+     *
+     *  · BOUNDED — never a page for more than the folio still owes (an overpayment would be the hotel's to refund).
+     *  · DIRECT CHARGE on the organisation's own Stripe account, read live; no account ready → no link, said plainly.
+     *  · Optional: email it to the guest, through the guest payment email, only for the FULL balance (the email states the
+     *    balance and must reconcile, #17), only where the property's email and the guest's own preference allow it — and not at
+     *    all while this server's mail is switched off (the `log` mailer): the desk is told to send the link itself.
+     */
+    private function cardLink(Reservation $reservation, FolioService $folios, int $amountMinor, bool $emailGuest): RedirectResponse
+    {
+        $folio = $folios->openFolio($reservation);
+        $balanceMinor = (int) FolioTotals::for($folio)['balance_minor'];
+
+        if ($balanceMinor <= 0) {
+            return $this->back($reservation->id, __('php/http/controllers/reservation_folio_action_controller.card_link_nothing_due'), refused: true);
+        }
+        if ($amountMinor > $balanceMinor) {
+            return $this->back($reservation->id, __('php/http/controllers/reservation_folio_action_controller.card_link_over_balance', [
+                'amount' => MoneyFormatter::display($balanceMinor, (string) $reservation->currency),
+            ]), refused: true);
+        }
+
+        try {
+            $connectedAccountId = app(OperatorConnectService::class)->accountForCharge(
+                Organization::query()->findOrFail((string) $reservation->organization_id),
+            );
+        } catch (OperatorNotReadyForPaymentsException) {
+            return $this->back($reservation->id, __('php/http/controllers/reservation_folio_action_controller.card_link_no_stripe'), refused: true);
+        }
+
+        $returnUrl = route('payment-link.return');
+
+        try {
+            $page = app(FolioCardPage::class)->open(
+                folio: $folio,
+                amount: new Money($amountMinor, (string) $reservation->currency),
+                description: 'Booking '.$reservation->reference,
+                successUrl: $returnUrl.'?paid=1',
+                cancelUrl: $returnUrl.'?canceled=1',
+                connectedAccountId: $connectedAccountId,
+                stripeMetadata: [
+                    'organization_id' => (string) $reservation->organization_id,
+                    'reservation_id' => (string) $reservation->getKey(),
+                    'folio_id' => (string) $folio->getKey(),
+                ],
+                paymentMetadata: ['reservation_id' => (string) $reservation->getKey(), 'source' => 'desk_link', 'created_by' => (string) auth()->id()],
+            );
+        } catch (Throwable $e) {
+            report($e);
+
+            return $this->back($reservation->id, __('php/http/controllers/reservation_folio_action_controller.card_link_failed'), refused: true);
+        }
+
+        if ($page->isProcessing()) {
+            return $this->back($reservation->id, __('php/http/controllers/reservation_folio_action_controller.card_link_processing'), refused: true);
+        }
+
+        $notice = __('php/http/controllers/reservation_folio_action_controller.card_link_ready');
+        if ($emailGuest) {
+            $notice .= ' '.$this->emailCardLink($reservation, (string) $page->url, $amountMinor, $balanceMinor);
+        }
+
+        return $this->back($reservation->id, $notice);
+    }
+
+    /** Release 2 · A8 — email the payment link to the lead guest; returns the sentence that says what happened. */
+    private function emailCardLink(Reservation $reservation, string $url, int $amountMinor, int $balanceMinor): string
+    {
+        $key = 'php/http/controllers/reservation_folio_action_controller.';
+        $guest = $reservation->leadGuest;
+        $email = $guest?->email;   // encrypted cast → plaintext here, never shown on this page (#28)
+
+        if ($amountMinor !== $balanceMinor) {
+            return __($key.'card_link_email_full_only');
+        }
+        if ($guest === null || ! is_string($email) || $email === '') {
+            return __($key.'card_link_email_no_address');
+        }
+        if (! EmailTemplateResolver::enabled((string) $reservation->organization_id, 'payment-reminder')
+            || ! GuestEmailPreferences::mayReceive($guest, 'payment')) {
+            return __($key.'card_link_email_turned_off');
+        }
+        if (config('mail.default') === 'log') {
+            return __($key.'card_link_email_mail_off');   // this server's mail is off (OPEN F13/F15): nothing is delivered
+        }
+
+        Mail::to($email)
+            ->locale(EmailTemplateResolver::localeFor((string) $reservation->organization_id, 'payment-reminder', $guest->preferredLocale()))
+            ->send(new PaymentReminderMail($reservation, $balanceMinor, $url));
+
+        return __($key.'card_link_emailed');
     }
 
     /**

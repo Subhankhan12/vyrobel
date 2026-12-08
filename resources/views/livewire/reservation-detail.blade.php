@@ -389,8 +389,26 @@
                             <x-busy-btn class="vy-btn vy-btn--accent" :busy-label="__('livewire/reservation-detail.recording')">{{ __('livewire/reservation-detail.record_button') }}</x-busy-btn>
                         </div>
                         <x-money-readout for="amount" :currency="$reservation['currency']" verb="records" />
+                        {{-- Release 2 · A8 — card makes a Stripe payment link; it can also be emailed to the guest (full balance only) --}}
+                        <label class="vy-field-label" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:400">
+                            <input type="checkbox" name="email_guest" value="1"> {{ __('livewire/reservation-detail.card_link_email') }}
+                        </label>
                     </form>
                     <div class="vy-recon" style="margin-top: 12px;">{{ __('livewire/reservation-detail.payment_note') }}</div>
+
+                    @if (($folio['card_link'] ?? null) !== null)
+                        {{-- Release 2 · A8 — the payment link that can still be paid (stored, so a reload keeps it); counted only when Stripe confirms --}}
+                        <div data-card-link style="margin-top: 14px;" x-data="{ copied: false }">
+                            <span class="vy-eyebrow">{{ __('livewire/reservation-detail.card_link_open', ['amount' => $folio['card_link']['amount'], 'expires' => $folio['card_link']['expires']]) }}</span>
+                            <div class="vy-input-group" style="margin-top: 6px;">
+                                <input class="vy-input" type="text" readonly value="{{ $folio['card_link']['url'] }}" x-ref="link" aria-label="{{ __('livewire/reservation-detail.card_link_label') }}" x-on:focus="$event.target.select()">
+                                <button type="button" class="vy-btn" x-on:click="navigator.clipboard.writeText($refs.link.value).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                                    <span x-show="!copied">{{ __('livewire/reservation-detail.card_link_copy') }}</span>
+                                    <span x-show="copied" x-cloak>{{ __('livewire/reservation-detail.card_link_copied') }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    @endif
                 </div>
                 @endcan
 

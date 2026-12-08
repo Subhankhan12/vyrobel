@@ -123,7 +123,23 @@
             </div>
         @endif
 
-        @if ($status['active'] && $plan)
+        @if ($status['past_due'])
+            {{-- ══════════ PAYMENT FAILED (Release 2 · A7) — pay the open invoice; never the plan catalogue, which would start a
+                 second subscription beside the one Stripe is still collecting ══════════ --}}
+            <div class="vy-card vy-fade" data-past-due-card style="border-left:3px solid var(--vy-amber);display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px">
+                <div style="display:flex;align-items:center;gap:14px">
+                    <span class="vy-bill-badge vy-bill-warn"><span class="vy-status-dot"></span>{{ $status['label'] }}</span>
+                    <div class="vy-bill-line">
+                        @if ($status['grace_ends'] !== null)
+                            {{ __('livewire/operator/billing.past_due_grace_line', ['date' => $status['grace_ends']]) }}
+                        @else
+                            {{ __('livewire/operator/billing.past_due_read_only_line') }}
+                        @endif
+                    </div>
+                </div>
+                <form method="POST" action="{{ route('app.billing.pay-invoice') }}">@csrf<button type="submit" class="vy-btn vy-btn--accent">{{ __('livewire/operator/billing.pay_open_invoice') }}</button></form>
+            </div>
+        @elseif ($status['active'] && $plan)
             {{-- ══════════ ACTIVE-SUBSCRIPTION MANAGEMENT VIEW (a real, chosen/paid plan) ══════════ --}}
             <div class="vy-dash-cols">
                 <div class="vy-stack">

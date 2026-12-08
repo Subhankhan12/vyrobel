@@ -235,17 +235,40 @@
         {{-- Cross-cutting READ-ONLY banner — the wireframe's "Workspace paused" state. Renders on EVERY
              operator page (it lives in the shared shell) ONLY when the tenant org has a real future pause
              window; unset → nothing shows (honest). Writes consume the SAME gate. ($__workspace resolved above.) --}}
-        @if ($__workspace->isReadOnly())
+        @php
+            // Release 2 · A7 — which read-only case (a failed payment past its grace has its own words), and the grace warning
+            $__roReason = $__workspace->readOnlyReason();
+            $__graceEnds = $__roReason === null ? $__workspace->paymentGraceEndsAt() : null;
+        @endphp
+        @if ($__roReason !== null)
             <div class="vy-readonly-banner" role="status">
                 <div class="vy-ro-body">
                     <svg class="vy-ro-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                     <div>
-                        <div class="vy-ro-title">{{ __('components/operator/shell.paused_title', ['date' => $__workspace->resumeLabel()]) }}</div>
-                        <div class="vy-ro-sub">{{ __('components/operator/shell.paused_sub') }}</div>
+                        @if ($__roReason === \App\Support\Operator\OperatorWorkspace::READ_ONLY_PAYMENT_FAILED)
+                            <div class="vy-ro-title">{{ __('components/operator/shell.payment_failed_title') }}</div>
+                            <div class="vy-ro-sub">{{ __('components/operator/shell.payment_failed_sub') }}</div>
+                        @else
+                            <div class="vy-ro-title">{{ __('components/operator/shell.paused_title', ['date' => $__workspace->resumeLabel()]) }}</div>
+                            <div class="vy-ro-sub">{{ __('components/operator/shell.paused_sub') }}</div>
+                        @endif
                     </div>
                 </div>
                 @if (auth()->user()?->can('billing.manage'))
-                    <a class="vy-ro-cta" href="{{ route('app.billing') }}">{{ __('components/operator/shell.resume_now') }} <span class="vy-ro-arrow">›</span></a>
+                    <a class="vy-ro-cta" href="{{ route('app.billing') }}">{{ $__roReason === \App\Support\Operator\OperatorWorkspace::READ_ONLY_PAYMENT_FAILED ? __('components/operator/shell.update_payment') : __('components/operator/shell.resume_now') }} <span class="vy-ro-arrow">›</span></a>
+                @endif
+            </div>
+        @elseif ($__graceEnds !== null)
+            <div class="vy-readonly-banner" role="status" data-grace-banner>
+                <div class="vy-ro-body">
+                    <svg class="vy-ro-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+                    <div>
+                        <div class="vy-ro-title">{{ __('components/operator/shell.payment_grace_title', ['date' => $__graceEnds->translatedFormat(\App\Support\I18n\LocalDate::pattern('j M'))]) }}</div>
+                        <div class="vy-ro-sub">{{ __('components/operator/shell.payment_grace_sub') }}</div>
+                    </div>
+                </div>
+                @if (auth()->user()?->can('billing.manage'))
+                    <a class="vy-ro-cta" href="{{ route('app.billing') }}">{{ __('components/operator/shell.update_payment') }} <span class="vy-ro-arrow">›</span></a>
                 @endif
             </div>
         @endif

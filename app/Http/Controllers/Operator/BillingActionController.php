@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Operator;
 
+use App\Exceptions\Billing\SubscriptionPastDueException;
 use App\Http\Controllers\Controller;
 use App\Models\Organization;
+use App\Payments\Stripe\StripeClientInterface;
 use App\Services\BillingService;
 use App\Services\BillingWebhookService;
 use App\Services\SubscriptionLifecycleService;
 use App\Support\Billing\StripeTaxIdSync;
+use App\Support\Billing\SubscriptionStatus;
 use App\Support\I18n\LocalDate;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\RedirectResponse;
@@ -78,6 +81,10 @@ class BillingActionController extends Controller
 
         try {
             $session = $billing->startCheckout($org, (string) $data['plan'], (string) $data['interval']);
+        } catch (SubscriptionPastDueException) {
+            // Release 2 · A7 — a second subscription beside a past-due one would be paid twice: pay the open invoice instead.
+            return redirect()->to(route('app.billing'))->with('billing_error',
+                __('php/http/controllers/operator/billing_action_controller.past_due_pay_invoice'));
         } catch (Throwable $e) {
             report($e);
 
@@ -87,6 +94,40 @@ class BillingActionController extends Controller
 
         // UX only — fulfilment is on the webhook. Off-site to Stripe's hosted, PCI-scoped card page.
         return redirect()->away($session->url);
+    }
+
+    /**
+     * Release 2 · A7 — PAY THE OPEN INVOICE of a past-due subscription: off to Stripe's own invoice page (pay with the same or a
+     * new card — the card never touches our server). The address is asked of Stripe now, never stored. Nothing here marks the
+     * workspace paid: `invoice.paid` does, on the webhook, as for every renewal.
+     */
+    public function payInvoice(StripeClientInterface $stripe): RedirectResponse
+    {
+        $org = Organization::query()->findOrFail(app(TenantContext::class)->id());
+        $subscription = $org->currentSubscription();
+        $subscriptionId = $subscription?->stripe_subscription_id;
+
+        if ($subscription === null || ! (new SubscriptionStatus($subscription))->pastDue() || ! is_string($subscriptionId) || $subscriptionId === '') {
+            return redirect()->to(route('app.billing'))->with('billing_notice',
+                __('php/http/controllers/operator/billing_action_controller.no_invoice_to_pay'));
+        }
+
+        try {
+            $url = $stripe->openInvoiceUrl($subscriptionId);
+        } catch (Throwable $e) {
+            report($e);
+
+            return redirect()->to(route('app.billing'))->with('billing_error',
+                __('php/http/controllers/operator/billing_action_controller.invoice_page_failed'));
+        }
+
+        if ($url === null) {
+            // Stripe has no open invoice: it was just paid (the webhook is on its way) or voided. Say so; never guess.
+            return redirect()->to(route('app.billing'))->with('billing_notice',
+                __('php/http/controllers/operator/billing_action_controller.no_invoice_to_pay'));
+        }
+
+        return redirect()->away($url);
     }
 
     /**

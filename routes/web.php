@@ -574,6 +574,10 @@ Route::prefix('book/{property}')
         Route::get('/confirmation/{quote}', [BookingEngineController::class, 'confirmation'])->name('confirmation');
     });
 
+// Release 2 · A8 — where a guest returns from a payment link the desk sent. Read-only, and tied to no property, booking or guest:
+// it must answer even for a property with no storefront address, or one whose storefront is closed.
+Route::get('/pay/done', [BookingEngineController::class, 'paymentLinkReturn'])->middleware('throttle:booking')->name('payment-link.return');
+
 /*
  * Public, unauthenticated multi-property storefront LANDING (Guest Browse · founder decision D1). Org
  * context is set by ResolvePublicOrganization (real tenant context, never a guard bypass) from the
@@ -855,6 +859,8 @@ Route::middleware([EnterBreakGlassSession::class, 'auth', 'verified', RefuseSusp
     Route::get('/billing/checkout', OperatorBillingCheckout::class)->middleware('can:billing.manage')->name('billing.checkout');
     Route::post('/billing/company', [BillingActionController::class, 'saveCompany'])->middleware('can:billing.manage')->name('billing.company');
     Route::post('/billing/subscribe', [BillingActionController::class, 'subscribe'])->middleware('can:billing.manage')->name('billing.subscribe');
+    // Release 2 · A7 — a past-due subscription pays its OPEN invoice on Stripe's own page (never a second subscription).
+    Route::post('/billing/pay-invoice', [BillingActionController::class, 'payInvoice'])->middleware('can:billing.manage')->name('billing.pay-invoice');
     // Operator Billing exact-match (#85) — the REAL pause/cancel/resume state machine. Genuinely gates the
     // workspace read-only (the shared gate the Dashboard/Calendar consume); no charge; audited.
     Route::post('/billing/pause', [BillingActionController::class, 'pause'])->middleware('can:billing.manage')->name('billing.pause');

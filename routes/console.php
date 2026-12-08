@@ -72,6 +72,9 @@ Schedule::command('break-glass:expire')->everyMinute();
 //    visible from the command itself rather than only from a log nobody reads.
 Schedule::command('billing:reconcile')->dailyAt('04:00');
 
+// Release 2 · A7 — a failed subscription payment: whoever can renew is emailed on days 0, 3 and 6 of the 7-day grace (each once)
+Schedule::command('billing:payment-failed-reminders')->hourly()->withoutOverlapping();
+
 // Payout engine (Phase 2) — the automated owner payout run, daily. INERT unless PAYOUT_ENGINE_ENABLED is on
 // (the command self-guards), and TEST-MODE unless live keys + production. The command selects owners due today
 // per their payout preferences and disburses via the certified PayoutRunService. ⚠️ Real money only at go-live.

@@ -100,7 +100,7 @@ function beActiveOrg(): object
     return (object) ['org' => $org, 'subscription' => $subscription, 'subId' => $subId, 'cusId' => $cusId];
 }
 
-it('⚠️⚠️ a FAILED PAYMENT now revokes access — an invoice with NO metadata resolves and marks past_due', function () {
+it('⚠️⚠️ a FAILED PAYMENT is recorded — an invoice with NO metadata resolves, marks past_due and starts the 7-day grace', function () {
     $f = beActiveOrg();
 
     app(StripeClientInterface::class)->subscriptions[$f->subId] = new StripeSubscription(
@@ -118,8 +118,15 @@ it('⚠️⚠️ a FAILED PAYMENT now revokes access — an invoice with NO meta
         fn (): Subscription => Subscription::query()->whereKey($f->subscription->getKey())->firstOrFail(),
     );
 
+    // ⚠️ Release 2 · A7 — his answer (docs/memory/briefs/LIST-2026-12-08.md): "7-day grace, then read-only". The failure is
+    //    recorded and the grace clock starts; access is withdrawn only when the grace is over.
     expect($after->status)->toBe('past_due')
-        ->and((new SubscriptionStatus($after))->hasFullAccess())->toBeFalse();
+        ->and($after->past_due_since)->not->toBeNull()
+        ->and((new SubscriptionStatus($after))->hasFullAccess())->toBeTrue();
+
+    $this->travel(SubscriptionStatus::GRACE_DAYS)->days();
+    expect((new SubscriptionStatus($after))->hasFullAccess())->toBeFalse()
+        ->and((new SubscriptionStatus($after))->pastDueReadOnly())->toBeTrue();
 });
 
 it('⚠️ resolves from the CUSTOMER when the invoice names no subscription at all', function () {
@@ -255,25 +262,33 @@ it('⚠️ an event naming an organisation this deployment does not have is reco
 
 // ── What `past_due` ACTUALLY causes — established before the handler that writes it was made live ────
 
-it('⚠️⚠️ past_due REVOKES THE WHOLE BACK OFFICE — the dangerous half of making this handler live', function () {
-    // ⚠️ `BillingAccessGateTest` covers an expired trial and a `canceled` subscription. It never covered
-    //    `past_due` — the state this pass just made reachable — so what it does was, until now, untested.
+it('⚠️⚠️ past_due is 7 days of FULL access, then READ-ONLY — never the paywall (Release 2 · A7, his answer)', function () {
+    // ⚠️ `BillingAccessGateTest` covers an expired trial and a `canceled` subscription; this covers `past_due`. Until Release 2
+    //    a failed payment sent the whole /app group to the paywall at once. His answer of 2026-12-08
+    //    (docs/memory/briefs/LIST-2026-12-08.md, "A subscription payment that fails | 7-day grace, then read-only") replaced that:
+    //    SubscriptionGraceTest proves the rest (the writes refused, the storefront, the reminders).
     $scenario = seedScenario(1);
     app(BillingService::class)->ensurePlans();
     $pro = Plan::query()->where('code', 'pro_monthly')->firstOrFail();
 
-    Subscription::create([
+    $subscription = Subscription::create([
         'organization_id' => $scenario['org']->id, 'plan_id' => $pro->id,
         'status' => 'past_due', 'trial_ends_at' => now()->subDays(40),
     ]);
 
     $user = operatorUser($scenario, [], 'Property Owner');
 
-    // The entire /app group — front desk, reservations, everything — becomes a redirect to the paywall.
-    $this->actingAs($user)->get('/app/dashboard')->assertRedirect(route('app.billing'));
-    $this->actingAs($user)->get('/app/reservations')->assertRedirect(route('app.billing'));
+    // Inside the grace: the back office works, with the warning.
+    $this->actingAs($user)->get('/app/dashboard')->assertOk()->assertSee('data-grace-banner', false);
+    $this->actingAs($user)->get('/app/reservations')->assertOk();
 
-    // ⚠️ Except billing itself, or a lapsed org could never pay to come back.
+    // Past the grace: still IN the app (not the paywall), read-only, with the payment-failed banner.
+    $subscription->forceFill(['past_due_since' => now()->subDays(SubscriptionStatus::GRACE_DAYS + 1)])->save();
+    $this->actingAs($user)->get('/app/dashboard')->assertOk()
+        ->assertSee(__('components/operator/shell.payment_failed_title'))->assertDontSee('data-grace-banner', false);
+    $this->actingAs($user)->get('/app/reservations')->assertOk();
+
+    // ⚠️ And billing itself, or the workspace could never pay to come back.
     $this->actingAs($user)->get('/app/billing')->assertOk();
 });
 

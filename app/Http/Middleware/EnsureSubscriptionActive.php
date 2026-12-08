@@ -15,7 +15,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Subscription access gate (Phase 7b · SG3) — on the `/app` group, a LAPSED org (an expired trial, or a
- * canceled/past-due subscription) is redirected to the Paywall until it subscribes. Runs after the tenant is
+ * canceled subscription) is redirected to the Paywall until it subscribes. A failed payment is NOT (Release 2 · A7): 7 days
+ * of full access, then read-only inside the app ({@see SubscriptionStatus::GRACE_DAYS}). Runs after the tenant is
  * resolved and after {@see EnsureBackOfficeAccess}, so it only ever sees an operator inside their own org.
  *
  * ⚠️ THE GATE BITES ONLY AFTER THE TRIAL. An in-trial or active org has full access — a founder is NEVER
@@ -54,6 +55,13 @@ class EnsureSubscriptionActive
 
         $organization = Organization::query()->find($organizationId);
         if ($organization === null || ! $organization->billingStatus()->isLapsed()) {
+            return $next($request);
+        }
+
+        // ⚠️ Release 2 · A7 (his answer) — a FAILED PAYMENT past its 7-day grace is READ-ONLY, not closed: the workspace stays
+        //    open and every operator write refuses (OperatorWorkspace::isReadOnly(), which every write already reads), with a
+        //    banner that sends whoever can renew to Billing. An ended trial or a cancellation keeps the Paywall, as before.
+        if ($organization->billingStatus()->pastDueReadOnly()) {
             return $next($request);
         }
 

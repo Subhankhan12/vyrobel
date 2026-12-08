@@ -25,6 +25,7 @@ use App\Models\User;
 use App\Services\FolioService;
 use App\Support\Folio\FolioTotals;
 use App\Support\I18n\LocalDate;
+use App\Support\Payments\FolioCardPage;
 use App\Support\Property\PropertyScope;
 use App\Support\Reservations\CancellationReason;
 use App\Support\Reservations\ReservationStage;
@@ -612,7 +613,15 @@ class ReservationDetail extends Component
         $totals = FolioTotals::for($folioModel);
         $balanceMinor = $totals['balance_minor'];
 
+        // Release 2 · A8 — the folio's card page that can still be paid (a desk payment link, or the guest's own page), to copy
+        $openPage = app(FolioCardPage::class)->openPage($folioModel);
+
         return [
+            'card_link' => $openPage === null ? null : [
+                'url' => $openPage['url'],
+                'amount' => $this->money($openPage['amount_minor'], $openPage['currency']),
+                'expires' => $openPage['expires_at']->copy()->timezone((string) ($folioModel->reservation?->property?->timezone ?: 'UTC'))->translatedFormat(LocalDate::pattern('j M, H:i')),
+            ],
             'ledger' => array_map(fn (array $e): array => $e['entry'], $entries),
             'charges' => $this->money($totals['charges_minor'], $currency),
             'paid' => $this->money($totals['paid_minor'], $currency),

@@ -307,14 +307,16 @@ it('records TWO payments for two DIFFERENT nonces — the guard is keyed, not a 
     expect(Payment::query()->where('reservation_id', $f['res']->id)->where('type', 'payment')->count())->toBe(2);
 })->group('security');
 
-it('records cash/bank as a real manual payment now, and DEFERS card to the Stripe seam (no charge in the build)', function () {
+it('records cash/bank as a real manual payment now; card records NOTHING at the desk (Release 2 · A8: a Stripe payment link)', function () {
     $s = seedScenario(1);
     $f = resWithFolio($s);
     $member = detailMember($s);
 
-    // Card → deferred: NO payment recorded (the account-gated Stripe seam), an honest redirect message.
+    // Card → a Stripe payment link for the guest (DeskPaymentLinkTest); this organisation has no Stripe account ready, so there
+    // is no link — and either way NOTHING is recorded until Stripe confirms a payment.
     $this->actingAs($member)->post(route('app.reservations.payment', $f['res']->id),
-        ['amount' => '150.00', 'method' => 'card', 'idempotency_key' => 'nonce-card'])->assertRedirect();
+        ['amount' => '150.00', 'method' => 'card', 'idempotency_key' => 'nonce-card'])->assertRedirect()
+        ->assertSessionHas('folio_notice', __('php/http/controllers/reservation_folio_action_controller.card_link_no_stripe'));
     expect(Payment::query()->where('reservation_id', $f['res']->id)->count())->toBe(0);
 
     // Cash → recorded now via the manual gateway, the method captured on the payment metadata.

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Exceptions\Billing\SubscriptionPastDueException;
 use App\Models\Organization;
 use App\Models\Plan;
 use App\Models\PlanFeature;
@@ -87,6 +88,12 @@ final class BillingService
         }
 
         $subscription = $organization->currentSubscription();
+
+        // ⚠️ Release 2 · A7 — never a second subscription beside one Stripe is still collecting: the customer would pay twice.
+        //    A past-due workspace pays its open invoice instead (BillingActionController::payInvoice()).
+        if ($subscription !== null && (new SubscriptionStatus($subscription))->pastDue()) {
+            throw SubscriptionPastDueException::for((string) $organization->getKey());
+        }
 
         $session = app(StripeClientInterface::class)->createSubscriptionCheckout(
             priceId: $priceId,

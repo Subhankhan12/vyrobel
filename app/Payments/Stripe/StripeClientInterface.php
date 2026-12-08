@@ -88,6 +88,13 @@ interface StripeClientInterface
      */
     public function retrieveSubscription(string $subscriptionId): ?StripeSubscription;
 
+    /**
+     * Release 2 · A7 — the address of Stripe's own page for paying the subscription's LATEST invoice while it is still OPEN
+     * (unpaid): where a past-due workspace pays, with the same or a new card. Null when there is none to pay (paid, void, none).
+     * Read from Stripe on every call — never a stored link.
+     */
+    public function openInvoiceUrl(string $subscriptionId): ?string;
+
     public function updateSubscriptionQuantity(string $subscriptionId, int $quantity, bool $prorate = true, ?string $idempotencyKey = null): void;
 
     /**

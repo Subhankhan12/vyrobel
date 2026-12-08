@@ -24,6 +24,8 @@ use Illuminate\Support\Carbon;
  * @property ?string $stripe_customer_id
  * @property-read ?Plan $plan
  * @property bool|null $livemode ADMIN 06 — Stripe's own, from the first billing event that reported it
+ * @property ?Carbon $past_due_since Release 2 · A7 — when it first became past_due (the grace counts from it); null otherwise
+ * @property list<int>|null $past_due_notices Release 2 · A7 — the reminder days already handed to the mailer for this failure
  */
 class Subscription extends Model
 {
@@ -61,6 +63,9 @@ class Subscription extends Model
             'complimentary_until' => 'datetime',
             'current_period_end' => 'datetime',
             'terms_captured_at' => 'datetime',
+            // Release 2 · A7 — the 7-day grace after a failed payment (see booted())
+            'past_due_since' => 'datetime',
+            'past_due_notices' => 'array',
         ];
     }
 
@@ -89,6 +94,17 @@ class Subscription extends Model
         static::saving(function (self $subscription): void {
             if ($subscription->status !== 'trialing' && $subscription->complimentary_until !== null) {
                 $subscription->complimentary_until = null;
+            }
+
+            // ⚠️ Release 2 · A7 — THE GRACE CLOCK, at the model for the same reason: every writer of `status` passes through here.
+            //    It starts the first time the subscription is past due and is NOT restarted by another failed retry (Stripe retries a
+            //    failed invoice several times); it — and the reminders sent for it — clear the moment it is anything else.
+            if ($subscription->status === 'past_due' && $subscription->past_due_since === null) {
+                $subscription->past_due_since = now();
+                $subscription->past_due_notices = null;
+            } elseif ($subscription->status !== 'past_due' && ($subscription->past_due_since !== null || $subscription->past_due_notices !== null)) {
+                $subscription->past_due_since = null;
+                $subscription->past_due_notices = null;
             }
         });
 

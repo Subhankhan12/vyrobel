@@ -118,6 +118,9 @@ class OperatorBilling extends Component
                 'complimentary_until' => $status->complimentaryUntil()?->translatedFormat(LocalDate::pattern('j M Y')),
                 'active' => $status->active(),
                 'lapsed' => $status->isLapsed(),
+                // Release 2 · A7 — a failed payment: the page offers its open invoice, never a second subscription
+                'past_due' => $status->pastDue(),
+                'grace_ends' => $status->inGrace() ? $status->graceEndsAt()?->translatedFormat(LocalDate::pattern('j M Y')) : null,
                 'days' => $status->trialDaysRemaining(),
                 'plan_name' => $current?->plan?->name,
                 'has_plan' => $current !== null && $current->plan !== null,

@@ -6,6 +6,7 @@ use App\Models\Organization;
 use App\Models\Plan;
 use App\Models\Subscription;
 use App\Services\BillingService;
+use App\Support\Billing\SubscriptionStatus;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Cache;
@@ -36,12 +37,18 @@ function vy35World(?string $state): array
             'trial_lapsed' => ['trialing', now()->subDay()],
             'active' => ['active', now()->subDays(40)],
             'past_due' => ['past_due', now()->subDays(40)],
+            'past_due_in_grace' => ['past_due', now()->subDays(40)],
             'canceled' => ['canceled', now()->subDays(40)],
         };
-        $tenant->runAsSuperAdmin(fn () => Subscription::create([
+        $subscription = $tenant->runAsSuperAdmin(fn () => Subscription::create([
             'organization_id' => $s['org']->id, 'plan_id' => $plan->id, 'status' => $status, 'trial_ends_at' => $trialEnds,
             'current_period_end' => now()->addDays(20),
         ]));
+        // ⚠️ Release 2 · A7 (his answer: 7-day grace, then read-only) — a failed payment lapses only once its grace is over;
+        //    'past_due' here is that lapsed state, 'past_due_in_grace' the open one.
+        if ($state === 'past_due') {
+            $tenant->runAsSuperAdmin(fn () => $subscription->forceFill(['past_due_since' => now()->subDays(SubscriptionStatus::GRACE_DAYS + 1)])->save());
+        }
     }
     Cache::flush();
 
@@ -68,13 +75,13 @@ it('⚠️ VY-35: closed for every lapsed state — past due and cancelled too',
     $this->get('book/'.$s['property']->slug)->assertNotFound();
 })->with(['past_due', 'canceled']);
 
-it('VY-35 ALLOW: in a trial, paid, or with no billing record at all (the paywall fails open, and so does this) the storefront is open', function (?string $state) {
+it('VY-35 ALLOW: in a trial, paid, inside a failed payment\'s 7-day grace (A7), or with no billing record at all (the paywall fails open, and so does this) the storefront is open', function (?string $state) {
     $this->travelTo('2026-09-01 10:00:00');
     $s = vy35World($state);
 
     $this->get('book/'.$s['property']->slug)->assertOk()
         ->assertDontSee(__('php/http/middleware/resolve_public_property.closed_title'));
-})->with(['in_trial', 'active', null]);
+})->with(['in_trial', 'active', 'past_due_in_grace', null]);
 
 it('⚠️ VY-35: the organisation landing page closes with it, and opens with it', function () {
     $lapsed = vy35World('trial_lapsed');

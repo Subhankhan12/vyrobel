@@ -18,6 +18,7 @@ use App\Mail\PaymentReminderMail;
 use App\Mail\PreArrivalMail;
 use App\Mail\RefundConfirmationMail;
 use App\Mail\ReviewRequestMail;
+use App\Mail\SubscriptionPaymentFailedMail;
 use App\Mail\VerifyEmailMail;
 use App\Mail\WaitlistNotificationMail;
 use App\Mail\WinbackMail;
@@ -113,6 +114,7 @@ function emrBuilders(): array
         PreArrivalMail::class => fn () => new PreArrivalMail($reservation, null),
         RefundConfirmationMail::class => fn () => new RefundConfirmationMail($payment),
         ReviewRequestMail::class => fn () => new ReviewRequestMail($reservation, 'https://example.test/review'),
+        SubscriptionPaymentFailedMail::class => fn () => new SubscriptionPaymentFailedMail($s['org'], Carbon::now()->addDays(7), 0),
         VerifyEmailMail::class => fn () => new VerifyEmailMail('Gina Guest', 'https://example.test/v', 'in 24 hours', 'gina@example.test', (string) $s['org']->id),
         WaitlistNotificationMail::class => fn () => new WaitlistNotificationMail('Gina Guest', 'Seaside', '6–8 Sep', 'https://example.test/book'),
         WinbackMail::class => fn () => new WinbackMail('Gina Guest', 'Seaside', 'https://example.test/u', 'https://example.test/u1'),

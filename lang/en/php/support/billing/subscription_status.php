@@ -9,6 +9,8 @@ return [
     'complimentary_ended' => 'Complimentary plan ended',
     'trial_ended' => 'Trial ended',
     'past_due' => 'Payment past due',
+    'past_due_grace' => 'Payment failed · full access until :date',
+    'past_due_read_only' => 'Payment failed · read-only',
     'canceled' => 'Canceled',
     'none' => 'No subscription',
 ];

@@ -71,12 +71,19 @@ return [
     'method' => 'Method',
     'method_cash' => 'Cash',
     'method_bank_transfer' => 'Bank transfer',
-    'method_card' => 'Card · via Stripe (test-mode)',
+    'method_card' => 'Card · send a Stripe payment link',
     // :currency is the reservation's currency code
     'amount_currency' => 'Amount (:currency)',
     'record_button' => 'Record',
     'recording' => 'Recording…',
-    'payment_note' => 'Cash & bank transfer record now (offline / manual). Card is charged via Stripe (test-mode) — available at the live-key flip.',
+    'payment_note' => 'Cash & bank transfer record now (offline / manual). Card makes a Stripe payment link for the guest: it is counted here once Stripe confirms the payment.',
+    // Release 2 · A8 — the desk payment link
+    'card_link_email' => 'Card: also email the link to the guest',
+    // :amount is money, :expires a date and time
+    'card_link_open' => 'Open payment link · :amount · valid until :expires',
+    'card_link_label' => 'Payment link',
+    'card_link_copy' => 'Copy',
+    'card_link_copied' => 'Copied',
     // more actions
     'more_actions' => 'More actions',
     // :code is the unit's code

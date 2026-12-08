@@ -277,6 +277,20 @@ class StripeClient implements StripeClientInterface
         );
     }
 
+    public function openInvoiceUrl(string $subscriptionId): ?string
+    {
+        // 📖 The subscription names its latest invoice; expanded, it carries its status and Stripe's hosted page for paying it.
+        $subscription = $this->sdk->subscriptions->retrieve($subscriptionId, ['expand' => ['latest_invoice']]);
+        $invoice = $subscription->latest_invoice ?? null;
+
+        if (! is_object($invoice) || ($invoice->status ?? null) !== 'open') {
+            return null;
+        }
+        $url = $invoice->hosted_invoice_url ?? null;
+
+        return is_string($url) && $url !== '' ? $url : null;
+    }
+
     public function retrieveConnectAccount(string $accountId): StripeConnectAccount
     {
         $account = $this->sdk->accounts->retrieve($accountId);

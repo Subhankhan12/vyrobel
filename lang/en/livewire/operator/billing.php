@@ -84,6 +84,10 @@ return [
     'complimentary_ended_line' => 'Your complimentary plan has ended. Choose a plan below to reactivate full access.',
     'trial_ended' => 'Your trial has ended. Choose a plan below to reactivate full access.',
     'choose_a_plan' => 'Choose a plan to subscribe.',
+    // Release 2 · A7 — a failed subscription payment
+    'past_due_grace_line' => 'Your last payment failed. Stripe will try the card again; you keep full access until :date, then the workspace becomes read-only until the invoice is paid.',
+    'past_due_read_only_line' => 'Your last payment failed and the 7-day grace is over: the workspace is read-only until the invoice is paid.',
+    'pay_open_invoice' => 'Pay the open invoice',
     'disclaimer' => 'Prices are placeholders while we finalise pricing. Subscriptions are billed securely through Stripe — your card details never touch Vyrobel, and no charge is taken in test mode.',
     'dev_expire_trial' => 'Test only · expire trial',
 ];

@@ -6,6 +6,7 @@ use App\Models\WebhookEvent;
 use App\Payments\Stripe\FakeStripeClient;
 use App\Payments\Stripe\StripeClientInterface;
 use App\Services\BillingService;
+use App\Support\Billing\SubscriptionStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -105,10 +106,17 @@ it('drives the subscription lifecycle from real Stripe events', function () {
     postBillingWebhook('checkout.session.completed', $s['org']->id, ['subscription' => 'sub_1', 'customer' => 'cus_1'])->assertStatus(202);
     expect($s['subscription']->fresh()->status)->toBe('active');
 
-    // A failed renewal → past_due (dunning); the gate now treats the org as lapsed.
+    // A failed renewal → past_due (dunning). ⚠️ Release 2 · A7 — his answer (docs/memory/briefs/LIST-2026-12-08.md, "A subscription
+    // payment that fails | 7-day grace, then read-only"): full access for 7 days, and only then is it no longer full access.
     postBillingWebhook('customer.subscription.updated', $s['org']->id, ['object' => 'subscription', 'id' => 'sub_1', 'status' => 'past_due'])->assertStatus(202);
     expect($s['subscription']->fresh()->status)->toBe('past_due');
-    expect($s['org']->fresh()->billingStatus()->hasFullAccess())->toBeFalse();
+    expect($s['org']->fresh()->billingStatus()->hasFullAccess())->toBeTrue()
+        ->and($s['org']->fresh()->billingStatus()->inGrace())->toBeTrue();
+
+    $this->travel(SubscriptionStatus::GRACE_DAYS)->days();
+    expect($s['org']->fresh()->billingStatus()->hasFullAccess())->toBeFalse()
+        ->and($s['org']->fresh()->billingStatus()->pastDueReadOnly())->toBeTrue();
+    $this->travelBack();
 
     // Cancellation at period end → canceled.
     postBillingWebhook('customer.subscription.deleted', $s['org']->id, ['object' => 'subscription', 'id' => 'sub_1'])->assertStatus(202);

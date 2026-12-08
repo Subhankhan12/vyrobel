@@ -53,5 +53,11 @@ return [
     'notification_preferences' => 'Notification preferences',
     'paused_title' => 'Workspace paused — read-only until :date',
     'paused_sub' => 'You can view everything, but nothing can change: channels stopped selling, new bookings and edits are off. In-house guests can still check out.',
+    // Release 2 · A7 — a failed subscription payment: 7 days of full access, then read-only
+    'payment_grace_title' => 'Your last subscription payment failed — full access until :date',
+    'payment_grace_sub' => 'Stripe will try the card again. You can pay the open invoice on Billing, with the same card or a new one; after that date the workspace becomes read-only until it is paid.',
+    'payment_failed_title' => 'Subscription payment failed — the workspace is read-only',
+    'payment_failed_sub' => 'You can view everything, but nothing can change: new bookings and edits are off and the booking page is closed. In-house guests can still check out. It opens again the moment the payment goes through.',
+    'update_payment' => 'Pay the invoice',
     'resume_now' => 'Resume now',
 ];

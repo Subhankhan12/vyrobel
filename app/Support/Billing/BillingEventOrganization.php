@@ -18,7 +18,8 @@ use App\Support\Tenancy\TenantContext;
  * `invoice.payment_failed` arrived carrying none, failed to resolve, and was answered `202 ignored`.
  *
  * ⚠️ THE CONSEQUENCE WAS REVENUE, NOT DISPLAY. `invoice.payment_failed` is the only thing that ever moves an
- * organisation to `past_due`, and `SubscriptionStatus::hasFullAccess()` is `onTrial() || active()`. With the
+ * organisation to `past_due`, and `SubscriptionStatus::hasFullAccess()` was `onTrial() || active()` (since Release 2 · A7 it
+ * also counts a failed payment's 7-day grace, then the workspace is read-only). With the
  * handler inert, a customer whose card stopped working kept full access indefinitely: the app's view of who
  * is paying was frozen at whatever the checkout last set.
  *

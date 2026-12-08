@@ -264,6 +264,8 @@ class FakeStripeClient implements StripeClientInterface
             'payment_intent' => $paymentIntent,
             'metadata' => $metadata,
             'expires_at' => $expiresAt ?? now()->getTimestamp() + $this->checkoutLifetimeSeconds,
+            'success_url' => $successUrl,   // where Stripe sends the payer back (Release 2 · A8 checks the desk link's)
+            'cancel_url' => $cancelUrl,
         ];
         if ($idempotencyKey !== null) {
             $this->idempotency[$idempotencyKey] = $id;
@@ -333,6 +335,18 @@ class FakeStripeClient implements StripeClientInterface
     public function retrieveSubscription(string $subscriptionId): ?StripeSubscription
     {
         return $this->subscriptions[$subscriptionId] ?? null;
+    }
+
+    /**
+     * Release 2 · A7 — subscription id → its open invoice's hosted page. Fails closed like `$subscriptions`: none registered, none to pay.
+     *
+     * @var array<string, string>
+     */
+    public array $openInvoiceUrls = [];
+
+    public function openInvoiceUrl(string $subscriptionId): ?string
+    {
+        return $this->openInvoiceUrls[$subscriptionId] ?? null;
     }
 
     public function retrieveConnectAccount(string $accountId): StripeConnectAccount

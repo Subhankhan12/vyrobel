@@ -32,7 +32,13 @@ class PaymentReminderMail extends Mailable
 {
     use BrandsGuestMail, Queueable, SerializesModels;
 
-    public function __construct(public readonly Reservation $reservation, public readonly int $balanceMinor) {}
+    /**
+     * @param  ?string  $paymentLinkUrl  Release 2 · A8 — a Stripe payment link the desk made for this balance; the "Pay now" button
+     *                                   goes there instead of the guest portal's payments page (which needs a sign-in).
+     *                                   ⚠️ NOT named `payUrl`: Laravel hands a mailable's public properties to its view AFTER the
+     *                                   `with` data, so a null `$payUrl` would blank the button of every scheduled reminder.
+     */
+    public function __construct(public readonly Reservation $reservation, public readonly int $balanceMinor, public readonly ?string $paymentLinkUrl = null) {}
 
     public function envelope(): Envelope
     {
@@ -73,7 +79,7 @@ class PaymentReminderMail extends Mailable
                 'total' => $totals !== null ? MoneyFormatter::display($totals['charges_minor'], $currency) : null,
                 'paid' => $totals !== null ? MoneyFormatter::display($totals['paid_minor'], $currency) : null,
                 'balance' => $balanceDisplay,
-                'payUrl' => route('guest.payments'),
+                'payUrl' => $this->paymentLinkUrl ?? route('guest.payments'),
                 'messagesUrl' => route('guest.messages'),
                 // Operator-customizable template (#86)
                 'heading' => $tpl->heading(),

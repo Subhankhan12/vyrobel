@@ -112,6 +112,35 @@ final class FolioCardPage
     }
 
     /**
+     * Release 2 · A8 — the folio's card page that can still be paid, for the desk to show and copy (read only, no lock): its
+     * address, amount and closing time. Null when there is none — no pending page, a page that has closed or completed, or one
+     * held for a person to settle (A4). The page shown is the one {@see open()} would hand out again for the same amount.
+     *
+     * @return array{url: string, amount_minor: int, currency: string, expires_at: Carbon, source: ?string}|null
+     */
+    public function openPage(Folio $folio): ?array
+    {
+        foreach ($this->pagesInPlay($folio) as [$payment, $page]) {
+            $url = data_get($payment->metadata, 'checkout_url');
+            if ($page === null || $page->expired_at !== null || $page->completed_at !== null || $payment->confirmation_mismatch_at !== null
+                || ! is_string($url) || $url === '' || ! $page->expires_at instanceof Carbon || ! $page->expires_at->isFuture()) {
+                continue;
+            }
+            $source = data_get($payment->metadata, 'source');
+
+            return [
+                'url' => $url,
+                'amount_minor' => (int) $payment->amount_minor,
+                'currency' => (string) $payment->currency,
+                'expires_at' => $page->expires_at,
+                'source' => is_string($source) ? $source : null,
+            ];
+        }
+
+        return null;
+    }
+
+    /**
      * The folio's pending card payments that wait on a Stripe page, each with its recorded page (null if never recorded).
      *
      * @return list<array{0: Payment, 1: ?CheckoutSession}>

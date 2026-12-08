@@ -26,6 +26,13 @@ use Illuminate\Support\Carbon;
  */
 final class SubscriptionStatus
 {
+    /**
+     * Release 2 · A7 (2026-12-08, his answer) — after a failed payment the workspace keeps FULL access for this many days (Stripe
+     * retries the card meanwhile, and the people who can renew are reminded on days 0, 3 and 6), then it is READ-ONLY — still
+     * open, nothing can change — until the payment goes through. Never the paywall for a failed payment.
+     */
+    public const GRACE_DAYS = 7;
+
     public function __construct(private ?Subscription $subscription) {}
 
     public function onTrial(): bool
@@ -74,14 +81,38 @@ final class SubscriptionStatus
         return $this->subscription?->status === 'canceled';
     }
 
-    /** Full app access: in an unexpired trial, or actively subscribed. Absence of a subscription fails OPEN. */
+    /**
+     * Release 2 · A7 — when the grace after a failed payment ends: {@see GRACE_DAYS} after the subscription first became past due.
+     * Null when it is not past due — and for a past-due row that never recorded when (one written before the clock existed):
+     * that one has no grace left, which is what it had before.
+     */
+    public function graceEndsAt(): ?Carbon
+    {
+        $since = $this->pastDue() ? $this->subscription?->past_due_since : null;
+
+        return $since instanceof Carbon ? $since->copy()->addDays(self::GRACE_DAYS) : null;
+    }
+
+    /** Release 2 · A7 — past due, and still inside the grace: full access, with a warning. */
+    public function inGrace(): bool
+    {
+        return $this->graceEndsAt()?->isFuture() === true;
+    }
+
+    /** Release 2 · A7 — past due and the grace is over: the workspace is read-only (never the paywall) until the payment goes through. */
+    public function pastDueReadOnly(): bool
+    {
+        return $this->pastDue() && ! $this->inGrace();
+    }
+
+    /** Full app access: in an unexpired trial, actively subscribed, or inside a failed payment's grace. Absence of a subscription fails OPEN. */
     public function hasFullAccess(): bool
     {
         if ($this->subscription === null) {
             return true;   // no billing record → never paywall (legacy/data-gap safety)
         }
 
-        return $this->onTrial() || $this->active();
+        return $this->onTrial() || $this->active() || $this->inGrace();
     }
 
     /** Lapsed = has a subscription but no full access (expired trial / canceled / past-due) → the paywall. */
@@ -111,7 +142,8 @@ final class SubscriptionStatus
             $this->onTrial() => trans_choice('php/support/billing/subscription_status.trial_days_left', $this->trialDaysRemaining(), ['count' => $this->trialDaysRemaining()]),
             $this->active() => __('php/support/billing/subscription_status.active'),
             $this->trialExpired() => __('php/support/billing/subscription_status.trial_ended'),
-            $this->pastDue() => __('php/support/billing/subscription_status.past_due'),
+            $this->inGrace() => __('php/support/billing/subscription_status.past_due_grace', ['date' => $this->graceEndsAt()?->translatedFormat(LocalDate::pattern('j M Y'))]),
+            $this->pastDue() => __('php/support/billing/subscription_status.past_due_read_only'),
             $this->canceled() => __('php/support/billing/subscription_status.canceled'),
             default => __('php/support/billing/subscription_status.none'),
         };

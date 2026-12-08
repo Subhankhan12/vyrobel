@@ -982,6 +982,21 @@ class BookingEngineController extends Controller
     }
 
     /**
+     * Release 2 · A8 — where a guest lands after a payment link the desk sent them (`?paid=1` from Stripe after paying,
+     * `?canceled=1` after leaving the page). It states only what is known: Stripe has the payment and the hotel sees it once Stripe
+     * confirms it — never "paid" from the redirect (the webhook decides, A4). No property, booking, guest or amount is read or shown.
+     */
+    public function paymentLinkReturn(Request $request): View
+    {
+        $title = __('php/http/controllers/booking_engine_controller.payment_link_title');
+
+        return view('booking.payment-link', [
+            'seo' => $this->seo->forTransactionalPage($title, $title),
+            'paid' => $request->boolean('paid'),
+        ]);
+    }
+
+    /**
      * PUBLIC guest privacy notice for a booking — what THIS booking form collects and who sees it. It states only what the system does; the
      * retention periods the law fixes are deliberately not claimed here (OPEN F6). The property is the one responsible; Vyrobel processes for it.
      */
