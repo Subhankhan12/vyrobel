@@ -395,8 +395,8 @@ it('lets a click inside the dialog reach the document, where the select engine p
 
 // ── 13. A LEAVE CLASH FOUND MID-BATCH IS WORDED LIKE THE REST (D-SCHEDULE-BULK-NITS a, 2026-12-08) ────────────────────
 // ⚠️ Leave approved BETWEEN the batch's own check and the writes is refused by assign() itself. That refusal reached the
-//    dialog as assign()'s English sentence ("… is on approved leave that day — clear the leave first."), in every
-//    language. It is now the batch's own refusal: who and which day, in the same keyed sentences as the pre-check's.
+//    dialog as assign()'s single-add sentence ("… is on approved leave that day — clear the leave first."), in English in
+//    every language (that sentence is keyed too since 2026-12-08). It is now the batch's own refusal: who and which day, in the same keyed sentences as the pre-check's.
 it('words a leave clash found mid-batch through the same keys as the batch check, and saves nothing', function () {
     $s = bulkShiftScenario();
 

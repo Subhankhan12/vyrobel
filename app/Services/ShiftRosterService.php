@@ -233,7 +233,7 @@ class ShiftRosterService
             ->first();
 
         if ($source === null || ! ShiftType::isWorking((string) $source->shift_type)) {
-            throw new ScheduleException('There is no shift to move from that day.');
+            throw new ScheduleException(__('php/services/shift_roster_service.no_shift_to_move'));
         }
         $sourceType = (string) $source->shift_type;
 
@@ -253,7 +253,7 @@ class ShiftRosterService
         // would just re-place a working shift onto the same leave day. Refuse that one gesture with a clear message
         // (rather than let the composed assign() throw the generic leave error, which would name the wrong day).
         if ($targetType !== ShiftType::OFF && $this->leave->isOnApprovedLeave((string) $fromStaff->getKey(), $fromDateString)) {
-            throw new ScheduleException('That shift is on an approved-leave day — move it to a free day to clear it, don’t swap it.');
+            throw new ScheduleException(__('php/services/shift_roster_service.no_swap_from_leave'));
         }
 
         DB::transaction(function () use ($property, $fromStaff, $fromDate, $toStaff, $toDate, $sourceType, $targetType): void {

@@ -55,7 +55,7 @@ class LeaveService
     public function grant(User $staff, User $manager, string $startDate, string $endDate, ?string $reason = null): LeaveRequest
     {
         if ($manager->is($staff)) {
-            throw new ScheduleException('You can’t grant your own leave — submit a request for a manager to approve.');
+            throw new ScheduleException(__('php/services/leave_service.cannot_grant_own'));
         }
 
         [$startDate, $endDate] = $this->orderedDates($startDate, $endDate);
@@ -151,7 +151,7 @@ class LeaveService
     private function assertNotSelf(LeaveRequest $leave, User $approver): void
     {
         if ((string) $leave->user_id === (string) $approver->getKey()) {
-            throw new ScheduleException('You can’t approve your own time-off — another manager must.');
+            throw new ScheduleException(__('php/services/leave_service.cannot_approve_own'));
         }
     }
 
