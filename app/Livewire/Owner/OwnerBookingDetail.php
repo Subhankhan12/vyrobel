@@ -23,6 +23,7 @@ use App\Support\Owner\OwnerCommissionRate;
 use App\Support\Owner\OwnerContext;
 use App\Support\Owner\OwnerLedgerAttribution;
 use App\Support\Owner\OwnerTeamRole;
+use App\Support\Pricing\BookingRateOverride;
 use App\Support\Reservations\ReservationStage;
 use App\Support\StayTime;
 use Illuminate\Contracts\View\View;
@@ -108,6 +109,7 @@ class OwnerBookingDetail extends Component
         //    enforces — never a second definition of "this owner's booking".
         $absorbedRefunds = $this->absorbedRefunds($reservation, $currency);
         $payout = $this->payoutStatus($entries);
+        $specialRates = $this->specialRates($reservation, $ownedUnits);
 
         return view('livewire.owner.booking-detail', [
             'viewer' => $this->viewer(),
@@ -137,6 +139,7 @@ class OwnerBookingDetail extends Component
                 'channel' => $this->channelLabel((string) $reservation->source),
                 'booked_on' => ($reservation->booked_at ?? $reservation->created_at)?->translatedFormat(LocalDate::pattern('j M Y')),
             ],
+            'specialRates' => $specialRates,
             'earnings' => $earnings,
             'absorbedRefunds' => $absorbedRefunds,
             'attributed' => $entries->isNotEmpty(),
@@ -280,6 +283,47 @@ class OwnerBookingDetail extends Component
         }
 
         return MoneyFormatter::display(intdiv($accomMinor, $nights), $currency);
+    }
+
+    /**
+     * ⚠️ A NIGHTLY PRICE TYPED FOR THIS BOOKING ONLY, said in plain words (2026-12-08, the founder: "Yes, on their booking").
+     *
+     * One sentence per line of the OWNER'S OWN units that was booked at such a price — read through the ONE reader
+     * ({@see BookingRateOverride::forUnits()}), with the units this page has already proven are the owner's (after the owner
+     * boundary above), so another owner's line in the same booking is never described here. Amounts only: the price a night,
+     * the stay at it, and — only when the record has one — the usual price for the same nights, as a TOTAL (the nights can
+     * differ, so there is no usual nightly rate to state). Never who typed it; nothing about the guest (#28). A booking at the
+     * Rates price has no record → an empty list → nothing renders.
+     *
+     * The money is shown to whoever this page opens for (`calendar.view`), as the nightly rate and the earnings already are.
+     *
+     * @param  list<array{id: string, label: string}>  $ownedUnits
+     * @return list<array{unit: string|null, text: string}>
+     */
+    private function specialRates(Reservation $reservation, array $ownedUnits): array
+    {
+        $labels = [];
+        foreach ($ownedUnits as $unit) {
+            $labels[$unit['id']] = $unit['label'];
+        }
+        $facts = BookingRateOverride::forUnits($reservation, array_keys($labels));
+        $named = count($labels) > 1;   // the unit is named only when the owner has more than one in this booking
+
+        return array_map(fn (array $fact): array => [
+            'unit' => $named ? ($labels[(string) $fact['unit_id']] ?? null) : null,
+            'text' => trans_choice(
+                $fact['usual_minor'] !== null
+                    ? 'php/livewire/owner/owner_booking_detail.special_rate'
+                    : 'php/livewire/owner/owner_booking_detail.booking_only_rate_no_usual',
+                $fact['nights'],
+                [
+                    'count' => $fact['nights'],
+                    'nightly' => MoneyFormatter::display($fact['nightly_minor'], $fact['currency']),
+                    'total' => MoneyFormatter::display($fact['applied_minor'], $fact['currency']),
+                    'usual' => $fact['usual_minor'] !== null ? MoneyFormatter::display($fact['usual_minor'], $fact['currency']) : '',
+                ],
+            ),
+        ], $facts);
     }
 
     /**

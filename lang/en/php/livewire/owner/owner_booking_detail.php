@@ -9,6 +9,11 @@ return [
     'new_guest' => 'New guest',
     'guests_count' => '{1} :count guest|[0,*] :count guests',
     'nights_count' => '{1} :count night|[0,*] :count nights',
+    // a booking made at a nightly price typed for that booking only (not the price in Rates): :nightly = that price a night,
+    // :total = the stay at it, :usual = what the same nights cost in Rates, as a total for all of them
+    'special_rate' => '{1} Booked at a special rate: :nightly a night (:total for :count night; the usual price for this night was :usual).|[0,*] Booked at a special rate: :nightly a night (:total for :count nights; the usual price for these nights was :usual).',
+    // the same, when the nights had no price in Rates at all (so there is no usual price to compare with)
+    'booking_only_rate_no_usual' => '{1} Booked at a rate set for this booking: :nightly a night (:total for :count night). This night had no price in Rates.|[0,*] Booked at a rate set for this booking: :nightly a night (:total for :count nights). These nights had no price in Rates.',
     // the distribution channel, derived from the booking source
     'channel_direct' => 'Vyrobel direct',
     'channel_walk_in' => 'Walk-in',

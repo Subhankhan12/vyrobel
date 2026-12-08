@@ -95,6 +95,23 @@
                         <div class="vy-mono" style="font-size:13.5px;font-weight:500">{{ $reservation['nightly_rate'] ?? '—' }}</div>
                     </div>
                 </div>
+
+                {{-- ⚠️ A NIGHTLY PRICE TYPED FOR THIS BOOKING ONLY (the founder, 2026-12-08: "Yes, on their booking") — one plain
+                     sentence per line of THIS owner's units that was booked at one, from the record written with the booking
+                     (BookingRateOverride). Amounts only: never who typed it, nothing about the guest (#28). A booking at the
+                     Rates price renders nothing. The unit is named only when the owner has more than one in this booking. --}}
+                @if ($specialRates !== [])
+                    <div style="margin-top:16px;padding:11px 13px;border-radius:11px;background:rgba(194,65,12,.07);display:flex;flex-direction:column;gap:6px">
+                        @foreach ($specialRates as $rate)
+                            <div style="font-size:12.5px;line-height:1.5;color:#2B2320">
+                                @if ($rate['unit'] !== null)
+                                    <span style="font-weight:600">{{ $rate['unit'] }}</span> ·
+                                @endif
+                                {{ $rate['text'] }}
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </section>
 
             {{-- Your earnings — the REAL gross→net via the shared rule; Commission shows the REAL rate --}}
