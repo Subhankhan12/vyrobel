@@ -449,6 +449,28 @@ class FolioService
     }
 
     /**
+     * ⚠️ Release 2 · A6 + A9 — settle a pending card payment from what its Stripe Checkout page says: the ONE path for the
+     * `checkout.session.completed` webhook and the hourly reconciliation's repair, so the two cannot drift. The page's intent is
+     * tied on first (a payment already tied to ANOTHER intent is never re-pointed: {@see PaymentConfirmationMismatchException});
+     * only a page Stripe says is PAID settles, through {@see settlePayment()} with the amount and currency Stripe states (A4).
+     * Returns whether Stripe said paid.
+     */
+    public function settleFromCheckoutPage(Payment $payment, ?string $paymentIntentId, ?string $paymentStatus, ?bool $livemode, ?int $amountTotal, ?string $currency): bool
+    {
+        if ($paymentIntentId !== null && ! $this->attachPaymentIntent($payment, $paymentIntentId)) {
+            throw PaymentConfirmationMismatchException::otherIntent((string) $payment->getKey(), $paymentIntentId);
+        }
+
+        if ($paymentStatus !== 'paid') {
+            return false;
+        }
+
+        $this->settlePayment($payment, 'succeeded', $livemode, $amountTotal, $currency);
+
+        return true;
+    }
+
+    /**
      * Settle a PENDING payment once Stripe confirms it asynchronously (SCA/3DS or `processing`).
      * Idempotent: only a `pending` row transitions — a redelivered webhook (or one racing another)
      * is a no-op. This is NOT mutating a settled ledger entry; it completes the lifecycle of an

@@ -294,6 +294,24 @@ class FakeStripeClient implements StripeClientInterface
         $this->checkoutSessions[$sessionId]['status'] = 'complete';
     }
 
+    /** Release 2 · A9 — Stripe's view of a page this fake opened; an unknown page throws, as Stripe's "No such checkout.session" does. */
+    public function retrieveCheckoutPage(string $sessionId, ?string $connectedAccountId = null): StripeCheckoutPageState
+    {
+        $page = $this->checkoutSessions[$sessionId] ?? throw new RuntimeException("FakeStripeClient: no such checkout session {$sessionId}.");
+        $status = (string) ($page['status'] ?? 'open');
+        $intent = $status === 'complete' || $this->paymentIntentAtCreation ? ($page['payment_intent'] ?? null) : null;
+
+        return new StripeCheckoutPageState(
+            id: $sessionId,
+            status: $status,
+            paymentStatus: (string) ($page['payment_status'] ?? ($status === 'complete' ? 'paid' : 'unpaid')),
+            paymentIntentId: is_string($intent) ? $intent : null,
+            amountTotal: (int) ($page['amount_total'] ?? $page['amount_minor'] ?? 0),
+            currency: strtolower((string) ($page['currency'] ?? '')),
+            livemode: $this->livemode,
+        );
+    }
+
     public function constructWebhookEvent(string $payload, ?string $signatureHeader): StripeEvent
     {
         if (! is_string($this->webhookSecret) || $this->webhookSecret === '' || $signatureHeader === null) {

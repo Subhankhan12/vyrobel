@@ -119,6 +119,12 @@ interface StripeClientInterface
     public function expireCheckoutSession(string $sessionId, ?string $connectedAccountId = null): string;
 
     /**
+     * Release 2 · A9 — what Stripe says now about a payment page (on the connected account it was opened on). Throws when Stripe
+     * cannot be reached or does not know the page; the caller reports it as unchecked, never as agreeing.
+     */
+    public function retrieveCheckoutPage(string $sessionId, ?string $connectedAccountId = null): StripeCheckoutPageState;
+
+    /**
      * Verify a webhook signature (Stripe's `Stripe-Signature` scheme) and return the event, or
      * throw if the signature/secret is invalid. Never trusts an unverified payload.
      */

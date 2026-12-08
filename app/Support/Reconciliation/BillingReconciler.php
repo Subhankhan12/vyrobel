@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Reconciliation;
 
+use App\Exceptions\Folio\PaymentConfirmationMismatchException;
 use App\Models\Owner;
 use App\Models\OwnerLedgerEntry;
 use App\Models\Payment;
@@ -14,6 +15,7 @@ use App\Payments\Stripe\StripeClientInterface;
 use App\Services\FolioService;
 use App\Support\Billing\BillingEventOrganization;
 use App\Support\Billing\PurchasedPlan;
+use App\Support\Events\AuditEventRecorder;
 use App\Support\Marketing\MarketingPricing;
 use App\Support\Tenancy\TenantContext;
 use Throwable;
@@ -26,9 +28,13 @@ use Throwable;
  * not invented — **each is derived from a defect that actually happened here**, and each names the pass
  * that found it. A check nobody can trace to a real defect is speculation.
  *
- * ⚠️⚠️ IT REPORTS; IT NEVER REPAIRS. A job that silently corrects drift removes the evidence that drift
- * happened — and every one of these was found BECAUSE A TRACE SURVIVED. Nothing here writes to a
- * subscription, an owner, a plan, a payment, a ledger row or a webhook row.
+ * ⚠️⚠️ IT REPORTS; IT REPAIRS ONE THING, AND NEVER SILENTLY. A job that silently corrects drift removes the evidence that drift
+ * happened — and every one of these was found BECAUSE A TRACE SURVIVED. Release 2 · A9 (his answer of 2026-12-08: "reconcile
+ * hourly, safe repairs only, never move money") allows exactly ONE repair, under `--repair`: a card payment Stripe says is PAID
+ * that is still pending here (its webhook never landed) is settled through the same path the webhook uses, for the amount and
+ * currency Stripe states (A4 refuses a different one). It records money that already moved; it moves none. Every repair is a
+ * REPAIRED line in the run's report and a `payment.reconciled` audit row, so the trace survives the fix. Nothing else here writes
+ * to a subscription, an owner, a plan, a payment, a ledger row or a webhook row.
  *
  * ⚠️ TENANT SCOPES DROPPED, SOFT-DELETE KEPT — the precedent {@see BillingEventOrganization}
  * set. A reconciliation spans every tenant and has no request context, so `runAsSuperAdmin` IS the tenant
@@ -41,8 +47,17 @@ class BillingReconciler
         private readonly StripeClientInterface $stripe,
     ) {}
 
-    /** @return list<CheckResult> */
-    public function run(): array
+    /**
+     * Release 2 · A9 — a card payment's page younger than this is still in flight (its webhook normally lands within seconds);
+     * it is neither reported nor repaired yet.
+     */
+    public const PAID_AT_STRIPE_AFTER_MINUTES = 15;
+
+    /**
+     * @param  bool  $repair  Release 2 · A9 — settle a card payment Stripe says is paid but is still pending here (the ONE repair)
+     * @return list<CheckResult>
+     */
+    public function run(bool $repair = false): array
     {
         return $this->tenant->runAsSuperAdmin(fn (): array => [
             $this->unprocessedWebhookEvents(),
@@ -50,6 +65,7 @@ class BillingReconciler
             $this->refundsWithoutOwnerAdjustment(),
             $this->paymentsConfirmedForADifferentAmount(),
             $this->collidingPlanTiers(),
+            $this->cardPaymentsPaidAtStripe($repair),
             $this->subscriptionPlanAgreesWithStripe(),
             $this->subscriptionStatusAgreesWithStripe(),
             $this->ownerPayoutFlagAgreesWithStripe(),
@@ -203,6 +219,102 @@ class BillingReconciler
                     ),
                 ];
             })->all(),
+        );
+    }
+
+    /**
+     * ⚠️⚠️ RELEASE 2 · A9 — A CARD PAYMENT STRIPE SAYS IS PAID, STILL PENDING HERE. The guest paid on Stripe's page and the webhook
+     * that records it never landed (a delivery lost, the site parked, a deploy at the wrong second): the folio still shows the
+     * balance owed. Each pending card payment older than {@see PAID_AT_STRIPE_AFTER_MINUTES} is asked of Stripe, on the account
+     * it was charged on.
+     *
+     * With `--repair` — and only for a page Stripe says is COMPLETE and PAID, in the same mode as the payment — it is settled
+     * through {@see FolioService::settleFromCheckoutPage()} (the webhook's own path), for the amount and currency Stripe states:
+     * a different amount is refused there (A4) and stays a finding. Everything else is reported, never changed:
+     *   · a page Stripe CLOSED unpaid (the expiry event was missed — closing a booking is not a money record);
+     *   · a payment Stripe confirmed for a different amount (its own check above; never touched);
+     *   · a page Stripe cannot be asked about (unchecked, with the reason).
+     */
+    private function cardPaymentsPaidAtStripe(bool $repair): CheckResult
+    {
+        $pending = Payment::query()->where('gateway', 'stripe')->where('type', 'payment')->where('status', 'pending')
+            ->whereNull('confirmation_mismatch_at')->whereNotNull('metadata->checkout_session_id')
+            ->where('created_at', '<=', now()->subMinutes(self::PAID_AT_STRIPE_AFTER_MINUTES))
+            ->orderBy('created_at')->limit(self::SAMPLE)->get();
+
+        $disagreements = [];
+        $unchecked = [];
+        $repaired = [];
+
+        foreach ($pending as $payment) {
+            $subject = (string) $payment->getKey();
+            $sessionId = (string) data_get($payment->metadata, 'checkout_session_id');
+
+            try {
+                $page = $this->stripe->retrieveCheckoutPage($sessionId, $payment->stripe_account_id);
+            } catch (Throwable $e) {
+                $unchecked[] = ['subject' => $subject, 'detail' => 'Stripe could not be asked about its page ('.class_basename($e).')'];
+
+                continue;
+            }
+
+            if ($page->status === 'open') {
+                continue;   // the guest has not paid yet — agrees
+            }
+
+            $took = sprintf('%s %s', $page->amountTotal ?? '(no amount)', strtoupper((string) ($page->currency ?? '')));
+            if ($page->status === 'expired') {
+                $disagreements[] = ['subject' => $subject, 'detail' => 'Stripe closed its page unpaid; still pending here (the expiry event never landed) — not repaired'];
+
+                continue;
+            }
+            if ($page->status !== 'complete' || $page->paymentStatus !== 'paid') {
+                $disagreements[] = ['subject' => $subject, 'detail' => sprintf('Stripe says its page is %s / %s; still pending here', $page->status ?? '(no status)', $page->paymentStatus ?? '(no payment status)')];
+
+                continue;
+            }
+            if ($payment->livemode !== null && $page->livemode !== null && $payment->livemode !== $page->livemode) {
+                $disagreements[] = ['subject' => $subject, 'detail' => 'Stripe says paid, but in the other mode (live vs test) — not repaired'];
+
+                continue;
+            }
+            if (! $repair) {
+                $disagreements[] = ['subject' => $subject, 'detail' => "Stripe says PAID ({$took}); still pending here — `billing:reconcile --repair` settles it"];
+
+                continue;
+            }
+
+            try {
+                // a repair is counted, and audited, only when the settlement really happened — never because a guard above passed
+                $settled = $this->tenant->forOrganization((string) $payment->organization_id, function () use ($payment, $page, $sessionId, $took): bool {
+                    if (! app(FolioService::class)->settleFromCheckoutPage($payment, $page->paymentIntentId, $page->paymentStatus, $page->livemode, $page->amountTotal, $page->currency)) {
+                        return false;
+                    }
+                    app(AuditEventRecorder::class)->record('payment.reconciled', $payment->fresh() ?? $payment, ['status' => 'pending'], [
+                        'status' => 'succeeded', 'checkout_session_id' => $sessionId, 'stripe_says' => $took, 'by' => 'billing:reconcile --repair',
+                    ]);
+
+                    return true;
+                });
+                if ($settled) {
+                    $repaired[] = ['subject' => $subject, 'detail' => "settled — Stripe says its page was paid ({$took}); the webhook never landed"];
+                } else {
+                    $disagreements[] = ['subject' => $subject, 'detail' => "Stripe says paid ({$took}), but the settlement did not happen — not repaired"];
+                }
+            } catch (PaymentConfirmationMismatchException) {
+                $disagreements[] = ['subject' => $subject, 'detail' => "Stripe says paid ({$took}), not what was expected — held for a person (A4), not settled"];
+            }
+        }
+
+        return new CheckResult(
+            key: 'card_payment_paid_at_stripe',
+            title: 'Card payments Stripe says are PAID that are still pending here',
+            source: 'RELEASE-2-A9',
+            needsStripe: true,
+            examined: $pending->count(),
+            disagreements: $disagreements,
+            unchecked: $unchecked,
+            repaired: $repaired,
         );
     }
 

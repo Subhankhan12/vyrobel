@@ -11,12 +11,14 @@ use App\Models\Plan;
 use App\Models\ReconciliationRun;
 use App\Models\Subscription;
 use App\Models\WebhookEvent;
+use App\Payments\Stripe\FakeStripeClient;
 use App\Payments\Stripe\StripeClientInterface;
 use App\Payments\Stripe\StripeSubscription;
 use App\Services\BillingService;
 use App\Services\FolioService;
 use App\Services\OwnerAttributionService;
 use App\Support\Money\Money;
+use App\Support\Payments\FolioCardPage;
 use App\Support\Reconciliation\BillingReconciler;
 use App\Support\Reconciliation\CheckResult;
 use App\Support\Retention\RetentionPolicy;
@@ -347,7 +349,7 @@ it('⚠️ the command exits NON-ZERO when it finds drift, so a scheduler notice
 
 // ══ 7 · read-only, and off the network surface ══════════════════════════════════════════════════════
 
-it('⚠️⚠️ is READ-ONLY — it touches nothing but its own run row', function () {
+it('⚠️⚠️ is READ-ONLY without --repair — it touches nothing but its own run row', function () {
     // ⚠️ THIS PROBE HAD TO BE STRENGTHENED. Its first version registered the SAME price, so the plan
     //    agreed and the plan-comparison branch never executed — a mutation making that branch REPAIR the
     //    subscription came back GREEN, which is a gap, not a result. Every drift the reconciler can find
@@ -357,6 +359,22 @@ it('⚠️⚠️ is READ-ONLY — it touches nothing but its own run row', funct
 
     // Plan drift AND status drift, so both Stripe checks reach their comparison bodies.
     rcStripeSays($f->subId, 'canceled', (string) $essential->stripe_price_id);
+
+    // ⚠️ Release 2 · A9 — and a card payment Stripe says is PAID, still pending here: the one thing `--repair` would settle, so
+    //    "without --repair nothing is written" is proven on a world where a repair was possible.
+    $s = seedScenario(1);
+    $account = onboardOrgForCards($s);
+    /** @var FakeStripeClient $fake */
+    $fake = app(StripeClientInterface::class);
+    $reservation = book($s, ['unit_id' => $s['units'][0]->id]);
+    postRoom($reservation, 30000);
+    $folio = Folio::query()->where('reservation_id', $reservation->getKey())->firstOrFail();
+    $page = app(TenantContext::class)->forOrganization((string) $s['org']->id, fn () => app(FolioCardPage::class)->open(
+        folio: $folio, amount: Money::of(30000, 'EUR'), description: 'Booking', successUrl: 'https://example.test/ok',
+        cancelUrl: 'https://example.test/no', connectedAccountId: $account, stripeMetadata: [], paymentMetadata: ['source' => 'desk_link'],
+    ));
+    $fake->completeCheckout((string) data_get($page->payment?->metadata, 'checkout_session_id'));
+    $this->travel(BillingReconciler::PAID_AT_STRIPE_AFTER_MINUTES + 1)->minutes();
 
     // Local drift too, so every local check has something to find.
     rcSuper(fn () => WebhookEvent::create([

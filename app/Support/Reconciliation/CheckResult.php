@@ -20,6 +20,9 @@ final class CheckResult
     /**
      * @param  list<array{subject: string, detail: string}>  $disagreements
      * @param  list<array{subject: string, detail: string}>  $unchecked
+     * @param  list<array{subject: string, detail: string}>  $repaired  Release 2 · A9 — drift found AND corrected by `--repair`
+     *                                                                  (safe cases only). A fourth state, not a kind of `agrees`:
+     *                                                                  the trace that it happened is kept here and in the audit.
      */
     public function __construct(
         public readonly string $key,
@@ -29,11 +32,12 @@ final class CheckResult
         public readonly int $examined,
         public readonly array $disagreements = [],
         public readonly array $unchecked = [],
+        public readonly array $repaired = [],
     ) {}
 
     public function agreed(): int
     {
-        return max(0, $this->examined - count($this->disagreements) - count($this->unchecked));
+        return max(0, $this->examined - count($this->disagreements) - count($this->unchecked) - count($this->repaired));
     }
 
     /** ⚠️ CLEAR means examined-and-agreed. A check that examined nothing is not clear; it is empty. */
@@ -53,8 +57,10 @@ final class CheckResult
             'agreed' => $this->agreed(),
             'disagreed' => count($this->disagreements),
             'unchecked' => count($this->unchecked),
+            'repaired' => count($this->repaired),
             'disagreements' => $this->disagreements,
             'unchecked_reasons' => $this->unchecked,
+            'repairs' => $this->repaired,
         ];
     }
 }

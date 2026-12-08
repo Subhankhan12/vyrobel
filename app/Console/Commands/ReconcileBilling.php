@@ -11,7 +11,12 @@ use Illuminate\Console\Command;
 use Throwable;
 
 /**
- * ⚠️⚠️ THE RECONCILIATION — it REPORTS, it never REPAIRS.
+ * ⚠️⚠️ THE RECONCILIATION — it REPORTS; with `--repair` it makes ONE safe repair (Release 2 · A9), and says so.
+ *
+ * His answer of 2026-12-08: "reconcile hourly, safe repairs only, never move money". The one repair: a card payment Stripe says
+ * is PAID, still pending here, is settled through the webhook's own path ({@see BillingReconciler}). It records money that
+ * moved; it moves none. Each repair is a REPAIRED line in the report and a `payment.reconciled` audit row. Hourly, scheduled
+ * with `--repair`; by hand without it, it only reports.
  *
  * ⚠️ CONSOLE ONLY, ON PURPOSE. There is no route and there will not be one: a reconciliation endpoint is an
  * information-disclosure surface nobody asked for, listing every subscription and owner that disagrees with
@@ -25,9 +30,11 @@ use Throwable;
  */
 class ReconcileBilling extends Command
 {
-    protected $signature = 'billing:reconcile {--json : Emit the report as JSON instead of a table}';
+    protected $signature = 'billing:reconcile
+        {--json : Emit the report as JSON instead of a table}
+        {--repair : Settle a card payment Stripe says is PAID that is still pending here (the one safe repair; moves no money)}';
 
-    protected $description = 'Compare this product against Stripe and against itself, and REPORT what disagrees. Never repairs.';
+    protected $description = 'Compare this product against Stripe and against itself, and REPORT what disagrees; --repair settles only a card payment Stripe says is paid.';
 
     /** A run older than this is called out in the header rather than left for someone to notice. */
     public const STALE_AFTER_HOURS = 36;
@@ -44,7 +51,7 @@ class ReconcileBilling extends Command
         ]);
 
         try {
-            $results = $reconciler->run();
+            $results = $reconciler->run((bool) $this->option('repair'));
         } catch (Throwable $e) {
             $run->update([
                 'status' => ReconciliationRun::STATUS_FAILED,
@@ -62,6 +69,7 @@ class ReconcileBilling extends Command
         $disagreed = array_sum(array_map(fn (CheckResult $r): int => count($r->disagreements), $results));
         $unchecked = array_sum(array_map(fn (CheckResult $r): int => count($r->unchecked), $results));
         $agreed = array_sum(array_map(fn (CheckResult $r): int => $r->agreed(), $results));
+        $repaired = array_sum(array_map(fn (CheckResult $r): int => count($r->repaired), $results));
 
         $run->update([
             'status' => ReconciliationRun::STATUS_COMPLETED,
@@ -70,6 +78,7 @@ class ReconcileBilling extends Command
             'agreed' => $agreed,
             'disagreed' => $disagreed,
             'unchecked' => $unchecked,
+            'repaired' => $repaired,
             'report' => array_map(fn (CheckResult $r): array => $r->toArray(), $results),
         ]);
 
@@ -86,8 +95,8 @@ class ReconcileBilling extends Command
         //    shape this product has already refused twice.
         $this->newLine();
         $this->line(sprintf(
-            '  Examined %d object(s): %d agreed, %d DISAGREED, %d UNCHECKED.',
-            $examined, $agreed, $disagreed, $unchecked
+            '  Examined %d object(s): %d agreed, %d DISAGREED, %d UNCHECKED, %d REPAIRED.',
+            $examined, $agreed, $disagreed, $unchecked, $repaired
         ));
 
         if ($examined === 0) {
@@ -130,7 +139,7 @@ class ReconcileBilling extends Command
     {
         $this->newLine();
         $this->table(
-            ['Check', 'Needs Stripe', 'Examined', 'Agreed', 'Disagreed', 'Unchecked'],
+            ['Check', 'Needs Stripe', 'Examined', 'Agreed', 'Disagreed', 'Unchecked', 'Repaired'],
             array_map(fn (CheckResult $r): array => [
                 $r->title,
                 $r->needsStripe ? 'yes' : 'no',
@@ -138,11 +147,12 @@ class ReconcileBilling extends Command
                 (string) $r->agreed(),
                 count($r->disagreements) > 0 ? '⚠️ '.count($r->disagreements) : '0',
                 count($r->unchecked) > 0 ? '⚠️ '.count($r->unchecked) : '0',
+                (string) count($r->repaired),
             ], $results),
         );
 
         foreach ($results as $result) {
-            if ($result->isClear()) {
+            if ($result->isClear() && $result->repaired === []) {
                 continue;
             }
 
@@ -155,6 +165,10 @@ class ReconcileBilling extends Command
 
             foreach ($result->unchecked as $row) {
                 $this->line('    UNCHECKED  '.$row['subject'].' — '.$row['detail']);
+            }
+
+            foreach ($result->repaired as $row) {
+                $this->line('    REPAIRED   '.$row['subject'].' — '.$row['detail']);
             }
         }
     }

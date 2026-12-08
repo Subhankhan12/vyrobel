@@ -230,6 +230,25 @@ class StripeClient implements StripeClientInterface
         }
     }
 
+    public function retrieveCheckoutPage(string $sessionId, ?string $connectedAccountId = null): StripeCheckoutPageState
+    {
+        $session = $this->sdk->checkout->sessions->retrieve($sessionId, [], $this->options(null, $connectedAccountId));
+        $intent = $session->payment_intent ?? null;
+        if (is_object($intent)) {
+            $intent = $intent->id ?? null;
+        }
+
+        return new StripeCheckoutPageState(
+            id: (string) $session->id,
+            status: is_string($session->status ?? null) ? (string) $session->status : null,
+            paymentStatus: is_string($session->payment_status ?? null) ? (string) $session->payment_status : null,
+            paymentIntentId: is_string($intent) && $intent !== '' ? $intent : null,
+            amountTotal: is_int($session->amount_total ?? null) ? (int) $session->amount_total : null,
+            currency: is_string($session->currency ?? null) ? (string) $session->currency : null,
+            livemode: is_bool($session->livemode ?? null) ? (bool) $session->livemode : null,
+        );
+    }
+
     public function constructWebhookEvent(string $payload, ?string $signatureHeader): StripeEvent
     {
         if (! is_string($this->webhookSecret) || $this->webhookSecret === '' || $signatureHeader === null) {

@@ -35,7 +35,7 @@ class ReconciliationRun extends Model
 
     protected $fillable = [
         'status', 'started_at', 'finished_at',
-        'examined', 'agreed', 'disagreed', 'unchecked', 'report', 'error',
+        'examined', 'agreed', 'disagreed', 'unchecked', 'repaired', 'report', 'error',
     ];
 
     protected function casts(): array
@@ -47,6 +47,7 @@ class ReconciliationRun extends Model
             'agreed' => 'integer',
             'disagreed' => 'integer',
             'unchecked' => 'integer',
+            'repaired' => 'integer',   // Release 2 · A9
             'report' => 'array',
         ];
     }

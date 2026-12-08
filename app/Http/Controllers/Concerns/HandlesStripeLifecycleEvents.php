@@ -158,14 +158,9 @@ trait HandlesStripeLifecycleEvents
             return;
         }
 
-        $intent = $event->objectField('payment_intent');
-        if ($intent !== null && ! $folios->attachPaymentIntent($payment, $intent)) {
-            throw PaymentConfirmationMismatchException::otherIntent((string) $payment->getKey(), $intent);
-        }
-
-        if ($event->objectField('payment_status') === 'paid') {
-            $folios->settlePayment($payment, 'succeeded', $event->livemode(), $event->objectInt('amount_total'), $event->objectField('currency'));
-        }
+        // the ONE path shared with the hourly reconciliation's repair (Release 2 · A9)
+        $folios->settleFromCheckoutPage($payment, $event->objectField('payment_intent'), $event->objectField('payment_status'),
+            $event->livemode(), $event->objectInt('amount_total'), $event->objectField('currency'));
     }
 
     private function handleCheckoutSession(StripeEvent $event, TenantContext $tenant): JsonResponse

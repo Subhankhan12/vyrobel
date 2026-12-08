@@ -80,7 +80,7 @@ final class RetentionPolicy
 
         // Export download audit — who downloaded which export, when.
         // ⚠️ A NIGHTLY REPORT IS NOT EVIDENCE. The audit and domain-event tables are never pruned because
-        //    they record what happened; a reconciliation run records what was TRUE at 04:00, which stops
+        //    they record what happened; a reconciliation run records what was TRUE at that hour, which stops
         //    being interesting long before it stops taking space. Declared here rather than given its own
         //    pruning command, so there is one place windows live (§N.8f).
         'reconciliation_runs' => ['days' => 90, 'column' => 'created_at', 'holds' => 'reconciliation findings (subscription, owner and payment ids — no payloads)'],

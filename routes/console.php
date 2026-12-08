@@ -66,11 +66,13 @@ Schedule::command('platform:prune-activity')->daily();
 // regardless; this only guarantees the end is recorded and the organisation is told.
 Schedule::command('break-glass:expire')->everyMinute();
 
-// ⚠️⚠️ THE RECONCILIATION — it REPORTS drift between this product and Stripe, and never repairs it.
-//    Every defect in the billing sequence was silent; this is the standing version of "somebody looked".
+// ⚠️⚠️ THE RECONCILIATION — it REPORTS drift between this product and Stripe; its one repair (a card payment Stripe says is
+//    paid, still pending here) is listed as REPAIRED and audited. Every defect in the billing sequence was silent; this is
+//    the standing version of "somebody looked".
 //    ⚠️ Its own last-successful-run time is printed in its header, so a run that stops happening is
 //    visible from the command itself rather than only from a log nobody reads.
-Schedule::command('billing:reconcile')->dailyAt('04:00');
+// Release 2 · A9 (his answer: "reconcile hourly, safe repairs only, never move money") — hourly, with the one safe repair.
+Schedule::command('billing:reconcile --repair')->hourly()->withoutOverlapping();
 
 // Release 2 · A7 — a failed subscription payment: whoever can renew is emailed on days 0, 3 and 6 of the 7-day grace (each once)
 Schedule::command('billing:payment-failed-reminders')->hourly()->withoutOverlapping();
