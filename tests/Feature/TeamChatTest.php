@@ -336,7 +336,9 @@ it('⚠️⚠️ rings the bell once per conversation while unread — in-app on
         ->and($rows[0]->data['title'])->toBe('Max Brown sent you 2 messages')
         ->and($rows[0]->data['category'])->toBe('messages')
         ->and($rows[0]->data['url'])->toBe(route('app.inbox.team', ['c' => $id], false))
-        ->and(json_encode($rows[0]->data))->not->toContain('4471')->not->toContain('Second note');
+        // ⚠️ 2026-12-08: the data's url carries the conversation's id, and a ULID can hold "4471" by chance (the same trap
+        // turned the tombstone test red on GitHub once) — the digits are looked for with that id taken out
+        ->and(str_ireplace($id, '', (string) json_encode($rows[0]->data)))->not->toContain('4471')->not->toContain('Second note');
     expect($s['max']->unreadNotifications()->count())->toBe(0);   // the sender is never notified of their own message
     Mail::assertNothingOutgoing();
     Event::assertDispatched(NotificationSending::class, fn (NotificationSending $e): bool => $e->channel === 'database');
@@ -642,7 +644,12 @@ it('⚠️⚠️ deletes as a tombstone — the row stays, the words, the files 
     expect($row['deleted'])->toBeTrue()->and($row['body'])->toBe('')->and($row['files'])->toBe([]);
 
     // the trail: that it happened, and how many files — never the words
-    expect(tcTrail('team_chat.message_deleted'))->toContain('"files":1')->not->toContain('passcode')->not->toContain('4411');
+    // ⚠️ 2026-12-08 (GitHub's run 48084452619, red once): "4411" was found in the trail by CHANCE. Besides the file count, the
+    // only digits the trail carries are its two ids, and a ULID's random part can hold any four digits; "passcode" was absent,
+    // so the words were not there. The digits are looked for with the two ids taken out (TC-M60 leaks only them, and is caught).
+    $trail = tcTrail('team_chat.message_deleted');
+    expect($trail)->toContain('"files":1')->not->toContain('passcode')
+        ->and(str_ireplace([$id, $mid], '', $trail))->not->toContain('4411');
 
     // deleting again changes nothing; a deleted message cannot be edited
     $this->actingAs($s['max'])->deleteJson(route('app.inbox.team.message.delete', $mid))->assertOk();

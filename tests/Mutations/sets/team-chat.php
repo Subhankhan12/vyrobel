@@ -637,4 +637,14 @@ NOWDOC_END,
         'new' => "    public function search(Request \$request, string \$conversation): JsonResponse\n    {\n        if (false) {",
         'tests' => [['file' => $test, 'filter' => 'keeps team chat closed to a Vyrobel support session']],
     ],
+    [
+        // 2026-12-08: the tombstone test now looks for the digits with the trail's two ids taken out (a ULID held "4411" by
+        // chance on GitHub). This leaks ONLY the end of the words — "4411", never "passcode" — so only that narrowed check can see it.
+        'id' => 'TC-M60',
+        'name' => 'a deleted message\'s trail keeps the end of its words (the digits of a passcode)',
+        'file' => $service,
+        'old' => "            \$message->forceFill(['body' => null, 'edited_at' => null, 'redacted_at' => null, 'deleted_at' => now()])->save();\n\n            \$facts = ['conversation_id' => (string) \$conversation->getKey(), 'files' => \$files];",
+        'new' => "            \$said = (string) \$message->body;\n            \$message->forceFill(['body' => null, 'edited_at' => null, 'redacted_at' => null, 'deleted_at' => now()])->save();\n\n            \$facts = ['conversation_id' => (string) \$conversation->getKey(), 'files' => \$files, 'tail' => substr(\$said, -4)];",
+        'tests' => [['file' => $test, 'filter' => 'deletes as a tombstone']],
+    ],
 ];
