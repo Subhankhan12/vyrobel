@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Neuer Gast',
     'guests_count' => '{1} :count Gast|[0,*] :count Gäste',
     'nights_count' => '{1} :count Nacht|[0,*] :count Nächte',
+    'special_rate' => '{1} Zu einem Sonderpreis gebucht: :nightly pro Nacht (:total für :count Nacht; der übliche Preis für diese Nacht war :usual).|[0,*] Zu einem Sonderpreis gebucht: :nightly pro Nacht (:total für :count Nächte; der übliche Preis für diese Nächte war :usual).',
+    'booking_only_rate_no_usual' => '{1} Zu einem für diese Buchung festgelegten Preis gebucht: :nightly pro Nacht (:total für :count Nacht). Für diese Nacht gab es unter „Preise“ keinen Preis.|[0,*] Zu einem für diese Buchung festgelegten Preis gebucht: :nightly pro Nacht (:total für :count Nächte). Für diese Nächte gab es unter „Preise“ keinen Preis.',
     'channel_direct' => 'Vyrobel direkt',
     'channel_walk_in' => 'Walk-in',
     'channel_ota' => 'OTA-Kanal',

@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => '이 이메일은 초대할 수 없습니다 — 이미 Vyrobel 계정이 있을 수 있습니다.',
     'invite_sent' => ':email 주소로 초대를 보냈습니다.',
     'invite_saved_no_mail' => ':email 주소에 대한 초대를 저장했습니다. 아직 Vyrobel에서 이메일을 보내지 않으므로 초대받은 사람에게는 알려지지 않았습니다.',
+    'invite_saved_undeliverable' => ':email 주소에 대한 초대를 저장했지만, 이 주소는 이메일을 받을 수 없어 아무것도 발송되지 않았습니다. 주소를 확인하고 이 초대를 취소한 다음 올바른 주소로 다시 초대하세요.',
+    'invite_saved_mail_failed' => ':email 주소에 대한 초대를 저장했지만, 지금은 이메일을 보낼 수 없어 초대받은 사람에게는 알려지지 않았습니다. 몇 분 후 “재발송” 버튼을 사용하세요.',
 ];

@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Không thể mời email này — có thể email đã có tài khoản Vyrobel.',
     'invite_sent' => 'Đã gửi lời mời đến :email.',
     'invite_saved_no_mail' => 'Đã lưu lời mời cho :email. Vyrobel chưa gửi email, nên họ chưa được thông báo.',
+    'invite_saved_undeliverable' => 'Đã lưu lời mời cho :email, nhưng địa chỉ này không thể nhận email nên chưa có gì được gửi đi. Vui lòng kiểm tra địa chỉ, hủy lời mời này và mời đúng địa chỉ.',
+    'invite_saved_mail_failed' => 'Đã lưu lời mời cho :email, nhưng hiện chưa gửi được email nên họ chưa được thông báo. Vui lòng bấm nút “Gửi lại” sau vài phút.',
 ];

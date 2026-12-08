@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Zaproszenie do Vyrobel',
+    'subject_owner' => 'Organizacja :org zaprasza Państwa do portalu właściciela w Vyrobel',
+    'subject_manager' => 'Organizacja :org zaprasza Państwa do Vyrobel w roli „Kierownik hotelu”',
+    'subject_accountant' => 'Organizacja :org zaprasza Państwa do Vyrobel w roli „Księgowy”',
+    'subject_founder' => 'Państwa organizacja :org w Vyrobel jest gotowa',
     'footer_note' => 'Wysyłane automatycznie, gdy firma zarządzająca zaprasza kogoś do swojej organizacji.',
     'ignore_note' => 'Jeśli nie spodziewali się Państwo tej wiadomości, można ją bezpiecznie zignorować – konto nie powstanie, dopóki nie zostanie ustawione hasło.',
     'founder_account' => 'konto',

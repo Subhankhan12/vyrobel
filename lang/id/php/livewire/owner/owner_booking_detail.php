@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Tamu baru',
     'guests_count' => '{1}:count tamu|[0,*]:count tamu',
     'nights_count' => '{1}:count malam|[0,*]:count malam',
+    'special_rate' => '{1}Dipesan dengan tarif khusus: :nightly per malam (:total untuk :count malam; harga normal untuk malam tersebut adalah :usual).|[0,*]Dipesan dengan tarif khusus: :nightly per malam (:total untuk :count malam; harga normal untuk malam tersebut adalah :usual).',
+    'booking_only_rate_no_usual' => '{1}Dipesan dengan tarif yang ditetapkan untuk reservasi ini: :nightly per malam (:total untuk :count malam). Malam tersebut tidak memiliki harga di halaman “Tarif”.|[0,*]Dipesan dengan tarif yang ditetapkan untuk reservasi ini: :nightly per malam (:total untuk :count malam). Malam tersebut tidak memiliki harga di halaman “Tarif”.',
     'channel_direct' => 'Langsung via Vyrobel',
     'channel_walk_in' => 'Walk-in',
     'channel_ota' => 'Saluran OTA',

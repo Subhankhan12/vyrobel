@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Wyślij',
     'record_voice' => 'Nagraj wiadomość głosową',
     'composer_hint' => '{1}Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count plik po :mb MB|Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count pliki po :mb MB|Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count plików po :mb MB',
+    'composer_hint_kb' => '{1}Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count plik po :kb KB|Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count pliki po :kb KB|Enter – wyślij · Shift + Enter – nowy wiersz · maks. :count plików po :kb KB',
     'drop_to_attach' => 'Upuść, aby załączyć',
     'new_dialog_sub' => 'Wybierz jednego współpracownika lub kilku, aby utworzyć grupę. Rozmowę mogą czytać tylko dodane osoby.',
     'find_colleague' => 'Znajdź współpracownika',

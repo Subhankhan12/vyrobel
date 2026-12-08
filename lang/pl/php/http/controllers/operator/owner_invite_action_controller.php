@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'To zaproszenie zostało już wykorzystane lub anulowane.',
     'invite_cancelled' => 'Anulowano zaproszenie wysłane na adres :email – link już nie działa.',
     'workspace_paused' => 'Organizacja wstrzymana – na razie nie można wysyłać ani anulować zaproszeń.',
+    'resend_undeliverable' => 'Adres :email nie może odbierać poczty, więc nic nie zostało wysłane. Sprawdź adres, anuluj to zaproszenie i wyślij zaproszenie na właściwy adres.',
+    'resend_mail_failed' => 'Nie udało się teraz wysłać e-maila na adres :email – nic nie zostało dostarczone. Za kilka minut spróbuj ponownie przyciskiem „Wyślij ponownie”.',
 ];

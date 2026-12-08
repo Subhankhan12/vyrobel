@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Invitație la Vyrobel',
+    'subject_owner' => ':org v-a invitat în portalul de proprietar din Vyrobel',
+    'subject_manager' => ':org v-a invitat în Vyrobel ca „Director de hotel”',
+    'subject_accountant' => ':org v-a invitat în Vyrobel ca „Contabil”',
+    'subject_founder' => 'Organizația dumneavoastră Vyrobel pentru :org este gata',
     'footer_note' => 'Trimis automat când un administrator invită pe cineva în organizația sa.',
     'ignore_note' => 'Dacă nu vă așteptați la acest mesaj, puteți ignora acest e-mail — niciun cont nu este creat până nu setați o parolă.',
     'founder_account' => 'contul',

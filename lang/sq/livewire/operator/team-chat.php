@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Dërgo',
     'record_voice' => 'Regjistro një mesazh zanor',
     'composer_hint' => '{1}Enter për të dërguar · Shift + Enter për rresht të ri · deri në :count skedar prej :mb MB|[0,*]Enter për të dërguar · Shift + Enter për rresht të ri · deri në :count skedarë prej :mb MB',
+    'composer_hint_kb' => '{1}Enter për të dërguar · Shift + Enter për rresht të ri · deri në :count skedar prej :kb KB|[0,*]Enter për të dërguar · Shift + Enter për rresht të ri · deri në :count skedarë prej :kb KB',
     'drop_to_attach' => 'Lëshoni për bashkëngjitje',
     'new_dialog_sub' => 'Zgjidhni një koleg, ose disa për një grup. Vetëm personat që shtoni mund ta lexojnë.',
     'find_colleague' => 'Gjej një koleg',

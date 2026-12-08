@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Você não tem permissão para registrar pagamentos.',
     'invalid_payment_amount' => 'Informe um valor de pagamento válido, ex.: 150 ou 150,00.',
     'nightly_rate_not_allowed' => 'Nada foi reservado — só quem gerencia as tarifas pode alterar a diária de uma reserva. Reserve pela tarifa exibida.',
+    'unpriced_needs_rate' => 'Nada foi reservado — estas noites não têm preço na página “Tarifas”. Digite uma diária para esta reserva ou defina antes o preço na página “Tarifas”.',
     'invalid_nightly_rate' => 'Nada foi reservado — informe a diária como um valor acima de zero e de até :max, ex.: 120 ou 120,50.',
     'choose_override_reason' => 'Escolha um motivo da lista para reservar mesmo assim.',
     'override_note_required' => 'Explique o motivo na observação — é obrigatório quando você escolhe “Outro”.',

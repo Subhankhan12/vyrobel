@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => '維修中',
     'window_label' => ':from 至 :to',
     'check_out_after_check_in' => '退房日期必須晚於入住日期。',
+    'no_price_short' => '尚無房價',
     'check_in_in_past' => '入住日期不可早於今天——請選擇今天或之後的日期。',
     'stay_too_long' => '一筆訂房最多 :max 晚——請縮短住宿期間。',
     'none_bookable_title' => ':property 的房間都無法接受訂房',

@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => '不可用',
     'window_label' => ':from 至 :to',
     'check_out_after_check_in' => '退房日期必须晚于入住日期。',
+    'no_price_short' => '暂无价格',
     'check_in_in_past' => '入住日期不能早于今天——请选择今天或之后的日期。',
     'stay_too_long' => '一个预订最多 :max 晚——请选择更短的住宿。',
     'none_bookable_title' => ':property 的房间均无法接受预订',

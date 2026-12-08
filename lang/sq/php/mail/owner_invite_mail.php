@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Jeni ftuar në Vyrobel',
+    'subject_owner' => ':org ju ftoi në portalin tuaj të pronarit në Vyrobel',
+    'subject_manager' => ':org ju ftoi në Vyrobel si «Menaxher hoteli»',
+    'subject_accountant' => ':org ju ftoi në Vyrobel si «Kontabilist»',
+    'subject_founder' => 'Organizata juaj Vyrobel për :org është gati',
     'footer_note' => 'Dërguar automatikisht kur një operator fton dikë në organizatën e vet.',
     'ignore_note' => 'Nëse nuk e prisnit këtë, mund ta shpërfillni pa problem këtë email — asnjë llogari nuk krijohet derisa të caktoni një fjalëkalim.',
     'founder_account' => 'llogarinë tuaj',

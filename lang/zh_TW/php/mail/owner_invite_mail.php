@@ -4,6 +4,10 @@
 
 return [
     'subject' => '您受邀加入 Vyrobel',
+    'subject_owner' => ':org 邀請您使用 Vyrobel 上的業主專區',
+    'subject_manager' => ':org 邀請您以「飯店經理」身分加入 Vyrobel',
+    'subject_accountant' => ':org 邀請您以「會計」身分加入 Vyrobel',
+    'subject_founder' => '您在 Vyrobel 上的 :org 組織已準備就緒',
     'footer_note' => '營運方邀請他人加入其組織時自動寄送。',
     'ignore_note' => '如果您並未預期收到此郵件，可以放心忽略——在您設定密碼之前，不會建立任何帳號。',
     'founder_account' => '帳號',

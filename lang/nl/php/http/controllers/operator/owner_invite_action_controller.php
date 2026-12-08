@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Die uitnodiging is al gebruikt of geannuleerd.',
     'invite_cancelled' => 'Uitnodiging aan :email geannuleerd — de link werkt niet meer.',
     'workspace_paused' => 'Organisatie gepauzeerd — uitnodigingen kunnen voorlopig niet worden verstuurd of geannuleerd.',
+    'resend_undeliverable' => ':email kan geen e-mail ontvangen, dus er is niets verstuurd. Controleer het adres, annuleer deze uitnodiging en nodig het juiste adres uit.',
+    'resend_mail_failed' => 'De e-mail aan :email kon op dit moment niet worden verstuurd — er is niets afgeleverd. Probeer het over een paar minuten opnieuw met “Opnieuw versturen”.',
 ];

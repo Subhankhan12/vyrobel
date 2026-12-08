@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Изпращане',
     'record_voice' => 'Запис на гласова бележка',
     'composer_hint' => '{1}Enter за изпращане · Shift + Enter за нов ред · до :count файл по :mb MB|[0,*]Enter за изпращане · Shift + Enter за нов ред · до :count файла по :mb MB',
+    'composer_hint_kb' => '{1}Enter за изпращане · Shift + Enter за нов ред · до :count файл по :kb KB|[0,*]Enter за изпращане · Shift + Enter за нов ред · до :count файла по :kb KB',
     'drop_to_attach' => 'Пуснете, за да прикачите',
     'new_dialog_sub' => 'Изберете един колега или няколко за група. Само хората, които добавите, ще виждат разговора.',
     'find_colleague' => 'Намиране на колега',

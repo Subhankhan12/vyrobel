@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Nowy gość',
     'guests_count' => '{1}:count gość|:count goście|:count gości',
     'nights_count' => '{1}:count noc|:count noce|:count nocy',
+    'special_rate' => '{1}Zarezerwowano po cenie specjalnej: :nightly za noc (:total za :count noc; zwykła cena za tę noc wynosiła :usual).|Zarezerwowano po cenie specjalnej: :nightly za noc (:total za :count noce; zwykła cena za te noce wynosiła :usual).|Zarezerwowano po cenie specjalnej: :nightly za noc (:total za :count nocy; zwykła cena za te noce wynosiła :usual).',
+    'booking_only_rate_no_usual' => '{1}Zarezerwowano po cenie ustalonej dla tej rezerwacji: :nightly za noc (:total za :count noc). Na tę noc nie było ceny na stronie „Ceny”.|Zarezerwowano po cenie ustalonej dla tej rezerwacji: :nightly za noc (:total za :count noce). Na te noce nie było ceny na stronie „Ceny”.|Zarezerwowano po cenie ustalonej dla tej rezerwacji: :nightly za noc (:total za :count nocy). Na te noce nie było ceny na stronie „Ceny”.',
     'channel_direct' => 'Bezpośrednio przez Vyrobel',
     'channel_walk_in' => 'Bez rezerwacji',
     'channel_ota' => 'Kanał OTA',

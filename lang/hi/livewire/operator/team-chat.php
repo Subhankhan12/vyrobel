@@ -64,6 +64,7 @@ return [
     'send_aria' => 'भेजें',
     'record_voice' => 'वॉइस नोट रिकॉर्ड करें',
     'composer_hint' => '{1}भेजने के लिए Enter · नई पंक्ति के लिए Shift + Enter · हर फ़ाइल :mb MB तक, अधिकतम :count फ़ाइल|[2,*]भेजने के लिए Enter · नई पंक्ति के लिए Shift + Enter · हर फ़ाइल :mb MB तक, अधिकतम :count फ़ाइलें',
+    'composer_hint_kb' => '{1}भेजने के लिए Enter · नई पंक्ति के लिए Shift + Enter · हर फ़ाइल :kb KB तक, अधिकतम :count फ़ाइल|[2,*]भेजने के लिए Enter · नई पंक्ति के लिए Shift + Enter · हर फ़ाइल :kb KB तक, अधिकतम :count फ़ाइलें',
     'drop_to_attach' => 'जोड़ने के लिए यहाँ छोड़ें',
     'new_dialog_sub' => 'एक सहकर्मी चुनें, या ग्रुप के लिए कई। इसे केवल वही लोग पढ़ सकते हैं जिन्हें आप जोड़ते हैं।',
     'find_colleague' => 'सहकर्मी खोजें',

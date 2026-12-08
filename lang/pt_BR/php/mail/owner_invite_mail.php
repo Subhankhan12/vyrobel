@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Você tem um convite para a Vyrobel',
+    'subject_owner' => ':org convidou você para seu portal do proprietário na Vyrobel',
+    'subject_manager' => ':org convidou você para a Vyrobel como “Gerente do hotel”',
+    'subject_accountant' => ':org convidou você para a Vyrobel como “Contador”',
+    'subject_founder' => 'Sua organização Vyrobel para :org está pronta',
     'footer_note' => 'Enviado automaticamente quando uma administradora convida alguém para a própria organização.',
     'ignore_note' => 'Se você não esperava este e-mail, pode ignorá-lo com segurança — nenhuma conta é criada até você definir uma senha.',
     'founder_account' => 'conta',

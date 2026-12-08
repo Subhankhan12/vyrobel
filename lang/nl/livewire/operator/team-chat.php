@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Versturen',
     'record_voice' => 'Spraakbericht opnemen',
     'composer_hint' => '{1} Enter om te verzenden · Shift + Enter voor een nieuwe regel · max. :count bestand van :mb MB|[0,*] Enter om te verzenden · Shift + Enter voor een nieuwe regel · max. :count bestanden van elk :mb MB',
+    'composer_hint_kb' => '{1} Enter om te verzenden · Shift + Enter voor een nieuwe regel · max. :count bestand van :kb KB|[0,*] Enter om te verzenden · Shift + Enter voor een nieuwe regel · max. :count bestanden van elk :kb KB',
     'drop_to_attach' => 'Loslaten om bij te voegen',
     'new_dialog_sub' => 'Kies één collega, of meerdere voor een groep. Alleen de personen die u toevoegt, kunnen het lezen.',
     'find_colleague' => 'Collega zoeken',

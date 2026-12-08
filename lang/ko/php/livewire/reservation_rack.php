@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => '사용 불가',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => '체크아웃은 체크인 이후여야 합니다.',
+    'no_price_short' => '요금 없음',
     'check_in_in_past' => '체크인 날짜는 과거일 수 없습니다. 오늘 이후 날짜를 선택하세요.',
     'stay_too_long' => '예약은 최대 :max박까지 가능합니다. 더 짧은 숙박 기간을 선택하세요.',
     'none_bookable_title' => ':property 숙소에 예약을 받을 수 있는 객실이 없습니다',

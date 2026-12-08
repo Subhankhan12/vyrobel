@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Seda e-posti aadressi ei saa kutsuda — sellel võib juba olla Vyrobeli konto.',
     'invite_sent' => 'Kutse on saadetud aadressile :email.',
     'invite_saved_no_mail' => 'Kutse on salvestatud aadressile :email. Vyrobel ei saada veel e-kirju, seega pole kutsutule sellest teada antud.',
+    'invite_saved_undeliverable' => 'Kutse on salvestatud aadressile :email, kuid see aadress ei saa e-kirju vastu võtta, seega midagi ei saadetud. Kontrollige aadressi, tühistage see kutse ja saatke kutse õigele aadressile.',
+    'invite_saved_mail_failed' => 'Kutse on salvestatud aadressile :email, kuid e-kirja ei õnnestunud praegu saata, seega pole kutsutule sellest teada antud. Kasutage mõne minuti pärast nuppu „Saada uuesti“.',
 ];

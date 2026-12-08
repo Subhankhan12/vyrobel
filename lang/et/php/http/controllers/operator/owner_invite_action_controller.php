@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'See kutse on juba kasutatud või tühistatud.',
     'invite_cancelled' => 'Kutse aadressile :email on tühistatud — link enam ei tööta.',
     'workspace_paused' => 'Organisatsioon on peatatud — kutseid ei saa praegu saata ega tühistada.',
+    'resend_undeliverable' => 'Aadress :email ei saa e-kirju vastu võtta, seega midagi ei saadetud. Kontrollige aadressi, tühistage see kutse ja saatke kutse õigele aadressile.',
+    'resend_mail_failed' => 'E-kirja aadressile :email ei õnnestunud praegu saata — midagi ei edastatud. Proovige mõne minuti pärast uuesti nupuga „Saada uuesti“.',
 ];

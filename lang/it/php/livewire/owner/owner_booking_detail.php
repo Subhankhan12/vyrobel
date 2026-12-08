@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Nuovo ospite',
     'guests_count' => '{1} :count ospite|[0,*] :count ospiti',
     'nights_count' => '{1} :count notte|[0,*] :count notti',
+    'special_rate' => '{1} Prenotata a una tariffa speciale: :nightly a notte (:total per :count notte; il prezzo abituale per questa notte era :usual).|[0,*] Prenotata a una tariffa speciale: :nightly a notte (:total per :count notti; il prezzo abituale per queste notti era :usual).',
+    'booking_only_rate_no_usual' => '{1} Prenotata a una tariffa fissata per questa prenotazione: :nightly a notte (:total per :count notte). Questa notte non aveva un prezzo nelle tariffe.|[0,*] Prenotata a una tariffa fissata per questa prenotazione: :nightly a notte (:total per :count notti). Queste notti non avevano un prezzo nelle tariffe.',
     'channel_direct' => 'Vyrobel diretto',
     'channel_walk_in' => 'Walk-in',
     'channel_ota' => 'Canale OTA',

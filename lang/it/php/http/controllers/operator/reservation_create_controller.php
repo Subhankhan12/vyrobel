@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Non ha il permesso di registrare un pagamento.',
     'invalid_payment_amount' => 'Inserire un importo valido, ad es. 150 o 150,00.',
     'nightly_rate_not_allowed' => 'Non è stato prenotato nulla: solo chi gestisce le tariffe può modificare la tariffa per notte di una prenotazione. Prenotare alla tariffa indicata.',
+    'unpriced_needs_rate' => 'Non è stato prenotato nulla: queste notti non hanno un prezzo nella pagina «Tariffe e disponibilità». Inserire un prezzo per notte per questa prenotazione, oppure impostare prima il prezzo nella pagina «Tariffe e disponibilità».',
     'invalid_nightly_rate' => 'Non è stato prenotato nulla: inserire la tariffa per notte come prezzo maggiore di zero e fino a :max, ad es. 120 o 120,50.',
     'choose_override_reason' => 'Selezionare un motivo dall’elenco per prenotare comunque.',
     'override_note_required' => 'Indicare il motivo nella nota: è obbligatoria quando si sceglie «Altro».',

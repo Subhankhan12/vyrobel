@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Kirim',
     'record_voice' => 'Rekam pesan suara',
     'composer_hint' => '{1}Enter untuk mengirim · Shift + Enter untuk baris baru · maks. :count berkas, masing-masing :mb MB|[0,*]Enter untuk mengirim · Shift + Enter untuk baris baru · maks. :count berkas, masing-masing :mb MB',
+    'composer_hint_kb' => '{1}Enter untuk mengirim · Shift + Enter untuk baris baru · maks. :count berkas, masing-masing :kb KB|[0,*]Enter untuk mengirim · Shift + Enter untuk baris baru · maks. :count berkas, masing-masing :kb KB',
     'drop_to_attach' => 'Lepaskan untuk melampirkan',
     'new_dialog_sub' => 'Pilih satu rekan kerja, atau beberapa untuk grup. Hanya orang yang Anda tambahkan yang dapat membacanya.',
     'find_colleague' => 'Cari rekan kerja',

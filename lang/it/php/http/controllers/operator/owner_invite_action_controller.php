@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Questo invito è già stato usato o annullato.',
     'invite_cancelled' => 'Invito per :email annullato: il link non funziona più.',
     'workspace_paused' => 'Organizzazione in pausa — per il momento non è possibile inviare o annullare inviti.',
+    'resend_undeliverable' => 'L’indirizzo :email non può ricevere e-mail, quindi non è stato inviato nulla. Verificare l’indirizzo, annullare questo invito e inviarne uno all’indirizzo corretto.',
+    'resend_mail_failed' => 'Al momento non è stato possibile inviare l’e-mail a :email — non è stato recapitato nulla. Riprovare con il pulsante «Reinvia» tra qualche minuto.',
 ];

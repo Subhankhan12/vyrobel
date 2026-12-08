@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Teid on kutsutud Vyrobelisse',
+    'subject_owner' => ':org on kutsunud teid Vyrobelis teie omanikuportaali',
+    'subject_manager' => ':org on kutsunud teid Vyrobelisse rollis „Hotelli juhataja“',
+    'subject_accountant' => ':org on kutsunud teid Vyrobelisse rollis „Raamatupidaja“',
+    'subject_founder' => 'Teie Vyrobeli organisatsioon :org on valmis',
     'footer_note' => 'Saadetakse automaatselt, kui haldusettevõte kutsub kellegi oma organisatsiooni.',
     'ignore_note' => 'Kui te seda ei oodanud, võite selle e-kirja julgelt tähelepanuta jätta — kontot ei looda enne, kui olete parooli määranud.',
     'founder_account' => 'konto',

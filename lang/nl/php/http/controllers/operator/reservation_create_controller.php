@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'U hebt geen recht om een betaling te registreren.',
     'invalid_payment_amount' => 'Voer een geldig betalingsbedrag in, bijv. 150 of 150,00.',
     'nightly_rate_not_allowed' => 'Er is niets geboekt — alleen iemand die tarieven beheert, kan het tarief per nacht van een reservering wijzigen. Boek tegen het getoonde tarief.',
+    'unpriced_needs_rate' => 'Er is niets geboekt — deze nachten hebben geen prijs op de pagina “Tarieven en beschikbaarheid”. Voer een prijs per nacht in voor deze reservering, of stel eerst de prijs in op de pagina “Tarieven en beschikbaarheid”.',
     'invalid_nightly_rate' => 'Er is niets geboekt — voer het tarief per nacht in als een prijs hoger dan nul en maximaal :max, bijv. 120 of 120,50.',
     'choose_override_reason' => 'Kies een reden uit de lijst om toch te boeken.',
     'override_note_required' => 'Geef in de notitie aan waarom — dat is verplicht als u “Anders” kiest.',

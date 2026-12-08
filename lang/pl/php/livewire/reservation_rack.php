@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Wyłączona z użytku',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Data wymeldowania musi być późniejsza niż data zameldowania.',
+    'no_price_short' => 'Brak ceny',
     'check_in_in_past' => 'Data zameldowania nie może być w przeszłości – wybierz dzisiejszą lub późniejszą.',
     'stay_too_long' => 'Maksymalna liczba nocy w rezerwacji: :max – wybierz krótszy pobyt.',
     'none_bookable_title' => 'Żadna jednostka w obiekcie :property nie może przyjąć rezerwacji',

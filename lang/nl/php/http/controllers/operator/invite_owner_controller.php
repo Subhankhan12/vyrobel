@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Dat e-mailadres kan niet worden uitgenodigd — mogelijk heeft het al een Vyrobel-account.',
     'invite_sent' => 'Uitnodiging verstuurd naar :email.',
     'invite_saved_no_mail' => 'Uitnodiging opgeslagen voor :email. Vyrobel verstuurt nog geen e-mail, dus deze persoon is nog niet ingelicht.',
+    'invite_saved_undeliverable' => 'Uitnodiging opgeslagen voor :email, maar dat adres kan geen e-mail ontvangen, dus er is niets verstuurd. Controleer het adres, annuleer deze uitnodiging en nodig het juiste adres uit.',
+    'invite_saved_mail_failed' => 'Uitnodiging opgeslagen voor :email, maar de e-mail kon op dit moment niet worden verstuurd, dus deze persoon is nog niet ingelicht. Gebruik over een paar minuten “Opnieuw versturen”.',
 ];

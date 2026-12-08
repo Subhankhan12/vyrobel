@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Bạn không có quyền ghi nhận thanh toán.',
     'invalid_payment_amount' => 'Vui lòng nhập số tiền thanh toán hợp lệ, VD: 150 hoặc 150,00.',
     'nightly_rate_not_allowed' => 'Chưa có đặt phòng nào được tạo — chỉ người phụ trách giá mới có thể thay đổi giá mỗi đêm của đặt phòng. Vui lòng đặt phòng theo giá đang hiển thị.',
+    'unpriced_needs_rate' => 'Chưa có đặt phòng nào được tạo — những đêm này chưa có giá trên trang “Giá”. Vui lòng nhập giá mỗi đêm cho đặt phòng này, hoặc đặt giá trên trang “Giá” trước.',
     'invalid_nightly_rate' => 'Chưa có đặt phòng nào được tạo — vui lòng nhập giá mỗi đêm lớn hơn 0 và tối đa :max, ví dụ: 120 hoặc 120,50.',
     'choose_override_reason' => 'Vui lòng chọn một lý do trong danh sách để vẫn đặt phòng.',
     'override_note_required' => 'Vui lòng ghi lý do trong ghi chú — bắt buộc khi bạn chọn “Khác”.',

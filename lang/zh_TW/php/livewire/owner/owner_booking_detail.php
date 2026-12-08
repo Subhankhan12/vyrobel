@@ -9,6 +9,8 @@ return [
     'new_guest' => '新房客',
     'guests_count' => '{1}:count 位房客|[0,*]:count 位房客',
     'nights_count' => '{1}:count 晚|[0,*]:count 晚',
+    'special_rate' => '{1}以特別房價訂房：每晚 :nightly（:count 晚共 :total；這一晚的一般房價為 :usual）。|[0,*]以特別房價訂房：每晚 :nightly（:count 晚共 :total；這些晚數的一般房價為 :usual）。',
+    'booking_only_rate_no_usual' => '{1}以此訂房專屬的房價訂房：每晚 :nightly（:count 晚共 :total）。當時「房價」中這一晚沒有房價。|[0,*]以此訂房專屬的房價訂房：每晚 :nightly（:count 晚共 :total）。當時「房價」中這些晚數沒有房價。',
     'channel_direct' => 'Vyrobel 官網直訂',
     'channel_walk_in' => '現場散客',
     'channel_ota' => 'OTA 通路',

@@ -9,6 +9,8 @@ return [
     'new_guest' => 'مهمان جدید',
     'guests_count' => '{1}:count مهمان|[0,*]:count مهمان',
     'nights_count' => '{1}:count شب|[0,*]:count شب',
+    'special_rate' => '{1}با نرخ ویژه رزرو شده است: :nightly هر شب (:total برای :count شب؛ قیمت معمول این شب :usual بود).|[0,*]با نرخ ویژه رزرو شده است: :nightly هر شب (:total برای :count شب؛ قیمت معمول این شب‌ها :usual بود).',
+    'booking_only_rate_no_usual' => '{1}با نرخی که برای همین رزرو تعیین شد رزرو شده است: :nightly هر شب (:total برای :count شب). این شب در صفحه «نرخ‌ها» قیمتی نداشت.|[0,*]با نرخی که برای همین رزرو تعیین شد رزرو شده است: :nightly هر شب (:total برای :count شب). برای این شب‌ها در صفحه «نرخ‌ها» قیمتی تعیین نشده بود.',
     'channel_direct' => 'مستقیم از Vyrobel',
     'channel_walk_in' => 'مراجعه حضوری',
     'channel_ota' => 'کانال OTA',

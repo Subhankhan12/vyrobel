@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Oaspete nou',
     'guests_count' => '{1}:count oaspete|:count oaspeți|:count de oaspeți',
     'nights_count' => '{1}:count noapte|:count nopți|:count de nopți',
+    'special_rate' => '{1}Rezervată la un tarif special: :nightly pe noapte (:total pentru :count noapte; prețul obișnuit pentru această noapte era :usual).|Rezervată la un tarif special: :nightly pe noapte (:total pentru :count nopți; prețul obișnuit pentru aceste nopți era :usual).|Rezervată la un tarif special: :nightly pe noapte (:total pentru :count de nopți; prețul obișnuit pentru aceste nopți era :usual).',
+    'booking_only_rate_no_usual' => '{1}Rezervată la un tarif stabilit pentru această rezervare: :nightly pe noapte (:total pentru :count noapte). Această noapte nu avea preț în tarife.|Rezervată la un tarif stabilit pentru această rezervare: :nightly pe noapte (:total pentru :count nopți). Aceste nopți nu aveau preț în tarife.|Rezervată la un tarif stabilit pentru această rezervare: :nightly pe noapte (:total pentru :count de nopți). Aceste nopți nu aveau preț în tarife.',
     'channel_direct' => 'Direct prin Vyrobel',
     'channel_walk_in' => 'Fără rezervare',
     'channel_ota' => 'Canal OTA',

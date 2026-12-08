@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Uus külaline',
     'guests_count' => '{1}:count külaline|[0,*]:count külalist',
     'nights_count' => '{1}:count öö|[0,*]:count ööd',
+    'special_rate' => '{1}Broneeritud erihinnaga: :nightly öö kohta (:count öö eest kokku :total; selle öö tavahind oli :usual).|[0,*]Broneeritud erihinnaga: :nightly öö kohta (:count öö eest kokku :total; nende ööde tavahind oli :usual).',
+    'booking_only_rate_no_usual' => '{1}Broneeritud selle broneeringu jaoks määratud hinnaga: :nightly öö kohta (:count öö eest kokku :total). Sellel ööl polnud lehel „Hinnad“ hinda.|[0,*]Broneeritud selle broneeringu jaoks määratud hinnaga: :nightly öö kohta (:count öö eest kokku :total). Nendel öödel polnud lehel „Hinnad“ hinda.',
     'channel_direct' => 'Vyrobeli otsemüük',
     'channel_walk_in' => 'Ilma broneeringuta',
     'channel_ota' => 'OTA-kanal',

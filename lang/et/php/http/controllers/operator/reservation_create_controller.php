@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Teil pole õigust makset registreerida.',
     'invalid_payment_amount' => 'Sisestage kehtiv maksesumma, nt 150 või 150,00.',
     'nightly_rate_not_allowed' => 'Midagi ei broneeritud — broneeringu hinda öö kohta saab muuta ainult hindu haldav kolleeg. Broneerige näidatud hinnaga.',
+    'unpriced_needs_rate' => 'Midagi ei broneeritud — lehel „Hinnad ja saadavus“ pole nendel öödel hinda. Sisestage selle broneeringu hind öö kohta või määrake kõigepealt hind lehel „Hinnad ja saadavus“.',
     'invalid_nightly_rate' => 'Midagi ei broneeritud — sisestage hind öö kohta: nullist suurem summa, kuni :max, nt 120 või 120,50.',
     'choose_override_reason' => 'Valige loendist põhjus, et broneering ikkagi teha.',
     'override_note_required' => 'Kirjutage märkusesse põhjus — see on vajalik, kui valite „Muu“.',

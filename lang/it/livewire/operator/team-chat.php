@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Invia',
     'record_voice' => 'Registra un messaggio vocale',
     'composer_hint' => '{1} Invio per inviare · Maiusc + Invio per andare a capo · massimo :count file da :mb MB|[0,*] Invio per inviare · Maiusc + Invio per andare a capo · massimo :count file da :mb MB',
+    'composer_hint_kb' => '{1} Invio per inviare · Maiusc + Invio per andare a capo · massimo :count file da :kb KB|[0,*] Invio per inviare · Maiusc + Invio per andare a capo · massimo :count file da :kb KB',
     'drop_to_attach' => 'Rilascia per allegare',
     'new_dialog_sub' => 'Scelga un collega, o più colleghi per un gruppo. Solo le persone aggiunte possono leggere la conversazione.',
     'find_colleague' => 'Trova un collega',

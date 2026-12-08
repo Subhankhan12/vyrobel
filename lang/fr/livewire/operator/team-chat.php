@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Envoyer',
     'record_voice' => 'Enregistrer un message vocal',
     'composer_hint' => '{1} Entrée pour envoyer · Maj + Entrée pour aller à la ligne · jusqu’à :count fichier de :mb Mo|[0,*] Entrée pour envoyer · Maj + Entrée pour aller à la ligne · jusqu’à :count fichiers de :mb Mo',
+    'composer_hint_kb' => '{1} Entrée pour envoyer · Maj + Entrée pour aller à la ligne · jusqu’à :count fichier de :kb Ko|[0,*] Entrée pour envoyer · Maj + Entrée pour aller à la ligne · jusqu’à :count fichiers de :kb Ko',
     'drop_to_attach' => 'Déposer pour joindre',
     'new_dialog_sub' => 'Choisissez un collègue, ou plusieurs pour un groupe. Seules les personnes ajoutées pourront lire la conversation.',
     'find_colleague' => 'Trouver un collègue',

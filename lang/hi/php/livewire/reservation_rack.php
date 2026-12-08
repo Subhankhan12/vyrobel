@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'उपयोग से बाहर',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'चेक-आउट की तिथि चेक-इन के बाद की होनी चाहिए।',
+    'no_price_short' => 'कोई कीमत नहीं',
     'check_in_in_past' => 'चेक-इन की तिथि बीती हुई नहीं हो सकती — आज या उसके बाद की तिथि चुनें।',
     'stay_too_long' => 'बुकिंग की अधिकतम रातें: :max — कम रातों का ठहराव चुनें।',
     'none_bookable_title' => 'प्रॉपर्टी :property का कोई भी कमरा बुकिंग नहीं ले सकता',

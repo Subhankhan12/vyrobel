@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Yeni misafir',
     'guests_count' => '{1} :count misafir|[0,*] :count misafir',
     'nights_count' => '{1} :count gece|[0,*] :count gece',
+    'special_rate' => '{1} Özel fiyatla rezerve edildi: gecelik :nightly (:count gece için :total; bu gecenin olağan fiyatı :usual tutarındaydı).|[0,*] Özel fiyatla rezerve edildi: gecelik :nightly (:count gece için :total; bu gecelerin olağan fiyatı :usual tutarındaydı).',
+    'booking_only_rate_no_usual' => '{1} Bu rezervasyon için belirlenen fiyatla rezerve edildi: gecelik :nightly (:count gece için :total). Bu gecenin Fiyatlar sayfasında fiyatı yoktu.|[0,*] Bu rezervasyon için belirlenen fiyatla rezerve edildi: gecelik :nightly (:count gece için :total). Bu gecelerin Fiyatlar sayfasında fiyatı yoktu.',
     'channel_direct' => 'Doğrudan (Vyrobel)',
     'channel_walk_in' => 'Walk-in',
     'channel_ota' => 'OTA kanalı',

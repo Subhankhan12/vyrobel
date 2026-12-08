@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Fermée à la vente',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'La date de départ doit être postérieure à la date d’arrivée.',
+    'no_price_short' => 'Aucun prix',
     'check_in_in_past' => 'La date d’arrivée ne peut pas être dans le passé — choisissez aujourd’hui ou une date ultérieure.',
     'stay_too_long' => 'Une réservation ne peut pas dépasser :max nuits — choisissez un séjour plus court.',
     'none_bookable_title' => 'Établissement : :property — aucune unité ne peut être réservée',

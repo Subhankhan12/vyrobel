@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Saada',
     'record_voice' => 'Salvesta häälsõnum',
     'composer_hint' => '{1}Saatmiseks vajutage Enter · uue rea jaoks Shift + Enter · kuni :count fail, igaüks kuni :mb MB|[0,*]Saatmiseks vajutage Enter · uue rea jaoks Shift + Enter · kuni :count faili, igaüks kuni :mb MB',
+    'composer_hint_kb' => '{1}Saatmiseks vajutage Enter · uue rea jaoks Shift + Enter · kuni :count fail, igaüks kuni :kb KB|[0,*]Saatmiseks vajutage Enter · uue rea jaoks Shift + Enter · kuni :count faili, igaüks kuni :kb KB',
     'drop_to_attach' => 'Lisamiseks lohistage siia',
     'new_dialog_sub' => 'Valige üks kolleeg või mitu, et luua grupp. Vestlust saavad lugeda ainult need, kelle lisate.',
     'find_colleague' => 'Otsi kolleegi',

@@ -9,6 +9,8 @@ return [
     'new_guest' => '新規ゲスト',
     'guests_count' => '{1}:count名|[0,*]:count名',
     'nights_count' => '{1}:count泊|[0,*]:count泊',
+    'special_rate' => '{1}特別料金で予約されました：1泊:nightly（:count泊で:total、この泊の通常料金は:usual）。|[0,*]特別料金で予約されました：1泊:nightly（:count泊で:total、これらの泊の通常料金は:usual）。',
+    'booking_only_rate_no_usual' => '{1}この予約専用の料金で予約されました：1泊:nightly（:count泊で:total）。この泊には「料金」で料金が設定されていませんでした。|[0,*]この予約専用の料金で予約されました：1泊:nightly（:count泊で:total）。これらの泊には「料金」で料金が設定されていませんでした。',
     'channel_direct' => 'Vyrobel直接予約',
     'channel_walk_in' => 'ウォークイン',
     'channel_ota' => 'OTAチャネル',

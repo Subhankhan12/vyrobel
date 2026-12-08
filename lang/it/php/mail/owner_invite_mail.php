@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Ha ricevuto un invito a Vyrobel',
+    'subject_owner' => ':org Le ha inviato un invito al Suo portale proprietari su Vyrobel',
+    'subject_manager' => ':org Le ha inviato un invito a Vyrobel come «Direttore d’albergo»',
+    'subject_accountant' => ':org Le ha inviato un invito a Vyrobel come «Contabile»',
+    'subject_founder' => 'La Sua organizzazione Vyrobel per :org è pronta',
     'footer_note' => 'Inviata automaticamente quando un gestore invita qualcuno nella propria organizzazione.',
     'ignore_note' => 'Se non si aspettava questa e-mail, può ignorarla senza problemi: nessun account viene creato finché non imposta una password.',
     'founder_account' => 'account',

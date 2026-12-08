@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Brak uprawnień do rejestrowania płatności.',
     'invalid_payment_amount' => 'Wpisz prawidłową kwotę płatności, np. 150 lub 150,00.',
     'nightly_rate_not_allowed' => 'Nic nie zarezerwowano – cenę za noc w rezerwacji może zmienić tylko osoba zarządzająca cenami. Zarezerwuj po wyświetlonej cenie.',
+    'unpriced_needs_rate' => 'Nic nie zostało zarezerwowane – na stronie „Ceny i dostępność” nie ma ceny na te noce. Wpisz cenę za noc dla tej rezerwacji albo najpierw ustaw cenę na tej stronie.',
     'invalid_nightly_rate' => 'Nic nie zarezerwowano – wpisz cenę za noc większą od zera i nie wyższą niż :max, np. 120 lub 120,50.',
     'choose_override_reason' => 'Aby zarezerwować mimo ograniczeń, wybierz powód z listy.',
     'override_note_required' => 'Podaj powód w notatce – jest wymagana po wybraniu opcji „Inny”.',

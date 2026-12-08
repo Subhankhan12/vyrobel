@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Пошаљи',
     'record_voice' => 'Сними гласовну поруку',
     'composer_hint' => '{1}Enter за слање · Shift + Enter за нови ред · највише :count датотеку до :mb MB|Enter за слање · Shift + Enter за нови ред · највише :count датотеке до :mb MB|Enter за слање · Shift + Enter за нови ред · највише :count датотека до :mb MB',
+    'composer_hint_kb' => '{1}Enter за слање · Shift + Enter за нови ред · највише :count датотеку до :kb KB|Enter за слање · Shift + Enter за нови ред · највише :count датотеке до :kb KB|Enter за слање · Shift + Enter за нови ред · највише :count датотека до :kb KB',
     'drop_to_attach' => 'Отпустите да бисте приложили',
     'new_dialog_sub' => 'Изаберите једног колегу или више њих за групу. Разговор могу да читају само особе које додате.',
     'find_colleague' => 'Пронађи колегу',

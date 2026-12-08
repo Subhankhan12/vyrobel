@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Trimitere',
     'record_voice' => 'Înregistrare mesaj vocal',
     'composer_hint' => '{1}Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count fișier de :mb MB|Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count fișiere de câte :mb MB|Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count de fișiere de câte :mb MB',
+    'composer_hint_kb' => '{1}Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count fișier de :kb KB|Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count fișiere de câte :kb KB|Enter pentru trimitere · Shift + Enter pentru rând nou · cel mult :count de fișiere de câte :kb KB',
     'drop_to_attach' => 'Plasați pentru atașare',
     'new_dialog_sub' => 'Alegeți un coleg sau mai mulți pentru un grup. Doar persoanele adăugate pot citi conversația.',
     'find_colleague' => 'Căutare coleg',

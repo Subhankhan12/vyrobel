@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Impossibile invitare questo indirizzo e-mail: potrebbe avere già un account Vyrobel.',
     'invite_sent' => 'Invito inviato a :email.',
     'invite_saved_no_mail' => 'Invito salvato per :email. Vyrobel non sta ancora inviando e-mail, quindi la persona non è stata avvisata.',
+    'invite_saved_undeliverable' => 'Invito salvato per :email, ma questo indirizzo non può ricevere e-mail, quindi non è stato inviato nulla. Verificare l’indirizzo, annullare questo invito e inviarne uno all’indirizzo corretto.',
+    'invite_saved_mail_failed' => 'Invito salvato per :email, ma al momento non è stato possibile inviare l’e-mail, quindi la persona non è stata avvisata. Usare il pulsante «Reinvia» tra qualche minuto.',
 ];

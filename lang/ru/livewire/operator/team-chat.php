@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Отправить',
     'record_voice' => 'Записать голосовое сообщение',
     'composer_hint' => '{1}Enter — отправить · Shift + Enter — новая строка · до :count файла по :mb МБ|Enter — отправить · Shift + Enter — новая строка · до :count файлов по :mb МБ|Enter — отправить · Shift + Enter — новая строка · до :count файлов по :mb МБ',
+    'composer_hint_kb' => '{1}Enter — отправить · Shift + Enter — новая строка · до :count файла по :kb КБ|Enter — отправить · Shift + Enter — новая строка · до :count файлов по :kb КБ|Enter — отправить · Shift + Enter — новая строка · до :count файлов по :kb КБ',
     'drop_to_attach' => 'Отпустите, чтобы прикрепить',
     'new_dialog_sub' => 'Выберите одного коллегу или нескольких для группы. Читать переписку смогут только добавленные вами люди.',
     'find_colleague' => 'Найти коллегу',

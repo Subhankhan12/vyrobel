@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Vyrobel’e davet edildiniz',
+    'subject_owner' => ':org, sizi Vyrobel üzerindeki mülk sahibi portalınıza davet etti',
+    'subject_manager' => ':org, sizi Vyrobel’e “Otel müdürü” olarak davet etti',
+    'subject_accountant' => ':org, sizi Vyrobel’e “Muhasebeci” olarak davet etti',
+    'subject_founder' => ':org için Vyrobel kuruluşunuz hazır',
     'footer_note' => 'Bir işletme birini kuruluşuna davet ettiğinde otomatik olarak gönderilir.',
     'ignore_note' => 'Bu e-postayı beklemiyorduysanız güvenle yok sayabilirsiniz — siz bir şifre belirleyene kadar hesap oluşturulmaz.',
     'founder_account' => 'hesap',

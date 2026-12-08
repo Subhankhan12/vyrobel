@@ -9,6 +9,8 @@ return [
     'new_guest' => 'नए मेहमान',
     'guests_count' => '{1}:count मेहमान|[0,*]:count मेहमान',
     'nights_count' => '{1}:count रात|[2,*]:count रातें',
+    'special_rate' => '{1}विशेष रेट पर बुकिंग: :nightly प्रति रात (:count रात के लिए :total; इस रात की सामान्य कीमत :usual थी)।|[2,*]विशेष रेट पर बुकिंग: :nightly प्रति रात (:count रातों के लिए :total; इन रातों की सामान्य कीमत :usual थी)।',
+    'booking_only_rate_no_usual' => '{1}इसी बुकिंग के लिए तय रेट पर बुकिंग: :nightly प्रति रात (:count रात के लिए :total)। “रेट” पेज पर इस रात की कोई कीमत नहीं थी।|[2,*]इसी बुकिंग के लिए तय रेट पर बुकिंग: :nightly प्रति रात (:count रातों के लिए :total)। “रेट” पेज पर इन रातों की कोई कीमत नहीं थी।',
     'channel_direct' => 'Vyrobel डायरेक्ट',
     'channel_walk_in' => 'वॉक-इन',
     'channel_ota' => 'OTA चैनल',

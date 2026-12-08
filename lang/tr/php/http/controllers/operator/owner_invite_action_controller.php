@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Bu davet zaten kullanılmış veya iptal edilmiş.',
     'invite_cancelled' => ':email adresine gönderilen davet iptal edildi — bağlantı artık çalışmıyor.',
     'workspace_paused' => 'Kuruluş duraklatıldı — davetler şimdilik gönderilemez veya iptal edilemez.',
+    'resend_undeliverable' => ':email adresi e-posta alamıyor; bu nedenle hiçbir şey gönderilmedi. Adresi kontrol edin, bu daveti iptal edin ve doğru adrese davet gönderin.',
+    'resend_mail_failed' => ':email adresine e-posta şu anda gönderilemedi — hiçbir şey teslim edilmedi. Birkaç dakika sonra “Yeniden gönder” düğmesini tekrar deneyin.',
 ];

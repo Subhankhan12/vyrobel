@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Enviar',
     'record_voice' => 'Grabar una nota de voz',
     'composer_hint' => '{1} Intro para enviar · Mayús + Intro para una nueva línea · hasta :count archivo de :mb MB|[0,*] Intro para enviar · Mayús + Intro para una nueva línea · hasta :count archivos de :mb MB',
+    'composer_hint_kb' => '{1} Intro para enviar · Mayús + Intro para una nueva línea · hasta :count archivo de :kb KB|[0,*] Intro para enviar · Mayús + Intro para una nueva línea · hasta :count archivos de :kb KB',
     'drop_to_attach' => 'Suelte para adjuntar',
     'new_dialog_sub' => 'Elija un compañero, o varios para un grupo. Solo las personas que agregue podrán leer la conversación.',
     'find_colleague' => 'Buscar un compañero',

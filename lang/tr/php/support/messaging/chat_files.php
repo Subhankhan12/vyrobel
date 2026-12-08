@@ -4,4 +4,9 @@
 
 return [
     'attachment' => 'Ek',
+    'file_up_to_kb' => 'Her dosya en fazla :kb KB olabilir.',
+    'file_unreadable_kb' => 'Bu dosya okunamadı — dosyalar en fazla :kb KB olabilir. Dosyayı yeniden seçin.',
+    'voice_up_to_kb' => 'Sesli not en fazla :kb KB olabilir.',
+    'file_over_kb' => ':name dosyası :kb KB sınırını aşıyor.',
+    'files_over_kb' => 'Bu dosyalar birlikte :kb KB sınırını aşıyor — aynı anda daha az dosya gönderin.',
 ];

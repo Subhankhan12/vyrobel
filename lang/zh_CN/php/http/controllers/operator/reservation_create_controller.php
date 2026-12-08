@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => '您没有登记收款的权限。',
     'invalid_payment_amount' => '请输入有效的付款金额，例如：150 或 150.00。',
     'nightly_rate_not_allowed' => '未创建任何预订——只有负责房价管理的人员才能更改预订的每晚房价。请按显示的房价预订。',
+    'unpriced_needs_rate' => '未创建任何预订——这些夜晚在“房价与可售房量”中没有价格。请为此预订输入每晚价格，或先在“房价与可售房量”中设置价格。',
     'invalid_nightly_rate' => '未创建任何预订——请输入大于零且不超过 :max 的每晚房价，例如：120 或 120.50。',
     'choose_override_reason' => '如需仍然预订，请从列表中选择原因。',
     'override_note_required' => '请在备注中说明原因——选择“其他”时必须填写。',

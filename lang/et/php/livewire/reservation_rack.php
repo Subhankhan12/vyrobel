@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Remondis',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Lahkumine peab olema pärast saabumist.',
+    'no_price_short' => 'Hinda pole',
     'check_in_in_past' => 'Saabumine ei saa olla minevikus — valige tänane või hilisem kuupäev.',
     'stay_too_long' => 'Broneering võib olla kuni :max ööd pikk — valige lühem viibimine.',
     'none_bookable_title' => 'Ühtegi majutusasutuse :property majutusüksust ei saa broneerida',

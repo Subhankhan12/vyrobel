@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'دعوة للانضمام إلى Vyrobel',
+    'subject_owner' => 'دعتك :org إلى بوابة الملاك الخاصة بك على Vyrobel',
+    'subject_manager' => 'دعتك :org إلى Vyrobel بصفة مدير الفندق',
+    'subject_accountant' => 'دعتك :org إلى Vyrobel بصفة محاسب',
+    'subject_founder' => 'مساحة عملك على Vyrobel للمؤسسة :org جاهزة',
     'footer_note' => 'يتم إرسالها تلقائيًا عندما يدعو مشغل شخصًا إلى مؤسسته.',
     'ignore_note' => 'إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان — لن يتم إنشاء أي حساب حتى يتم تعيين كلمة مرور.',
     'founder_account' => 'حسابك',

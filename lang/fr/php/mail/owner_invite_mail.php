@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Invitation à rejoindre Vyrobel',
+    'subject_owner' => ':org vous invite à rejoindre votre portail propriétaire sur Vyrobel',
+    'subject_manager' => ':org vous invite à rejoindre Vyrobel en tant que « Directeur d’hôtel »',
+    'subject_accountant' => ':org vous invite à rejoindre Vyrobel en tant que « Comptable »',
+    'subject_founder' => 'Votre organisation Vyrobel pour :org est prête',
     'footer_note' => 'Envoyé automatiquement lorsqu’un exploitant invite une personne dans son organisation.',
     'ignore_note' => 'Si vous ne vous attendiez pas à cet e-mail, vous pouvez l’ignorer en toute sécurité — aucun compte n’est créé tant que vous n’avez pas défini de mot de passe.',
     'founder_account' => 'compte',

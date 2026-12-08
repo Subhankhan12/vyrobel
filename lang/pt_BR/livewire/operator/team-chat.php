@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Enviar',
     'record_voice' => 'Gravar mensagem de voz',
     'composer_hint' => '{1} Enter para enviar · Shift + Enter para nova linha · até :count arquivo de :mb MB|[0,*] Enter para enviar · Shift + Enter para nova linha · até :count arquivos de :mb MB',
+    'composer_hint_kb' => '{1} Enter para enviar · Shift + Enter para nova linha · até :count arquivo de :kb KB|[0,*] Enter para enviar · Shift + Enter para nova linha · até :count arquivos de :kb KB',
     'drop_to_attach' => 'Solte para anexar',
     'new_dialog_sub' => 'Escolha um colega, ou vários para formar um grupo. Somente as pessoas que você adicionar podem ler.',
     'find_colleague' => 'Encontrar um colega',

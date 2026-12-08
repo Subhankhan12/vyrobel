@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Khách mới',
     'guests_count' => '{1}:count khách|[0,*]:count khách',
     'nights_count' => '{1}:count đêm|[0,*]:count đêm',
+    'special_rate' => '{1}Đã đặt với giá đặc biệt: :nightly mỗi đêm (:total cho :count đêm; giá thông thường của đêm này là :usual).|[0,*]Đã đặt với giá đặc biệt: :nightly mỗi đêm (:total cho :count đêm; giá thông thường của những đêm này là :usual).',
+    'booking_only_rate_no_usual' => '{1}Đã đặt với giá thiết lập riêng cho đặt phòng này: :nightly mỗi đêm (:total cho :count đêm). Đêm này không có giá trên trang “Giá”.|[0,*]Đã đặt với giá thiết lập riêng cho đặt phòng này: :nightly mỗi đêm (:total cho :count đêm). Những đêm này không có giá trên trang “Giá”.',
     'channel_direct' => 'Trực tiếp qua Vyrobel',
     'channel_walk_in' => 'Khách vãng lai',
     'channel_ota' => 'Kênh OTA',

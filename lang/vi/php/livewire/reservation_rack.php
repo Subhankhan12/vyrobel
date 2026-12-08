@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Ngừng sử dụng',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Ngày trả phòng phải sau ngày nhận phòng.',
+    'no_price_short' => 'Chưa có giá',
     'check_in_in_past' => 'Ngày nhận phòng không thể ở trong quá khứ — vui lòng chọn hôm nay hoặc một ngày sau đó.',
     'stay_too_long' => 'Mỗi đặt phòng tối đa :max đêm — vui lòng chọn kỳ lưu trú ngắn hơn.',
     'none_bookable_title' => 'Không có phòng nào tại :property có thể nhận đặt phòng',

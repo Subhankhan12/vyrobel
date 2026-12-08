@@ -64,6 +64,7 @@ return [
     'send_aria' => '보내기',
     'record_voice' => '음성 메모 녹음',
     'composer_hint' => '{1}Enter 키로 전송 · Shift + Enter 키로 줄 바꿈 · 최대 :count개 파일(파일당 :mb MB)|[0,*]Enter 키로 전송 · Shift + Enter 키로 줄 바꿈 · 최대 :count개 파일(파일당 :mb MB)',
+    'composer_hint_kb' => '{1}Enter 키로 전송 · Shift + Enter 키로 줄 바꿈 · 최대 :count개 파일(파일당 :kb KB)|[0,*]Enter 키로 전송 · Shift + Enter 키로 줄 바꿈 · 최대 :count개 파일(파일당 :kb KB)',
     'drop_to_attach' => '여기에 놓아 첨부',
     'new_dialog_sub' => '동료 한 명을 선택하거나, 그룹을 만들려면 여러 명을 선택하세요. 추가한 사람만 대화를 읽을 수 있습니다.',
     'find_colleague' => '동료 찾기',

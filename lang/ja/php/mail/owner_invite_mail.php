@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Vyrobelに招待されました',
+    'subject_owner' => ':orgからVyrobelのオーナーポータルに招待されました',
+    'subject_manager' => ':orgから「支配人」としてVyrobelに招待されました',
+    'subject_accountant' => ':orgから「経理担当」としてVyrobelに招待されました',
+    'subject_founder' => ':orgのVyrobelワークスペースの準備が整いました',
     'footer_note' => '運営会社がワークスペースにメンバーを招待すると、自動的に送信されます。',
     'ignore_note' => '心当たりがない場合は、このメールを無視してください。パスワードを設定するまでアカウントは作成されません。',
     'founder_account' => 'アカウント',

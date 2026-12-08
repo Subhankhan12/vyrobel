@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Nu aveți permisiunea de a înregistra o plată.',
     'invalid_payment_amount' => 'Introduceți o sumă validă, de ex. 150 sau 150,00.',
     'nightly_rate_not_allowed' => 'Nu s-a rezervat nimic — doar cineva care gestionează tarifele poate modifica tariful pe noapte al unei rezervări. Rezervați la tariful afișat.',
+    'unpriced_needs_rate' => 'Nu s-a rezervat nimic — aceste nopți nu au preț pe pagina „Tarife și disponibilitate”. Introduceți un preț pe noapte pentru această rezervare sau setați mai întâi prețul pe pagina „Tarife și disponibilitate”.',
     'invalid_nightly_rate' => 'Nu s-a rezervat nimic — introduceți tariful pe noapte ca preț mai mare decât zero și de cel mult :max, de ex. 120 sau 120,50.',
     'choose_override_reason' => 'Alegeți un motiv din listă pentru a rezerva oricum.',
     'override_note_required' => 'Explicați motivul în notă — este obligatorie când alegeți „Alt motiv”.',

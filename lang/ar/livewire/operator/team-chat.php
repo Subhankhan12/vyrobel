@@ -64,6 +64,7 @@ return [
     'send_aria' => 'إرسال',
     'record_voice' => 'تسجيل رسالة صوتية',
     'composer_hint' => '{0} Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفات، :mb ميغابايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى ملف واحد، :mb ميغابايت للملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى ملفان، :mb ميغابايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفات، :mb ميغابايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفًا، :mb ميغابايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملف، :mb ميغابايت لكل ملف',
+    'composer_hint_kb' => '{0} Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفات، :kb كيلوبايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى ملف واحد، :kb كيلوبايت للملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى ملفان، :kb كيلوبايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفات، :kb كيلوبايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملفًا، :kb كيلوبايت لكل ملف|Enter للإرسال · Shift + Enter لسطر جديد · بحد أقصى :count ملف، :kb كيلوبايت لكل ملف',
     'drop_to_attach' => 'الإفلات للإرفاق',
     'new_dialog_sub' => 'يرجى اختيار زميل واحد، أو عدة زملاء لإنشاء مجموعة. لا يستطيع قراءتها إلا الأشخاص الذين تضيفهم.',
     'find_colleague' => 'البحث عن زميل',

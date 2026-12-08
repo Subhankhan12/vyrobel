@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Este convite já foi usado ou cancelado.',
     'invite_cancelled' => 'Convite para :email cancelado — o link não funciona mais.',
     'workspace_paused' => 'Organização em pausa — por enquanto não é possível enviar nem cancelar convites.',
+    'resend_undeliverable' => 'O endereço :email não pode receber e-mails, então nada foi enviado. Confira o endereço, cancele este convite e envie um novo convite para o endereço certo.',
+    'resend_mail_failed' => 'Não foi possível enviar o e-mail para :email agora — nada foi entregue. Tente “Reenviar” de novo daqui a alguns minutos.',
 ];

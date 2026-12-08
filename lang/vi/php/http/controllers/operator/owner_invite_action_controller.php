@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Lời mời này đã được sử dụng hoặc đã bị hủy.',
     'invite_cancelled' => 'Đã hủy lời mời gửi đến :email — liên kết không còn hoạt động.',
     'workspace_paused' => 'Tổ chức đang tạm dừng — tạm thời không thể gửi hoặc hủy lời mời.',
+    'resend_undeliverable' => 'Địa chỉ :email không thể nhận email nên chưa có gì được gửi đi. Vui lòng kiểm tra địa chỉ, hủy lời mời này và mời đúng địa chỉ.',
+    'resend_mail_failed' => 'Hiện chưa gửi được email đến :email — chưa có gì được gửi đến người nhận. Vui lòng thử bấm nút “Gửi lại” lại sau vài phút.',
 ];

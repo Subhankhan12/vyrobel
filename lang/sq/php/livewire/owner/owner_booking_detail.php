@@ -9,6 +9,8 @@ return [
     'new_guest' => 'Vizitor i ri',
     'guests_count' => '{1}:count vizitor|[0,*]:count vizitorë',
     'nights_count' => '{1}:count natë|[0,*]:count netë',
+    'special_rate' => '{1}Rezervuar me një tarifë të veçantë: :nightly për natë (:total për :count natë; çmimi i zakonshëm për këtë natë ishte :usual).|[0,*]Rezervuar me një tarifë të veçantë: :nightly për natë (:total për :count netë; çmimi i zakonshëm për këto netë ishte :usual).',
+    'booking_only_rate_no_usual' => '{1}Rezervuar me një tarifë të caktuar për këtë rezervim: :nightly për natë (:total për :count natë). Kjo natë nuk kishte çmim te «Tarifat».|[0,*]Rezervuar me një tarifë të caktuar për këtë rezervim: :nightly për natë (:total për :count netë). Këto netë nuk kishin çmim te «Tarifat».',
     'channel_direct' => 'Drejtpërdrejt në Vyrobel',
     'channel_walk_in' => 'Pa rezervim',
     'channel_ota' => 'Kanal OTA',

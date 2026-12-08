@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'خارج از سرویس',
     'window_label' => ':from تا :to',
     'check_out_after_check_in' => 'تاریخ خروج باید بعد از تاریخ ورود باشد.',
+    'no_price_short' => 'بدون قیمت',
     'check_in_in_past' => 'تاریخ ورود نمی‌تواند در گذشته باشد — امروز یا بعد از آن را انتخاب کنید.',
     'stay_too_long' => 'هر رزرو حداکثر :max شب می‌تواند باشد — اقامت کوتاه‌تری انتخاب کنید.',
     'none_bookable_title' => 'هیچ‌یک از واحدهای اقامتگاه :property قابل رزرو نیست',

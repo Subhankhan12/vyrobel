@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => '无法邀请此邮箱——它可能已有 Vyrobel 账号。',
     'invite_sent' => '邀请已发送至 :email。',
     'invite_saved_no_mail' => '已为 :email 保存邀请。Vyrobel 目前尚未发送邮件，因此对方尚未收到通知。',
+    'invite_saved_undeliverable' => '已为 :email 保存邀请，但该地址无法接收邮件，因此未发送任何内容。请检查地址，取消此邀请，再用正确的地址重新邀请。',
+    'invite_saved_mail_failed' => '已为 :email 保存邀请，但邮件暂时无法发送，因此对方尚未收到通知。请几分钟后使用“重新发送”。',
 ];

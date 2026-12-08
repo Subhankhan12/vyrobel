@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Retirada de la venta',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'La fecha de salida debe ser posterior a la de llegada.',
+    'no_price_short' => 'Sin precio',
     'check_in_in_past' => 'La fecha de llegada no puede estar en el pasado: elija hoy o una fecha posterior.',
     'stay_too_long' => 'Una reserva puede durar como máximo :max noches: elija una estancia más corta.',
     'none_bookable_title' => 'Ninguna unidad de :property puede aceptar reservas',

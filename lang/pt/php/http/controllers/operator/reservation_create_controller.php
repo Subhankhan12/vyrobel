@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Não tem permissão para registar um pagamento.',
     'invalid_payment_amount' => 'Introduza um valor de pagamento válido, p. ex. 150 ou 150,00.',
     'nightly_rate_not_allowed' => 'Não foi feita nenhuma reserva — só quem gere as tarifas pode alterar a tarifa por noite de uma reserva. Reserve com a tarifa apresentada.',
+    'unpriced_needs_rate' => 'Não foi feita nenhuma reserva — estas noites não têm preço em Tarifas. Introduza um preço por noite para esta reserva ou defina primeiro o preço em Tarifas.',
     'invalid_nightly_rate' => 'Não foi feita nenhuma reserva — introduza a tarifa por noite como um preço superior a zero e até :max, p. ex. 120 ou 120,50.',
     'choose_override_reason' => 'Escolha um motivo da lista para reservar mesmo assim.',
     'override_note_required' => 'Indique o motivo na nota — é obrigatória quando escolhe «Outro».',

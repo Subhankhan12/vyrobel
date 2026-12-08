@@ -64,6 +64,7 @@ return [
     'send_aria' => '送信',
     'record_voice' => 'ボイスメモを録音',
     'composer_hint' => '{1}Enterで送信 · Shift + Enterで改行 · 1回:count件まで（1件:mb MBまで）|[0,*]Enterで送信 · Shift + Enterで改行 · 1回:count件まで（1件:mb MBまで）',
+    'composer_hint_kb' => '{1}Enterで送信 · Shift + Enterで改行 · 1回:count件まで（1件:kb KBまで）|[0,*]Enterで送信 · Shift + Enterで改行 · 1回:count件まで（1件:kb KBまで）',
     'drop_to_attach' => 'ドロップして添付',
     'new_dialog_sub' => '同僚を1名、またはグループにする場合は複数名選んでください。追加したメンバーだけが閲覧できます。',
     'find_colleague' => '同僚を検索',

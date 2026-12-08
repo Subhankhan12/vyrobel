@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'U bent uitgenodigd voor Vyrobel',
+    'subject_owner' => ':org heeft u uitgenodigd voor uw eigenaarsportaal op Vyrobel',
+    'subject_manager' => ':org heeft u uitgenodigd voor Vyrobel als hotelmanager',
+    'subject_accountant' => ':org heeft u uitgenodigd voor Vyrobel als boekhouder',
+    'subject_founder' => 'Uw Vyrobel-organisatie voor :org staat klaar',
     'footer_note' => 'Automatisch verzonden wanneer een exploitant iemand uitnodigt voor de organisatie.',
     'ignore_note' => 'Had u dit niet verwacht? Dan kunt u deze e-mail gerust negeren — er wordt pas een account aangemaakt als u een wachtwoord instelt.',
     'founder_account' => 'account',

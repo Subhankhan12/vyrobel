@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Tidak beroperasi',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Tanggal keberangkatan harus setelah tanggal kedatangan.',
+    'no_price_short' => 'Belum ada harga',
     'check_in_in_past' => 'Check-in tidak boleh di masa lalu — pilih hari ini atau setelahnya.',
     'stay_too_long' => 'Reservasi maksimal :max malam — pilih masa inap yang lebih singkat.',
     'none_bookable_title' => 'Tidak ada unit di properti :property yang dapat dipesan',

@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Nicht im Verkauf',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Der Check-out muss nach dem Check-in liegen.',
+    'no_price_short' => 'Kein Preis',
     'check_in_in_past' => 'Der Check-in kann nicht in der Vergangenheit liegen — wählen Sie heute oder ein späteres Datum.',
     'stay_too_long' => 'Eine Buchung kann höchstens :max Nächte umfassen — wählen Sie einen kürzeren Aufenthalt.',
     'none_bookable_title' => 'Keine Einheit von :property kann eine Buchung annehmen',

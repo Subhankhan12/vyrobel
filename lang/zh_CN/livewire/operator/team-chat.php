@@ -64,6 +64,7 @@ return [
     'send_aria' => '发送',
     'record_voice' => '录制语音留言',
     'composer_hint' => '{1}按 Enter 发送 · 按 Shift + Enter 换行 · 最多 :count 个文件，每个不超过 :mb MB|[0,*]按 Enter 发送 · 按 Shift + Enter 换行 · 最多 :count 个文件，每个不超过 :mb MB',
+    'composer_hint_kb' => '{1}按 Enter 发送 · 按 Shift + Enter 换行 · 最多 :count 个文件，每个不超过 :kb KB|[0,*]按 Enter 发送 · 按 Shift + Enter 换行 · 最多 :count 个文件，每个不超过 :kb KB',
     'drop_to_attach' => '拖放到此处以附加',
     'new_dialog_sub' => '选择一位同事，或选择多位同事创建群组。只有您添加的人才能阅读。',
     'find_colleague' => '查找同事',

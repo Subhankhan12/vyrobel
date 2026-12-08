@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Această invitație a fost deja folosită sau anulată.',
     'invite_cancelled' => 'Invitația trimisă la :email a fost anulată — linkul nu mai funcționează.',
     'workspace_paused' => 'Organizație în pauză — invitațiile nu pot fi trimise sau anulate deocamdată.',
+    'resend_undeliverable' => 'Adresa :email nu poate primi e-mailuri, așa că nu s-a trimis nimic. Verificați adresa, anulați această invitație și trimiteți o invitație la adresa corectă.',
+    'resend_mail_failed' => 'E-mailul către :email nu a putut fi trimis în acest moment — nu s-a livrat nimic. Încercați din nou cu butonul „Retrimitere” peste câteva minute.',
 ];

@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Senden',
     'record_voice' => 'Sprachnachricht aufnehmen',
     'composer_hint' => '{1} Enter zum Senden · Umschalt + Enter für eine neue Zeile · bis zu :count Datei mit je :mb MB|[0,*] Enter zum Senden · Umschalt + Enter für eine neue Zeile · bis zu :count Dateien mit je :mb MB',
+    'composer_hint_kb' => '{1} Enter zum Senden · Umschalt + Enter für eine neue Zeile · bis zu :count Datei mit je :kb KB|[0,*] Enter zum Senden · Umschalt + Enter für eine neue Zeile · bis zu :count Dateien mit je :kb KB',
     'drop_to_attach' => 'Zum Anhängen ablegen',
     'new_dialog_sub' => 'Wählen Sie einen Kollegen oder mehrere für eine Gruppe. Nur die Personen, die Sie hinzufügen, können die Unterhaltung lesen.',
     'find_colleague' => 'Kollegen suchen',

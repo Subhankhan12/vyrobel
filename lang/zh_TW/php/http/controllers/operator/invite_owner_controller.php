@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => '無法邀請此電子郵件——它可能已有 Vyrobel 帳號。',
     'invite_sent' => '邀請已寄送至 :email。',
     'invite_saved_no_mail' => '已儲存 :email 的邀請。Vyrobel 目前尚未寄送電子郵件，因此對方尚未收到通知。',
+    'invite_saved_undeliverable' => '已儲存 :email 的邀請，但該地址無法接收電子郵件，因此未寄出任何內容。請檢查地址，取消此邀請，再以正確的地址重新邀請。',
+    'invite_saved_mail_failed' => '已儲存 :email 的邀請，但目前無法寄出電子郵件，因此對方尚未收到通知。請於幾分鐘後使用「重新寄送」。',
 ];

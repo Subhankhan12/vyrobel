@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Bạn được mời tham gia Vyrobel',
+    'subject_owner' => 'Đơn vị quản lý :org đã mời bạn vào cổng thông tin chủ sở hữu của bạn trên Vyrobel',
+    'subject_manager' => 'Tổ chức :org đã mời bạn tham gia Vyrobel với vai trò “Quản lý khách sạn”',
+    'subject_accountant' => 'Đơn vị quản lý :org đã mời bạn tham gia Vyrobel với vai trò “Kế toán”',
+    'subject_founder' => 'Tổ chức Vyrobel của bạn cho :org đã sẵn sàng',
     'footer_note' => 'Email được gửi tự động khi một đơn vị quản lý mời người khác vào tổ chức của họ.',
     'ignore_note' => 'Nếu bạn không mong đợi email này, bạn có thể bỏ qua — sẽ không có tài khoản nào được tạo cho đến khi bạn đặt mật khẩu.',
     'founder_account' => 'tài khoản',

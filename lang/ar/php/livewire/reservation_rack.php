@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'موقوفة عن البيع',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
+    'no_price_short' => 'بلا سعر',
     'check_in_in_past' => 'لا يمكن أن يكون تاريخ الوصول في الماضي — يرجى اختيار اليوم أو تاريخ لاحق.',
     'stay_too_long' => 'لا يمكن أن تتجاوز مدة الحجز :max ليلة — يرجى اختيار إقامة أقصر.',
     'none_bookable_title' => 'لا توجد أي وحدة في :property تقبل الحجوزات',

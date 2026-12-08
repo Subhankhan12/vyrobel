@@ -64,6 +64,7 @@ return [
     'send_aria' => '傳送',
     'record_voice' => '錄製語音訊息',
     'composer_hint' => '{1}按 Enter 傳送 · Shift + Enter 換行 · 最多 :count 個檔案，每個上限 :mb MB|[0,*]按 Enter 傳送 · Shift + Enter 換行 · 最多 :count 個檔案，每個上限 :mb MB',
+    'composer_hint_kb' => '{1}按 Enter 傳送 · Shift + Enter 換行 · 最多 :count 個檔案，每個上限 :kb KB|[0,*]按 Enter 傳送 · Shift + Enter 換行 · 最多 :count 個檔案，每個上限 :kb KB',
     'drop_to_attach' => '放開以附加',
     'new_dialog_sub' => '選擇一位同事，或選擇多位同事建立群組。只有您加入的成員可以閱讀。',
     'find_colleague' => '尋找同事',

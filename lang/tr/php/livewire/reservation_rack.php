@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Kullanım dışı',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Çıkış tarihi, giriş tarihinden sonra olmalıdır.',
+    'no_price_short' => 'Fiyat yok',
     'check_in_in_past' => 'Giriş tarihi geçmişte olamaz — bugünü veya sonraki bir günü seçin.',
     'stay_too_long' => 'Bir rezervasyon en fazla :max gece olabilir — daha kısa bir konaklama seçin.',
     'none_bookable_title' => ':property tesisindeki birimlerin hiçbiri rezervasyon alamıyor',

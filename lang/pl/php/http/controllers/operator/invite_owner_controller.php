@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Nie można zaprosić tego adresu e-mail – być może ma już konto w systemie Vyrobel.',
     'invite_sent' => 'Wysłano zaproszenie na adres :email.',
     'invite_saved_no_mail' => 'Zapisano zaproszenie dla adresu :email. Vyrobel nie wysyła jeszcze e-maili, więc ta osoba nie została o nim poinformowana.',
+    'invite_saved_undeliverable' => 'Zapisano zaproszenie dla adresu :email, ale ten adres nie może odbierać poczty, więc nic nie zostało wysłane. Sprawdź adres, anuluj to zaproszenie i wyślij zaproszenie na właściwy adres.',
+    'invite_saved_mail_failed' => 'Zapisano zaproszenie dla adresu :email, ale nie udało się teraz wysłać e-maila, więc ta osoba nie została o nim poinformowana. Za kilka minut użyj przycisku „Wyślij ponownie”.',
 ];

@@ -9,6 +9,8 @@ return [
     'new_guest' => 'ผู้เข้าพักใหม่',
     'guests_count' => '{1}ผู้เข้าพัก :count คน|[0,*]ผู้เข้าพัก :count คน',
     'nights_count' => '{1}:count คืน|[0,*]:count คืน',
+    'special_rate' => '{1}จองในราคาพิเศษ: :nightly ต่อคืน (:total สำหรับ :count คืน ราคาปกติของคืนนี้คือ :usual)|[0,*]จองในราคาพิเศษ: :nightly ต่อคืน (:total สำหรับ :count คืน ราคาปกติของคืนเหล่านี้คือ :usual)',
+    'booking_only_rate_no_usual' => '{1}จองในราคาที่กำหนดสำหรับการจองนี้: :nightly ต่อคืน (:total สำหรับ :count คืน) คืนนี้ไม่มีราคาในหน้า “ราคา”|[0,*]จองในราคาที่กำหนดสำหรับการจองนี้: :nightly ต่อคืน (:total สำหรับ :count คืน) คืนเหล่านี้ไม่มีราคาในหน้า “ราคา”',
     'channel_direct' => 'จองตรงผ่าน Vyrobel',
     'channel_walk_in' => 'วอล์กอิน',
     'channel_ota' => 'ช่องทางขาย OTA',

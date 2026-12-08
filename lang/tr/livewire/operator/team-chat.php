@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Gönder',
     'record_voice' => 'Sesli not kaydet',
     'composer_hint' => '{1} Göndermek için Enter · Yeni satır için Shift + Enter · en fazla :count dosya, her biri en fazla :mb MB|[0,*] Göndermek için Enter · Yeni satır için Shift + Enter · en fazla :count dosya, her biri en fazla :mb MB',
+    'composer_hint_kb' => '{1} Göndermek için Enter · Yeni satır için Shift + Enter · en fazla :count dosya, her biri en fazla :kb KB|[0,*] Göndermek için Enter · Yeni satır için Shift + Enter · en fazla :count dosya, her biri en fazla :kb KB',
     'drop_to_attach' => 'Eklemek için bırakın',
     'new_dialog_sub' => 'Bir iş arkadaşınızı ya da grup için birkaç kişiyi seçin. Yalnızca eklediğiniz kişiler okuyabilir.',
     'find_colleague' => 'İş arkadaşı bul',

@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Bu e-posta adresi davet edilemez — zaten bir Vyrobel hesabı olabilir.',
     'invite_sent' => 'Davet :email adresine gönderildi.',
     'invite_saved_no_mail' => ':email için davet kaydedildi. Vyrobel henüz e-posta göndermiyor; bu nedenle kişi bilgilendirilmedi.',
+    'invite_saved_undeliverable' => ':email için davet kaydedildi, ancak bu adres e-posta alamıyor; bu nedenle hiçbir şey gönderilmedi. Adresi kontrol edin, bu daveti iptal edin ve doğru adrese davet gönderin.',
+    'invite_saved_mail_failed' => ':email için davet kaydedildi, ancak e-posta şu anda gönderilemedi; bu nedenle kişi bilgilendirilmedi. Birkaç dakika sonra “Yeniden gönder” düğmesini kullanın.',
 ];

@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Această adresă de e-mail nu poate fi invitată — poate avea deja un cont Vyrobel.',
     'invite_sent' => 'Invitația a fost trimisă la :email.',
     'invite_saved_no_mail' => 'Invitația a fost salvată pentru :email. Vyrobel nu trimite încă e-mailuri, așa că persoana nu a fost înștiințată.',
+    'invite_saved_undeliverable' => 'Invitația a fost salvată pentru :email, dar această adresă nu poate primi e-mailuri, așa că nu s-a trimis nimic. Verificați adresa, anulați această invitație și trimiteți o invitație la adresa corectă.',
+    'invite_saved_mail_failed' => 'Invitația a fost salvată pentru :email, dar e-mailul nu a putut fi trimis în acest moment, așa că persoana nu a fost înștiințată. Folosiți butonul „Retrimitere” peste câteva minute.',
 ];

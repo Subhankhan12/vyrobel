@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Undangan tersebut sudah digunakan atau dibatalkan.',
     'invite_cancelled' => 'Undangan ke :email dibatalkan — tautannya tidak berlaku lagi.',
     'workspace_paused' => 'Organisasi dijeda — undangan tidak dapat dikirim atau dibatalkan untuk sementara.',
+    'resend_undeliverable' => 'Alamat :email tidak dapat menerima email, jadi tidak ada yang dikirim. Periksa alamatnya, batalkan undangan ini, lalu undang alamat yang benar.',
+    'resend_mail_failed' => 'Email ke :email tidak dapat dikirim saat ini — tidak ada yang diterima. Coba klik tombol “Kirim ulang” lagi dalam beberapa menit.',
 ];

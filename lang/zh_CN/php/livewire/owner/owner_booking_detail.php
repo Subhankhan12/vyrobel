@@ -9,6 +9,8 @@ return [
     'new_guest' => '新客人',
     'guests_count' => '{1}:count 位客人|[0,*]:count 位客人',
     'nights_count' => '{1}:count 晚|[0,*]:count 晚',
+    'special_rate' => '{1}以特别房价预订：每晚 :nightly（:count 晚共 :total；这一晚的常规价格为 :usual）。|[0,*]以特别房价预订：每晚 :nightly（:count 晚共 :total；这些夜晚的常规价格为 :usual）。',
+    'booking_only_rate_no_usual' => '{1}以此预订专属的房价预订：每晚 :nightly（:count 晚共 :total）。当时“房价”中这一晚没有价格。|[0,*]以此预订专属的房价预订：每晚 :nightly（:count 晚共 :total）。当时“房价”中这些夜晚没有价格。',
     'channel_direct' => 'Vyrobel 直订',
     'channel_walk_in' => '上门散客',
     'channel_ota' => 'OTA 渠道',

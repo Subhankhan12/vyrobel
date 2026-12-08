@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Interditada',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'O check-out deve ser depois do check-in.',
+    'no_price_short' => 'Sem preço',
     'check_in_in_past' => 'O check-in não pode ser no passado — escolha hoje ou uma data posterior.',
     'stay_too_long' => 'Uma reserva pode ter no máximo :max noites — escolha uma estadia mais curta.',
     'none_bookable_title' => 'Nenhuma unidade da propriedade :property pode receber reservas',

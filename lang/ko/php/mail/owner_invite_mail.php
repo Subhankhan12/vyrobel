@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Vyrobel에 초대되었습니다',
+    'subject_owner' => ':org에서 Vyrobel 소유주 포털에 초대했습니다',
+    'subject_manager' => ':org에서 Vyrobel에 “호텔 매니저”로 초대했습니다',
+    'subject_accountant' => ':org에서 Vyrobel에 “회계 담당자”로 초대했습니다',
+    'subject_founder' => 'Vyrobel에 :org 워크스페이스가 준비되었습니다',
     'footer_note' => '운영사가 워크스페이스에 사용자를 초대하면 자동으로 발송되는 이메일입니다.',
     'ignore_note' => '예상하지 못한 이메일이라면 무시하셔도 됩니다. 비밀번호를 설정하기 전에는 계정이 만들어지지 않습니다.',
     'founder_account' => '계정',

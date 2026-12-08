@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Ky email nuk mund të ftohet — mund të ketë tashmë një llogari Vyrobel.',
     'invite_sent' => 'Ftesa u dërgua te :email.',
     'invite_saved_no_mail' => 'Ftesa për adresën :email u ruajt. Vyrobel nuk dërgon ende email, ndaj nuk janë njoftuar.',
+    'invite_saved_undeliverable' => 'Ftesa për adresën :email u ruajt, por kjo adresë nuk mund të marrë email, ndaj nuk u dërgua asgjë. Kontrolloni adresën, anulojeni këtë ftesë dhe dërgoni një ftesë te adresa e saktë.',
+    'invite_saved_mail_failed' => 'Ftesa për adresën :email u ruajt, por email-i nuk u dërgua dot tani, ndaj nuk janë njoftuar. Përdorni «Ridërgo» pas pak minutash.',
 ];

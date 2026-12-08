@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Não é possível convidar esse e-mail — pode já ter uma conta Vyrobel.',
     'invite_sent' => 'Convite enviado para :email.',
     'invite_saved_no_mail' => 'Convite guardado para :email. A Vyrobel ainda não está a enviar e-mails, por isso a pessoa ainda não foi informada.',
+    'invite_saved_undeliverable' => 'Convite guardado para :email, mas esse endereço não pode receber e-mails, por isso não foi enviado nada. Verifique o endereço, cancele este convite e envie um novo convite para o endereço correto.',
+    'invite_saved_mail_failed' => 'Convite guardado para :email, mas não foi possível enviar o e-mail neste momento, por isso a pessoa ainda não foi informada. Use «Reenviar» dentro de alguns minutos.',
 ];

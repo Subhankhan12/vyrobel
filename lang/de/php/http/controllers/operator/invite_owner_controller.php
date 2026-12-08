@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Diese E-Mail-Adresse kann nicht eingeladen werden — möglicherweise besteht dafür bereits ein Vyrobel-Konto.',
     'invite_sent' => 'Einladung an :email gesendet.',
     'invite_saved_no_mail' => 'Einladung für :email gespeichert. Vyrobel versendet noch keine E-Mails, daher wurde die Person noch nicht informiert.',
+    'invite_saved_undeliverable' => 'Einladung für :email gespeichert, aber diese Adresse kann keine E-Mails empfangen, daher wurde nichts gesendet. Prüfen Sie die Adresse, widerrufen Sie diese Einladung und laden Sie die richtige Adresse ein.',
+    'invite_saved_mail_failed' => 'Einladung für :email gespeichert, aber die E-Mail konnte gerade nicht gesendet werden, daher wurde die Person noch nicht informiert. Nutzen Sie in einigen Minuten „Erneut senden“.',
 ];

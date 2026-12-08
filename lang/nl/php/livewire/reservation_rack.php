@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Buiten gebruik',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'De vertrekdatum moet na de aankomstdatum liggen.',
+    'no_price_short' => 'Geen prijs',
     'check_in_in_past' => 'De aankomstdatum kan niet in het verleden liggen — kies vandaag of later.',
     'stay_too_long' => 'Een reservering kan maximaal :max nachten duren — kies een korter verblijf.',
     'none_bookable_title' => 'Geen enkele eenheid van :property kan een reservering aannemen',

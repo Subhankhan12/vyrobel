@@ -64,6 +64,7 @@ return [
     'send_aria' => 'Gửi',
     'record_voice' => 'Ghi âm tin nhắn thoại',
     'composer_hint' => '{1}Enter để gửi · Shift + Enter để xuống dòng · tối đa :count tệp, mỗi tệp :mb MB|[0,*]Enter để gửi · Shift + Enter để xuống dòng · tối đa :count tệp, mỗi tệp :mb MB',
+    'composer_hint_kb' => '{1}Enter để gửi · Shift + Enter để xuống dòng · tối đa :count tệp, mỗi tệp :kb KB|[0,*]Enter để gửi · Shift + Enter để xuống dòng · tối đa :count tệp, mỗi tệp :kb KB',
     'drop_to_attach' => 'Thả để đính kèm',
     'new_dialog_sub' => 'Chọn một đồng nghiệp, hoặc nhiều người để tạo nhóm. Chỉ những người bạn thêm mới đọc được.',
     'find_colleague' => 'Tìm đồng nghiệp',

@@ -14,6 +14,7 @@ return [
     'no_payment_permission' => 'Vous n’avez pas l’autorisation d’enregistrer un paiement.',
     'invalid_payment_amount' => 'Saisissez un montant de paiement valide, ex. 150 ou 150,00.',
     'nightly_rate_not_allowed' => 'Aucune réservation n’a été créée — seule une personne qui gère les tarifs peut modifier le tarif par nuit d’une réservation. Réservez au tarif affiché.',
+    'unpriced_needs_rate' => 'Aucune réservation n’a été créée — ces nuits n’ont pas de prix dans « Tarifs et disponibilités ». Saisissez un prix par nuit pour cette réservation, ou définissez d’abord le prix dans « Tarifs et disponibilités ».',
     'invalid_nightly_rate' => 'Aucune réservation n’a été créée — saisissez un tarif par nuit supérieur à zéro et inférieur ou égal à :max, ex. 120 ou 120,50.',
     'choose_override_reason' => 'Choisissez un motif dans la liste pour réserver quand même.',
     'override_note_required' => 'Précisez le motif dans la note — c’est obligatoire lorsque vous choisissez « Autre ».',

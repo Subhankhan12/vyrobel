@@ -4,6 +4,10 @@
 
 return [
     'subject' => 'Anda diundang ke Vyrobel',
+    'subject_owner' => ':org mengundang Anda ke portal pemilik Anda di Vyrobel',
+    'subject_manager' => ':org mengundang Anda ke Vyrobel sebagai “Manajer hotel”',
+    'subject_accountant' => ':org mengundang Anda ke Vyrobel sebagai “Akuntan”',
+    'subject_founder' => 'Organisasi Vyrobel Anda untuk :org sudah siap',
     'footer_note' => 'Dikirim otomatis saat pengelola mengundang seseorang ke organisasinya.',
     'ignore_note' => 'Jika Anda tidak mengharapkan email ini, Anda dapat mengabaikannya dengan aman — akun tidak akan dibuat sampai Anda mengatur kata sandi.',
     'founder_account' => 'akun',

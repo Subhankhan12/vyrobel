@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => '该邀请已被使用或已取消。',
     'invite_cancelled' => '已取消发送至 :email 的邀请——该链接已失效。',
     'workspace_paused' => '组织已暂停——目前无法发送或取消邀请。',
+    'resend_undeliverable' => ':email 无法接收邮件，因此未发送任何内容。请检查地址，取消此邀请，再用正确的地址重新邀请。',
+    'resend_mail_failed' => '暂时无法向 :email 发送邮件——未送达任何内容。请几分钟后再次使用“重新发送”。',
 ];

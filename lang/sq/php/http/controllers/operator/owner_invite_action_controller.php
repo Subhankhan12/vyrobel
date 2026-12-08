@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Kjo ftesë është përdorur ose anuluar tashmë.',
     'invite_cancelled' => 'Ftesa për adresën :email u anulua — lidhja nuk funksionon më.',
     'workspace_paused' => 'Organizata është në pauzë — ftesat nuk mund të dërgohen ose anulohen për momentin.',
+    'resend_undeliverable' => 'Adresa :email nuk mund të marrë email, ndaj nuk u dërgua asgjë. Kontrolloni adresën, anulojeni këtë ftesë dhe dërgoni një ftesë te adresa e saktë.',
+    'resend_mail_failed' => 'Email-i për adresën :email nuk u dërgua dot tani — nuk u dorëzua asgjë. Provoni përsëri «Ridërgo» pas pak minutash.',
 ];

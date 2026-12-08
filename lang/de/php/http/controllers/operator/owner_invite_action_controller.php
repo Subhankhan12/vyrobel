@@ -11,4 +11,6 @@ return [
     'already_used_or_cancelled' => 'Diese Einladung wurde bereits verwendet oder widerrufen.',
     'invite_cancelled' => 'Einladung an :email widerrufen — der Link funktioniert nicht mehr.',
     'workspace_paused' => 'Organisation pausiert — Einladungen können vorerst weder gesendet noch widerrufen werden.',
+    'resend_undeliverable' => ':email kann keine E-Mails empfangen, daher wurde nichts gesendet. Prüfen Sie die Adresse, widerrufen Sie diese Einladung und laden Sie die richtige Adresse ein.',
+    'resend_mail_failed' => 'Die E-Mail an :email konnte gerade nicht gesendet werden — es wurde nichts zugestellt. Versuchen Sie es in einigen Minuten noch einmal mit „Erneut senden“.',
 ];

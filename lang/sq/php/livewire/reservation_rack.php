@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Jashtë përdorimit',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'Largimi duhet të jetë pas mbërritjes.',
+    'no_price_short' => 'Pa çmim',
     'check_in_in_past' => 'Mbërritja nuk mund të jetë në të kaluarën — zgjidhni sot ose një datë më të vonë.',
     'stay_too_long' => 'Qëndrimi maksimal për një rezervim është :max netë — zgjidhni një qëndrim më të shkurtër.',
     'none_bookable_title' => 'Asnjë njësi e strukturës :property nuk pranon rezervime',

@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => '使用不可',
     'window_label' => ':from〜:to',
     'check_out_after_check_in' => 'チェックアウトはチェックインより後の日付にしてください。',
+    'no_price_short' => '料金未設定',
     'check_in_in_past' => 'チェックインに過去の日付は指定できません。本日以降を選択してください。',
     'stay_too_long' => '1件の予約は最大:max泊までです。宿泊期間を短くしてください。',
     'none_bookable_title' => ':propertyには予約を受け付けられる客室がありません',

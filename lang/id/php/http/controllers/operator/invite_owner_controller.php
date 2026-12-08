@@ -16,4 +16,6 @@ return [
     'email_cannot_be_invited' => 'Email tersebut tidak dapat diundang — mungkin sudah memiliki akun Vyrobel.',
     'invite_sent' => 'Undangan berhasil dikirim ke :email.',
     'invite_saved_no_mail' => 'Undangan untuk :email berhasil disimpan. Vyrobel belum mengirim email, jadi mereka belum diberi tahu.',
+    'invite_saved_undeliverable' => 'Undangan untuk :email berhasil disimpan, tetapi alamat tersebut tidak dapat menerima email, jadi tidak ada yang dikirim. Periksa alamatnya, batalkan undangan ini, lalu undang alamat yang benar.',
+    'invite_saved_mail_failed' => 'Undangan untuk :email berhasil disimpan, tetapi emailnya tidak dapat dikirim saat ini, jadi mereka belum diberi tahu. Klik tombol “Kirim ulang” dalam beberapa menit.',
 ];

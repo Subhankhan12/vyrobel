@@ -9,6 +9,8 @@ return [
     'new_guest' => '새 고객',
     'guests_count' => '{1}:count명|[0,*]:count명',
     'nights_count' => '{1}:count박|[0,*]:count박',
+    'special_rate' => '{1}특별 요금으로 예약되었습니다: 1박 :nightly(:count박 총 :total, 이 날짜의 평소 요금은 :usual).|[0,*]특별 요금으로 예약되었습니다: 1박 :nightly(:count박 총 :total, 이 날짜의 평소 요금은 :usual).',
+    'booking_only_rate_no_usual' => '{1}이 예약에만 설정된 요금으로 예약되었습니다: 1박 :nightly(:count박 총 :total). 이 날짜에는 “요금” 페이지에 설정된 요금이 없었습니다.|[0,*]이 예약에만 설정된 요금으로 예약되었습니다: 1박 :nightly(:count박 총 :total). 이 날짜에는 “요금” 페이지에 설정된 요금이 없었습니다.',
     'channel_direct' => 'Vyrobel 직접 예약',
     'channel_walk_in' => '워크인',
     'channel_ota' => 'OTA 채널',

@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Fora de serviço',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'A data de partida tem de ser posterior à data de chegada.',
+    'no_price_short' => 'Sem preço',
     'check_in_in_past' => 'A data de chegada não pode ser no passado — escolha hoje ou uma data posterior.',
     'stay_too_long' => 'Uma reserva pode ter no máximo :max noites — escolha uma estadia mais curta.',
     'none_bookable_title' => 'Nenhuma unidade do alojamento :property pode receber reservas',

@@ -7,6 +7,7 @@ return [
     'state_out_of_service' => 'Fuori servizio',
     'window_label' => ':from – :to',
     'check_out_after_check_in' => 'La data di partenza deve essere successiva alla data di arrivo.',
+    'no_price_short' => 'Nessun prezzo',
     'check_in_in_past' => 'La data di arrivo non può essere nel passato: scegliere oggi o una data successiva.',
     'stay_too_long' => 'Una prenotazione non può superare il numero massimo di notti (:max): scegliere un soggiorno più breve.',
     'none_bookable_title' => 'Nessuna unità di :property può accettare prenotazioni',
