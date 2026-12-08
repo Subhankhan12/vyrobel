@@ -9,10 +9,15 @@ use App\Models\FolioItem;
 use App\Models\RateCalendar;
 use App\Models\Reservation;
 use App\Models\ReservationUnit;
+use App\Models\Restriction;
+use App\Models\RoomType;
+use App\Models\Unit;
 use App\Models\UnitRateOverride;
 use App\Models\User;
 use App\Services\AssignmentService;
+use App\Services\AvailabilityService;
 use App\Services\RateAndRestrictionService;
+use App\Support\Authorization\ReservationRead;
 use App\Support\Money\Money;
 use App\Support\Money\MoneyFormatter;
 use App\Support\Operator\CalendarReturn;
@@ -24,6 +29,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 uses(DatabaseTransactions::class);
@@ -154,7 +160,8 @@ it('⚠️⚠️ shows on the New reservation page the same nightly rates and to
     $boot = rpBoot($html);
 
     expect($html)->toContain('€100.00–€130.00 a night')->toContain(MoneyFormatter::display(36000, 'EUR'))
-        ->and($boot['roomTypes'][$s['roomType']->id]['price'])->toBe(36000)
+        // ⚠️ 2026-12-08 (D-RACK-TOTAL-COPY): every unit's stay charge as StayRoomCharge::rack() gives it — read by the script, not derived
+        ->and(array_values((array) $boot['roomTypes'][$s['roomType']->id]['rack'][$s['ratePlan']->id]))->toBe(array_fill(0, count($s['units']), 36000))
         // the nights differ, so the booking-only rate box starts empty rather than at a price nobody set
         ->and($boot['roomTypes'][$s['roomType']->id]['planNightly'][$s['ratePlan']->id] ?? null)->toBe('');
 
@@ -459,4 +466,193 @@ it('⚠️⚠️ keeps the record of a typed rate with its booking — even when
     expect($audit)->not->toBeNull()
         ->and($audit->after)->toMatchArray(['rack_minor' => 36000, 'nightly_minor' => 15000, 'applied_minor' => 45000]);
     expect(DomainEvent::query()->where('event_type', 'reservation.rate_overridden')->where('subject_id', $r->id)->exists())->toBeTrue();
+});
+
+// ── 2026-12-08 — A ROOM TYPE WITH NO PRICE: "Offer both, booking-only first" (the founder) ───────────────────────────────
+// Whoever manages rates may book a room type Rates & Availability has not priced for these nights at a nightly price typed for
+// that booking only; nothing is written to Rates; the record says there was no usual price. Anyone else is refused.
+
+/** The scenario with NO price at all for September (its plan exists; no rate row is written). */
+function rpUnpriced(int $units = 2): array
+{
+    return seedScenario($units);
+}
+
+it('⚠️⚠️ books a room type with no price at a nightly price typed for that booking only — and writes nothing to Rates', function () {
+    $s = rpUnpriced();
+    $manager = operatorUser($s, [], 'Hotel Manager');
+    $before = rpRateRows($s);
+
+    $this->actingAs($manager)->post(route('app.reservations.create'), rpBooking($s, ['nightly_rate' => '90']))
+        ->assertRedirect()->assertSessionHasNoErrors();
+    $r = Reservation::query()->where('organization_id', $s['org']->id)->latest('created_at')->firstOrFail();
+
+    // €90 × 3 nights, on the line, the total and the folio's room charge — on the room type's main plan
+    $line = ReservationUnit::query()->where('reservation_id', $r->id)->firstOrFail();
+    expect((int) $line->price_minor)->toBe(27000)
+        ->and((string) $line->rate_plan_id)->toBe((string) $s['ratePlan']->id)
+        ->and((int) $r->total_minor)->toBe(27000)
+        ->and((int) FolioItem::query()->whereHas('folio', fn ($q) => $q->where('reservation_id', $r->id))->where('type', 'room')->sum('amount_minor'))->toBe(27000);
+
+    // the record: there was no usual price — never a made-up one
+    $audit = AuditEvent::query()->where('action', 'reservation.rate_overridden')->where('subject_id', $r->id)->firstOrFail();
+    expect($audit->before)->toBe(['price_minor' => null])
+        ->and($audit->after)->toMatchArray(['rack_minor' => null, 'nightly_minor' => 9000, 'applied_minor' => 27000, 'nights' => 3]);
+    expect(DomainEvent::query()->where('event_type', 'reservation.rate_overridden')->where('subject_id', $r->id)->firstOrFail()->payload)
+        ->toMatchArray(['rack_minor' => null, 'nightly_minor' => 9000, 'applied_minor' => 27000]);
+
+    // Rates & Availability exactly as it was — still no price for anyone else
+    expect(rpRateRows($s))->toBe($before);
+});
+
+it('⚠️⚠️ refuses a room type with no price to anyone who does not manage rates — typed price or not — and books nothing', function (string $role) {
+    $s = rpUnpriced();
+    $user = operatorUser($s, [], $role);
+    app(PermissionRegistrar::class)->setPermissionsTeamId($s['org']->id);
+    expect($user->can('reservations.create'))->toBeTrue()->and($user->can('rates.manage'))->toBeFalse();
+
+    foreach ([[], ['nightly_rate' => '90']] as $extra) {
+        $this->actingAs($user)->post(route('app.reservations.create'), rpBooking($s, $extra))
+            ->assertRedirect()->assertSessionHas('new_reservation_notice', __('php/http/controllers/operator/reservation_create_controller.room_not_free_or_unpriced'));
+    }
+    expect(Reservation::query()->where('organization_id', $s['org']->id)->count())->toBe(0);
+})->with(['Front Desk', 'Reservation Agent']);
+
+it('⚠️ refuses a room type with no price when no nightly price is typed — never a booking charged nothing', function () {
+    $s = rpUnpriced();
+
+    $this->actingAs(operatorUser($s, [], 'Hotel Manager'))->post(route('app.reservations.create'), rpBooking($s))
+        ->assertRedirect()->assertSessionHas('new_reservation_notice', __('php/http/controllers/operator/reservation_create_controller.unpriced_needs_rate'));
+
+    expect(Reservation::query()->where('organization_id', $s['org']->id)->count())->toBe(0);
+});
+
+it('⚠️ refuses a room type with no plan at all — there is nothing to book its line on', function () {
+    $s = rpUnpriced();
+    $bare = RoomType::create(['property_id' => $s['property']->id, 'name' => 'No plan', 'kind' => 'room']);
+    $unit = Unit::create(['property_id' => $s['property']->id, 'room_type_id' => $bare->id, 'code' => 'NP1']);
+    app(AvailabilityService::class)->recompute($bare->id, '2026-09-01', '2026-09-10');
+
+    $this->actingAs(operatorUser($s, [], 'Hotel Manager'))->post(route('app.reservations.create'), rpBooking($s, [
+        'room_type_id' => $bare->id, 'unit_id' => $unit->id, 'nightly_rate' => '90',
+    ]))->assertRedirect()->assertSessionHas('new_reservation_notice', __('php/http/controllers/operator/reservation_create_controller.room_not_free_or_unpriced'));
+
+    expect(Reservation::query()->where('organization_id', $s['org']->id)->count())->toBe(0);
+});
+
+it('⚠️⚠️ lists a room type with no price on the Calendar dialog as "No price" — for whoever manages rates only', function () {
+    $s = rpUnpriced();
+
+    $manager = rpCalendar(operatorUser($s, [], 'Hotel Manager'), RP_DIALOG);
+    expect($manager)->toContain('data-unpriced="1"')
+        ->toContain(e(__('php/livewire/reservation_rack.no_price_short')))
+        ->toContain(e(__('livewire/operator/partials/rack-new-reservation.book_at_own_price')));
+
+    $desk = rpCalendar(operatorUser($s, [], 'Front Desk'), RP_DIALOG);
+    expect($desk)->not->toContain('data-unpriced="1"')
+        ->not->toContain(e(__('livewire/operator/partials/rack-new-reservation.book_at_own_price')));
+});
+
+it('⚠️⚠️ offers a room type with no price on the New reservation page — for whoever manages rates only, with no rack charge', function () {
+    $s = rpUnpriced();
+    $stay = '?check_in='.RP_CI.'&check_out='.RP_CO;
+
+    $boot = rpBoot(rpWizard(operatorUser($s, [], 'Hotel Manager'), $stay));
+    $rt = $boot['roomTypes'][$s['roomType']->id] ?? null;
+    expect($rt)->not->toBeNull()
+        ->and($rt['unpriced'])->toBeTrue()
+        ->and((array) $rt['rack'])->toBe([]);
+
+    $desk = rpBoot(rpWizard(operatorUser($s, [], 'Front Desk'), $stay));
+    expect($desk['roomTypes'][$s['roomType']->id] ?? null)->toBeNull();
+});
+
+it('⚠️⚠️ brings a refused booking from the Calendar dialog BACK to the dialog — same stay, unit and typed rate (D-RACK-REFUSAL-RETURN)', function () {
+    $s = rpUnpriced();
+    $manager = operatorUser($s, [], 'Hotel Manager');
+    $back = [
+        'return' => CalendarReturn::TOKEN, 'return_start' => '2026-09-01', 'return_days' => '7',
+        'return_check_in' => RP_CI, 'return_check_out' => RP_CO, 'return_unit' => $s['units'][1]->id, 'return_rate' => '',
+    ];
+
+    // no typed price on a room type with none: refused, and back in the dialog — not the full New reservation form
+    $this->actingAs($manager)->post(route('app.reservations.create'), rpBooking($s, ['unit_id' => $s['units'][1]->id] + $back))
+        ->assertRedirect(route('app.calendar', ['start' => '2026-09-01', 'days' => 7, 'new' => 1, 'ci' => RP_CI, 'co' => RP_CO, 'unit' => $s['units'][1]->id, 'kept' => 1]))
+        ->assertSessionHas('calendar_dialog_error', __('php/http/controllers/operator/reservation_create_controller.unpriced_needs_rate'));
+
+    // a refused typed rate comes back with it
+    $this->actingAs($manager)->post(route('app.reservations.create'), rpBooking($s, ['unit_id' => $s['units'][1]->id, 'nightly_rate' => 'lots'] + array_merge($back, ['return_rate' => '95'])))
+        ->assertRedirect(route('app.calendar', ['start' => '2026-09-01', 'days' => 7, 'new' => 1, 'ci' => RP_CI, 'co' => RP_CO, 'unit' => $s['units'][1]->id, 'rate' => '95.00', 'kept' => 1]))
+        ->assertSessionHas('calendar_dialog_error');
+
+    expect(Reservation::query()->where('organization_id', $s['org']->id)->count())->toBe(0);
+});
+
+it('⚠️ still takes a refusal on the stay’s rules to the FULL form, even from the Calendar dialog — the override is chosen only there', function () {
+    $s = rpScenario();
+    Restriction::query()->updateOrCreate(
+        ['room_type_id' => (string) $s['roomType']->id, 'rate_plan_id' => null, 'date' => RP_CI],
+        ['min_stay' => 7, 'organization_id' => (string) $s['org']->id],
+    );
+
+    $response = $this->actingAs(operatorUser($s, [], 'Hotel Manager'))->post(route('app.reservations.create'), rpBooking($s, [
+        'return' => CalendarReturn::TOKEN, 'return_start' => '2026-09-01', 'return_days' => '7',
+        'return_check_in' => RP_CI, 'return_check_out' => RP_CO, 'return_unit' => $s['units'][0]->id,
+    ]))->assertRedirect()->assertSessionHas('restriction_breaches');
+
+    expect((string) $response->headers->get('Location'))->toStartWith(url('/app/reservations/create'))->not->toContain('/app/calendar')
+        ->and(Reservation::query()->where('organization_id', $s['org']->id)->count())->toBe(0);
+});
+
+it('⚠️⚠️ ends a booking on the "Reservation confirmed" card with "Back to Reservations" — and never shows it to someone the list refuses', function () {
+    $s = rpScenario();
+    $manager = operatorUser($s, [], 'Hotel Manager');
+    $label = e(__('livewire/operator/new-reservation.back_to_reservations'));
+    $done = function (User $user, int $unit) use ($s): string {
+        $this->actingAs($user)->post(route('app.reservations.create'), rpBooking($s, ['unit_id' => $s['units'][$unit]->id, 'guest_first_name' => 'R'.$unit]))
+            ->assertRedirect();
+        $r = Reservation::query()->where('organization_id', $s['org']->id)->latest('created_at')->firstOrFail();
+
+        return (string) $this->actingAs($user)->get(route('app.reservations.create', ['created' => $r->id]))->assertOk()->getContent();
+    };
+
+    // the list lets a Hotel Manager in: the card links to it
+    expect($done($manager, 0))->toContain('href="'.route('app.reservations').'" class="vy-nr-donebtn">'.$label.'</a>');
+
+    // the same role, in this organisation only, without either of the list's permissions: the card still shows, with no link to a 403
+    $registrar = app(PermissionRegistrar::class);
+    $registrar->setPermissionsTeamId($s['org']->id);
+    Role::query()->where('name', 'Hotel Manager')->where('organization_id', $s['org']->id)->firstOrFail()
+        ->revokePermissionTo(ReservationRead::PERMISSIONS);
+    $registrar->forgetCachedPermissions();
+    $manager->unsetRelation('roles')->unsetRelation('permissions');
+    expect(ReservationRead::allowed($manager))->toBeFalse()->and($manager->can('reservations.create'))->toBeTrue();
+
+    expect($done($manager, 1))->toContain(e(__('livewire/operator/new-reservation.view_reservation')))->not->toContain($label);
+});
+
+it('⚠️ gives each free unit’s booking form on the Calendar dialog its OWN unit for the way back — not only the clicked one', function () {
+    $s = rpScenario();
+
+    $html = rpCalendar(operatorUser($s, [], 'Hotel Manager'), RP_DIALOG);   // no unit clicked
+    foreach ($s['units'] as $unit) {
+        expect($html)->toContain('name="return_unit" value="'.$unit->id.'"');
+    }
+});
+
+it('⚠️ forgets the guest’s name the dialog kept in the tab once the booking is made (#28)', function () {
+    $s = rpScenario();
+    $user = operatorUser($s, [], 'Hotel Manager');
+    $r = app(AssignmentService::class)->createBooking(
+        ['property_id' => $s['property']->id, 'lead_guest_id' => $s['guest']->id, 'source' => 'direct', 'currency' => 'EUR', 'check_in' => RP_CI, 'check_out' => RP_CO],
+        [['room_type_id' => $s['roomType']->id, 'unit_id' => $s['units'][0]->id, 'rate_plan_id' => $s['ratePlan']->id,
+            'check_in' => RP_CI, 'check_out' => RP_CO, 'price_minor' => 36000, 'currency' => 'EUR']],
+    );
+    $forget = "sessionStorage.removeItem('vyrobel:rack-new-reservation:guest')";
+
+    // (the plain page first: a session set by withSession() stays for every later request of the test)
+    expect(rpCalendar($user, '?start=2026-09-01&days=7'))->not->toContain($forget);
+    $made = (string) $this->actingAs($user)->withSession(['calendar_created' => (string) $r->id, 'folio_notice' => 'Booked.'])
+        ->get(route('app.calendar', ['start' => '2026-09-01', 'days' => 7]))->assertOk()->getContent();
+    expect($made)->toContain($forget);
 });

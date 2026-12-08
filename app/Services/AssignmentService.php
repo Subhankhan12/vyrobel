@@ -113,7 +113,9 @@ class AssignmentService
      * rate_plan_id, adults, children, price_minor, currency.
      *
      * ⚠️ 2026-12-07 — and optionally `rate_override` (`rack_minor`, `nightly_minor`, `nights`): the line's price is a nightly
-     * rate typed for THIS booking, not the rack rate. It is an ACT recorded here (audit + domain event: who, the rack charge and
+     * rate typed for THIS booking, not the rack rate. ⚠️ 2026-12-08 (the founder, "Offer both, booking-only first"): `rack_minor`
+     * may be NULL — the room type had no price in Rates for these nights, and the price typed for this booking is the only one;
+     * the record then carries no rack figure at all (never a 0 that would read as "the usual price was nothing"). It is an ACT recorded here (audit + domain event: who, the rack charge and
      * the applied one), never a state stored anywhere a rate is read from. Its permission (`rates.manage`) is the caller's —
      * `ReservationCreateController::store()` — like every route-level permission (#30); what is checked here is that the
      * record is TRUE: the price written must be that nightly rate on every night of the line.
@@ -148,7 +150,7 @@ class AssignmentService
             //    applied (the review, 2026-12-07: written after the post-commit listeners, a listener that threw left the price
             //    and no record). Ids and amounts only — nothing about the guest (#28).
             foreach ($rateOverrides as $override) {
-                $this->audit->record('reservation.rate_overridden', $reservation, ['price_minor' => $override['rack_minor']], ['reference' => (string) $reservation->reference] + $override);
+                $this->audit->record('reservation.rate_overridden', $reservation, ['price_minor' => $override['rack_minor'] ?? null], ['reference' => (string) $reservation->reference] + $override);
             }
 
             return $reservation;
@@ -187,7 +189,9 @@ class AssignmentService
             }
             $nights = count($this->nights($line['check_in'], $line['check_out']));
             $price = $line['price_minor'] ?? null;
-            if (! is_array($o) || ! is_int($o['rack_minor'] ?? null) || $o['rack_minor'] < 0 || ! is_int($o['nightly_minor'] ?? null)
+            // ⚠️ `rack_minor` must be SAID: a price (0 or more), or NULL for "no price in Rates for these nights" — never left out
+            if (! is_array($o) || ! array_key_exists('rack_minor', $o) || ($o['rack_minor'] !== null && (! is_int($o['rack_minor']) || $o['rack_minor'] < 0))
+                || ! is_int($o['nightly_minor'] ?? null)
                 || $o['nightly_minor'] <= 0 || ($o['nights'] ?? null) !== $nights || $price !== $o['nightly_minor'] * $nights) {
                 throw new InvalidArgumentException('A booking-only nightly rate must be a positive price on every night of its line.');
             }
@@ -196,11 +200,12 @@ class AssignmentService
                 'unit_id' => isset($line['unit_id']) ? (string) $line['unit_id'] : null,
                 'rate_plan_id' => isset($line['rate_plan_id']) ? (string) $line['rate_plan_id'] : null,
                 'nights' => $nights,
-                'rack_minor' => $o['rack_minor'],
                 'nightly_minor' => $o['nightly_minor'],
                 'applied_minor' => $price,
                 'currency' => isset($line['currency']) ? (string) $line['currency'] : null,
-            ], static fn ($v): bool => $v !== null);
+            ], static fn ($v): bool => $v !== null)
+                // ⚠️ kept even when null (2026-12-08): a null usual price SAYS the room type had none — never left to be guessed
+                + ['rack_minor' => $o['rack_minor']];
         }
 
         return $out;

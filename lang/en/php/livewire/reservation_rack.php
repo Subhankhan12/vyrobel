@@ -10,6 +10,8 @@ return [
     'window_label' => ':from – :to',
     // why the New reservation dialog cannot look for rooms for the dates entered
     'check_out_after_check_in' => 'Check-out must be after check-in.',
+    // in the New reservation dialog, where a free room's stay price goes, when its room type has no price in Rates for these nights
+    'no_price_short' => 'No price',
     'check_in_in_past' => 'Check-in can’t be in the past — pick today or later.',
     'stay_too_long' => 'A booking can be at most :max nights — pick a shorter stay.',
     // a property with no unit that can take a booking; :property is its name

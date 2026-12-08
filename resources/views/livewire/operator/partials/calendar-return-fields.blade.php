@@ -1,8 +1,10 @@
 {{-- THE WAY BACK INTO THE CALENDAR ({@see \App\Support\Operator\CalendarReturn}, 2026-10-04) — the hidden fields a write sent from
      the Calendar's New reservation dialog carries: where the Calendar was (its first night, 7/14/30, the room-type filter) and,
      with `__stay`, the stay to reopen the dialog on (dates, adults and source as the dialog's own boxes have them, the unit that
-     was clicked). ⚠️⚠️ NEVER the guest's name (#28): it stays in the tab, and `kept=1` on the way back fetches it from there.
+     was clicked — or, with `__unit`, the unit a booking form is for: a refused booking comes back to the dialog with it picked,
+     2026-12-08). ⚠️⚠️ NEVER the guest's name (#28): it stays in the tab, and `kept=1` on the way back fetches it from there.
      The server checks every one of these or leaves it out. --}}
+@php $__retUnit = isset($__unit) && is_string($__unit) && $__unit !== '' ? $__unit : $__rnr['clicked']; @endphp
 <input type="hidden" name="return" value="{{ \App\Support\Operator\CalendarReturn::TOKEN }}">
 <input type="hidden" name="return_start" value="{{ $window['start'] }}">
 <input type="hidden" name="return_days" value="{{ $window['selected_days'] }}">
@@ -18,7 +20,7 @@
         {{-- a nightly rate typed for this booking only (2026-12-07) — sent only when it differs from the rack rate --}}
         <input type="hidden" name="return_rate" value="{{ $__rnr['rate'] }}" x-bind:value="edited() ? rate.trim() : ''">
     @endif
-    @if ($__rnr['clicked'] !== '')
-        <input type="hidden" name="return_unit" value="{{ $__rnr['clicked'] }}">
+    @if ($__retUnit !== '')
+        <input type="hidden" name="return_unit" value="{{ $__retUnit }}">
     @endif
 @endif

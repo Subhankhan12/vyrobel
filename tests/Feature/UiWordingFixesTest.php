@@ -74,7 +74,8 @@ it('⚠️ D-NR2-ONE-NIGHT — the New reservation page uses the Calendar\'s one
 });
 
 it('⚠️ D-NR2-NEXT-NOPRICE — Next says there is no price, in the words of the person\'s own permission', function () {
-    expect(__('livewire/operator/new-reservation.miss_unit_no_price'))->toBe('No unit has a price for these dates yet — set one above.')
+    // 2026-12-08 (the founder: "Offer both, booking-only first") — whoever manages rates may now also book at a price for that booking
+    expect(__('livewire/operator/new-reservation.miss_unit_no_price'))->toBe('No unit has a price for these dates yet — pick one above and type its price for this booking, or set a price in Rates.')
         ->and(__('livewire/operator/new-reservation.miss_unit_no_price_ask'))->toContain('ask someone who manages rates');
 });
 

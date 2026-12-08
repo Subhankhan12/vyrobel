@@ -20,6 +20,8 @@ return [
     'no_email_cannot_add_unnamed' => 'The guest can check in online once they have an email address — someone who manages guests can add one on their profile.',
     'open_guest_profile' => 'Open their guest profile',
     'view_reservation' => 'View reservation',
+    // the done screen's third button (2026-12-08): back to the Reservations list
+    'back_to_reservations' => 'Back to Reservations',
     // the button that starts another booking
     'new_reservation_button' => 'New reservation',
     // the wizard's top bar
@@ -98,6 +100,15 @@ return [
     'use_rack_rate' => 'Use the rack rate',
     'rack_total_line' => 'Rates & Availability: :amount for the stay.',
     'booking_total_line' => 'This booking: :amount for the stay.',
+    // the picked room's room type has no price in Rates for these nights (2026-12-08): the typed price is the only one
+    'no_rack_line' => 'No price in Rates for these nights — the price typed here is this booking’s.',
+    // a room with no price was picked and Next pressed with no price typed
+    'price_needed' => 'Type a nightly price for this booking — these nights have no price in Rates.',
+    // under a room type with no price, for whoever manages rates: the booking-only price comes first, Rates second
+    'book_at_own_price' => 'Book a room here at a price for this booking only: pick it, then type its nightly price below.',
+    'or_set_in_rates' => 'Or set the price in Rates for everyone:',
+    // on a room of a room type with no price, where a priced room shows its own price
+    'no_price_unit' => 'No price',
     'booking_only' => 'A rate typed here changes this booking only — the rates on the Rates page stay as they are.',
     'rate_invalid' => 'Enter the nightly rate as a price above zero and up to :max, e.g. 120 or 120.50.',
     'rack_total_was_label' => 'At the rack rate',
@@ -255,7 +266,7 @@ return [
     'miss_dates' => 'Pick the check-in and check-out dates first.',
     'miss_unit' => 'Pick a unit for these dates to continue.',
     // D-NR2-NEXT-NOPRICE: no unit can be picked because none has a price for these dates
-    'miss_unit_no_price' => 'No unit has a price for these dates yet — set one above.',
+    'miss_unit_no_price' => 'No unit has a price for these dates yet — pick one above and type its price for this booking, or set a price in Rates.',
     'miss_unit_no_price_ask' => 'No unit has a price for these dates yet — ask someone who manages rates to set one.',
     'miss_guest_pick' => 'Choose the guest from the list — or switch to New guest.',
     'miss_guest_name' => 'Enter the guest’s first or last name.',

@@ -125,10 +125,17 @@ class ReservationCreateController extends Controller
         $offered = collect($availability->availableRoomTypes((string) $roomType->property_id, $checkIn, $checkOut))
             ->firstWhere('room_type_id', $roomTypeId);
 
-        if (! is_array($offered) || $offered['priced'] !== true) {
+        if (! is_array($offered)) {
             return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.room_not_free_or_unpriced'));
         }
-
+        // ⚠️⚠️ A ROOM TYPE WITH NO PRICE FOR THESE NIGHTS (2026-12-08, the founder: "Offer both, booking-only first") is booked
+        //    ONLY at a nightly price typed for this booking — by someone who manages rates, on a room type that has a main plan
+        //    (the plan the line is booked on, and the currency it is priced in). Nothing is written to Rates: the price lives in
+        //    this booking's line and folio, and the record says there was no usual price. Anyone else, or no price typed: refused.
+        $priced = $offered['priced'] === true;
+        if (! $priced && ($offered['rate_plan_id'] === null || $request->user()?->can('rates.manage') !== true)) {
+            return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.room_not_free_or_unpriced'));
+        }
         if (Collection::make($offered['units'])->firstWhere('id', $unitId) === null) {
             return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.unit_no_longer_free'));
         }
@@ -146,9 +153,12 @@ class ReservationCreateController extends Controller
         //
         // ⚠️ 2026-12-07 — these lines moved, unchanged, into ONE place ({@see StayRoomCharge::rack()}), which the Calendar's
         //    dialog and the New reservation page now read too: what they show is what this charges.
-        $rack = StayRoomCharge::rack($offered, $unitId, $checkIn, $checkOut, $this->text($request, 'rate_plan_id'));
-        $ratePlanId = $rack['rate_plan_id'];
-        $roomChargeMinor = $rack['total_minor'];
+        // ⚠️ 2026-12-08 — no rack charge at all for a room type with no price for these nights: its line is booked on its main plan
+        //    and charged only the price typed below (checked present above).
+        $rack = $priced ? StayRoomCharge::rack($offered, $unitId, $checkIn, $checkOut, $this->text($request, 'rate_plan_id')) : null;
+        $ratePlanId = $rack !== null ? $rack['rate_plan_id'] : (string) $offered['rate_plan_id'];
+        $rackMinor = $rack !== null ? $rack['total_minor'] : null;
+        $roomChargeMinor = $rackMinor ?? 0;
         $nights = (int) CarbonImmutable::parse($checkIn)->diffInDays(CarbonImmutable::parse($checkOut));
 
         // ⚠️⚠️ A NIGHTLY RATE FOR THIS BOOKING ONLY (2026-12-07, the founder: "an editable price field … these price adjustments
@@ -158,7 +168,8 @@ class ReservationCreateController extends Controller
         //    ⚠️ A PRICE DECISION IS A RATES DECISION: `rates.manage`, the Rates write's own permission — checked here, before
         //    anything is written, as `payments.record` is for a payment (a Front Desk or Reservation Agent books at the rack
         //    rate; a forged field from them is refused, never quietly dropped). The page gates the field off the same rule.
-        //    A rate that comes to the rack charge is no override at all: nothing to record.
+        //    A rate that comes to the rack charge is no override at all: nothing to record. With no rack charge (2026-12-08), every
+        //    typed rate is one, recorded with no usual price.
         $rateOverride = null;
         $typedNightly = $this->text($request, 'nightly_rate');
         if ($typedNightly !== '') {
@@ -172,10 +183,14 @@ class ReservationCreateController extends Controller
                 ]));
             }
             $overrideMinor = StayRoomCharge::overrideTotal($nightlyMinor, $nights);
-            if ($overrideMinor !== $roomChargeMinor) {
-                $rateOverride = ['rack_minor' => $roomChargeMinor, 'nightly_minor' => $nightlyMinor, 'nights' => $nights];
+            if ($overrideMinor !== $rackMinor) {
+                $rateOverride = ['rack_minor' => $rackMinor, 'nightly_minor' => $nightlyMinor, 'nights' => $nights];
                 $roomChargeMinor = $overrideMinor;
             }
+        }
+        if ($rackMinor === null && $rateOverride === null) {
+            // ⚠️ a room type with no price and no nightly price typed for it: refused — never a booking charged nothing (the one check)
+            return $this->back($request, __('php/http/controllers/operator/reservation_create_controller.unpriced_needs_rate'));
         }
 
         $adults = max(1, min(30, (int) $request->input('adults', 1)));
@@ -287,7 +302,8 @@ class ReservationCreateController extends Controller
                 ? $e->getMessage()
                 : __('php/http/controllers/operator/reservation_create_controller.dates_restricted');
 
-            return $this->back($request, $notice, NewReservation::STEP_CONFIRM)
+            // ⚠️ To the FULL FORM even from the Calendar's dialog (2026-12-08): the override and its reason are chosen only there.
+            return $this->back($request, $notice, NewReservation::STEP_CONFIRM, fullForm: true)
                 ->with('restriction_breaches', $e->asRecords())
                 ->with('restriction_can_override', $request->user()?->can('reservations.restriction_override') === true);
         } catch (BookingException) {
@@ -561,10 +577,10 @@ class ReservationCreateController extends Controller
     {
         $breaches = $this->seenBreaches($request);
         if ($breaches === []) {
-            return $this->back($request, $notice, NewReservation::STEP_CONFIRM);   // nothing usable came back: the next submit is refused afresh, with its list
+            return $this->back($request, $notice, NewReservation::STEP_CONFIRM, fullForm: true);   // nothing usable came back: the next submit is refused afresh, with its list
         }
 
-        return $this->back($request, $notice, NewReservation::STEP_CONFIRM)
+        return $this->back($request, $notice, NewReservation::STEP_CONFIRM, fullForm: true)
             ->with('restriction_breaches', $breaches)
             ->with('restriction_can_override', true);
     }
@@ -619,9 +635,18 @@ class ReservationCreateController extends Controller
      * ⚠️⚠️ EXCEPT A NEW GUEST'S EMAIL AND PHONE (#28). They are written to encrypted columns and shown nowhere outside the
      * Guests pages, so they are neither flashed nor rendered back; the wizard says they were not kept and asks for them
      * again. Nor the override's own fields: a reason is chosen fresh against the breaches on screen, never pre-chosen.
+     *
+     * ⚠️⚠️ A BOOKING SENT FROM THE CALENDAR'S DIALOG IS REFUSED BACK INTO THAT DIALOG (2026-12-08, D-RACK-REFUSAL-RETURN): the same
+     * stay, the unit it was for, the nightly rate typed and the guest's name from the tab ({@see CalendarReturn::dialog()}), with
+     * the reason said inside it. It used to land on the full form, away from the rack it was booked on. ⚠️ Except a refusal over
+     * the stay's rules (`$fullForm`): the override and its reason are chosen only on the full form, which this still opens.
      */
-    private function back(Request $request, string $notice, int $step = NewReservation::STEP_STAY): RedirectResponse
+    private function back(Request $request, string $notice, int $step = NewReservation::STEP_STAY, bool $fullForm = false): RedirectResponse
     {
+        if (! $fullForm && CalendarReturn::wanted($request)) {
+            return redirect()->to(CalendarReturn::dialog($request))->with('calendar_dialog_error', $notice);
+        }
+
         $params = array_filter([
             'check_in' => $this->dateString($request->input('check_in')),
             'check_out' => $this->dateString($request->input('check_out')),

@@ -366,6 +366,7 @@ class ReservationRack extends Component
             : [];
         $priced = array_values(array_filter($offered, fn (array $rt): bool => $rt['priced'] === true && $rt['units'] !== []));
         $ownPriced = $this->unitsWithOwnPrice($priced, $form['check_in'], $form['check_out']);
+        $canSetPrice = (bool) auth()->user()?->can('rates.manage');
 
         $units = [];
         foreach ($priced as $rt) {
@@ -397,7 +398,37 @@ class ReservationRack extends Component
                     // when every night has the same price: one price over nights that differ would be a figure nobody set
                     'nightly_display' => $spread !== null ? StayRoomCharge::label($spread, $currency) : '',
                     'nightly_input' => $spread !== null && $spread['uniform'] !== null ? StayRoomCharge::input($spread['uniform']) : '',
+                    'unpriced' => false,
                 ];
+            }
+        }
+
+        // ⚠️⚠️ A ROOM WITH NO PRICE FOR THESE NIGHTS, BOOKED AT A PRICE FOR THIS BOOKING ONLY (2026-12-08, the founder: "Offer both,
+        //    booking-only first"). For whoever manages rates, the free units of a room type that has a main plan but no price for
+        //    every night are offered here too — marked "No price", with no total and no rack rate: the nightly price typed below is
+        //    the only one, and the booking write refuses them without it. Setting the price in Rates for everyone stays below.
+        if ($canSetPrice) {
+            foreach ($offered as $rt) {
+                if ($rt['priced'] === true || $rt['units'] === [] || $rt['rate_plan_id'] === null) {
+                    continue;
+                }
+                $currency = (string) $rt['currency'];
+                foreach ($rt['units'] as $u) {
+                    $units[] = [
+                        'room_type_id' => (string) $rt['room_type_id'],
+                        'room_type_name' => (string) $rt['room_type_name'],
+                        'unit_id' => (string) $u['id'],
+                        'unit_label' => (string) $u['code'],
+                        'sleeps' => (int) $u['sleeps'],
+                        'currency' => $currency,
+                        'symbol' => MoneyFormatter::symbol($currency),
+                        'total_minor' => null,
+                        'total_display' => __('php/livewire/reservation_rack.no_price_short'),
+                        'nightly_display' => '',
+                        'nightly_input' => '',
+                        'unpriced' => true,
+                    ];
+                }
             }
         }
 
@@ -405,7 +436,6 @@ class ReservationRack extends Component
         //    "No units are free" — the dead end the founder hit on the full form (2026-10-04). One with no rate plan at all is
         //    named as such: the full form cannot price it either (the review). ⚠️⚠️ And since his next report the same day ("it is
         //    not possible to do reservation" on the Calendar), it carries what fixes it from inside the dialog.
-        $canSetPrice = (bool) auth()->user()?->can('rates.manage');
         // ⚠️ 2026-12-07 — a nightly rate typed for THIS booking (whoever manages rates) rides "Check rack" like the stay's other boxes,
         //    so it survives the round trip and a refresh. It is a price, never the guest's name (#28); read here the write's own way.
         $rateParam = $q->query('rate');

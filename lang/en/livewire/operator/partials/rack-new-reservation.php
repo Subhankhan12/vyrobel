@@ -65,6 +65,13 @@ return [
     'nightly_rate_label' => 'Nightly rate for this booking',
     'use_rack_rate' => 'Use the rack rate',
     'rack_rate_line' => 'Rates & Availability: :rate.',
+    // the picked room's room type has no price in Rates for these nights (2026-12-08): the typed price is the only one
+    'no_rack_line' => 'No price in Rates for these nights — the price typed here is this booking’s.',
+    // a room with no price was picked and Confirm pressed with no price typed
+    'price_needed' => 'Type a nightly price for this booking — these nights have no price in Rates.',
+    // under a room type with no price, for whoever manages rates: the booking-only price comes first, Rates second
+    'book_at_own_price' => 'Book it at a price for this booking only: pick one of its rooms above and type the nightly price.',
+    'or_set_in_rates' => 'Or set the price in Rates for everyone:',
     'booking_only' => 'A rate typed here changes this booking only — the rates on the Rates page stay as they are.',
     // under the total when a rate was typed; :amount is the stay at the rack rate, e.g. €1,000.00
     'rack_total_was' => 'At the rack rate: :amount',

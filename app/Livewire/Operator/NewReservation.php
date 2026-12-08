@@ -26,6 +26,7 @@ use App\Services\AssignmentService;
 use App\Services\AvailabilityService;
 use App\Services\SeasonalRateService;
 use App\Services\UnitAvailabilityService;
+use App\Support\Authorization\ReservationRead;
 use App\Support\Countries;
 use App\Support\Email\EmailTemplateResolver;
 use App\Support\Folio\StayEstimator;
@@ -252,7 +253,7 @@ class NewReservation extends Component
                 'canPay' => $canPay,
                 'mailSends' => $mailSends,
                 'contactCleared' => (bool) session('new_reservation_contact_cleared'),
-                'roomTypes' => $this->bootRoomTypes($roomTypes),
+                'roomTypes' => $this->bootRoomTypes($roomTypes, $canSetPrice),
                 // a nightly rate for THIS booking only (2026-12-07): whoever manages rates may type one; the write checks it again
                 'canOverride' => $canSetPrice,
                 'rateMax' => StayRoomCharge::MAX_NIGHTLY_MINOR,
@@ -284,7 +285,7 @@ class NewReservation extends Component
      * check-in URL: a convenience deep-link (the guest still authenticates), never a fabricated code or a
      * check-in that bypasses the guest guard.
      *
-     * @return array{ref: string, instructions: string, qr: string|null, can_sign_in: bool, guest_url: string|null, show_url: string, create_url: string, property: string}|null
+     * @return array{ref: string, instructions: string, qr: string|null, can_sign_in: bool, guest_url: string|null, show_url: string, create_url: string, list_url: string|null, property: string}|null
      */
     private function done(): ?array
     {
@@ -336,6 +337,8 @@ class NewReservation extends Component
             'guest_url' => $guestUrl,
             'show_url' => route('app.reservations.show', $reservation->getKey()),
             'create_url' => route('app.reservations.create'),
+            // "Back to Reservations" (2026-12-08) — only for someone the list lets in (its own gate), never a link to a 403
+            'list_url' => ReservationRead::allowed(auth()->user()) ? route('app.reservations') : null,
             'property' => (string) ($property->name ?? ''),
         ];
     }
@@ -412,6 +415,20 @@ class NewReservation extends Component
             }
         }
 
+        // ⚠️⚠️ THE RACK CHARGE OF EVERY (plan, unit) PAIR, from the ONE derivation the booking write charges by (2026-12-08,
+        //    D-RACK-TOTAL-COPY): the page's script used to work it out again itself — the unit's own price, else the chosen plan,
+        //    else the main plan — a second copy of {@see StayRoomCharge::rack()} that could drift from the folio. It now only reads
+        //    these. A pair the one batch read above found no price of its own for is not asked again (`false`).
+        $rack = [];
+        if ($rt['priced']) {
+            foreach (array_values(array_unique(array_merge([$planId], array_column($plans, 'id')))) as $pid) {
+                foreach ($units as $unit) {
+                    $uid = (string) $unit['id'];
+                    $rack[$pid][$uid] = StayRoomCharge::rack($rt, $uid, $checkIn, $checkOut, $pid, isset($unitPrices[$pid][$uid]) ? null : false)['total_minor'];
+                }
+            }
+        }
+
         return [
             'room_type_id' => (string) $rt['room_type_id'],
             'name' => (string) $rt['room_type_name'],
@@ -435,6 +452,7 @@ class NewReservation extends Component
             // REAL active + priced rate plans for the selector (name + server-derived price). Never fabricated.
             'plans' => $plans,
             'unit_prices' => $unitPrices,
+            'rack' => $rack,
             'plan_nightly' => $planNightly,
             'unit_nightly' => $unitNightly,
             'units' => $units,
@@ -605,7 +623,9 @@ class NewReservation extends Component
         $roomTypeId = $text('room_type_id', 40);
         $unitId = $text('unit_id', 40);
         $rt = collect($roomTypes)->firstWhere('room_type_id', $roomTypeId);
-        if (! is_array($rt) || ! $rt['priced'] || ! collect($rt['units'])->contains('id', $unitId)) {
+        // a room type with no price restores only for whoever may book it at a typed price (2026-12-08)
+        if (! is_array($rt) || ! ($rt['priced'] || ($rt['has_plan'] && auth()->user()?->can('rates.manage') === true))
+            || ! collect($rt['units'])->contains('id', $unitId)) {
             [$roomTypeId, $unitId, $rt, $step] = ['', '', null, self::STEP_STAY];
         }
         $planId = $text('rate_plan_id', 40);
@@ -808,12 +828,14 @@ class NewReservation extends Component
      * @param  list<array<string, mixed>>  $roomTypes
      * @return array<string, array<string, mixed>>
      */
-    private function bootRoomTypes(array $roomTypes): array
+    private function bootRoomTypes(array $roomTypes, bool $canSetPrice): array
     {
         $out = [];
         foreach ($roomTypes as $rt) {
-            if (! $rt['priced']) {
-                continue;   // nothing to book until it has a price
+            // nothing to book until it has a price — ⚠️ except, for whoever manages rates, at a nightly price typed for this booking
+            // only, on a room type with a main plan (2026-12-08, the founder: "Offer both, booking-only first"; the write checks it)
+            if (! $rt['priced'] && ! ($canSetPrice && $rt['has_plan'])) {
+                continue;
             }
             $units = [];
             foreach ($rt['units'] as $unit) {
@@ -824,9 +846,11 @@ class NewReservation extends Component
                 'currency' => (string) $rt['currency'],
                 'symbol' => (string) $rt['symbol'],
                 'defaultPlan' => (string) $rt['rate_plan_id'],
-                'price' => (int) $rt['price_minor'],
-                'plans' => array_map(fn (array $p): array => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price_minor']], $rt['plans']),
-                'unitPrices' => (object) $rt['unit_prices'],
+                // no rack charge at all: booked only at a typed nightly price
+                'unpriced' => ! $rt['priced'],
+                'plans' => array_map(fn (array $p): array => ['id' => $p['id'], 'name' => $p['name']], $rt['plans']),
+                // plan → unit → the stay's rack charge in minor units ({@see presentRoomType()}); the script reads it, never derives it
+                'rack' => (object) $rt['rack'],
                 'planNightly' => (object) $rt['plan_nightly'],
                 'unitNightly' => (object) $rt['unit_nightly'],
                 'units' => (object) $units,

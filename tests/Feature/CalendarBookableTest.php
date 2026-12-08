@@ -86,11 +86,12 @@ it('⚠️⚠️ sets a missing price inside the dialog — for whoever manages 
     $html = cbkPage(operatorUser($s, [], 'Hotel Manager'), CBK_STAY.'&unit='.$u);
 
     // 🔬 before: "No price for these nights yet. Set a price in the full form" — a link away, the booking left behind
-    expect($html)->toContain('action="'.e(route('app.rates.update')).'"')
-        ->toContain('name="start_date" value="2026-09-02"')->toContain('name="end_date" value="2026-09-04"')
+    // ⚠️ read INSIDE the Set price form (2026-12-08): the dialog's booking-only forms for these units carry the same way back
+    expect(preg_match('~<form[^>]*action="'.preg_quote(e(route('app.rates.update')), '~').'"[^>]*>(.*?)</form>~s', $html, $form))->toBe(1);
+    expect($form[1])->toContain('name="start_date" value="2026-09-02"')->toContain('name="end_date" value="2026-09-04"')
         ->toContain('name="return" value="calendar"')->toContain('name="return_check_in" value="2026-09-02"')
-        ->toContain('name="return_check_out" value="2026-09-05"')->toContain('name="return_unit" value="'.$u.'"')
-        ->toContain('>Set price</button>')
+        ->toContain('name="return_check_out" value="2026-09-05"')->toContain('name="return_unit" value="'.$u.'"');
+    expect($html)->toContain('>Set price</button>')
         ->toContain('The same price goes on each night from 2 Sep to 4 Sep on the Flex plan')
         ->not->toContain('Set a price in the full form');
 });

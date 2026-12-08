@@ -138,9 +138,10 @@ return [
         'name' => 'Set price forgets the stay to come back to',
         'file' => 'resources/views/livewire/operator/partials/rack-new-reservation.blade.php',
         'old' => '                                                @include(\'livewire.operator.partials.calendar-return-fields\', [\'__stay\' => true])
-                                                <label',
+                                                @if ($w[\'seasons\'] === [])',
+        // re-anchored 2026-12-08: the line after it is now the "or set it in Rates" line, not the price box
         'new' => '                                                @include(\'livewire.operator.partials.calendar-return-fields\', [\'__stay\' => false])
-                                                <label',
+                                                @if ($w[\'seasons\'] === [])',
         'tests' => [['file' => $test, 'filter' => 'sets a missing price inside the dialog']],
     ],
     [
@@ -155,7 +156,8 @@ return [
         'id' => 'CB-M17',
         'name' => 'the way back never carries the unit',
         'file' => 'resources/views/livewire/operator/partials/calendar-return-fields.blade.php',
-        'old' => '    @if ($__rnr[\'clicked\'] !== \'\')
+        // re-anchored 2026-12-08: the unit is now the booking form's own, else the clicked one
+        'old' => '    @if ($__retUnit !== \'\')
         <input type="hidden" name="return_unit"',
         'new' => '    @if (false)
         <input type="hidden" name="return_unit"',
@@ -283,7 +285,8 @@ return [
         'id' => 'CB-M32',
         'name' => 'a booking from the dialog carries no way back',
         'file' => 'resources/views/livewire/operator/partials/rack-new-reservation.blade.php',
-        'old' => '                                    @include(\'livewire.operator.partials.calendar-return-fields\', [\'__stay\' => false])',
+        // re-anchored 2026-12-08: the booking form now carries the stay and its own unit, for a refusal to come back to the dialog
+        'old' => '                                    @include(\'livewire.operator.partials.calendar-return-fields\', [\'__stay\' => true, \'__unit\' => $u[\'unit_id\']])',
         'new' => '',
         'tests' => [['file' => $test, 'filter' => 'sends each booking from the dialog with the way back to this Calendar']],
     ],

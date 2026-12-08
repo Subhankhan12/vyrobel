@@ -15,6 +15,8 @@ return [
     'invalid_payment_amount' => 'Enter a valid payment amount, e.g. 150 or 150.00.',
     // a nightly rate typed for one booking (2026-12-07): only whoever manages rates may set one; :max is the highest allowed, e.g. €1,000,000.00
     'nightly_rate_not_allowed' => 'Nothing was booked — only someone who manages rates can change a booking’s nightly rate. Book it at the rate shown.',
+    // a room type with no price in Rates for the stay's nights, booked by someone who manages rates without typing a price
+    'unpriced_needs_rate' => 'Nothing was booked — these nights have no price in Rates. Type a nightly price for this booking, or set the price in Rates first.',
     'invalid_nightly_rate' => 'Nothing was booked — enter the nightly rate as a price above zero and up to :max, e.g. 120 or 120.50.',
     'choose_override_reason' => 'Choose a reason from the list to book anyway.',
     'override_note_required' => 'Say why in the note — it’s needed when you choose Other.',

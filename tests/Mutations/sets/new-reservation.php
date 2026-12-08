@@ -41,8 +41,11 @@ return [
         'id' => 'NR-M3',
         'name' => 'no way to set the missing price from the wizard',
         'file' => $view,
-        'old' => "                                            @if (\$rt['has_plan'] && \$canSetPrice)",   // @if since the second pass
-        'new' => '                                            @if (false)',
+        // re-anchored 2026-12-08: the same @if now also opens the booking-only units above, so the anchor is the Set price block's own
+        'old' => "                                            @if (\$rt['has_plan'] && \$canSetPrice)
+                                                {{-- ⚠️⚠️ THE STAY'S MISSING PRICE, SET HERE.",
+        'new' => "                                            @if (false)
+                                                {{-- ⚠️⚠️ THE STAY'S MISSING PRICE, SET HERE.",
         'tests' => [['file' => $wizard, 'filter' => 'lets a person who manages rates set the price']],
     ],
     [
@@ -123,7 +126,9 @@ return [
         'id' => 'NR-M13',
         'name' => 'a still-free unit is dropped from the restored booking',
         'file' => $page,
-        'old' => "        if (! is_array(\$rt) || ! \$rt['priced'] || ! collect(\$rt['units'])->contains('id', \$unitId)) {",
+        // re-anchored 2026-12-08: a room type with no price is restored too, for whoever manages rates (a booking-only price)
+        'old' => "        if (! is_array(\$rt) || ! (\$rt['priced'] || (\$rt['has_plan'] && auth()->user()?->can('rates.manage') === true))
+            || ! collect(\$rt['units'])->contains('id', \$unitId)) {",
         'new' => '        if (true) {',
         'tests' => [['file' => $wizard, 'filter' => 'reopens with the override and the whole booking']],
     ],
@@ -209,8 +214,9 @@ return [
         'id' => 'NR-M23',
         'name' => 'the unit radio is hidden from the keyboard again',
         'file' => $view,
-        'old' => '<input type="radio" class="vy-sr-only" name="unit_pick"',
-        'new' => '<input type="radio" hidden name="unit_pick"',
+        // re-anchored 2026-12-08: a second unit radio (the booking-only units) has the same text, deeper; this is the priced one's
+        'old' => "\n                                                        <input type=\"radio\" class=\"vy-sr-only\" name=\"unit_pick\"",
+        'new' => "\n                                                        <input type=\"radio\" hidden name=\"unit_pick\"",
         'tests' => [['file' => $wizard, 'filter' => 'lets the keyboard pick a unit']],
     ],
     [

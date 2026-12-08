@@ -37,7 +37,7 @@ return [
         'name' => 'A typed rate leaves no audit row',
         'file' => 'app/Services/AssignmentService.php',
         // re-anchored 2026-12-07 (the review): the audit row is now written inside the booking's transaction
-        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference] + \$override);",
+        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor'] ?? null], ['reference' => (string) \$reservation->reference] + \$override);",
         'new' => '// (no audit row)',
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate'], ['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'keeps the record of a typed rate with its booking']],
     ],
@@ -46,8 +46,8 @@ return [
         'name' => 'The rate-override record carries the guest (#28)',
         'file' => 'app/Services/AssignmentService.php',
         // re-anchored 2026-12-07 (the review): the audit row's record, now written inside the transaction (M19 is the event's)
-        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference] + \$override);",
-        'new' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor']], ['reference' => (string) \$reservation->reference, 'guest' => (string) \$reservation->lead_guest_id] + \$override);",
+        'old' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor'] ?? null], ['reference' => (string) \$reservation->reference] + \$override);",
+        'new' => "\$this->audit->record('reservation.rate_overridden', \$reservation, ['price_minor' => \$override['rack_minor'] ?? null], ['reference' => (string) \$reservation->reference, 'guest' => (string) \$reservation->lead_guest_id] + \$override);",
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'records who typed the rate']],
     ],
     [
@@ -62,7 +62,8 @@ return [
         'id' => 'RACK-PRICE-M7',
         'name' => 'A typed rate that comes to the rack charge is recorded as an override anyway',
         'file' => 'app/Http/Controllers/Operator/ReservationCreateController.php',
-        'old' => 'if ($overrideMinor !== $roomChargeMinor) {',
+        // re-anchored 2026-12-08: compared with the rack charge itself (null when the room type has no price)
+        'old' => 'if ($overrideMinor !== $rackMinor) {',
         'new' => 'if (true) {',
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'takes the bound itself']],
     ],
@@ -134,8 +135,9 @@ return [
         'id' => 'RACK-PRICE-M16',
         'name' => 'The New reservation page gives the nightly rate box to everyone',
         'file' => 'resources/views/livewire/operator/new-reservation.blade.php',
-        'old' => "@if (\$canSetPrice && collect(\$roomTypes)->contains('priced', true))",
-        'new' => "@if (collect(\$roomTypes)->contains('priced', true))",
+        // re-anchored 2026-12-08: the box is shown for a room type with a price OR a main plan (a booking-only price on no price)
+        'old' => "@if (\$canSetPrice && collect(\$roomTypes)->contains(fn (array \$__r): bool => \$__r['priced'] || \$__r['has_plan']))",
+        'new' => "@if (collect(\$roomTypes)->contains(fn (array \$__r): bool => \$__r['priced'] || \$__r['has_plan']))",
         'tests' => [['file' => 'tests/Feature/RackPricingTest.php', 'filter' => 'gives the New reservation page the same booking-only rate box']],
     ],
     [

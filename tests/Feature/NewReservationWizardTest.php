@@ -280,8 +280,11 @@ it('⚠️ shows a unit’s own price — the one the booking charges', function
     $manager = operatorUser($s, [], 'Hotel Manager');
 
     // 🔬 before: every unit showed the room type's €300.00 while the folio charged unit 1 its own €350.00
+    // ⚠️ 2026-12-08 (D-RACK-TOTAL-COPY): the script reads each (plan, unit) stay charge from StayRoomCharge::rack() — unit 1 its own
+    //    €350.00, unit 2 the plan's €300.00 — and no longer works it out from a list of own prices itself
     expect(nrwPage($manager))->toContain('Own price · €350.00')
-        ->toContain('"unitPrices":{"'.$s['ratePlan']->id.'":{"'.$s['units'][0]->id.'":35000}}');
+        ->toContain('"rack":{"'.$s['ratePlan']->id.'":{"'.$s['units'][0]->id.'":35000,"'.$s['units'][1]->id.'":30000}}')
+        ->not->toContain('"unitPrices"');
 
     test()->actingAs($manager)->post(route('app.reservations.store'), nrwBooking($s))->assertRedirect();
     expect((int) Reservation::query()->firstOrFail()->total_minor)->toBe(35000);

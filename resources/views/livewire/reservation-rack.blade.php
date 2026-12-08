@@ -69,6 +69,10 @@
         @if ($notice)
             {{-- ⚠️ 2026-10-04 — a REFUSED move was this same quiet status line as one that worked; now an alert --}}
             <div class="vy-flash{{ $refused ? ' is-err' : '' }} vy-rack-notice vy-fade" role="{{ $refused ? 'alert' : 'status' }}">{{ $notice }}@if ($created !== null && $canOpenReservations) <a class="vy-rnr-link" href="{{ route('app.reservations.show', $created) }}">{{ __('livewire/reservation-rack.open_it') }}</a>@endif</div>
+            @if ($created !== null)
+                {{-- a booking made from the dialog: the guest's name it kept in the tab (for a refusal to bring back) dies with it --}}
+                <script @nonce>try { sessionStorage.removeItem('vyrobel:rack-new-reservation:guest'); } catch (e) {}</script>
+            @endif
         @endif
         @if ($dialogSaid !== null)
             <div class="vy-flash {{ $dialogError !== null ? 'is-err' : 'is-ok' }} vy-rack-notice vy-fade" role="{{ $dialogError !== null ? 'alert' : 'status' }}">{{ $dialogSaid }}</div>
