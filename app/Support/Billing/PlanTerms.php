@@ -41,7 +41,8 @@ class PlanTerms
             unitRateMinor: (int) ($plan->unit_rate_minor ?? 0),
             vatPct: (int) ($plan->vat_pct ?? 0),
             currency: (string) $plan->currency,
-            stripePriceId: $plan->stripe_price_id,
+            // Release 2 · A2: the Price the subscriber is charged against — the ACTIVE mode's.
+            stripePriceId: $plan->stripePriceIdForMode(),
         );
     }
 

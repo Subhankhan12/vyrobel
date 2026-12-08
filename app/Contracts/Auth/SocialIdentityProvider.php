@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Contracts\Auth;
 
+use App\Payments\Stripe\StripeSafetyGuard;
 use App\Services\Channex\FakeChannexClient;
 use App\Support\Auth\SocialIdentity;
-use App\Support\Stripe\StripeSafetyGuard;
 
 /**
  * The seam between Vyrobel and an external sign-in provider.

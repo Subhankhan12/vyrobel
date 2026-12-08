@@ -1,5 +1,25 @@
 <?php
 
+// Stripe's two key sets and its one switch (Release 2 · A1, 2026-12-08 — his answer "Server settings + one command"). The OLD
+// single-set names (STRIPE_SECRET, STRIPE_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_CONNECT_WEBHOOK_SECRET) are read as the TEST set,
+// so a host that has them keeps working. STRIPE_MODE picks the ACTIVE set: exactly "live" picks live, anything else the test
+// set — and App\Payments\Stripe\StripeMode refuses any value but "test" or "live", so a typo never reaches Stripe.
+$stripeSets = [
+    'test' => [
+        'key' => env('STRIPE_TEST_PUBLISHABLE', env('STRIPE_KEY')),
+        'secret' => env('STRIPE_TEST_SECRET', env('STRIPE_SECRET')),
+        'webhook_secret' => env('STRIPE_TEST_WEBHOOK_SECRET', env('STRIPE_WEBHOOK_SECRET')),
+        'connect_webhook_secret' => env('STRIPE_TEST_CONNECT_WEBHOOK_SECRET', env('STRIPE_CONNECT_WEBHOOK_SECRET')),
+    ],
+    'live' => [
+        'key' => env('STRIPE_LIVE_PUBLISHABLE'),
+        'secret' => env('STRIPE_LIVE_SECRET'),
+        'webhook_secret' => env('STRIPE_LIVE_WEBHOOK_SECRET'),
+        'connect_webhook_secret' => env('STRIPE_LIVE_CONNECT_WEBHOOK_SECRET'),
+    ],
+];
+$stripeActive = $stripeSets[strtolower(trim((string) env('STRIPE_MODE', 'test'))) === 'live' ? 'live' : 'test'];
+
 return [
 
     /*
@@ -214,14 +234,22 @@ return [
     |
     */
     'stripe' => [
-        'key' => env('STRIPE_KEY'),
-        'secret' => env('STRIPE_SECRET'),
+        // "test" or "live" (unset = test). See StripeMode for what refuses the real client.
+        'mode' => env('STRIPE_MODE', 'test'),
+        // Live mode stays refused until this is set — HIS step, after F5 (OPEN.md); never an agent's.
+        'live_confirmed' => (bool) env('STRIPE_LIVE_CONFIRMED', false),
+        // Both sets, for the preflight check (stripe:preflight) — nothing else reads them directly.
+        'test' => $stripeSets['test'],
+        'live' => $stripeSets['live'],
+        // ⬇ THE ACTIVE SET — every reader (the client binding, the webhooks, the payout engine) reads these.
+        'key' => $stripeActive['key'],
+        'secret' => $stripeActive['secret'],
         // The ACCOUNT webhook endpoint's signing secret (/webhooks/stripe — payments + subscription billing).
-        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'webhook_secret' => $stripeActive['webhook_secret'],
         // The CONNECT webhook endpoint's signing secret — a DISTINCT endpoint (/webhooks/stripe/connect) with
         // its OWN secret (owner-payout transfer/account events). Separated per Stripe best practice; each
         // endpoint verifies against its own secret. Wired in SG3 (owner payout rail).
-        'connect_webhook_secret' => env('STRIPE_CONNECT_WEBHOOK_SECRET'),
+        'connect_webhook_secret' => $stripeActive['connect_webhook_secret'],
         'fake' => env('STRIPE_FAKE', true),
     ],
 

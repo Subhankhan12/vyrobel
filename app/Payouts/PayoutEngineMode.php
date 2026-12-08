@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Payouts;
 
 use App\Models\PayoutRun;
+use App\Payments\Stripe\StripeMode;
 use App\Payments\Stripe\StripeSafetyGuard;
 
 /**
@@ -20,9 +21,12 @@ final class PayoutEngineMode
 {
     public static function current(): string
     {
-        $secret = (string) config('services.stripe.secret');
-
-        $live = StripeSafetyGuard::isLiveKey($secret) && app()->isProduction();
+        // ⚠️ 2026-12-08 (Release 2 · A1): `live` only when the BOUND client really speaks to live Stripe — StripeMode's
+        // refusals and STRIPE_FAKE included. Before, a live key in production read `live` even while the fake was bound
+        // (STRIPE_FAKE=true), so a page could say "live" over a client that moved nothing. The key check stays beside it.
+        $live = StripeMode::effective((string) app()->environment()) === StripeMode::LIVE
+            && StripeSafetyGuard::isLiveKey((string) config('services.stripe.secret'))
+            && app()->isProduction();
 
         return $live ? 'live' : 'test';
     }

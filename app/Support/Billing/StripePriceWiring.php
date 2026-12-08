@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Billing;
 
 use App\Models\Plan;
-use App\Support\Stripe\StripeSafetyGuard;
+use App\Payments\Stripe\StripeSafetyGuard;
 use RuntimeException;
 
 /**
@@ -43,7 +43,8 @@ class StripePriceWiring
      */
     public static function priceIdFor(Plan $plan): string
     {
-        $priceId = (string) ($plan->stripe_price_id ?? '');
+        // Release 2 · A2: the Price id of the mode STRIPE_MODE names — a test Price means nothing to the live account.
+        $priceId = (string) ($plan->stripePriceIdForMode() ?? '');
 
         if (! self::productionMoneyPath()) {
             return $priceId;   // dev/CI: the fake client accepts (and expects) the placeholder.

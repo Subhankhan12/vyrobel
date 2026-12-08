@@ -20,6 +20,7 @@ return [
     'vat_pct_label' => 'VAT % <span style="color: var(--ad-faint); font-weight: 400;">· optional</span>',
     'stripe_price_heading' => 'Stripe Price',
     'stripe_price_intro' => 'Create the Price in the Stripe dashboard, then paste its id here — this panel cannot create it. A per-unit Price must be <strong>per-unit billing, tax behaviour exclusive</strong>; a flat one <strong>licensed, inclusive</strong>. See <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe Price id',
+    'stripe_price_id_label' => 'Stripe Price id (test mode)',
+    'stripe_price_id_live_label' => 'Stripe Price id (live mode)',
     'draft_not_offered' => 'Draft — not offered to customers.',
 ];

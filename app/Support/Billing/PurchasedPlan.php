@@ -79,7 +79,8 @@ final class PurchasedPlan
 
         // ⚠️ `Plan::query()` respects soft-deletion on purpose: a Price whose only plan row was archived names
         //    nothing the catalogue can sell, which is the "no plan row" case below, not a match.
-        $matches = Plan::query()->where('stripe_price_id', $priceId)->get();
+        // Release 2 · A2: matched in the ACTIVE mode's column — a webhook of the other mode is refused before it gets here (A3).
+        $matches = Plan::query()->where(Plan::priceColumnFor(), $priceId)->get();
 
         // ⚠️⚠️ AMBIGUITY IS A REAL STATE, NOT A HYPOTHETICAL. `plans.stripe_price_id` carries NO unique index
         //    (only `id` and `code` do), so two rows may legitimately hold one Price id. Picking the first

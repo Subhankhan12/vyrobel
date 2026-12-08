@@ -74,6 +74,10 @@
     <label class="ad-label" for="stripe_price_id">{{ __('admin/plans/_shape-fields.stripe_price_id_label') }}</label>
     <input class="ad-input" type="text" id="stripe_price_id" name="stripe_price_id"
            value="{{ old('stripe_price_id', $plan?->stripe_price_id) }}" placeholder="price_...">
+    {{-- Release 2 · A2 (2026-12-08): a Price exists in ONE Stripe mode, so the live account's Price id is its own field --}}
+    <label class="ad-label" for="stripe_price_id_live" style="margin-top: 12px;">{{ __('admin/plans/_shape-fields.stripe_price_id_live_label') }}</label>
+    <input class="ad-input" type="text" id="stripe_price_id_live" name="stripe_price_id_live"
+           value="{{ old('stripe_price_id_live', $plan?->stripe_price_id_live) }}" placeholder="price_...">
 
     @if ($plan !== null && ($blocked = PlanIntegrity::blockedFromActivation($plan)) !== null)
         <div class="ad-flash ad-flash--error" style="margin-top: 14px;">

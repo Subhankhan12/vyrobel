@@ -88,6 +88,7 @@ use App\Payments\Gateways\StripeGateway;
 use App\Payments\Stripe\FakeStripeClient;
 use App\Payments\Stripe\StripeClient;
 use App\Payments\Stripe\StripeClientInterface;
+use App\Payments\Stripe\StripeMode;
 use App\Payments\Stripe\StripeSafetyGuard;
 use App\Payouts\Contracts\PayoutRail;
 use App\Payouts\Rails\ManualPayoutRail;
@@ -216,18 +217,24 @@ class AppServiceProvider extends ServiceProvider
         // inspectable across a request/test.
         // 🔒 Phase 8 money #1 guard: a LIVE key outside `production` is REFUSED — the fake client is bound
         // instead (StripeSafetyGuard), so a stray STRIPE_FAKE=false + a live key in a dev .env can never charge.
+        // 🔒 Release 2 · A1 (2026-12-08): and StripeMode's refusals — STRIPE_MODE exactly test|live, each key of that mode, live
+        // only in production and only once STRIPE_LIVE_CONFIRMED is set (his step, after F5). Either check alone refuses.
         $this->app->singleton(StripeClientInterface::class, function ($app): StripeClientInterface {
             $secret = (string) config('services.stripe.secret');
-            $forceFake = StripeSafetyGuard::forceFakeOutsideProduction(
+            $configuredFake = (bool) config('services.stripe.fake', true);
+            $refusals = $configuredFake ? [] : StripeMode::refusals($app->environment());
+            $forceFake = $refusals !== [] || StripeSafetyGuard::forceFakeOutsideProduction(
                 $app->environment(),
-                (bool) config('services.stripe.fake', true),
+                $configuredFake,
                 $secret,
             );
 
             if ($forceFake) {
-                if (! config('services.stripe.fake', true)) {
-                    Log::warning('StripeSafetyGuard refused a live Stripe key outside production — using the fake client.', [
+                if (! $configuredFake) {
+                    // the reasons name settings, never their values
+                    Log::warning('Stripe: the real client was refused — using the fake client.', [
                         'environment' => $app->environment(),
+                        'reasons' => $refusals !== [] ? $refusals : ['A live key is refused outside production.'],
                     ]);
                 }
 

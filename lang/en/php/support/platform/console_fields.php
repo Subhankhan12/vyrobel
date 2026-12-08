@@ -23,6 +23,7 @@ return [
     'pricing_type' => 'pricing',
     'vat_pct' => 'VAT %',
     'stripe_price_id' => 'Stripe price ID',
+    'stripe_price_id_live' => 'Stripe price ID (live)',
     'country' => 'country',
     'default_locale' => 'language',
     'billing_email' => 'billing email',

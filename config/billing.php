@@ -66,6 +66,8 @@ return [
             // The Stripe Price ids (test-mode → live). Subhan sets these from the Stripe dashboard per
             // tier×interval; null defaults to a fake placeholder so the app flows end-to-end on the fake client.
             'stripe_prices' => ['monthly' => env('STRIPE_PRICE_ESSENTIAL_MONTHLY'), 'yearly' => env('STRIPE_PRICE_ESSENTIAL_YEARLY')],
+            // Release 2 · A2: the LIVE account's Prices (a Price exists in one mode only)
+            'stripe_prices_live' => ['monthly' => env('STRIPE_LIVE_PRICE_ESSENTIAL_MONTHLY'), 'yearly' => env('STRIPE_LIVE_PRICE_ESSENTIAL_YEARLY')],
             'features' => [
                 'analytics' => ['label' => 'Insights & reports', 'enabled' => true],
                 'channels' => ['label' => 'Channel manager', 'enabled' => false],   // Pro-only (a real tier gate)
@@ -77,6 +79,7 @@ return [
             'blurb' => 'For a growing portfolio across properties.',
             'prices_minor' => ['monthly' => 9900, 'yearly' => 99000],   // €99/mo · €990/yr — PLACEHOLDER
             'stripe_prices' => ['monthly' => env('STRIPE_PRICE_PRO_MONTHLY'), 'yearly' => env('STRIPE_PRICE_PRO_YEARLY')],
+            'stripe_prices_live' => ['monthly' => env('STRIPE_LIVE_PRICE_PRO_MONTHLY'), 'yearly' => env('STRIPE_LIVE_PRICE_PRO_YEARLY')],
             'features' => [
                 'analytics' => ['label' => 'Insights & reports', 'enabled' => true],
                 'channels' => ['label' => 'Channel manager', 'enabled' => true],

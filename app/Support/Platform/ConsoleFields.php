@@ -39,6 +39,7 @@ final class ConsoleFields
         'pricing_type' => 'pricing',
         'vat_pct' => 'VAT %',
         'stripe_price_id' => 'Stripe price ID',
+        'stripe_price_id_live' => 'Stripe price ID (live)',
         // ADMIN 04 — update and create an organisation
         'country' => 'country',
         'default_locale' => 'language',
@@ -139,6 +140,7 @@ final class ConsoleFields
             'pricing_type' => __('php/support/platform/console_fields.pricing_type'),
             'vat_pct' => __('php/support/platform/console_fields.vat_pct'),
             'stripe_price_id' => __('php/support/platform/console_fields.stripe_price_id'),
+            'stripe_price_id_live' => __('php/support/platform/console_fields.stripe_price_id_live'),
             'country' => __('php/support/platform/console_fields.country'),
             'default_locale' => __('php/support/platform/console_fields.default_locale'),
             'billing_email' => __('php/support/platform/console_fields.billing_email'),

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Casts\MoneyCast;
+use App\Payments\Stripe\StripeMode;
 use App\Support\Billing\BillableUnits;
 use App\Support\Billing\PlanTerms;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -22,7 +23,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $pricing_type flat | per_unit
  * @property ?int $unit_rate_minor
  * @property ?int $vat_pct
- * @property ?string $stripe_price_id
+ * @property ?string $stripe_price_id the TEST mode's Stripe Price id
+ * @property ?string $stripe_price_id_live the LIVE mode's Stripe Price id (Release 2 · A2)
  * @property string $interval
  * @property bool $is_active
  */
@@ -39,6 +41,7 @@ class Plan extends Model
         'vat_pct',
         'currency',
         'stripe_price_id',
+        'stripe_price_id_live',
         'interval',
         'is_active',
     ];
@@ -52,6 +55,23 @@ class Plan extends Model
             'price' => MoneyCast::class.':price_minor,currency',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * The column that holds the Stripe Price id for a mode (Release 2 · A2): `stripe_price_id_live` in live mode, the old
+     * `stripe_price_id` otherwise. A Price exists in ONE mode, so the other mode's id is never offered to Stripe.
+     */
+    public static function priceColumnFor(?string $mode = null): string
+    {
+        return ($mode ?? StripeMode::configured()) === StripeMode::LIVE ? 'stripe_price_id_live' : 'stripe_price_id';
+    }
+
+    /** This plan's Stripe Price id in the given mode — STRIPE_MODE's when none is given. */
+    public function stripePriceIdForMode(?string $mode = null): ?string
+    {
+        $id = $this->getAttribute(self::priceColumnFor($mode));
+
+        return is_string($id) && trim($id) !== '' ? $id : null;
     }
 
     public function features(): HasMany

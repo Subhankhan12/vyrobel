@@ -22,7 +22,7 @@ class BillingPlanSeeder extends Seeder
     {
         $currency = (string) config('billing.default_currency', 'EUR');
 
-        /** @var array<string, array{name: string, prices_minor: array<string,int>, stripe_prices?: array<string, ?string>, features: array<string, array{label: string, enabled?: bool, limit?: ?int}>}> $tiers */
+        /** @var array<string, array{name: string, prices_minor: array<string,int>, stripe_prices?: array<string, ?string>, stripe_prices_live?: array<string, ?string>, features: array<string, array{label: string, enabled?: bool, limit?: ?int}>}> $tiers */
         $tiers = config('billing.tiers', []);
 
         foreach ($tiers as $tierCode => $tier) {
@@ -59,6 +59,8 @@ class BillingPlanSeeder extends Seeder
                         'pricing_type' => Plan::PRICING_FLAT,
                         'currency' => $currency,
                         'stripe_price_id' => $stripePriceId,
+                        // Release 2 · A2: the live account's Price, when configured — never a placeholder (a live checkout must fail loudly)
+                        'stripe_price_id_live' => is_string($tier['stripe_prices_live'][$interval] ?? null) && $tier['stripe_prices_live'][$interval] !== '' ? $tier['stripe_prices_live'][$interval] : null,
                         'interval' => $interval,
                         'is_active' => true,
                     ],

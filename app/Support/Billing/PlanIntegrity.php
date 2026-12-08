@@ -61,6 +61,7 @@ class PlanIntegrity
             'vat_pct' => ['nullable', 'integer', 'min:0', 'max:100'],
 
             'stripe_price_id' => ['nullable', 'string', 'max:255'],
+            'stripe_price_id_live' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -87,7 +88,8 @@ class PlanIntegrity
             return __('php/support/billing/plan_integrity.flat_needs_price');
         }
 
-        $priceId = trim((string) ($plan->stripe_price_id ?? ''));
+        // Release 2 · A2: the Price of the mode STRIPE_MODE names — a plan sold in test mode may still lack its live Price.
+        $priceId = trim((string) ($plan->stripePriceIdForMode() ?? ''));
 
         if ($priceId === '') {
             return __('php/support/billing/plan_integrity.no_price_id');

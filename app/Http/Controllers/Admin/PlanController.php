@@ -99,6 +99,7 @@ class PlanController extends Controller
             'unit_rate_minor' => $perUnit ? (int) round(((float) ($v['unit_rate'] ?? 0)) * 100) : null,
             'vat_pct' => ($v['vat_pct'] ?? null) === null ? null : (int) $v['vat_pct'],
             'stripe_price_id' => ($v['stripe_price_id'] ?? '') !== '' ? (string) $v['stripe_price_id'] : null,
+            'stripe_price_id_live' => ($v['stripe_price_id_live'] ?? '') !== '' ? (string) $v['stripe_price_id_live'] : null,
         ];
     }
 
