@@ -117,14 +117,19 @@
                         </template>
 
                         @if ($canEdit && ! $readOnly)
-                            <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+                            {{-- 2026-12-08 (his "the password input field and Save changes button are positioned lower than the
+                                 corresponding label"): the label sits ABOVE its box, as every other field on the page; the box and
+                                 the button share one bottom line; a refusal sits under the row, never between box and button. --}}
+                            <div class="vyr-confirm">
                                 {{-- ⚠️ RE-AUTH: this changes what a back-office principal can do. --}}
-                                <label class="vy-field-label" for="perm_pw">{{ __('livewire/operator/operator-roles.confirm_password') }}</label>
-                                <input id="perm_pw" type="password" name="current_password" class="vy-input"
-                                       autocomplete="current-password" required aria-label="{{ __('livewire/operator/operator-roles.current_password') }}">
-                                @error('current_password') <span style="color:#B4400F;font-size:11.5px">{{ $message }}</span> @enderror
-                                <button type="submit" class="vy-btn vy-btn--accent" style="padding: 11px 20px;">{{ __('common.save_changes') }}</button>
+                                <div class="vy-field vyr-confirm-pw">
+                                    <label class="vy-field-label" for="perm_pw">{{ __('livewire/operator/operator-roles.confirm_password') }}</label>
+                                    <input id="perm_pw" type="password" name="current_password" class="vy-input"
+                                           autocomplete="current-password" required aria-label="{{ __('livewire/operator/operator-roles.current_password') }}">
+                                </div>
+                                <button type="submit" class="vy-btn vy-btn--accent vyr-confirm-btn">{{ __('common.save_changes') }}</button>
                             </div>
+                            @error('current_password') <div class="vyr-confirm-err">{{ $message }}</div> @enderror
                         @else
                             <div style="margin-top: 14px; font-size: 11.5px; color: var(--vy-faint);">
                                 {{ __('livewire/operator/operator-roles.needs_roles_manage') }}
@@ -210,14 +215,19 @@
                             </select>
                         </div>
                         @unless ($readOnly)
-                            {{-- ⚠️ RE-AUTH: this changes what a back-office principal can do. --}}
-                            <label class="vy-field-label" for="assign_pw">{{ __('livewire/operator/operator-roles.confirm_password') }}</label>
-                            <input id="assign_pw" type="password" name="current_password" class="vy-input"
-                                   autocomplete="current-password" required aria-label="{{ __('livewire/operator/operator-roles.current_password') }}">
-                            @error('current_password') <span style="color:#B4400F;font-size:11.5px">{{ $message }}</span> @enderror
-                            <button type="submit" class="vy-btn vy-btn--accent" style="padding: 11px 18px;">{{ __('livewire/operator/operator-roles.assign_button') }}</button>
+                            {{-- ⚠️ RE-AUTH: this changes what a back-office principal can do. The box is a field like the two before it
+                                 (its label above it, 2026-12-08), so the three boxes and the button share one bottom line. --}}
+                            <div class="vy-field" style="margin: 0;">
+                                <label class="vy-field-label" for="assign_pw">{{ __('livewire/operator/operator-roles.confirm_password') }}</label>
+                                <input id="assign_pw" type="password" name="current_password" class="vy-input"
+                                       autocomplete="current-password" required aria-label="{{ __('livewire/operator/operator-roles.current_password') }}">
+                            </div>
+                            <button type="submit" class="vy-btn vy-btn--accent vyr-confirm-btn">{{ __('livewire/operator/operator-roles.assign_button') }}</button>
                         @endunless
                     </div>
+                    @unless ($readOnly)
+                        @error('current_password') <div class="vyr-confirm-err" style="text-align: left;">{{ $message }}</div> @enderror
+                    @endunless
                     <div style="font-size: 11.5px; color: var(--vy-faint); margin-top: 9px;">{{ __('livewire/operator/operator-roles.assign_hint') }}</div>
                 </form>
 
@@ -388,7 +398,15 @@
         .vyr-toggle input[type="checkbox"]:focus-visible { outline: 2px solid var(--vy-accent); outline-offset: 2px; }
         .vyr-toggle input[type="checkbox"]:disabled { cursor: not-allowed; opacity: .55; }
         .vyr-toggle.is-locked { color: var(--vy-faint); cursor: not-allowed; }
-        .vyr-assign { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+        .vyr-assign { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
         @media (max-width: 980px) { .vyr-cols { grid-template-columns: 1fr; } .vyr-assign { grid-template-columns: 1fr; } }
+        /* "Confirm with your password" + Save changes (2026-12-08): label over box, box and button on one bottom line. */
+        .vyr-confirm { margin-top: 16px; display: flex; justify-content: flex-end; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+        .vyr-confirm-pw { margin: 0; width: min(320px, 100%); }
+        .vyr-confirm-btn { padding: 0 20px; min-height: 41px; }
+        .vyr-confirm-err { color: #B4400F; font-size: 11.5px; margin-top: 8px; text-align: right; }
+        /* in "Assign a role" the box and the button take the two selects' height (44px), so all four are one row */
+        .vyr-assign input.vy-input, .vyr-assign .vyr-confirm-btn { min-height: 44px; }
+        @media (max-width: 520px) { .vyr-confirm-pw { width: 100%; } .vyr-confirm-btn { width: 100%; justify-content: center; } }
     </style>
 </div>

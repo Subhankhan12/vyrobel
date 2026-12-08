@@ -477,6 +477,23 @@
            the flush card's 0), so there the card's own padding already clears the header — kept unchanged. */
         .vy-res .vy-utable thead th { padding-top: 13px; }
         body[data-density="compact"] .vy-res .vy-utable thead th { padding-top: 0; }
+        /* 2026-12-08 — his "recurring" item: "In the All tab, add adequate horizontal padding to the reservation table, including
+           the reservation count and pagination controls … In the Upcoming tab, increase the vertical padding of the table
+           headers … consistent padding … across all reservation status tabs" (every tab and every role draws this one table).
+           🔬 Measured at 1440 before: the outer columns, the "1–25 of 30" line and the footer line 14–16px from the flush card's
+           edge, the header row 39px (13 + 12 around 9.5px capitals). Now the outer columns, the pager row and the footer line
+           sit 22px in — what a padded card gives its content — and the header has 16px above and 14px below. The compact
+           density pads the card itself (14px), so there the old figures stay. */
+        .vy-res .vy-utable thead th { padding-top: 16px; padding-bottom: 14px; }
+        .vy-res .vy-utable th:first-child, .vy-res .vy-utable td:first-child { padding-left: 22px; }
+        .vy-res .vy-utable th:last-child, .vy-res .vy-utable td:last-child { padding-right: 22px; }
+        .vy-res .vy-res-pager { padding: 0 22px 14px; }
+        .vy-res .vy-res-note { padding: 14px 22px; border-top: 1px solid var(--vy-hairline); }
+        body[data-density="compact"] .vy-res .vy-utable thead th { padding-top: 0; padding-bottom: 12px; }
+        body[data-density="compact"] .vy-res .vy-utable th:first-child, body[data-density="compact"] .vy-res .vy-utable td:first-child { padding-left: 14px; }
+        body[data-density="compact"] .vy-res .vy-utable th:last-child, body[data-density="compact"] .vy-res .vy-utable td:last-child { padding-right: 14px; }
+        body[data-density="compact"] .vy-res .vy-res-pager { padding: 0 16px 13px; }
+        body[data-density="compact"] .vy-res .vy-res-note { padding: 13px 16px; }
         /* ---- Housekeeping (.vy-hk) -----------------------------------------------------------------
            The design's status strip is a row of standalone COUNT PILLS, not cards: a 9px dot, the
            status word, then the tally in the display face. Sizing per the prototype (9px 16px, pill

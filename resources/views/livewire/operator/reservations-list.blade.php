@@ -224,14 +224,14 @@
                      under the rows and OUTSIDE the scroller, so on a phone its buttons stay on screen while the
                      720px table scrolls. The flush card has no padding, so this wrapper gives it the footer's 16px. --}}
                 @if ($rows->hasPages())
-                    <div style="padding: 0 16px 13px;">
+                    <div class="vy-res-pager">
                         <x-pager :paginator="$rows" :label="__('livewire/operator/reservations-list.pager_label')" />
                     </div>
                 @endif
 
                 {{-- The ordering claim below is the one this code actually keeps (check-in desc, then ULID
                      desc) — the design claimed "most recent first" and implemented no sort at all. --}}
-                <div class="vy-fl-note" style="padding: 13px 16px; border-top: 1px solid var(--vy-hairline);">{{ $footer }}</div>
+                <div class="vy-fl-note vy-res-note">{{ $footer }}</div>
             </div>
         @endif
 
