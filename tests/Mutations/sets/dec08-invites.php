@@ -132,4 +132,12 @@ return [
         'new' => '$status = OwnerInvite::MAIL_FAILED;',
         'tests' => [['file' => $t, 'filter' => 'a local mail catcher that is down']],
     ],
+    [
+        'id' => 'DEC08-INV-M16',
+        'name' => 'A resend to an address that can never receive email is told as a mail-server failure',
+        'file' => 'app/Http/Controllers/Operator/OwnerInviteActionController.php',
+        'old' => '$refused = $result[\'mail\'] === OwnerInvite::MAIL_FAILED',
+        'new' => '$refused = true',
+        'tests' => [['file' => $t, 'filter' => 'an address that can never receive email']],
+    ],
 ];

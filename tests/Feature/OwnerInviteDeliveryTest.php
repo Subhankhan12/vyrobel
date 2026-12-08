@@ -128,11 +128,17 @@ it('⚠️⚠️ an address that can never receive email is recorded "undelivera
 
     oidInvite($s, 'nobody@owner.example')->assertSessionHas('owners_notice', 'Invite saved for nobody@owner.example, but that address can’t receive email, so nothing was sent. Check the address, cancel this invite and invite the right one.')
         ->assertSessionHas('owner_invite_sent', fn (array $sent): bool => $sent['mail'] === 'undeliverable' && $sent['mail_sends'] === false);
-    expect(OwnerInvite::query()->where('email', 'nobody@owner.example')->sole()->mail_status)->toBe(OwnerInvite::MAIL_UNDELIVERABLE);
+    $invite = OwnerInvite::query()->where('email', 'nobody@owner.example')->sole();
+    expect($invite->mail_status)->toBe(OwnerInvite::MAIL_UNDELIVERABLE);
 
     $page = (string) $this->actingAs(operatorUser($s, [], 'Property Owner'))->get(route('app.owners'))->assertOk()->getContent();
     expect($page)->toContain('Not emailed — this address can’t receive email')->toContain('that address can’t receive email')
         ->toContain('then cancel this invite in')->not->toContain('Emailed ');   // ← the dialog's own undeliverable note
+
+    // Resend says the same — never "Invite re-sent" for an address nothing can reach
+    $this->actingAs(operatorUser($s, [], 'Property Owner'))->post(route('app.owners.invites.resend', $invite->id), ['current_password' => 'password'])
+        ->assertSessionHas('owners_error', 'nobody@owner.example can’t receive email, so nothing was sent. Check the address, cancel this invite and invite the right one.')
+        ->assertSessionMissing('owners_notice');
 });
 
 it('⚠️ a resend the mail server refuses says so — never "Invite re-sent" — and the invite records "failed"', function () {
