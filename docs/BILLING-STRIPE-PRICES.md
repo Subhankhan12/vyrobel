@@ -58,6 +58,11 @@ half is already in place either way.
 
 ## The Prices to create
 
+> ⬅ **Since Release 2 · A10 (2026-12-08): `php artisan stripe:setup --mode=test|live` creates these Prices from the plans
+> themselves and sets each plan to name its own; `php artisan stripe:preflight` checks every plan's Price against what the
+> plan shows.** `ops/secrets.sh stripe-test | stripe-live` runs both. The table below is what they make; the hand steps
+> after it are the old way.
+
 Create each in **Stripe → Product catalogue → Add product → recurring price**, then paste the resulting
 `price_…` id into the matching environment variable.
 

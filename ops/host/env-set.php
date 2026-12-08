@@ -26,8 +26,15 @@ declare(strict_types=1);
  * ─────────────────────────────────────────────────────────────────────────────────────────────────
  */
 
-const SECRET_KEYS = ['MAIL_PASSWORD', 'MAIL_SECOND_PASSWORD', 'OPS_HEARTBEAT_PING_URL'];
-const PLAIN_KEYS = ['MAIL_MAILER', 'MAIL_SECOND_USERNAME', 'MAIL_DAILY_LIMIT', 'OPS_BACKUP_OFFSITE_PULL'];
+const SECRET_KEYS = ['MAIL_PASSWORD', 'MAIL_SECOND_PASSWORD', 'OPS_HEARTBEAT_PING_URL',
+    // Release 2 · A10 — Stripe's two key sets, typed by HIM (`ops/secrets.sh stripe-test | stripe-live`); each must be a key of its own mode
+    'STRIPE_TEST_SECRET', 'STRIPE_TEST_WEBHOOK_SECRET', 'STRIPE_TEST_CONNECT_WEBHOOK_SECRET',
+    'STRIPE_LIVE_SECRET', 'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET'];
+const PLAIN_KEYS = ['MAIL_MAILER', 'MAIL_SECOND_USERNAME', 'MAIL_DAILY_LIMIT', 'OPS_BACKUP_OFFSITE_PULL',
+    // Release 2 · A10 — a publishable key is public by design (it is in every card page); the switches. ⚠️ STRIPE_MODE=live and
+    // STRIPE_LIVE_CONFIRMED=true are HIS step after F5 (`ops/secrets.sh stripe-mode live`), never a session's (hard rule 3) — and
+    // live stays refused without STRIPE_LIVE_SECRET, which only arrives on standard input, from his keyboard.
+    'STRIPE_TEST_PUBLISHABLE', 'STRIPE_LIVE_PUBLISHABLE', 'STRIPE_MODE', 'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED'];
 const FILE_KEYS = ['OPS_BACKUP_PASSPHRASE_FILE'];
 const MAX_LENGTH = 1024;
 /** How many of its own .env copies this tool keeps (D-ENV-BACKUPS-ACCUMULATE). */
@@ -91,6 +98,19 @@ switch ($mode) {
         in_array($key, SECRET_KEYS, true) || fail("$key is not a setting this tool takes as a secret (".implode(', ', SECRET_KEYS).')', 2);
         $value = $readStdin();
         $secret = true;
+        // ⚠️ a Stripe key of the wrong kind or the wrong mode is refused before it is written (the value is never named)
+        $stripeShape = match ($key) {
+            'STRIPE_TEST_SECRET' => '/^(sk|rk)_test_[A-Za-z0-9]{16,}$/',
+            'STRIPE_LIVE_SECRET' => '/^(sk|rk)_live_[A-Za-z0-9]{16,}$/',
+            'STRIPE_TEST_WEBHOOK_SECRET', 'STRIPE_TEST_CONNECT_WEBHOOK_SECRET',
+            'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET' => '/^whsec_[A-Za-z0-9]{16,}$/',
+            default => null,
+        };
+        if ($stripeShape !== null && preg_match($stripeShape, $value) !== 1) {
+            fail(str_ends_with($key, 'WEBHOOK_SECRET')
+                ? 'that is not a webhook signing secret (they start whsec_) — nothing was written'
+                : 'that is not a '.(str_starts_with($key, 'STRIPE_LIVE_') ? 'live' : 'test').'-mode secret key (sk_ or rk_) — nothing was written');
+        }
         if ($key === 'OPS_HEARTBEAT_PING_URL') {
             $host = (string) parse_url($value, PHP_URL_HOST);
             $scheme = (string) parse_url($value, PHP_URL_SCHEME);
@@ -110,6 +130,10 @@ switch ($mode) {
             'MAIL_DAILY_LIMIT' => preg_match('/^[1-9][0-9]{0,5}$/', $value) === 1,
             'MAIL_SECOND_USERNAME' => filter_var($value, FILTER_VALIDATE_EMAIL) !== false,
             'OPS_BACKUP_OFFSITE_PULL' => preg_match('/^[A-Za-z0-9 ._\'-]{1,60}$/', $value) === 1,
+            'STRIPE_TEST_PUBLISHABLE' => preg_match('/^pk_test_[A-Za-z0-9]{16,}$/', $value) === 1,
+            'STRIPE_LIVE_PUBLISHABLE' => preg_match('/^pk_live_[A-Za-z0-9]{16,}$/', $value) === 1,
+            'STRIPE_MODE' => in_array($value, ['test', 'live'], true),
+            'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED' => in_array($value, ['true', 'false'], true),
             default => false,
         };
         $valid || fail("that is not a value $key accepts — nothing was written", 2);

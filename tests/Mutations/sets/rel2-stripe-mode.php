@@ -12,16 +12,17 @@ $refuse = 'refuses the real client unless every key belongs to the mode';
 
 return [
     ['id' => 'R2-MODE-M1', 'name' => 'A secret key of the other mode is accepted', 'file' => $mode,
-        'old' => "} elseif (str_starts_with(\$secret, 'pk_') || self::ofKey(\$secret) !== \$mode) {",
-        'new' => "} elseif (str_starts_with(\$secret, 'pk_')) {",
+        // the ACTIVE set's check in refusals() — setRefusals() (A10) has the same line for a named set; it has its own mutation (R2-TOOLS-M1)
+        'old' => "config('services.stripe.secret'));\n        if (\$secret === '') {\n            \$reasons[] = \"There is no {\$mode}-mode secret key (STRIPE_{\$set}_SECRET).\";\n        } elseif (str_starts_with(\$secret, 'pk_') || self::ofKey(\$secret) !== \$mode) {",
+        'new' => "config('services.stripe.secret'));\n        if (\$secret === '') {\n            \$reasons[] = \"There is no {\$mode}-mode secret key (STRIPE_{\$set}_SECRET).\";\n        } elseif (str_starts_with(\$secret, 'pk_')) {",
         'tests' => [['file' => $t, 'filter' => $refuse]]],
     ['id' => 'R2-MODE-M2', 'name' => 'A publishable key of the other mode is accepted', 'file' => $mode,
-        'old' => "if (\$publishable !== '' && (! str_starts_with(\$publishable, 'pk_') || self::ofKey(\$publishable) !== \$mode)) {",
-        'new' => 'if (false) {',
+        'old' => "config('services.stripe.key'));\n        if (\$publishable !== '' && (! str_starts_with(\$publishable, 'pk_') || self::ofKey(\$publishable) !== \$mode)) {",
+        'new' => "config('services.stripe.key'));\n        if (false) {",
         'tests' => [['file' => $t, 'filter' => $refuse], ['file' => $t, 'filter' => 'binds the fake client whenever the mode refuses']]],
     ['id' => 'R2-MODE-M3', 'name' => 'Live mode is allowed outside production', 'file' => $mode,
-        'old' => "if (\$mode === self::LIVE && \$environment !== 'production') {",
-        'new' => 'if (false) {',
+        'old' => "if (\$mode === self::LIVE && \$environment !== 'production') {\n            \$reasons[] = 'Live mode is refused outside production.';\n        }\n        if (\$mode === self::LIVE && ! (bool) config('services.stripe.live_confirmed'",
+        'new' => "if (false) {\n            \$reasons[] = 'Live mode is refused outside production.';\n        }\n        if (\$mode === self::LIVE && ! (bool) config('services.stripe.live_confirmed'",
         'tests' => [['file' => $t, 'filter' => $refuse]]],
     ['id' => 'R2-MODE-M4', 'name' => 'Live mode goes ahead without STRIPE_LIVE_CONFIRMED', 'file' => $mode,
         'old' => "if (\$mode === self::LIVE && ! (bool) config('services.stripe.live_confirmed', false)) {",

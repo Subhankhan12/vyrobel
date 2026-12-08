@@ -7,6 +7,9 @@
 #   ops/secrets.sh heartbeat            F4 job 3: the Healthchecks ping address
 #   ops/secrets.sh app-key              F2: APP_KEY onto the clipboard, for his password manager — never printed
 #   ops/secrets.sh prune-env-backups    the old .env copies on the server (they hold old passwords) — once mail and backups work
+#   ops/secrets.sh stripe-test          Release 2 · A10: the TEST keys, then the prices and webhook endpoints, then the preflight
+#   ops/secrets.sh stripe-live          the same for the LIVE keys — refused until F5 (OPEN.md); the site keeps its switch
+#   ops/secrets.sh stripe-mode test|live|off   which key set the site uses (only after that set's preflight passes); off = none
 #
 # ⚠️⚠️ HARD RULES 1 AND 2: HE TYPES EVERY SECRET. This script asks for it at a HIDDEN prompt (nothing echoed, nothing in the shell
 #    history, nothing in a file on this Mac), sends it over SSH on STANDARD INPUT (never an argument — arguments show in `ps`), and
@@ -23,13 +26,14 @@ eval "$(sed -n -e '/^HOST=/p' -e '/^ROOT=/p' "${REPO}/ops/release.sh")"   # HOST
 
 ssh_() { ssh -n -i "${KEY}" -p "${PORT}" -o ConnectTimeout=60 -o BatchMode=yes "${HOST}" "$@"; }   # -n: it never eats his keystrokes
 ssh_in() { ssh -i "${KEY}" -p "${PORT}" -o ConnectTimeout=60 -o BatchMode=yes "${HOST}" "$@"; }   # the one that reads standard input
+ssh_tty() { ssh -t -i "${KEY}" -p "${PORT}" -o ConnectTimeout=60 -o BatchMode=yes "${HOST}" "$@"; }   # a terminal there: a question HE answers
 die() { echo "  ✗ $*" >&2; exit 1; }
 say() { echo "  $*"; }
 step() { echo; echo "── $* ──"; }
 
 CMD="${1:-}"
-case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups) ;; *)
-  sed -n '4,9p' "$0"; exit 2 ;;
+case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups|stripe-test|stripe-live|stripe-mode) ;; *)
+  sed -n '4,12p' "$0"; exit 2 ;;
 esac
 
 # ⚠️ A TERMINAL, OR NOTHING: the secret must come from his keyboard.
@@ -51,6 +55,29 @@ ask_secret() { # $1 prompt  $2 minimum length  → SECRET
   again=
 }
 confirm() { local a; read -r -p "  $1 [y/N] " a; [ "${a}" = "y" ] || [ "${a}" = "Y" ]; }
+
+# like ask_secret, but Enter alone keeps the one already set (SECRET stays empty) — for running a step again
+ask_secret_or_keep() { # $1 prompt  $2 minimum length  → SECRET (empty = keep)
+  local again
+  IFS= read -r -s -p "  $1 (hidden; Enter keeps the one set): " SECRET; echo
+  [ -n "${SECRET}" ] || { say "kept the one already set"; return 0; }
+  [ "${#SECRET}" -ge "$2" ] || { SECRET=; die "shorter than $2 characters — stopped here (what was written before stays; the site's Stripe switch is unchanged)"; }
+  IFS= read -r -s -p "  Once more, to be sure (hidden): " again; echo
+  [ "${SECRET}" = "${again}" ] || { SECRET=; again=; die "the two did not match — stopped here (what was written before stays; the site's Stripe switch is unchanged)"; }
+  again=
+}
+
+# run artisan in the live release (its settings are the ones the last go_live built)
+artisan_() { ssh_ "cd ~/${ROOT}/public_html/current && ${PHP} artisan $*"; }
+
+# ⚠️ HARD RULE 3 — no live key until F5 (OPEN.md). stripe:preflight --mode=live also refuses without a confirmed test-mode transfer.
+f5_or_die() {
+  step "F5 (OPEN.md) — before ANY live Stripe key (hard rule 3)"
+  confirm "Has a session shown you ONE test-mode transfer to an owner that Stripe confirmed (payout confirmation proven)?" \
+    || die "F5 is not met — nothing changed"
+  confirm "Is B20 settled (OPEN.md F5)?" || die "F5 is not met — nothing changed"
+  confirm "Is Release 2 (with the card-page fix D-VY23-PI-AT-CREATION) live on vyrobel.com?" || die "F5 is not met — nothing changed"
+}
 
 # send the secret on STANDARD INPUT (printf is a shell builtin: the value never appears in a process list)
 put_secret() { # $1 mode (secret|secret-file)  $2 KEY  [$3 path]
@@ -184,6 +211,80 @@ prune-env-backups)
   confirm "Delete those $((N-1)) older copies now?" || die "nothing deleted"
   ssh_ "cd ~/${ROOT}/env-backups && ls -1At .env* | tail -n +2 | while read -r f; do rm -f -- \"\$f\"; done; echo \"  left: \$(ls -1A .env* 2>/dev/null | wc -l | tr -d ' ') copy\""
   say "✓ done. Tell the session, so the memory records it."
+  ;;
+
+# ── Release 2 · A10: a Stripe key set — keys, then prices + webhook endpoints, then its preflight ─────────────────────────
+stripe-test|stripe-live)
+  M="${CMD#stripe-}"; U="$(printf '%s' "${M}" | tr '[:lower:]' '[:upper:]')"
+  if [ "${M}" = "live" ]; then f5_or_die; fi
+  step "the ${M}-mode API keys — Stripe Dashboard → Developers → API keys (with the Dashboard in ${M} mode)"
+  say "This does not switch the site to them: 'ops/secrets.sh stripe-mode ${M}' does, after the preflight at the end passes."
+  ask_secret_or_keep "Secret key (sk_${M}_… or a restricted rk_${M}_…)" 20
+  if [ -n "${SECRET}" ]; then
+    case "${SECRET}" in "sk_${M}_"*|"rk_${M}_"*) ;; *) SECRET=; die "that is not a ${M}-mode secret key (sk_${M}_ or rk_${M}_) — nothing changed";; esac
+    put_secret secret "STRIPE_${U}_SECRET"; SECRET=
+  fi
+  read -r -p "  Publishable key (pk_${M}_… — it is not secret; Enter keeps the one set): " PK
+  if [ -n "${PK}" ]; then
+    case "${PK}" in "pk_${M}_"*) ;; *) die "that is not a ${M}-mode publishable key (pk_${M}_) — stopped here (the secret key, if typed, is written)";; esac
+    put_plain "STRIPE_${U}_PUBLISHABLE" "${PK}"
+  fi
+  go_live   # a release reads its settings once, when it is built: the keys reach artisan only now
+
+  step "the prices and the two webhook endpoints, in your Stripe account (${M} mode) — nothing is charged"
+  if [ "${M}" = "live" ]; then
+    ssh_tty "cd ~/${ROOT}/public_html/current && ${PHP} artisan stripe:setup --mode=live" || die "stripe:setup did not finish — read its ✗ lines; tell the session"
+  else
+    artisan_ stripe:setup --mode=test || die "stripe:setup did not finish — read its ✗ lines; tell the session"
+  fi
+
+  step "the two webhook signing secrets — Dashboard → Developers → Webhooks → each endpoint → Signing secret → Reveal"
+  ask_secret_or_keep "Signing secret of the …/webhooks/stripe endpoint (whsec_…)" 20
+  if [ -n "${SECRET}" ]; then
+    case "${SECRET}" in whsec_*) ;; *) SECRET=; die "that is not a webhook signing secret (whsec_) — stopped here";; esac
+    put_secret secret "STRIPE_${U}_WEBHOOK_SECRET"; SECRET=
+  fi
+  ask_secret_or_keep "Signing secret of the …/webhooks/stripe/connect endpoint (whsec_…)" 20
+  if [ -n "${SECRET}" ]; then
+    case "${SECRET}" in whsec_*) ;; *) SECRET=; die "that is not a webhook signing secret (whsec_) — stopped here";; esac
+    put_secret secret "STRIPE_${U}_CONNECT_WEBHOOK_SECRET"; SECRET=
+  fi
+  go_live
+
+  step "preflight of the ${M} set (reads only)"
+  if artisan_ stripe:preflight --mode="${M}"; then
+    say "✓ the ${M} set is ready. To make the site use it: ops/secrets.sh stripe-mode ${M}"
+  else
+    say "⚠️ the preflight found problems (the ✗ lines) — tell the session. The site's Stripe switch was NOT changed."
+  fi
+  ;;
+
+# ── Release 2 · A10: which Stripe key set the site uses ─────────────────────────────────────────────────────────────────
+stripe-mode)
+  M="${2:-}"
+  case "${M}" in test|live|off) ;; *) die "usage: ops/secrets.sh stripe-mode test|live|off";; esac
+  if [ "${M}" = "off" ]; then
+    confirm "Switch Stripe OFF on vyrobel.com (no card page, subscription checkout or payout reaches Stripe)?" || die "nothing changed"
+    put_plain STRIPE_FAKE true
+    go_live
+    say "✓ Stripe is off: the site uses no Stripe key. 'ops/secrets.sh stripe-mode test' switches it back on."
+    exit 0
+  fi
+  if [ "${M}" = "live" ]; then f5_or_die; fi
+  step "the ${M} set's preflight first (reads only) — the switch is refused unless it passes"
+  artisan_ stripe:preflight --mode="${M}" || die "the ${M} set is not ready (the ✗ lines above) — nothing changed"
+  if [ "${M}" = "live" ]; then
+    confirm "Switch vyrobel.com to LIVE Stripe — real cards and real money, from the next request?" || die "nothing changed"
+    put_plain STRIPE_LIVE_CONFIRMED true
+  else
+    put_plain STRIPE_LIVE_CONFIRMED false
+  fi
+  put_plain STRIPE_MODE "${M}"
+  put_plain STRIPE_FAKE false
+  go_live
+  step "the preflight again, on the release now live"
+  artisan_ stripe:preflight --mode="${M}" || say "⚠️ the preflight now finds a problem — 'ops/secrets.sh stripe-mode off' switches Stripe off; tell the session"
+  say "✓ vyrobel.com uses Stripe in ${M} mode. To switch it off: ops/secrets.sh stripe-mode off"
   ;;
 
 # ── F2: APP_KEY into his password manager ────────────────────────────────────────────────────────

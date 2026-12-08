@@ -201,3 +201,71 @@ it('⚠️ D-ENV-BACKUPS-ACCUMULATE: it keeps only its own newest 10 copies of .
     expect(file_exists($s['backups'].'/.env.bak.pre-google'))->toBeTrue();                          // not this tool's: kept
     expect($p->getOutput())->toContain('older copy(ies) this tool made removed');
 });
+
+// ── Release 2 · A10 — Stripe's two key sets (`ops/secrets.sh stripe-test | stripe-live | stripe-mode`) ─────────────────────────────
+
+it('⚠️⚠️ Release 2 · A10: a Stripe secret key arrives on standard input only, of its OWN mode — the wrong kind is refused, never named', function () {
+    $s = vyEnvSandbox();
+    $original = (string) file_get_contents($s['env']);
+    $live = 'sk_live_'.str_repeat('L1v3', 6);
+    $publishable = 'pk_test_'.str_repeat('Pub1', 6);
+
+    // a LIVE key typed into the TEST set, a publishable key typed as the secret, a webhook secret that is not one
+    foreach ([['STRIPE_TEST_SECRET', $live], ['STRIPE_TEST_SECRET', $publishable], ['STRIPE_LIVE_SECRET', 'sk_test_'.str_repeat('a', 24)],
+        ['STRIPE_TEST_WEBHOOK_SECRET', 'sk_test_'.str_repeat('b', 24)], ['STRIPE_LIVE_CONNECT_WEBHOOK_SECRET', 'whsec_short']] as [$key, $value]) {
+        $p = vyEnvSet($s, ['secret', $key], $value."\n");
+        expect($p->getExitCode())->toBe(1, $key)
+            ->and($p->getOutput().$p->getErrorOutput())->not->toContain($value)
+            ->and($p->getErrorOutput())->toContain('nothing was written');
+    }
+    // and a secret key never from an argument
+    expect(vyEnvSet($s, ['set', 'STRIPE_TEST_SECRET', 'sk_test_'.str_repeat('c', 24)])->getExitCode())->toBe(2);
+    expect(file_get_contents($s['env']))->toBe($original);
+
+    $good = 'sk_test_'.str_repeat('G00d', 6);
+    $p = vyEnvSet($s, ['secret', 'STRIPE_TEST_SECRET'], $good."\n");
+    expect($p->getExitCode())->toBe(0, $p->getErrorOutput())
+        ->and($p->getOutput())->not->toContain($good)
+        ->and(Dotenv\Dotenv::parse((string) file_get_contents($s['env']))['STRIPE_TEST_SECRET'])->toBe($good);
+
+    $hook = 'whsec_'.str_repeat('W3bh00k', 4);
+    expect(vyEnvSet($s, ['secret', 'STRIPE_TEST_CONNECT_WEBHOOK_SECRET'], $hook."\n")->getExitCode())->toBe(0)
+        ->and(vyEnvSet($s, ['secret', 'STRIPE_LIVE_SECRET'], 'rk_live_'.str_repeat('R', 24)."\n")->getExitCode())->toBe(0);
+});
+
+it('Release 2 · A10: the Stripe switches and publishable keys take only their own values', function () {
+    $s = vyEnvSandbox();
+
+    expect(vyEnvSet($s, ['set', 'STRIPE_TEST_PUBLISHABLE', 'pk_live_'.str_repeat('x', 24)])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_LIVE_PUBLISHABLE', 'pk_test_'.str_repeat('x', 24)])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_MODE', 'Live'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_MODE', 'production'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_FAKE', '0'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_LIVE_CONFIRMED', 'yes'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['secret', 'STRIPE_MODE'], "live\n")->getExitCode())->toBe(2);
+
+    expect(vyEnvSet($s, ['set', 'STRIPE_TEST_PUBLISHABLE', 'pk_test_'.str_repeat('P', 24)])->getExitCode())->toBe(0)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_MODE', 'test'])->getExitCode())->toBe(0)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_FAKE', 'false'])->getExitCode())->toBe(0)
+        ->and(vyEnvSet($s, ['set', 'STRIPE_LIVE_CONFIRMED', 'false'])->getExitCode())->toBe(0);
+
+    $env = Dotenv\Dotenv::parse((string) file_get_contents($s['env']));
+    expect($env['STRIPE_MODE'])->toBe('test')->and($env['STRIPE_FAKE'])->toBe('false')->and($env['STRIPE_LIVE_CONFIRMED'])->toBe('false');
+});
+
+it('Release 2 · A10: ops/secrets.sh offers the three Stripe steps, and refuses to run without a terminal', function () {
+    $p = new Process(['bash', '-n', base_path('ops/secrets.sh')]);
+    $p->run();
+    expect($p->getExitCode())->toBe(0, $p->getErrorOutput());
+
+    $usage = new Process(['bash', base_path('ops/secrets.sh')]);
+    $usage->run();
+    expect($usage->getExitCode())->toBe(2)
+        ->and($usage->getOutput())->toContain('stripe-test')->toContain('stripe-live')->toContain('stripe-mode test|live|off');
+
+    // no terminal (a session, a pipe): refused before anything is asked or sent
+    $noTty = new Process(['bash', base_path('ops/secrets.sh'), 'stripe-test'], null, null, "sk_test_x\n");
+    $noTty->run();
+    expect($noTty->getExitCode())->not->toBe(0)
+        ->and($noTty->getErrorOutput())->toContain('run this yourself, in Terminal');
+});

@@ -39,6 +39,27 @@
 > version, a guest's card payment page cannot open with real Stripe (📖 read from Stripe's docs, not yet run). Confirm it
 > with one test-mode session first.
 
+## ⬅ THE SHORT PATH (Release 2 · A10, 2026-12-08 — his answer "Server settings + one command")
+
+Two key sets (test and live) and one switch, `STRIPE_MODE`. Each step below is one command **he** runs in his own Terminal;
+it asks for every key at a hidden prompt and never prints one (`ops/secrets.sh`, hard rules 1 and 2):
+
+1. `ops/secrets.sh stripe-test` — his **test** keys (Dashboard → Developers → API keys, test mode), then `stripe:setup --mode=test`
+   makes a Price for every active plan and the two webhook endpoints in his account (it never charges), then he pastes the two
+   endpoints' signing secrets (Dashboard → Webhooks → Reveal), then `stripe:preflight --mode=test` checks it all.
+2. `ops/secrets.sh stripe-mode test` — the site starts using the test set (refused unless its preflight passes).
+3. **F5 first (OPEN.md)**, then `ops/secrets.sh stripe-live` — the same for the **live** keys. It asks the F5 questions and
+   `stripe:preflight --mode=live` refuses until a test-mode transfer to an owner has been confirmed by Stripe.
+4. `ops/secrets.sh stripe-mode live` — real money from the next request. `ops/secrets.sh stripe-mode off` switches Stripe off.
+
+`stripe:preflight` reads only. It checks the keys (each of its own mode), both signing secrets (there, and not the same one),
+that **every plan's Price charges exactly what the plan shows** (amount, currency, renewal, tax behaviour — the dashboard check
+below used to be a person's job), that each endpoint exists once, is on, and is sent every event type its receiver acts on, and
+that Connect answers. It cannot read back whether the …/connect endpoint listens to *connected accounts* (Stripe's API does not
+return that); `stripe:setup` creates it that way.
+
+---
+
 Live Stripe is wired **test-mode-first** across all three seams — subscription billing, the guest card charge,
 and the owner payout rail (Connect) — and proven against the `FakeStripeClient` (no network) + real Stripe
 signature verification. **No live key touches dev/test/CI** (`StripeSafetyGuard` refuses `sk_live_` outside

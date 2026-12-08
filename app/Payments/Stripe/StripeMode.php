@@ -93,6 +93,40 @@ final class StripeMode
         return $reasons;
     }
 
+    /**
+     * Release 2 · A10 — why ONE NAMED key set (test or live, active or not) may not be used to speak to Stripe: its secret key is
+     * missing or of the other mode; its publishable key, when set, is not a `pk_` key of that mode; live outside production. Read by
+     * `stripe:preflight` and `stripe:setup`, which work on a set BEFORE it is switched on. An empty list means it may.
+     *
+     * @return list<string>
+     */
+    public static function setRefusals(string $mode, string $environment): array
+    {
+        if (! in_array($mode, [self::TEST, self::LIVE], true)) {
+            return ['The mode must be "test" or "live".'];
+        }
+
+        $set = strtoupper($mode);
+        $reasons = [];
+        $secret = trim((string) config("services.stripe.{$mode}.secret"));
+        if ($secret === '') {
+            $reasons[] = "There is no {$mode}-mode secret key (STRIPE_{$set}_SECRET).";
+        } elseif (str_starts_with($secret, 'pk_') || self::ofKey($secret) !== $mode) {
+            $reasons[] = "STRIPE_{$set}_SECRET is not a {$mode}-mode secret key.";
+        }
+
+        $publishable = trim((string) config("services.stripe.{$mode}.key"));
+        if ($publishable !== '' && (! str_starts_with($publishable, 'pk_') || self::ofKey($publishable) !== $mode)) {
+            $reasons[] = "STRIPE_{$set}_PUBLISHABLE is not a {$mode}-mode publishable key.";
+        }
+
+        if ($mode === self::LIVE && $environment !== 'production') {
+            $reasons[] = 'Live mode is refused outside production.';
+        }
+
+        return $reasons;
+    }
+
     /** What the bound client speaks to: {@see FAKE} (no network), {@see TEST} or {@see LIVE}. */
     public static function effective(string $environment): string
     {

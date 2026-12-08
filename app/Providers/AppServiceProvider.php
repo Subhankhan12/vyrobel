@@ -86,6 +86,8 @@ use App\Payments\Contracts\PaymentGateway;
 use App\Payments\Gateways\ManualPaymentGateway;
 use App\Payments\Gateways\StripeGateway;
 use App\Payments\Stripe\FakeStripeClient;
+use App\Payments\Stripe\RealStripeAccountSetupResolver;
+use App\Payments\Stripe\StripeAccountSetupResolver;
 use App\Payments\Stripe\StripeClient;
 use App\Payments\Stripe\StripeClientInterface;
 use App\Payments\Stripe\StripeMode;
@@ -243,6 +245,11 @@ class AppServiceProvider extends ServiceProvider
 
             return new StripeClient($secret, config('services.stripe.webhook_secret'), config('services.stripe.connect_webhook_secret'));
         });
+
+        // Release 2 · A10 — stripe:preflight / stripe:setup reach HIS account with one NAMED key set (test or live), before the
+        // site is switched to it. The resolver refuses a missing key, a key of the other mode, live outside production — and
+        // never speaks to Stripe from a test (tests bind FakeStripeAccountSetup).
+        $this->app->bind(StripeAccountSetupResolver::class, RealStripeAccountSetupResolver::class);
 
         // Config-gated (services.channex.fake, default true): FakeChannexClient everywhere
         // until real staging credentials are deliberately configured. Singleton so a fake
