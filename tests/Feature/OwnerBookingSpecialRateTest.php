@@ -128,19 +128,14 @@ it('⚠️ says nothing on a booking at the Rates price — even beside a specia
 });
 
 it('⚠️⚠️ with no usual price for those nights, says the rate was set for this booking and claims no usual price', function () {
-    // ⚠️ The record a booking-only price on a room type with NO price in Rates leaves (being built in parallel, 2026-12-08):
-    //    the same audit row with `rack_minor` ABSENT from the record and null in `before`. The service on this branch still
-    //    refuses that shape, so the booking is made through the real write and its record through the real recorder, in the
-    //    exact shape createBooking() writes (array_filter drops the null).
+    // The record a booking-only price on a room type with NO price in Rates leaves (built 2026-12-08, the same pass): the
+    // audit row with `rack_minor` null in the record and in `before` — made here through the real write.
     $s = seedScenario(1);
     $a = osrOwner($s, 0);
     $staff = operatorUser($s, [], 'Hotel Manager');
-    $r = osrBook($s, $staff, [array_merge(osrLine($s, 0), ['price_minor' => 27000])]);
-    test()->actingAs($staff);
-    app(AuditEventRecorder::class)->record('reservation.rate_overridden', $r, ['price_minor' => null], [
-        'reference' => (string) $r->reference, 'room_type_id' => (string) $s['roomType']->id, 'unit_id' => (string) $s['units'][0]->id,
-        'rate_plan_id' => (string) $s['ratePlan']->id, 'nights' => 3, 'nightly_minor' => 9000, 'applied_minor' => 27000, 'currency' => 'EUR',
-    ]);
+    $r = osrBook($s, $staff, [osrLine($s, 0, 9000, null)]);
+    expect(AuditEvent::query()->where('action', 'reservation.rate_overridden')->where('subject_id', $r->id)->sole()->after)
+        ->toHaveKey('rack_minor', null);
 
     expect(BookingRateOverride::forReservation($r))->toBe([[
         'unit_id' => (string) $s['units'][0]->id, 'nights' => 3, 'nightly_minor' => 9000, 'applied_minor' => 27000,
