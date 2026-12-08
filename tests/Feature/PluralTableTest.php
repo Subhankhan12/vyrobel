@@ -45,13 +45,17 @@ it('keeps English’s two forms — one for 1, one for every other count', funct
 });
 
 it('falls back as trans_choice() does when the reader’s language has no such key yet', function () {
-    // a new key is English until it is translated: trans_choice() then takes the English line AND English's plural rules
-    app('translator')->addLines(['pluraltabletest.only_english' => '{1} :count thing|[0,*] :count things'], 'en');
+    // a new key is English until it is translated: trans_choice() then takes the English line AND English's plural rules.
+    // ⚠️ The line has NO explicit ranges, so the rules decide: Russian's would say "5 thing" and "21 thing" (its third form
+    //    is missing, so the first stands in) — a table built with the reader's rules is wrong from 5 (SCHED-NITS-M5).
+    app('translator')->addLines(['pluraltabletest.only_english' => ':count thing|:count things'], 'en');
     app()->setLocale('ru');
 
     $table = PluralTable::for('pluraltabletest.only_english', 25);
 
-    expect($table['forms'])->toBe([':count things', ':count thing']);
+    expect($table['forms'])->toBe([':count things', ':count thing'])
+        ->and(pluralTableSay($table, 5))->toBe('5 things')
+        ->and(pluralTableSay($table, 21))->toBe('21 things');
     for ($n = 0; $n <= 25; $n++) {
         expect(pluralTableSay($table, $n))->toBe(trans_choice('pluraltabletest.only_english', $n, ['count' => $n]));
     }
