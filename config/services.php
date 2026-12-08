@@ -266,6 +266,18 @@ return [
     | The live flip is the founder's documented go-live step.
     |
     */
+    /*
+    | Web push (Release 2 · B) — the VAPID key pair that signs every push this site sends. The public key is public by design (every
+    | browser that subscribes is given it); the private key is a secret, made ON THE SERVER by `ops/secrets.sh push-keys` and never
+    | shown to anyone. `subject` is how a push service can reach the sender — the site's own address unless set.
+    | Unset → push is "not set up" (WebPushConfig) and nothing is ever sent.
+    */
+    'webpush' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT'),
+    ],
+
     'llm' => [
         'provider' => env('LLM_PROVIDER', 'anthropic'),
         'api_key' => env('ANTHROPIC_API_KEY'),

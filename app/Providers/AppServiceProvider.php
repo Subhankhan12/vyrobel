@@ -99,6 +99,8 @@ use App\Services\Auth\GoogleIdentityProvider;
 use App\Services\Channex\ChannelManagerClient;
 use App\Services\Channex\ChannexClient;
 use App\Services\Channex\FakeChannexClient;
+use App\Services\Push\PushSender;
+use App\Services\Push\WebPushSender;
 use App\Support\Auth\PasswordPolicy;
 use App\Support\I18n\CarbonFixes;
 use App\Support\I18n\Locales;
@@ -250,6 +252,8 @@ class AppServiceProvider extends ServiceProvider
         // site is switched to it. The resolver refuses a missing key, a key of the other mode, live outside production — and
         // never speaks to Stripe from a test (tests bind FakeStripeAccountSetup).
         $this->app->bind(StripeAccountSetupResolver::class, RealStripeAccountSetupResolver::class);
+        // Release 2 · B — web push: the real sender (it refuses to send until the VAPID keys are set); tests bind FakePushSender.
+        $this->app->bind(PushSender::class, fn (): PushSender => new WebPushSender);
 
         // Config-gated (services.channex.fake, default true): FakeChannexClient everywhere
         // until real staging credentials are deliberately configured. Singleton so a fake

@@ -41,6 +41,11 @@
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <!-- Release 2 · B — web push is NOT set up in tests unless a test sets the keys itself (WebPushTest): a developer's own
+             local keys must not change what the suite sees, and nothing here ever sends a real push. -->
+        <env name="VAPID_PUBLIC_KEY" value=""/>
+        <env name="VAPID_PRIVATE_KEY" value=""/>
+        <env name="VAPID_SUBJECT" value=""/>
         <!-- Never hit the real Channex network in tests — always the in-memory fake. -->
         <env name="CHANNEX_FAKE" value="true"/>
         <!-- Deterministic secret so webhook-signature tests can sign simulated payloads. -->

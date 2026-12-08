@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\NotificationPreference;
+use App\Models\PushPreference;
 use App\Models\User;
 use App\Notifications\FeedNotification;
+use App\Support\Push\WebPushConfig;
 
 /**
  * The per-user notification preference store + THE DELIVERY GATE (Phase 3 · Sub-gate 2).
@@ -27,6 +29,14 @@ class NotificationPreferences
 {
     /** The channels a preference can gate. `in_app` → the database feed (wired now); `email` → mail (Sub-gate 4). */
     public const CHANNELS = ['in_app', 'email'];
+
+    /**
+     * Release 2 · B — the third channel, browser and device PUSH, for the back office's events only (the owner and guest pages offer
+     * no push column, so nobody there could switch it off). Stored in its own table ({@see PushPreference}) — `notification_preferences`
+     * keeps its enum of two; the gate, the catalogue, the defaults and the always-on rule are the same ones. Default: the in-app
+     * default. ⚠️ An event OUTSIDE the catalogue never pushes (in-app and email fail open; push is the one a person must have asked for).
+     */
+    public const PUSH = 'push';
 
     /**
      * The fixed catalog of preference-able events. audience decides which portal's screen shows it; always_on
@@ -129,6 +139,10 @@ class NotificationPreferences
      */
     public function allows(object $notifiable, string $eventKey, string $channel): bool
     {
+        if ($channel === self::PUSH) {
+            return $this->allowsPush($notifiable, $eventKey);
+        }
+
         $entry = self::CATALOG[$eventKey] ?? null;
         if ($entry === null) {
             return true;
@@ -147,6 +161,70 @@ class NotificationPreferences
             ->first();
 
         return $pref !== null ? (bool) $pref->enabled : $this->defaultFor($entry, $channel);
+    }
+
+    /**
+     * Release 2 · B — the PUSH gate: push set up on this site, a catalogue event of the back office, a person (never a guest
+     * address), and their stored choice or the default; always-on events always push. Whether they HAVE a device is
+     * {@see FeedNotification::via()}'s question, not a preference.
+     */
+    private function allowsPush(object $notifiable, string $eventKey): bool
+    {
+        $entry = self::CATALOG[$eventKey] ?? null;
+        if (! WebPushConfig::ready() || $entry === null || ! in_array(self::PUSH, self::channelsFor($entry['audience']), true)
+            || ! $notifiable instanceof User) {
+            return false;
+        }
+        if ($entry['always_on']) {
+            return true;
+        }
+
+        $pref = PushPreference::query()
+            ->where('user_id', $notifiable->getKey())
+            ->where('event_key', $eventKey)
+            ->first();
+
+        return $pref !== null ? (bool) $pref->enabled : $this->defaultFor($entry, self::PUSH);
+    }
+
+    /**
+     * The channels an audience's page shows — the back office has push as a third column.
+     *
+     * @return list<string>
+     */
+    public static function channelsFor(string $audience): array
+    {
+        return $audience === 'operator' ? [...self::CHANNELS, self::PUSH] : self::CHANNELS;
+    }
+
+    /**
+     * The channels a save WRITES: the ones shown, less push while push is not set up — its column is not offered then, and a save
+     * must not turn every push choice off because the boxes were not on the page.
+     *
+     * @return list<string>
+     */
+    public static function writableChannelsFor(string $audience): array
+    {
+        return array_values(array_filter(self::channelsFor($audience),
+            fn (string $channel): bool => $channel !== self::PUSH || WebPushConfig::ready()));
+    }
+
+    /** One stored choice — push in its own table, the other two in `notification_preferences`. */
+    private function write(User $user, string $eventKey, string $channel, bool $on): void
+    {
+        if ($channel === self::PUSH) {
+            PushPreference::query()->updateOrCreate(
+                ['user_id' => $user->getKey(), 'event_key' => $eventKey],
+                ['enabled' => $on],
+            );
+
+            return;
+        }
+
+        NotificationPreference::query()->updateOrCreate(
+            ['user_id' => $user->getKey(), 'event_key' => $eventKey, 'channel' => $channel],
+            ['enabled' => $on],
+        );
     }
 
     /**
@@ -170,13 +248,10 @@ class NotificationPreferences
     public function save(User $user, string $audience, array $enabled): void
     {
         foreach (self::catalogFor($audience) as $key => $entry) {
-            foreach (self::CHANNELS as $channel) {
+            foreach (self::writableChannelsFor($audience) as $channel) {
                 $on = $entry['always_on'] ? true : (bool) ($enabled[$key][$channel] ?? false);
 
-                NotificationPreference::query()->updateOrCreate(
-                    ['user_id' => $user->getKey(), 'event_key' => $key, 'channel' => $channel],
-                    ['enabled' => $on],
-                );
+                $this->write($user, $key, $channel, $on);
             }
         }
     }
@@ -193,11 +268,8 @@ class NotificationPreferences
             throw new \InvalidArgumentException("{$eventKey} cannot be switched.");
         }
 
-        foreach (self::CHANNELS as $channel) {
-            NotificationPreference::query()->updateOrCreate(
-                ['user_id' => $user->getKey(), 'event_key' => $eventKey, 'channel' => $channel],
-                ['enabled' => $on],
-            );
+        foreach (self::writableChannelsFor($entry['audience']) as $channel) {
+            $this->write($user, $eventKey, $channel, $on);
         }
     }
 
@@ -213,14 +285,18 @@ class NotificationPreferences
             ->where('user_id', $user->getKey())
             ->get()
             ->keyBy(fn (NotificationPreference $p): string => $p->event_key.'|'.$p->channel);
+        $channels = self::channelsFor($audience);
+        $push = in_array(self::PUSH, $channels, true)
+            ? PushPreference::query()->where('user_id', $user->getKey())->get()->keyBy('event_key')
+            : collect();
 
         $out = [];
         foreach (self::catalogFor($audience) as $key => $entry) {
-            foreach (self::CHANNELS as $channel) {
-                $pref = $stored->get($key.'|'.$channel);
+            foreach ($channels as $channel) {
+                $pref = $channel === self::PUSH ? $push->get($key) : $stored->get($key.'|'.$channel);
                 $out[$key][$channel] = $entry['always_on']
                     ? true
-                    : ($pref instanceof NotificationPreference ? (bool) $pref->enabled : $this->defaultFor($entry, $channel));
+                    : ($pref instanceof NotificationPreference || $pref instanceof PushPreference ? (bool) $pref->enabled : $this->defaultFor($entry, $channel));
             }
         }
 

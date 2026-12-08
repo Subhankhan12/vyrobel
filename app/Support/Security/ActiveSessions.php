@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Security;
 
 use App\Http\Middleware\EndSessionsOnPasswordChange;
+use App\Models\PushSubscription;
 use App\Models\User;
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Http\Request;
@@ -115,6 +116,8 @@ final class ActiveSessions
      *      hash stops matching and {@see EndSessionsOnPasswordChange} signs it out on its next
      *      request, whatever the driver. THIS session stores the new hash at the end of the request, so it stays in.
      * Then the remember-token is rotated, so a "remember me" cookie on those devices is dead too.
+     * Release 2 · B — and every PUSH device is removed (DEC-3's reasoning: a push device is another way the account's notifications
+     * reach a browser, whatever its session): the browser the person is on turns it back on in one click on Notification preferences.
      *
      * The caller has ALREADY confirmed `$currentPassword` (`current_password` rule) — `logoutOtherDevices` needs the
      * plaintext to re-hash it, and throws on a wrong one.
@@ -134,6 +137,7 @@ final class ActiveSessions
         $guard->logoutOtherDevices($currentPassword);
 
         $user->forceFill(['remember_token' => Str::random(60)])->save();
+        PushSubscription::query()->where('user_id', $user->getKey())->delete();
 
         return $deleted;
     }

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Models\PushSubscription;
 use App\Models\User;
+use App\Notifications\Channels\WebPushChannel;
 use App\Services\NotificationPreferences;
+use App\Services\Push\PushDevices;
 use App\Support\Notifications\FeedParams;
 use App\Support\Notifications\QuietHours;
 use App\Support\Tenancy\TenantContext;
@@ -105,8 +108,32 @@ abstract class FeedNotification extends Notification
                 $channels[] = 'mail';
             }
         }
+        // PUSH (Release 2 · B) — the same gate, the same quiet hours (a phone buzzing at 3 a.m. is what quiet hours are for; the
+        // feed row keeps it), and only for someone with at least one device switched on.
+        if ($prefs->allows($notifiable, $this->eventKey(), NotificationPreferences::PUSH)
+            && $notifiable instanceof User
+            && (NotificationPreferences::isAlwaysOn($this->eventKey()) || ! QuietHours::active($notifiable))
+            && PushSubscription::query()->where('user_id', $notifiable->getKey())->exists()) {
+            $channels[] = WebPushChannel::class;
+        }
 
         return $channels;
+    }
+
+    /**
+     * The push form (Release 2 · B) — the SAME title and line as the feed row, and the link made absolute. The tag is this
+     * notification's own id (one per notification, the same on every channel): two new bookings are two pushes, never one
+     * replacing the other.
+     *
+     * @return array{title: string, body: string, url: string, tag: string}
+     */
+    public function toWebPush(object $notifiable): array
+    {
+        $data = $this->data($notifiable);
+
+        $tag = (string) $this->id !== '' ? (string) $this->id : $this->eventKey();
+
+        return PushDevices::payload($data['title'], $data['context'], url($data['url']), $tag);
     }
 
     /**

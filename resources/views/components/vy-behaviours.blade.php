@@ -20,7 +20,10 @@
        data-toggle-password="id"  a button that shows/hides that password field (data-show-text / data-hide-text are its labels)
        data-vy-click / data-vy-change / data-vy-input="fn"
                                   calls the page's own function window[fn] with data-vy-arg (a whole number becomes a number), or the
-                                  element itself when there is no argument --}}
+                                  element itself when there is no argument
+       data-push-signout="url"    a sign-out form: before it goes, THIS browser's push is turned off — its subscription removed on the
+                                  server (DELETE url) and in the browser (Release 2 · B: a shared front-desk computer must not keep
+                                  showing the last person's notifications). Never more than 2 seconds: signing out is never held up. --}}
 @once
 <script @nonce>
     (function () {
@@ -40,6 +43,25 @@
             if (!(form instanceof HTMLFormElement)) return;
             var text = form.getAttribute('data-confirm-text');
             if (text !== null && !window.confirm(text)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-push-signout') || form.__vyPushOff) return;
+            if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+            e.preventDefault();
+            form.__vyPushOff = true;
+            var token = form.querySelector('input[name="_token"]');
+            var work = navigator.serviceWorker.getRegistration('/app/').then(function (reg) {
+                return reg ? reg.pushManager.getSubscription() : null;
+            }).then(function (sub) {
+                if (!sub) return null;
+                return fetch(form.getAttribute('data-push-signout'), {
+                    method: 'DELETE', credentials: 'same-origin', keepalive: true, body: JSON.stringify({ endpoint: sub.endpoint }),
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': token ? token.value : '' },
+                }).catch(function () {}).then(function () { return sub.unsubscribe(); });
+            }).catch(function () {});
+            Promise.race([work, new Promise(function (done) { setTimeout(done, 2000); })]).then(function () { form.submit(); });
         }, true);
 
         document.addEventListener('change', function (e) {

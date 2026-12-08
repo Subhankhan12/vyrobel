@@ -157,6 +157,7 @@ use App\Http\Controllers\Owner\OwnerTeamController;
 use App\Http\Controllers\Owner\OwnerUnitRequestController;
 use App\Http\Controllers\Owner\OwnerUnitsExportController;
 use App\Http\Controllers\Owner\OwnerUnitStatusController;
+use App\Http\Controllers\PushDeviceController;
 use App\Http\Controllers\ReservationFolioActionController;
 use App\Http\Controllers\StatusPageController;
 use App\Http\Controllers\StorefrontLandingController;
@@ -1111,6 +1112,12 @@ Route::middleware([EnterBreakGlassSession::class, 'auth', 'verified', RefuseSusp
     // the request). These GENUINELY gate delivery (via NotificationPreferences::allows); always-on locked.
     Route::get('/notification-preferences', OperatorNotificationPreferences::class)->name('notification-preferences');
     Route::post('/notification-preferences', [NotificationPreferenceController::class, 'update'])->defaults('audience', 'operator')->name('notification-preferences.update');
+    // Release 2 · B — push on THIS browser or device: on, off, a test, and removing one from the list. Self-only (the signed-in
+    // person's own devices; nothing in the request names a user). Rate-limited: a test sends to every one of their devices.
+    Route::post('/push-devices', [PushDeviceController::class, 'store'])->middleware('throttle:20,1')->name('push.store');
+    Route::delete('/push-devices', [PushDeviceController::class, 'destroy'])->middleware('throttle:20,1')->name('push.destroy');
+    Route::post('/push-devices/test', [PushDeviceController::class, 'test'])->middleware('throttle:5,1')->name('push.test');
+    Route::post('/push-devices/{device}/remove', [PushDeviceController::class, 'forget'])->middleware('throttle:20,1')->name('push.forget');
 
     Route::get('/security', OperatorSecurity::class)->name('security');
     Route::post('/security/password', [ChangePasswordController::class, 'operator'])->middleware('throttle:6,1')->name('security.password');

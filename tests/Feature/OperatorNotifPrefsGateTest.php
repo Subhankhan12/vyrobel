@@ -76,6 +76,7 @@ it('does not fire the low-rating alert for a 4+ rating', function () {
 });
 
 // ── The page renders; Push/SMS are honest-gated (never a submitted input) ─────────────────────────
+// (Release 2 · B: push is real once the site has its keys — WebPushTest; the suite runs without them, so here it is "not set up".)
 it('renders the operator prefs page with honest Push and SMS and never a submitted push/sms field', function () {
     $s = seedScenario(1);
     $operator = operatorUser($s, ['name' => 'Ops']);

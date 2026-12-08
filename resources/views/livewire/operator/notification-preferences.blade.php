@@ -1,7 +1,9 @@
 {{-- Operator NOTIFICATION PREFERENCES (#90 exact-match) — the operator side of #79 on the SHARED prefs engine.
-     EMAIL genuinely gates delivery (mutation-proven); quiet hours are real; always-on events lock. PUSH + SMS
-     are HONEST-GATED — no infra exists, so they are display-only/disabled and NEVER submitted (#39). The real
-     in_app channel (not a wireframe column) is preserved via hidden inputs. RAW-BLADE RULE: `@` follows a space/tag. --}}
+     EMAIL genuinely gates delivery (mutation-proven); quiet hours are real; always-on events lock. PUSH (Release 2 · B) is
+     REAL once the site has its keys: the card reads this browser + the server, the boxes gate delivery, a test really sends;
+     without the keys it stays "not set up" and display-only. SMS is HONEST-GATED — no provider, display-only, NEVER
+     submitted (#39). The real in_app channel (not a wireframe column) is preserved via hidden inputs. RAW-BLADE RULE: `@`
+     follows a space/tag. --}}
 <div>
     <x-operator.shell active="notifications" :title="__('livewire/operator/notification-preferences.page_title')" :subtitle="__('livewire/operator/notification-preferences.subtitle')" :viewer="$viewer">
 
@@ -38,11 +40,32 @@
                         <span class="vy-np-status is-on" title="{{ __('livewire/operator/notification-preferences.email_verified_title') }}">{{ __('livewire/operator/notification-preferences.email_verified') }}</span>
                     @endif
                 </div>
-                <div class="vy-np-chan is-off" title="{{ __('livewire/operator/notification-preferences.push_not_set_up_title') }}">
-                    <div class="vy-np-chan-icon">🔔</div>
-                    <div style="flex: 1;"><div class="vy-np-chan-name">{{ __('livewire/operator/notification-preferences.channel_push') }} <span class="vy-np-soon">{{ __('livewire/operator/notification-preferences.not_set_up_tag') }}</span></div><div class="vy-np-chan-detail">{{ __('livewire/operator/notification-preferences.push_not_available') }}</div></div>
-                    <span class="vy-np-status">{{ __('livewire/operator/notification-preferences.channel_off') }}</span>
-                </div>
+                @if ($pushReady)
+                    {{-- PUSH — REAL (Release 2 · B). Two halves of the truth: THIS browser (supported? blocked? switched on here?),
+                         read by the script below, and the server (how many devices this person has). Until the script has
+                         looked, the card says it is checking — never "On" or "Off" on a guess. --}}
+                    <div class="vy-np-chan" x-data="vyPush" data-vy-push>
+                        <div class="vy-np-chan-icon">🔔</div>
+                        <div style="flex: 1;">
+                            <div class="vy-np-chan-name">{{ __('livewire/operator/notification-preferences.channel_push') }}</div>
+                            <div class="vy-np-chan-detail" x-text="line()">{{ __('livewire/operator/notification-preferences.push_checking') }}</div>
+                            <div class="vy-np-chan-detail" x-text="countText()">{{ trans_choice('livewire/operator/notification-preferences.push_devices_count', count($pushDevices), ['count' => count($pushDevices)]) }}</div>
+                            <div class="vy-np-push-actions">
+                                <button type="button" class="vy-np-link" x-cloak x-show="state === 'off'" x-on:click="turnOn()" x-bind:disabled="busy">{{ __('livewire/operator/notification-preferences.push_turn_on') }}</button>
+                                <button type="button" class="vy-np-link" x-cloak x-show="state === 'on'" x-on:click="turnOff()" x-bind:disabled="busy">{{ __('livewire/operator/notification-preferences.push_turn_off') }}</button>
+                                <button type="button" class="vy-np-link" x-cloak x-show="devices > 0" x-on:click="test()" x-bind:disabled="busy">{{ __('livewire/operator/notification-preferences.push_send_test') }}</button>
+                            </div>
+                            <div class="vy-np-chan-detail vy-np-push-msg" role="status" aria-live="polite" x-text="message"></div>
+                        </div>
+                        <span class="vy-np-status" x-bind:class="state === 'on' ? 'is-on' : ''" x-text="pill()">…</span>
+                    </div>
+                @else
+                    <div class="vy-np-chan is-off" title="{{ __('livewire/operator/notification-preferences.push_not_set_up_title') }}">
+                        <div class="vy-np-chan-icon">🔔</div>
+                        <div style="flex: 1;"><div class="vy-np-chan-name">{{ __('livewire/operator/notification-preferences.channel_push') }} <span class="vy-np-soon">{{ __('livewire/operator/notification-preferences.not_set_up_tag') }}</span></div><div class="vy-np-chan-detail">{{ __('livewire/operator/notification-preferences.push_not_available') }}</div></div>
+                        <span class="vy-np-status">{{ __('livewire/operator/notification-preferences.channel_off') }}</span>
+                    </div>
+                @endif
                 <div class="vy-np-chan is-off" title="{{ __('livewire/operator/notification-preferences.sms_not_set_up_title') }}">
                     <div class="vy-np-chan-icon">💬</div>
                     <div style="flex: 1;"><div class="vy-np-chan-name">{{ __('livewire/operator/notification-preferences.channel_sms') }} <span class="vy-np-soon">{{ __('livewire/operator/notification-preferences.not_set_up_tag') }}</span></div><div class="vy-np-chan-detail">{{ __('livewire/operator/notification-preferences.sms_no_provider') }}</div></div>
@@ -91,11 +114,28 @@
                                 @endif
                             </div>
 
-                            {{-- PUSH / SMS — HONEST-GATED: display-only, never submitted (no name attribute).
-                                 ⚠️ The "no provider" state was carried by opacity alone with only a `title`,
-                                 which is not announced on a non-interactive span — the same 1.4.1 gap found on
-                                 the feed at P29. The state now has real text for assistive tech. --}}
-                            <div style="text-align: center;"><span class="vy-np-cell is-disabled"><span class="vy-sr-only">{{ __('livewire/operator/notification-preferences.push_not_set_up_sr') }}</span></span></div>
+                            {{-- PUSH — REAL when the site has its keys (Release 2 · B): the same kind of box as email, and it gates
+                                 delivery the same way (NotificationPreferences::allows → FeedNotification::via). Without the keys:
+                                 display-only, never submitted — a save then leaves every push choice as it was. --}}
+                            @if ($pushReady)
+                                <div style="text-align: center;">
+                                    @if ($event['always_on'])
+                                        <input type="hidden" name="prefs[{{ $event['key'] }}][push]" value="1">
+                                        <span class="vy-np-cell is-on is-locked">✓<span class="vy-sr-only">{{ __('livewire/operator/notification-preferences.push_always_on_sr', ['event' => $event['label']]) }}</span></span>
+                                    @else
+                                        <label class="vy-np-cell-wrap">
+                                            <input type="checkbox" name="prefs[{{ $event['key'] }}][push]" value="1" @checked($event['state']['push'] ?? false) class="vy-np-check"
+                                                aria-label="{{ __('livewire/operator/notification-preferences.push_me_when_aria', ['event' => $event['label']]) }}">
+                                            <span class="vy-np-cell" aria-hidden="true"></span>
+                                        </label>
+                                    @endif
+                                </div>
+                            @else
+                                {{-- ⚠️ The "not set up" state was carried by opacity alone with only a `title`, which is not announced on
+                                     a non-interactive span — the same 1.4.1 gap found on the feed at P29. It has real text for assistive tech. --}}
+                                <div style="text-align: center;"><span class="vy-np-cell is-disabled"><span class="vy-sr-only">{{ __('livewire/operator/notification-preferences.push_not_set_up_sr') }}</span></span></div>
+                            @endif
+                            {{-- SMS — HONEST-GATED: display-only, never submitted (no name attribute). --}}
                             <div style="text-align: center;"><span class="vy-np-cell is-disabled"><span class="vy-sr-only">{{ __('livewire/operator/notification-preferences.sms_not_set_up_sr') }}</span></span></div>
                         </div>
                     @endforeach
@@ -107,7 +147,7 @@
             {{-- ── Quiet hours (REAL — holds routine EMAIL during the window; in-app unaffected) ──────── --}}
             <div class="vy-card vy-fade" style="margin-top: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <div><h2 class="vy-card-title" style="margin: 0;">{{ __('livewire/operator/notification-preferences.quiet_hours') }}</h2><p style="font-size: 12.5px; color: var(--vy-muted); margin: 3px 0 0;">{{ __('livewire/operator/notification-preferences.quiet_hours_help') }}</p></div>
+                    <div><h2 class="vy-card-title" style="margin: 0;">{{ __('livewire/operator/notification-preferences.quiet_hours') }}</h2><p style="font-size: 12.5px; color: var(--vy-muted); margin: 3px 0 0;">{{ $pushReady ? __('livewire/operator/notification-preferences.quiet_hours_help_push') : __('livewire/operator/notification-preferences.quiet_hours_help') }}</p></div>
                     <label class="vyms-switch"><input type="checkbox" name="quiet_hours_enabled" value="1" x-model="quietOn" @checked($quietOn)><span class="vyms-switch-track"><span class="vyms-switch-knob"></span></span></label>
                 </div>
                 <div class="vyn-grid3" style="margin-top: 12px;" :style="quietOn ? {} : { opacity: '.5', pointerEvents: 'none' }">
@@ -115,6 +155,33 @@
                     <div class="vy-field" style="margin: 0;"><label class="vy-field-label" for="qe">{{ __('livewire/operator/notification-preferences.quiet_to') }}</label><input id="qe" type="time" name="quiet_end" value="{{ $quietEnd }}" class="vy-input"></div>
                 </div>
             </div>
+
+            {{-- ── Devices with push on (Release 2 · B) — each one this person switched on; Remove stops its pushes. The Remove
+                     buttons submit their OWN small forms (below the main form — a form cannot sit inside another). ── --}}
+            @if ($pushReady && $pushDevices !== [])
+            <div class="vy-card vy-fade" style="margin-top: 16px;">
+                <h2 class="vy-card-title" style="margin: 0 0 3px;">{{ __('livewire/operator/notification-preferences.devices_heading') }}</h2>
+                <p style="font-size: 12.5px; color: var(--vy-muted); margin: 0 0 6px;">{{ __('livewire/operator/notification-preferences.devices_help') }}</p>
+                <ul class="vy-np-devices">
+                    @foreach ($pushDevices as $device)
+                        <li>
+                            <div style="min-width: 0;">
+                                <div class="vy-np-ev">{{ $device['label'] }}</div>
+                                <div class="vy-np-ev-sub">
+                                    {{ __('livewire/operator/notification-preferences.device_added', ['date' => $device['added']]) }} ·
+                                    {{ $device['lastSent'] !== null ? __('livewire/operator/notification-preferences.device_last_sent', ['date' => $device['lastSent']]) : __('livewire/operator/notification-preferences.device_never_sent') }}
+                                </div>
+                                @if ($device['lastFailed'] !== null)
+                                    <div class="vy-np-ev-sub vy-np-failed">{{ __('livewire/operator/notification-preferences.device_last_failed', ['reason' => $device['lastFailed']['reason'], 'date' => $device['lastFailed']['date']]) }}</div>
+                                @endif
+                            </div>
+                            <button type="submit" form="vy-push-forget-{{ $device['id'] }}" class="vy-np-link"
+                                aria-label="{{ __('livewire/operator/notification-preferences.device_remove_aria', ['device' => $device['label']]) }}">{{ __('livewire/operator/notification-preferences.device_remove') }}</button>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
 
             {{-- ── Daily digest (HONEST — stores the real daily_summary email pref; not dispatched yet) ── --}}
             @if ($digest)
@@ -139,7 +206,142 @@
             </div>
         </form>
 
+        @foreach ($pushDevices as $device)
+            <form id="vy-push-forget-{{ $device['id'] }}" method="POST" action="{{ route('app.push.forget', $device['id']) }}" hidden>@csrf</form>
+        @endforeach
+
     </x-operator.shell>
+
+    @if ($pushBoot !== null)
+        @php
+            // the words the script shows (translated here), and the device count's words for every count it can reach
+            $pushBoot['t'] = [
+                'checking' => __('livewire/operator/notification-preferences.push_checking'),
+                'unsupported' => __('livewire/operator/notification-preferences.push_unsupported'),
+                'blocked' => __('livewire/operator/notification-preferences.push_blocked'),
+                'onHere' => __('livewire/operator/notification-preferences.push_on_here'),
+                'offHere' => __('livewire/operator/notification-preferences.push_off_here'),
+                'pillOn' => __('livewire/operator/notification-preferences.push_status_on'),
+                'pillOff' => __('livewire/operator/notification-preferences.channel_off'),
+                'pillBlocked' => __('livewire/operator/notification-preferences.push_status_blocked'),
+                'working' => __('livewire/operator/notification-preferences.push_working'),
+                'turnedOn' => __('livewire/operator/notification-preferences.push_turned_on'),
+                'turnedOff' => __('livewire/operator/notification-preferences.push_turned_off'),
+                'saidNo' => __('livewire/operator/notification-preferences.push_said_no'),
+                'failed' => __('livewire/operator/notification-preferences.push_failed', ['reason' => ':reason']),
+                'testResult' => __('livewire/operator/notification-preferences.push_test_result', ['sent' => ':sent', 'total' => ':total', 'failed' => ':failed', 'removed' => ':removed']),
+                'testNone' => __('livewire/operator/notification-preferences.push_test_none'),
+            ];
+            $pushBoot['counts'] = collect(range(0, \App\Services\Push\PushDevices::MAX_DEVICES))
+                ->mapWithKeys(fn (int $n): array => [$n => trans_choice('livewire/operator/notification-preferences.push_devices_count', $n, ['count' => $n])])->all();
+        @endphp
+        <script type="application/json" id="vy-push-data">@json($pushBoot)</script>
+        <script @nonce>
+            document.addEventListener('alpine:init', () => {
+                const boot = JSON.parse(document.getElementById('vy-push-data').textContent);
+                const T = boot.t;
+                const supported = () => window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+                const keyBytes = (b64) => {
+                    const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+                    const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+                    return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+                };
+                const sameKey = (buffer, bytes) => {
+                    if (!buffer) return true;   // a browser that does not say which key it was made with: keep it
+                    const a = new Uint8Array(buffer);
+                    return a.length === bytes.length && a.every((v, i) => v === bytes[i]);
+                };
+                const sha256 = async (text) => {
+                    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+                    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+                };
+                const send = async (method, url, body) => {
+                    const res = await fetch(url, {
+                        method, credentials: 'same-origin', body: JSON.stringify(body || {}),
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': boot.csrf },
+                    });
+                    let data = {};
+                    try { data = await res.json(); } catch (e) { data = {}; }
+                    if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+                    return data;
+                };
+                const registration = () => navigator.serviceWorker.getRegistration(boot.scope);
+
+                Alpine.data('vyPush', () => ({
+                    state: 'checking', busy: false, message: '', devices: boot.devices,
+                    async init() {
+                        if (!supported()) { this.state = 'unsupported'; return; }
+                        if (Notification.permission === 'denied') { this.state = 'blocked'; return; }
+                        try {
+                            const reg = await registration();
+                            const sub = reg ? await reg.pushManager.getSubscription() : null;
+                            this.state = sub && Notification.permission === 'granted' && boot.known.includes(await sha256(sub.endpoint)) ? 'on' : 'off';
+                        } catch (e) { this.state = 'off'; }
+                    },
+                    line() {
+                        return { checking: T.checking, unsupported: T.unsupported, blocked: T.blocked, on: T.onHere, off: T.offHere }[this.state] || '';
+                    },
+                    pill() {
+                        return this.state === 'on' ? T.pillOn : (this.state === 'blocked' ? T.pillBlocked : (this.state === 'checking' ? '…' : T.pillOff));
+                    },
+                    countText() { return boot.counts[this.devices] || boot.counts[boot.counts.length - 1] || ''; },
+                    async turnOn() {
+                        this.busy = true; this.message = T.working;
+                        try {
+                            const permission = await Notification.requestPermission();
+                            if (permission !== 'granted') {
+                                this.state = permission === 'denied' ? 'blocked' : 'off';
+                                this.message = T.saidNo;
+                                return;
+                            }
+                            await navigator.serviceWorker.register(boot.sw, { scope: boot.scope, updateViaCache: 'none' });
+                            const reg = await navigator.serviceWorker.ready;
+                            const key = keyBytes(boot.key);
+                            let sub = await reg.pushManager.getSubscription();
+                            if (sub && !sameKey(sub.options && sub.options.applicationServerKey, key)) { await sub.unsubscribe(); sub = null; }
+                            if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+                            const json = sub.toJSON();
+                            const encodings = PushManager.supportedContentEncodings || ['aesgcm'];
+                            const data = await send('POST', boot.routes.store, {
+                                endpoint: json.endpoint, keys: json.keys, contentEncoding: encodings.includes('aes128gcm') ? 'aes128gcm' : 'aesgcm',
+                            });
+                            boot.known.push(await sha256(json.endpoint));
+                            this.devices = data.devices; this.state = 'on'; this.message = T.turnedOn;
+                        } catch (e) {
+                            this.message = T.failed.replace(':reason', e && e.message ? e.message : '');
+                        } finally { this.busy = false; }
+                    },
+                    async turnOff() {
+                        this.busy = true; this.message = T.working;
+                        try {
+                            const reg = await registration();
+                            const sub = reg ? await reg.pushManager.getSubscription() : null;
+                            if (sub) {
+                                const data = await send('DELETE', boot.routes.destroy, { endpoint: sub.endpoint });
+                                this.devices = data.devices;
+                                await sub.unsubscribe();
+                            }
+                            this.state = 'off'; this.message = T.turnedOff;
+                        } catch (e) {
+                            this.message = T.failed.replace(':reason', e && e.message ? e.message : '');
+                        } finally { this.busy = false; }
+                    },
+                    async test() {
+                        this.busy = true; this.message = T.working;
+                        try {
+                            const data = await send('POST', boot.routes.test, {});
+                            this.devices = data.devices;
+                            const total = data.sent + data.failed + data.removed;
+                            this.message = total === 0 ? T.testNone : T.testResult.replace(':sent', data.sent).replace(':total', total)
+                                .replace(':failed', data.failed).replace(':removed', data.removed);
+                        } catch (e) {
+                            this.message = T.failed.replace(':reason', e && e.message ? e.message : '');
+                        } finally { this.busy = false; }
+                    },
+                }));
+            });
+        </script>
+    @endif
 
     <style>
         /* The design's header row: breadcrumb left, Save right. */
@@ -179,6 +381,17 @@
         .vy-np-cell.is-on { background: linear-gradient(140deg, #E8703A, #C2410C); border-color: transparent; }
         .vy-np-cell.is-locked { cursor: default; }
         .vy-np-cell.is-disabled { background: rgba(255,255,255,.4); border-color: rgba(120,70,40,.16); opacity: .5; cursor: not-allowed; }
+        /* Release 2 · B — the Push card's buttons and the device list */
+        .vy-np-push-actions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+        .vy-np-link { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--vy-accent-text); cursor: pointer; text-align: left; }
+        .vy-np-link:hover { text-decoration: underline; }
+        .vy-np-link:disabled { opacity: .5; cursor: default; text-decoration: none; }
+        .vy-np-link:focus-visible { outline: 2px solid var(--vy-accent-text); outline-offset: 2px; border-radius: 4px; }
+        .vy-np-push-msg:empty { display: none; }
+        .vy-np-devices { list-style: none; margin: 0; padding: 0; }
+        .vy-np-devices li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--vy-hairline); }
+        .vy-np-devices li:last-child { border-bottom: 0; }
+        .vy-np-failed { color: #9A3412; }
         .vyms-switch { position: relative; display: inline-flex; cursor: pointer; }
         .vyms-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
         .vyms-switch-track { width: 42px; height: 24px; border-radius: 999px; background: var(--vy-hairline); transition: background .15s; display: inline-flex; align-items: center; padding: 0 3px; }

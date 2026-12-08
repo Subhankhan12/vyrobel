@@ -29,12 +29,17 @@ declare(strict_types=1);
 const SECRET_KEYS = ['MAIL_PASSWORD', 'MAIL_SECOND_PASSWORD', 'OPS_HEARTBEAT_PING_URL',
     // Release 2 · A10 — Stripe's two key sets, typed by HIM (`ops/secrets.sh stripe-test | stripe-live`); each must be a key of its own mode
     'STRIPE_TEST_SECRET', 'STRIPE_TEST_WEBHOOK_SECRET', 'STRIPE_TEST_CONNECT_WEBHOOK_SECRET',
-    'STRIPE_LIVE_SECRET', 'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET'];
+    'STRIPE_LIVE_SECRET', 'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET',
+    // Release 2 · B — the web-push private key: MADE on the server by `artisan push:keys --pipe` and piped straight in
+    // (`ops/secrets.sh push-keys`) — nobody types it and nobody sees it
+    'VAPID_PRIVATE_KEY'];
 const PLAIN_KEYS = ['MAIL_MAILER', 'MAIL_SECOND_USERNAME', 'MAIL_DAILY_LIMIT', 'OPS_BACKUP_OFFSITE_PULL',
     // Release 2 · A10 — a publishable key is public by design (it is in every card page); the switches. ⚠️ STRIPE_MODE=live and
     // STRIPE_LIVE_CONFIRMED=true are HIS step after F5 (`ops/secrets.sh stripe-mode live`), never a session's (hard rule 3) — and
     // live stays refused without STRIPE_LIVE_SECRET, which only arrives on standard input, from his keyboard.
-    'STRIPE_TEST_PUBLISHABLE', 'STRIPE_LIVE_PUBLISHABLE', 'STRIPE_MODE', 'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED'];
+    'STRIPE_TEST_PUBLISHABLE', 'STRIPE_LIVE_PUBLISHABLE', 'STRIPE_MODE', 'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED',
+    // Release 2 · B — the web-push public key (public by design: every browser that turns push on is given it) and the sender address
+    'VAPID_PUBLIC_KEY', 'VAPID_SUBJECT'];
 const FILE_KEYS = ['OPS_BACKUP_PASSPHRASE_FILE'];
 const MAX_LENGTH = 1024;
 /** How many of its own .env copies this tool keeps (D-ENV-BACKUPS-ACCUMULATE). */
@@ -106,6 +111,9 @@ switch ($mode) {
             'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET' => '/^whsec_[A-Za-z0-9]{16,}$/',
             default => null,
         };
+        if ($key === 'VAPID_PRIVATE_KEY' && preg_match('/^[A-Za-z0-9_-]{43}$/', $value) !== 1) {
+            fail('that is not a web-push private key (43 base64url characters) — nothing was written');
+        }
         if ($stripeShape !== null && preg_match($stripeShape, $value) !== 1) {
             fail(str_ends_with($key, 'WEBHOOK_SECRET')
                 ? 'that is not a webhook signing secret (they start whsec_) — nothing was written'
@@ -134,6 +142,8 @@ switch ($mode) {
             'STRIPE_LIVE_PUBLISHABLE' => preg_match('/^pk_live_[A-Za-z0-9]{16,}$/', $value) === 1,
             'STRIPE_MODE' => in_array($value, ['test', 'live'], true),
             'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED' => in_array($value, ['true', 'false'], true),
+            'VAPID_PUBLIC_KEY' => preg_match('/^B[A-Za-z0-9_-]{86}$/', $value) === 1,
+            'VAPID_SUBJECT' => preg_match('#^(mailto:[^\s@]+@[^\s@]+\.[A-Za-z]{2,}|https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/\S*)?)$#', $value) === 1,
             default => false,
         };
         $valid || fail("that is not a value $key accepts — nothing was written", 2);

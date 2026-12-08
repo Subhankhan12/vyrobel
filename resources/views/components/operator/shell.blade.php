@@ -220,7 +220,8 @@
                             {{ __('components/operator/shell.nav_security') }}
                         </a>
                         <div class="vy-acct-div"></div>
-                        <form method="POST" action="{{ route('logout') }}">
+                        {{-- Release 2 · B — signing out turns THIS browser's push off first (vy-behaviours: data-push-signout) --}}
+                        <form method="POST" action="{{ route('logout') }}" @if (\App\Support\Push\WebPushConfig::ready()) data-push-signout="{{ route('app.push.destroy') }}" @endif>
                             @csrf
                             <button type="submit" class="vy-acct-link vy-acct-link--danger" role="menuitem">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>

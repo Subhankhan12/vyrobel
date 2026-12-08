@@ -73,6 +73,8 @@ class SecurityHeaders
             // it is sent; sent ones play from our own signed-in file route.
             'media-src' => "'self' blob:",
             'connect-src' => "'self'",
+            // Release 2 · B — the push service worker (/push-sw.js), this site's own file and no other.
+            'worker-src' => "'self'",
             // See note 3 — the same-origin email-preview iframe.
             'frame-src' => "'self'",
             'frame-ancestors' => "'self'",

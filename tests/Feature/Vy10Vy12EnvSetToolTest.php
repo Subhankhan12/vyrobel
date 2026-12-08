@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
+use Minishlink\WebPush\VAPID;
 use Symfony\Component\Process\Process;
 
 // ⚠️⚠️ VY-10 / VY-12 (2026-11-25) — THE ONE WAY A SETTING IS WRITTEN INTO THE SERVER'S .env: `ops/host/env-set.php`.
@@ -268,4 +269,58 @@ it('Release 2 · A10: ops/secrets.sh offers the three Stripe steps, and refuses 
     $noTty->run();
     expect($noTty->getExitCode())->not->toBe(0)
         ->and($noTty->getErrorOutput())->toContain('run this yourself, in Terminal');
+});
+
+// ── Release 2 · B — the web-push key pair (`ops/secrets.sh push-keys`: made on the server, piped into this tool) ───────────────────
+
+it('⚠️⚠️ Release 2 · B: the web-push private key arrives on standard input only, in its own shape, and is never printed', function () {
+    $s = vyEnvSandbox();
+    $original = (string) file_get_contents($s['env']);
+    $pair = VAPID::createVapidKeys();
+
+    // the public key where the private key belongs, a short one, and the private key from an argument (it would show in `ps`)
+    foreach ([$pair['publicKey'], substr($pair['privateKey'], 0, 40), $pair['privateKey'].'='] as $wrong) {
+        $p = vyEnvSet($s, ['secret', 'VAPID_PRIVATE_KEY'], $wrong."\n");
+        expect($p->getExitCode())->toBe(1)
+            ->and($p->getOutput().$p->getErrorOutput())->not->toContain($wrong)
+            ->and($p->getErrorOutput())->toContain('not a web-push private key');
+    }
+    expect(vyEnvSet($s, ['set', 'VAPID_PRIVATE_KEY', $pair['privateKey']])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['secret', 'VAPID_PUBLIC_KEY'], $pair['publicKey']."\n")->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'VAPID_PUBLIC_KEY', $pair['privateKey']])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'VAPID_SUBJECT', 'http://vyrobel.com'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'VAPID_SUBJECT', 'mailto:nobody'])->getExitCode())->toBe(2);
+    expect(file_get_contents($s['env']))->toBe($original);
+
+    $p = vyEnvSet($s, ['secret', 'VAPID_PRIVATE_KEY'], $pair['privateKey']."\n");
+    expect($p->getExitCode())->toBe(0, $p->getErrorOutput())
+        ->and($p->getOutput())->not->toContain($pair['privateKey'])
+        ->and(vyEnvSet($s, ['set', 'VAPID_PUBLIC_KEY', $pair['publicKey']])->getExitCode())->toBe(0)
+        ->and(vyEnvSet($s, ['set', 'VAPID_SUBJECT', 'https://vyrobel.com'])->getExitCode())->toBe(0);
+
+    $env = Dotenv\Dotenv::parse((string) file_get_contents($s['env']));
+    expect($env['VAPID_PRIVATE_KEY'])->toBe($pair['privateKey'])
+        ->and($env['VAPID_PUBLIC_KEY'])->toBe($pair['publicKey'])
+        ->and($env['VAPID_SUBJECT'])->toBe('https://vyrobel.com')
+        ->and($env['DB_PASSWORD'])->toBe('quoted value with spaces');   // nothing else moved
+});
+
+it('Release 2 · B: ops/secrets.sh offers push-keys, which makes the pair on the server and never asks him to type it', function () {
+    $usage = new Process(['bash', base_path('ops/secrets.sh')]);
+    $usage->run();
+    expect($usage->getExitCode())->toBe(2)->and($usage->getOutput())->toContain('push-keys');
+
+    $script = (string) file_get_contents(base_path('ops/secrets.sh'));
+    $step = substr($script, (int) strpos($script, "\npush-keys)"), 1600);
+    expect($step)->toContain('artisan push:keys --pipe |')
+        ->toContain('secret VAPID_PRIVATE_KEY')            // the private key into the tool on standard input …
+        ->toContain('set VAPID_PUBLIC_KEY')
+        ->toContain('go_live')
+        ->toContain('push:check')
+        ->not->toContain('ask_secret')                      // … made there: nothing for him to type
+        ->not->toMatch('/(echo|say)[^\n]*\$\{?\\\\?\$?\{?priv/');   // and never printed
+
+    $noTty = new Process(['bash', base_path('ops/secrets.sh'), 'push-keys']);
+    $noTty->run();
+    expect($noTty->getExitCode())->not->toBe(0)->and($noTty->getErrorOutput())->toContain('run this yourself, in Terminal');
 });

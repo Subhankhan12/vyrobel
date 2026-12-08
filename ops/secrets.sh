@@ -10,6 +10,7 @@
 #   ops/secrets.sh stripe-test          Release 2 · A10: the TEST keys, then the prices and webhook endpoints, then the preflight
 #   ops/secrets.sh stripe-live          the same for the LIVE keys — refused until F5 (OPEN.md); the site keeps its switch
 #   ops/secrets.sh stripe-mode test|live|off   which key set the site uses (only after that set's preflight passes); off = none
+#   ops/secrets.sh push-keys            Release 2 · B: the web-push key pair, MADE on the server (nobody types or sees it), then push:check
 #
 # ⚠️⚠️ HARD RULES 1 AND 2: HE TYPES EVERY SECRET. This script asks for it at a HIDDEN prompt (nothing echoed, nothing in the shell
 #    history, nothing in a file on this Mac), sends it over SSH on STANDARD INPUT (never an argument — arguments show in `ps`), and
@@ -32,8 +33,8 @@ say() { echo "  $*"; }
 step() { echo; echo "── $* ──"; }
 
 CMD="${1:-}"
-case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups|stripe-test|stripe-live|stripe-mode) ;; *)
-  sed -n '4,12p' "$0"; exit 2 ;;
+case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups|stripe-test|stripe-live|stripe-mode|push-keys) ;; *)
+  sed -n '4,13p' "$0"; exit 2 ;;
 esac
 
 # ⚠️ A TERMINAL, OR NOTHING: the secret must come from his keyboard.
@@ -285,6 +286,23 @@ stripe-mode)
   step "the preflight again, on the release now live"
   artisan_ stripe:preflight --mode="${M}" || say "⚠️ the preflight now finds a problem — 'ops/secrets.sh stripe-mode off' switches Stripe off; tell the session"
   say "✓ vyrobel.com uses Stripe in ${M} mode. To switch it off: ops/secrets.sh stripe-mode off"
+  ;;
+
+# ── Release 2 · B: the web-push key pair ─────────────────────────────────────────────────────────
+push-keys)
+  step "web push: the key pair, made ON THE SERVER"
+  say "Nothing to type: the server makes the pair. The private key goes from the maker to the .env tool through a pipe there —"
+  say "it never reaches this Mac, the screen or a file. A pair already set is never replaced (every device would stop receiving)."
+  confirm "Make the web-push key pair on vyrobel.com now?" || die "nothing changed"
+  # ⚠️ push:keys refuses a terminal and a pair already set (its refusal goes to stderr, so `read` gets nothing and nothing is
+  #    written); the private key sits in a shell variable ON THE SERVER for one printf (a builtin — never in a process list)
+  ssh_ "cd ~/${ROOT}/public_html/current && ${PHP} artisan push:keys --pipe | { IFS= read -r pub && IFS= read -r priv && printf '%s
+' "\${priv}" | ${PHP} ${TOOL}/env-set.php ${ENV_ARGS} secret VAPID_PRIVATE_KEY && priv= && ${PHP} ${TOOL}/env-set.php ${ENV_ARGS} set VAPID_PUBLIC_KEY "\${pub}"; }" \
+    || die "the pair was not written (the lines above say why) — nothing is live; tell the session"
+  go_live
+  step "push:check on the release now live (read only — it names the settings, never a key)"
+  artisan_ push:check || die "push is not set up after all — tell the session"
+  say "✓ web push is set up. Turn it on for your own browser at https://vyrobel.com/app/notification-preferences"
   ;;
 
 # ── F2: APP_KEY into his password manager ────────────────────────────────────────────────────────

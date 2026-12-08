@@ -26,7 +26,7 @@ class NotificationPreferenceController extends Controller
 
         $enabled = [];
         foreach (array_keys(NotificationPreferences::catalogFor($audience)) as $key) {
-            foreach (NotificationPreferences::CHANNELS as $channel) {
+            foreach (NotificationPreferences::writableChannelsFor($audience) as $channel) {
                 $enabled[$key][$channel] = (bool) ($submitted[$key][$channel] ?? false);
             }
         }

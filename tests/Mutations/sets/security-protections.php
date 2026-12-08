@@ -51,7 +51,7 @@ return [
         'id' => 'SXP-M5',
         'name' => 'the Security switch writes nothing — the alert stays on',
         'file' => 'app/Services/NotificationPreferences.php',
-        'old' => "        foreach (self::CHANNELS as \$channel) {\n            NotificationPreference::query()->updateOrCreate(\n                ['user_id' => \$user->getKey(), 'event_key' => \$eventKey, 'channel' => \$channel],\n                ['enabled' => \$on],\n            );\n        }\n    }\n\n    /**\n     * The current on/off state",
+        'old' => "        foreach (self::writableChannelsFor(\$entry['audience']) as \$channel) {\n            \$this->write(\$user, \$eventKey, \$channel, \$on);\n        }\n    }\n\n    /**\n     * The current on/off state",
         'new' => "    }\n\n    /**\n     * The current on/off state",
         'tests' => [['file' => $test, 'filter' => 'makes the “Login from a new device” switch real']],
     ],

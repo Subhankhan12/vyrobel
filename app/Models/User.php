@@ -210,6 +210,9 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         // a NUMBER, never an app name, a client id or a token. It lives in this shared path for the same reason the
         // session termination does: the in-app change and the emailed reset cannot drift apart.
         $appsDisconnected = app(OAuthConnectionService::class)->revokeAllFor($this);
+        // Release 2 · B — and every PUSH device, for the same reason (DEC-3's): a browser that turned push on keeps receiving this
+        // person's notifications whatever happens to its session. The browser they are on can turn it back on in one click.
+        $pushDevicesRemoved = PushSubscription::query()->where('user_id', $this->getKey())->delete();
 
         app(AuditEventRecorder::class)->record(
             'user.password_changed',
@@ -220,6 +223,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
                 'via' => $authId !== null ? 'authenticated_session' : 'reset_token',
                 'other_sessions_terminated' => true,
                 'oauth_apps_disconnected' => $appsDisconnected,
+                'push_devices_removed' => $pushDevicesRemoved,
             ],
             actorType: 'user',
             actorId: (string) ($authId ?? $this->getKey()),

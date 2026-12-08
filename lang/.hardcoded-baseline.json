@@ -217,7 +217,13 @@
         "6f40c11cabbc": "Stripe payouts_enabled=",
         "1c8b90f743ab": "but this product holds",
         "0ea222bea633": "Stripe could not be reached:",
-        "cdcfb6a9885c": "Stripe does not know subscription ["
+        "cdcfb6a9885c": "Stripe does not know subscription [",
+        "50fddf79dad1": "Stripe could not be asked about its page (",
+        "d29f36cb6147": "Stripe closed its page unpaid; still pending here (the expiry event never landed) — not repaired",
+        "7c9f5298d20b": "Stripe says paid, but in the other mode (live vs test) — not repaired",
+        "cd4be51d38c3": "Stripe says PAID (",
+        "c1cb6efde828": "settled — Stripe says its page was paid (",
+        "8582e1d2d8f5": "Stripe says paid ("
     },
     "app/Support/Retention/RetentionDecisions.php": {
         "4efa9553682b": "Money record (invoice, payment, ledger, statement or payout): accounting and tax rules in the countries we serve require such records to be kept for several years — typically 6 to 10 in the EU. DECIDED BY THE FOUNDER on 2026-11-14 WITHOUT legal advice: the longest of those periods, so that nothing is deleted too early. Counsel may change the number when one is engaged."
@@ -310,6 +316,10 @@
     },
     "resources/views/livewire/operator/guests-list.blade.php": {
         "491cd4818acc": "ERASE"
+    },
+    "resources/views/livewire/operator/notification-preferences.blade.php": {
+        "434dd4a468d8": "PushManager",
+        "c18f8f255ab9": "Notification"
     },
     "resources/views/livewire/operator/operator-inbox.blade.php": {
         "dd6a02a553da": "Ctrl"
