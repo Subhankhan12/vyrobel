@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * A money movement. Token-only (never raw card). Correct-by-reversal: a refund/void is a NEW
@@ -17,6 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property bool|null $livemode ADMIN 06 — Stripe's own, stored when written; null = not a Stripe record
  * @property array<string, mixed>|null $metadata the `array` cast's value
+ * @property Carbon|null $confirmation_mismatch_at Release 2 · A4 — Stripe confirmed a different amount or currency; not counted as paid
  */
 class Payment extends Model
 {
@@ -79,6 +81,8 @@ class Payment extends Model
             'amount' => MoneyCast::class.':amount_minor,currency',
             'metadata' => 'array',
             'processed_at' => 'datetime',
+            // Release 2 · A4 — when Stripe confirmed this payment for a different amount or currency (FolioService::settlePayment)
+            'confirmation_mismatch_at' => 'datetime',
         ];
     }
 

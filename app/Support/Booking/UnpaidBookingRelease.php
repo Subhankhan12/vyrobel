@@ -34,7 +34,8 @@ use Illuminate\Support\Facades\DB;
  *
  * ⚠️ WHAT IS NEVER RELEASED: a booking that has ANY settled payment (a paid deposit is a real booking); one whose page was COMPLETED (a
  *    payment still processing — a bank debit — is in flight, never abandoned); one a person has already changed (checked in, cancelled,
- *    a no-show); one that is not from the storefront. The pending payment row is LOCKED and re-read first, so a payment that settles at
+ *    a no-show); one that is not from the storefront; one whose payment Stripe confirmed for a different amount or currency (A4 —
+ *    the guest paid something, a person decides). The pending payment row is LOCKED and re-read first, so a payment that settles at
  *    the same moment wins and nothing is released.
  */
 final class UnpaidBookingRelease
@@ -142,8 +143,12 @@ final class UnpaidBookingRelease
                 return false;
             }
 
+            // ⚠️ Release 2 · A4 — a payment Stripe confirmed for a DIFFERENT amount or currency is still `pending` (not counted as
+            //    paid) but the guest DID pay something: it is never released. A person settles it by hand.
             $settled = Payment::query()->where('reservation_id', $reservation->getKey())
-                ->whereIn('type', ['payment', 'capture'])->where('status', 'succeeded')->exists();
+                ->whereIn('type', ['payment', 'capture'])
+                ->where(fn ($q) => $q->where('status', 'succeeded')->orWhereNotNull('confirmation_mismatch_at'))
+                ->exists();
             if ($settled) {
                 return false;   // money is in: a deposit or a payment by another route — a real booking
             }

@@ -44,6 +44,11 @@ class StripeConnectWebhookController extends Controller
             return response()->json(['error' => 'invalid_signature'], 400);
         }
 
+        // ⚠️ Release 2 · A3 — the other Stripe mode, or a connected account this deployment does not know: recorded, never acted on
+        if (($refused = $this->refusedByGate($event, $tenant, connectEndpoint: true)) !== null) {
+            return $refused;
+        }
+
         return match (true) {
             $event->type === 'account.updated' => $this->handleAccountUpdated($event, $tenant, $stripe),
             in_array($event->type, ['transfer.created', 'transfer.updated'], true) => $this->handleTransfer($event, $tenant, $payouts),
@@ -102,7 +107,7 @@ class StripeConnectWebhookController extends Controller
 
         return $tenant->forOrganization(
             (string) $payment->organization_id,
-            fn (): JsonResponse => $this->once($event, fn () => $folios->settlePayment($payment, $to, $event->livemode())),
+            fn (): JsonResponse => $this->settlePaymentFromEvent($event, $payment, $to, $folios),
         );
     }
 

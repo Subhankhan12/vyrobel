@@ -11,6 +11,7 @@ use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\WebhookEvent;
 use App\Payments\Stripe\StripeClientInterface;
+use App\Services\FolioService;
 use App\Support\Billing\BillingEventOrganization;
 use App\Support\Billing\PurchasedPlan;
 use App\Support\Marketing\MarketingPricing;
@@ -47,6 +48,7 @@ class BillingReconciler
             $this->unprocessedWebhookEvents(),
             $this->settlementsWithoutAuditRows(),
             $this->refundsWithoutOwnerAdjustment(),
+            $this->paymentsConfirmedForADifferentAmount(),
             $this->collidingPlanTiers(),
             $this->subscriptionPlanAgreesWithStripe(),
             $this->subscriptionStatusAgreesWithStripe(),
@@ -162,6 +164,45 @@ class BillingReconciler
                 'subject' => (string) $p->getKey(),
                 'detail' => 'refund settled but no `refund:'.$p->getKey().':*` ledger adjustment exists',
             ])->values()->all(),
+        );
+    }
+
+    /**
+     * ⚠️ RELEASE 2 · A4 (2026-12-08). Stripe said a card payment succeeded, for a different amount or currency than the payment
+     * we were waiting for, so it was NOT counted as paid ({@see FolioService::settlePayment()}). The guest paid
+     * something; the folio still shows the balance owed; the unpaid-booking sweep leaves the booking alone. Listed here until a
+     * person settles it — a refund at Stripe and a new payment, or a payment recorded at the desk.
+     *
+     * ⚠️ A REPAIR WOULD BE SETTLING IT ANYWAY, or for Stripe's amount — refused, and the hourly `--repair` never touches one: which
+     *    figure is right (ours or what was taken) is a decision about real money, not a drift.
+     */
+    private function paymentsConfirmedForADifferentAmount(): CheckResult
+    {
+        $card = Payment::query()->where('gateway', 'stripe')->where('type', 'payment');
+
+        $offenders = (clone $card)->where('status', 'pending')->whereNotNull('confirmation_mismatch_at')
+            ->orderByDesc('confirmation_mismatch_at')->limit(self::SAMPLE)->get();
+
+        return new CheckResult(
+            key: 'payment_confirmation_mismatch',
+            title: 'Card payments Stripe confirmed for a different amount or currency (not counted as paid)',
+            source: 'RELEASE-2-A4',
+            needsStripe: false,
+            examined: (clone $card)->count(),
+            disagreements: $offenders->map(function (Payment $p): array {
+                $seen = data_get($p->metadata, 'confirmation_mismatch', []);
+
+                return [
+                    'subject' => (string) $p->getKey(),
+                    'detail' => sprintf(
+                        'Stripe took %s %s; %s %s was expected — still pending, settle it by hand',
+                        data_get($seen, 'stated_minor') ?? '(no amount)',
+                        data_get($seen, 'stated_currency') ?? '(no currency)',
+                        (string) $p->amount_minor,
+                        strtoupper((string) $p->currency),
+                    ),
+                ];
+            })->all(),
         );
     }
 

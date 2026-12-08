@@ -50,8 +50,17 @@ class StripeWebhookController extends Controller
             return response()->json(['error' => 'invalid_signature'], 400);
         }
 
+        // ── ⚠️ Release 2 · A3 — the other Stripe mode, or a connected account's event: recorded, never acted on ────────
+        if (($refused = $this->refusedByGate($event, $tenant, connectEndpoint: false)) !== null) {
+            return $refused;
+        }
+
         // ── ⚠️ ADMIN 06 — a Checkout page expiring, and a card dispute: recorded, never dropped ──────────────────
-        if ($event->type === 'checkout.session.expired') {
+        // ⚠️ Release 2 · A3 — and a COMPLETED page that did not sell a subscription (a guest's card page is `mode: payment`):
+        //    it used to reach billing's activate() below and mark the operator's subscription active. A page that states no
+        //    mode still goes to billing, as before (real Stripe always states it — see StripeWebhookGate).
+        if ($event->type === 'checkout.session.expired'
+            || ($event->type === 'checkout.session.completed' && ($event->objectField('mode') ?? 'subscription') !== 'subscription')) {
             return $this->handleCheckoutSession($event, $tenant);
         }
         if (str_starts_with($event->type, 'charge.dispute.')) {
@@ -161,7 +170,16 @@ class StripeWebhookController extends Controller
             return $this->unresolved($event, $tenant, 'a payment this deployment has no record of — its organisation may have been deleted');
         }
 
-        return $tenant->forOrganization((string) $payment->organization_id, fn (): JsonResponse => $this->once($event, fn () => $this->applyPayment($event, $payment, $folios)));
+        $to = match ($event->type) {
+            'payment_intent.succeeded' => 'succeeded',
+            'payment_intent.payment_failed', 'payment_intent.canceled' => 'failed',
+            default => null, // acknowledged but not acted on
+        };
+        if ($to === null) {
+            return $tenant->forOrganization((string) $payment->organization_id, fn (): JsonResponse => $this->once($event, fn () => null));
+        }
+
+        return $tenant->forOrganization((string) $payment->organization_id, fn (): JsonResponse => $this->settlePaymentFromEvent($event, $payment, $to, $folios));
     }
 
     /**
@@ -214,14 +232,5 @@ class StripeWebhookController extends Controller
         );
 
         return response()->json(['status' => $result], 202);
-    }
-
-    private function applyPayment(StripeEvent $event, Payment $payment, FolioService $folios): void
-    {
-        match ($event->type) {
-            'payment_intent.succeeded' => $folios->settlePayment($payment, 'succeeded', $event->livemode()),
-            'payment_intent.payment_failed', 'payment_intent.canceled' => $folios->settlePayment($payment, 'failed', $event->livemode()),
-            default => null, // acknowledged but not acted on
-        };
     }
 }

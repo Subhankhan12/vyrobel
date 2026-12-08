@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Concerns;
 
+use App\Exceptions\Folio\PaymentConfirmationMismatchException;
 use App\Models\Payment;
 use App\Models\PaymentDispute;
 use App\Models\WebhookEvent;
 use App\Payments\Stripe\StripeEvent;
+use App\Payments\Stripe\StripeWebhookGate;
+use App\Services\FolioService;
 use App\Support\Billing\CheckoutSessions;
 use App\Support\Booking\UnpaidBookingRelease;
 use App\Support\Tenancy\TenantContext;
@@ -54,6 +57,48 @@ trait HandlesStripeLifecycleEvents
         ));
 
         return response()->json(['status' => 'unresolved'], 202);
+    }
+
+    /**
+     * ⚠️ Release 2 · A3 (2026-12-08) — before ANY handler: an event this endpoint must not act on ({@see StripeWebhookGate}: the
+     * other Stripe mode, a connected account at the account endpoint, an unknown one at the Connect endpoint) is recorded
+     * `failed` with its reason and answered 202 — a wiring problem is a real one, and a 5xx would make Stripe retry it for days.
+     */
+    private function refusedByGate(StripeEvent $event, TenantContext $tenant, bool $connectEndpoint): ?JsonResponse
+    {
+        $reason = StripeWebhookGate::refusal($event, $connectEndpoint, $tenant);
+        if ($reason === null) {
+            return null;
+        }
+
+        $tenant->runAsSuperAdmin(fn () => WebhookEventClaim::recordUnresolved(
+            source: 'stripe',
+            externalEventId: $event->id,
+            eventType: $event->type,
+            payload: $event->payload,
+            reason: $reason,
+            status: WebhookEvent::STATUS_FAILED,
+        ));
+
+        return response()->json(['status' => 'unresolved'], 202);
+    }
+
+    /**
+     * Settle a pending card payment from a PaymentIntent event, once — with what Stripe says it took (Release 2 · A4).
+     *
+     * ⚠️ A payment Stripe confirmed for a different amount or currency is NOT settled ({@see FolioService::settlePayment()}):
+     *    the claim has already recorded this delivery `failed` with the reason when the exception reaches here, and it is
+     *    answered 202 — a 5xx would make Stripe retry the same disagreement for days. Both receivers settle through here.
+     */
+    private function settlePaymentFromEvent(StripeEvent $event, Payment $payment, string $toStatus, FolioService $folios): JsonResponse
+    {
+        try {
+            return $this->once($event, fn () => $folios->settlePayment(
+                $payment, $toStatus, $event->livemode(), $event->amountReceived(), $event->objectField('currency'),
+            ));
+        } catch (PaymentConfirmationMismatchException) {
+            return response()->json(['status' => 'unresolved'], 202);
+        }
     }
 
     private function handleCheckoutSession(StripeEvent $event, TenantContext $tenant): JsonResponse

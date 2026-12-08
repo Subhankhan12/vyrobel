@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Exceptions\Folio\PaymentConfirmationMismatchException;
 use App\Exceptions\Folio\RefundAccountUnknownException;
 use App\Exceptions\Folio\RefundExceedsPaymentException;
 use App\Models\AddOn;
@@ -376,37 +377,100 @@ class FolioService
      * is a no-op. This is NOT mutating a settled ledger entry; it completes the lifecycle of an
      * unsettled one (mirrors the authorize→capture lifecycle), then recomputes so a now-succeeded
      * payment counts as paid.
+     *
+     * ⚠️⚠️ RELEASE 2 · A4 (2026-12-08) — A "SUCCEEDED" IS CHECKED AGAINST WHAT WE WERE WAITING FOR. `$statedMinor` and
+     *    `$statedCurrency` are what Stripe says it took (a PaymentIntent's `amount_received` and `currency`). When either is
+     *    stated and differs from this payment's own amount or currency, NOTHING is settled: the payment stays `pending`
+     *    (not counted as paid), `confirmation_mismatch_at` and `metadata.confirmation_mismatch` record what was seen, an
+     *    audit row and a `payment.confirmation_mismatch` domain event are written once, and
+     *    {@see PaymentConfirmationMismatchException} is thrown so the webhook delivery is recorded `failed` with the reason.
+     *    A person settles it by hand; the reconciliation lists it and its `--repair` never touches it.
+     *    ⚠️ An unstated amount or currency is not refused — the callers that state neither are this product's own (the
+     *    unpaid-booking release, the suite's hand-built events); every real PaymentIntent states both.
+     *    ⚠️ A `failed` settlement is never checked: no money moved, and refusing it would keep a dead page "pending".
+     *
+     * 🔒 The status is re-read INSIDE a row lock (the shape {@see settleRefund()} already had), so two deliveries racing —
+     *    a `succeeded` and a `payment_failed`, or a redelivery — resolve to exactly one transition.
      */
-    public function settlePayment(Payment $payment, string $toStatus, ?bool $livemode = null): Payment
+    public function settlePayment(Payment $payment, string $toStatus, ?bool $livemode = null, ?int $statedMinor = null, ?string $statedCurrency = null): Payment
     {
         if (! in_array($toStatus, ['succeeded', 'failed'], true)) {
             throw new InvalidArgumentException("settlePayment expects succeeded|failed, got [{$toStatus}].");
         }
 
-        if ($payment->status !== 'pending') {
-            // ⚠️⚠️ THE GUARD STAYS EXACTLY AS IT IS — the money is NOT re-settled. What changes is that a
-            //    retry no longer walks away with nothing: if this payment reached its terminal status but
-            //    its audit row never landed, the row is written now. See {@see resumeSettlementTrail()}.
-            $this->resumeSettlementTrail($payment, 'payment.settled', null, ['status' => (string) $payment->status]);
+        /** @var array{0: string, 1: Payment} $outcome */
+        $outcome = DB::transaction(function () use ($payment, $toStatus, $livemode, $statedMinor, $statedCurrency): array {
+            $locked = Payment::query()->lockForUpdate()->findOrFail($payment->getKey());
 
-            return $payment; // already settled (or never pending) — the settlement itself is untouched
-        }
+            if ((string) $locked->status !== 'pending') {
+                return ['already', $locked];
+            }
 
-        $folio = $payment->folio;
+            if ($toStatus === 'succeeded' && self::confirmationDisagrees($locked, $statedMinor, $statedCurrency)) {
+                if ($locked->confirmation_mismatch_at !== null) {
+                    return ['mismatch_again', $locked];
+                }
+                $locked->forceFill([
+                    'confirmation_mismatch_at' => now(),
+                    'metadata' => (is_array($locked->metadata) ? $locked->metadata : []) + ['confirmation_mismatch' => [
+                        'stated_minor' => $statedMinor,
+                        'stated_currency' => $statedCurrency === null ? null : strtoupper($statedCurrency),
+                        'expected_minor' => (int) $locked->amount_minor,
+                        'expected_currency' => strtoupper((string) $locked->currency),
+                    ]],
+                ])->save();
 
-        DB::transaction(function () use ($payment, $toStatus, $folio, $livemode): void {
-            $payment->update(['status' => $toStatus, 'processed_at' => now()]
-                + ($livemode !== null && $payment->livemode === null ? ['livemode' => $livemode] : []));
+                return ['mismatch', $locked];
+            }
 
+            $locked->forceFill(['status' => $toStatus, 'processed_at' => now()]
+                + ($livemode !== null && $locked->livemode === null ? ['livemode' => $livemode] : []))->save();
+
+            $folio = $locked->folio;
             if ($folio !== null) {
                 $this->recompute($folio);
             }
+
+            return ['settled', $locked];
         });
 
-        $this->domainEvents->record('payment.settled', $payment, ['status' => $toStatus]);
-        $this->audit->record('payment.settled', $payment, null, ['status' => $toStatus]);
+        [$result, $locked] = $outcome;
+
+        if ($result === 'already') {
+            // ⚠️⚠️ THE GUARD STAYS EXACTLY AS IT IS — the money is NOT re-settled. What changes is that a
+            //    retry no longer walks away with nothing: if this payment reached its terminal status but
+            //    its audit row never landed, the row is written now. See {@see resumeSettlementTrail()}.
+            $this->resumeSettlementTrail($locked, 'payment.settled', null, ['status' => (string) $locked->status]);
+
+            return $payment->refresh(); // already settled (or never pending) — the settlement itself is untouched
+        }
+
+        if ($result === 'mismatch' || $result === 'mismatch_again') {
+            if ($result === 'mismatch') {
+                $seen = ['stated_minor' => $statedMinor, 'stated_currency' => $statedCurrency === null ? null : strtoupper($statedCurrency)];
+                $this->domainEvents->record('payment.confirmation_mismatch', $locked, $seen);
+                $this->audit->record('payment.confirmation_mismatch', $locked, ['status' => 'pending'], $seen + ['status' => 'pending']);
+            }
+
+            throw PaymentConfirmationMismatchException::for(
+                (string) $locked->getKey(), (int) $locked->amount_minor, (string) $locked->currency, $statedMinor, $statedCurrency,
+            );
+        }
+
+        $this->domainEvents->record('payment.settled', $locked, ['status' => $toStatus]);
+        $this->audit->record('payment.settled', $locked, null, ['status' => $toStatus]);
 
         return $payment->refresh();
+    }
+
+    /** Whether what Stripe states it took differs from this payment's own amount or currency (an unstated field is not a difference). */
+    private static function confirmationDisagrees(Payment $payment, ?int $statedMinor, ?string $statedCurrency): bool
+    {
+        if ($statedMinor !== null && $statedMinor !== (int) $payment->amount_minor) {
+            return true;
+        }
+
+        return $statedCurrency !== null && strtoupper(trim($statedCurrency)) !== strtoupper((string) $payment->currency);
     }
 
     /**

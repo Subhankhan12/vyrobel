@@ -271,10 +271,11 @@ it('⚠️⚠️ FINDS two plans resolving to one (tier, interval) — the colli
 });
 
 it('⚠️ the LOCAL checks still work when Stripe is unreachable', function () {
-    // Nothing registered with the fake at all. The four local checks must still return real counts.
+    // Nothing registered with the fake at all. The five local checks must still return real counts
+    // (the fifth: Release 2 · A4, card payments Stripe confirmed for a different amount).
     $local = collect(rcRun())->reject(fn (CheckResult $r): bool => $r->needsStripe);
 
-    expect($local)->toHaveCount(4)
+    expect($local)->toHaveCount(5)
         ->and($local->every(fn (CheckResult $r): bool => $r->unchecked === []))->toBeTrue();
 });
 

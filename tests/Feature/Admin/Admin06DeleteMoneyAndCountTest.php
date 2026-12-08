@@ -742,6 +742,9 @@ it('⚠️ a live billing event wins over a test-mode one stored on the same sub
     DB::table('subscriptions')->insert(['id' => $sub, 'organization_id' => $orgId, 'plan_id' => Plan::query()->firstOrFail()->getKey(), 'status' => 'trialing',
         'livemode' => false, 'created_at' => now(), 'updated_at' => now()]);   // a test-mode event already stamped it
 
+    // ⚠️ 2026-12-08 (Release 2 · A3): a live event reaches a deployment only once it RUNS in live mode — before, this test posted
+    //    it to a test-mode deployment, which the gate now refuses (StripeWebhookGateTest). The go-live this test is about:
+    config()->set('services.stripe.mode', 'live');
     a06PostStripe('/webhooks/stripe', 'customer.subscription.updated', ['id' => 'sub_a06_live', 'object' => 'subscription', 'status' => 'active', 'metadata' => ['organization_id' => $orgId]], livemode: true)->assertStatus(202);
     expect((bool) DB::table('subscriptions')->where('id', $sub)->value('livemode'))->toBeTrue('live wins: a test event before go-live never hides live billing');
 
@@ -969,6 +972,8 @@ it('⚠️⚠️ R2-3 — livemode is stored on a DESK card charge, a deposit HO
         ->and((bool) DB::table('payouts')->where('id', $payout)->value('livemode'))->toBeTrue('a live transfer');
 
     // …and one confirmed by a signed event with no mode yet on file takes the event's
+    // ⚠️ 2026-12-08 (Release 2 · A3): a LIVE event is acted on only by a deployment running in live mode (StripeWebhookGate)
+    config()->set('services.stripe.mode', 'live');
     DB::table('payouts')->where('id', $payout)->update(['livemode' => null]);
     a06PostStripe('/webhooks/stripe/connect', 'transfer.created', ['id' => (string) $paid->external_ref, 'object' => 'transfer'], livemode: true)->assertStatus(202);
     expect(DB::table('payouts')->where('id', $payout)->value('status'))->toBe('paid')

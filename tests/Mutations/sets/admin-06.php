@@ -60,8 +60,10 @@ return [
         'id' => 'A06-M6',
         'name' => 'a settled payment does not store the event\'s livemode',
         'file' => 'app/Services/FolioService.php',
-        'old' => "+ (\$livemode !== null && \$payment->livemode === null ? ['livemode' => \$livemode] : []));",
-        'new' => '+ []);',
+        // re-anchored 2026-12-08 (Release 2 · A4): the settlement now writes the LOCKED row, and the refund path holds the
+        // same line — the `mismatch` return above it is what makes this one unique
+        'old' => "return ['mismatch', \$locked];\n            }\n\n            \$locked->forceFill(['status' => \$toStatus, 'processed_at' => now()]\n                + (\$livemode !== null && \$locked->livemode === null ? ['livemode' => \$livemode] : []))->save();",
+        'new' => "return ['mismatch', \$locked];\n            }\n\n            \$locked->forceFill(['status' => \$toStatus, 'processed_at' => now()]\n                + [])->save();",
         'tests' => [['file' => $t, 'filter' => 'livemode is STRIPE']],
     ],
     [

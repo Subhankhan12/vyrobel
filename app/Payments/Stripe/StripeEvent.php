@@ -70,6 +70,15 @@ final class StripeEvent
         return is_int($value) ? $value : null;
     }
 
+    /**
+     * Release 2 · A4 — what a PaymentIntent says it TOOK, in minor units: `amount_received`, or `amount` when that is absent.
+     * Null when the object states neither (the suite's hand-built events). Read by the settlement check, never displayed.
+     */
+    public function amountReceived(): ?int
+    {
+        return $this->objectInt('amount_received') ?? $this->objectInt('amount');
+    }
+
     /** A bool field of `data.object` (e.g. a Connect account's 'payouts_enabled'). */
     public function objectBool(string $key): bool
     {

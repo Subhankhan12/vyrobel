@@ -205,6 +205,10 @@ class StripeClient implements StripeClientInterface
             'metadata' => $metadata,
             // Propagate the metadata onto the PaymentIntent too (reconciliation breadcrumbs).
             'payment_intent_data' => ['metadata' => $metadata],
+            // ⚠️ Release 2 · A4 — the guest pays in the FOLIO's currency. Stripe's Adaptive Pricing would let the page charge in
+            //    the guest's local currency, and the folio can only record its own; the settlement check would then refuse a
+            //    real payment as a mismatch (FolioService::settlePayment). Off, explicitly, whatever the account's default.
+            'adaptive_pricing' => ['enabled' => false],
         ] + ($expiresAt !== null ? ['expires_at' => $expiresAt] : []), $this->options($idempotencyKey, $connectedAccountId));
 
         $paymentIntent = $session->payment_intent;
