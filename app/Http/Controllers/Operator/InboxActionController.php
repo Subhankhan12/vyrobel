@@ -58,10 +58,11 @@ class InboxActionController extends Controller
             return $this->answer($request, $model, $this->pausedMessage(), false);
         }
 
-        // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words
+        // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words (ChatFiles::limitSentence:
+        // MB from 1 MB up with at most one decimal, KB below — never "0 MB" or "0.0625 MB")
         $limits = ChatFiles::limits();
-        $mb = $limits['mb'];
-        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
+        $fileBytes = $limits['file_bytes'];
+        $fileSize = ChatFiles::maxFileRule($fileBytes);
         $check = Validator::make($request->all(), [
             'body' => ['nullable', 'string', 'max:5000'],
             'attachments' => ['nullable', 'array', 'max:'.ChatFiles::MAX_FILES],
@@ -71,10 +72,10 @@ class InboxActionController extends Controller
         ], [
             'body.max' => __('php/http/controllers/operator/inbox_action_controller.body_max'),
             'attachments.max' => __('php/http/controllers/operator/inbox_action_controller.attachments_max', ['max' => ChatFiles::MAX_FILES]),
-            'attachments.*.max' => __('php/http/controllers/operator/inbox_action_controller.attachment_too_big', ['mb' => $mb]),
+            'attachments.*.max' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/inbox_action_controller.attachment_too_big', 'php/support/messaging/chat_files.file_up_to_kb'),
             'attachments.*.mimes' => __('php/http/controllers/operator/inbox_action_controller.attachment_type'),
-            'attachments.*.file' => __('php/http/controllers/operator/inbox_action_controller.attachment_unreadable', ['mb' => $mb]),
-            'voice.max' => __('php/http/controllers/operator/inbox_action_controller.voice_too_big', ['mb' => $mb]),
+            'attachments.*.file' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/inbox_action_controller.attachment_unreadable', 'php/support/messaging/chat_files.file_unreadable_kb'),
+            'voice.max' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/inbox_action_controller.voice_too_big', 'php/support/messaging/chat_files.voice_up_to_kb'),
             'voice.mimes' => __('php/http/controllers/operator/inbox_action_controller.voice_unreadable'),
             'voice.file' => __('php/http/controllers/operator/inbox_action_controller.voice_unreadable'),
         ]);

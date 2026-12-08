@@ -74,8 +74,10 @@ return [
     'message_placeholder_group' => 'Message the group',
     'send_aria' => 'Send',
     'record_voice' => 'Record a voice note',
-    // :count is the most files one message may carry, :mb the largest file; both are wrapped in markup on the page
+    // :count is the most files one message may carry (wrapped in markup on the page), :mb the largest file in MB
     'composer_hint' => '{1} Enter to send · Shift + Enter for a new line · up to :count files of :mb MB|[0,*] Enter to send · Shift + Enter for a new line · up to :count files of :mb MB',
+    // the same hint when the largest file is under 1 MB: :kb is a whole number of kilobytes
+    'composer_hint_kb' => '{1} Enter to send · Shift + Enter for a new line · up to :count files of :kb KB|[0,*] Enter to send · Shift + Enter for a new line · up to :count files of :kb KB',
     'drop_to_attach' => 'Drop to attach',
 
     // the New conversation dialog

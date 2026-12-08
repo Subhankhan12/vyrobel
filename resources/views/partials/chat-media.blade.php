@@ -37,7 +37,9 @@
                         const type = recorder.mimeType || mime || 'audio/webm';
                         const blob = new Blob(chunks, { type });
                         if (blob.size > fileLimitBytes) {
-                            const error = @js(__('php/http/controllers/operator/inbox_action_controller.voice_too_big', ['mb' => ':mb'])).replace(':mb', () => String(fileLimitBytes / 1048576));
+                            // the size said by ChatFiles' one rule (MB from 1 MB up, at most one decimal; KB below), for THIS server's
+                            // file limit — the same figure both composers hand in as fileLimitBytes
+                            const error = @js(\App\Support\Messaging\ChatFiles::limitSentence(\App\Support\Messaging\ChatFiles::limits()['file_bytes'], 'php/http/controllers/operator/inbox_action_controller.voice_too_big', 'php/support/messaging/chat_files.voice_up_to_kb'));
                             resolve({ error });
                             return;
                         }

@@ -362,7 +362,11 @@
                                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
                             </button>
                         </div>
-                        <p class="vy-tc-hint" x-show="rec.state === 'idle'">{!! trans_choice('livewire/operator/team-chat.composer_hint', $boot['limits']['files'], ['count' => '<span x-text="limits.files"></span>', 'mb' => '<span x-text="limits.mb"></span>']) !!}</p>
+                        {{-- the largest file said by ChatFiles' one rule (MB from 1 MB up, at most one decimal; KB below), never the raw figure --}}
+                        @php $hintLimit = \App\Support\Messaging\ChatFiles::limitFigure((int) $boot['limits']['fileBytes']); @endphp
+                        <p class="vy-tc-hint" x-show="rec.state === 'idle'">{!! $hintLimit['unit'] === 'mb'
+                            ? trans_choice('livewire/operator/team-chat.composer_hint', $boot['limits']['files'], ['count' => '<span x-text="limits.files"></span>', 'mb' => e($hintLimit['figure'])])
+                            : trans_choice('livewire/operator/team-chat.composer_hint_kb', $boot['limits']['files'], ['count' => '<span x-text="limits.files"></span>', 'kb' => e($hintLimit['figure'])]) !!}</p>
                     </footer>
 
                     <div class="vy-tc-drop" x-show="dragging" aria-hidden="true"><span>{{ __('livewire/operator/team-chat.drop_to_attach') }}</span></div>
@@ -471,9 +475,10 @@
                 startFailed: @js(__('livewire/operator/team-chat.start_failed')),
                 tooManyFiles: @js(trans_choice('livewire/operator/team-chat.too_many_files', $boot['limits']['files'], ['count' => $boot['limits']['files']])),
                 wrongFileType: @js(__('livewire/operator/team-chat.wrong_file_type')),
-                fileTooBig: @js(__('livewire/operator/team-chat.file_too_big', ['name' => ':name', 'mb' => ':mb'])),
+                // the sizes said by ChatFiles' one rule (MB from 1 MB up, at most one decimal; KB below) — the script fills in :name only
+                fileTooBig: @js(\App\Support\Messaging\ChatFiles::limitSentence((int) $boot['limits']['fileBytes'], 'livewire/operator/team-chat.file_too_big', 'php/support/messaging/chat_files.file_over_kb', ['name' => ':name'])),
                 messageTooLong: @js(__('livewire/operator/team-chat.message_too_long')),
-                filesTooBigTogether: @js(__('livewire/operator/team-chat.files_too_big_together', ['mb' => ':mb'])),
+                filesTooBigTogether: @js(\App\Support\Messaging\ChatFiles::limitSentence((int) $boot['limits']['post'], 'livewire/operator/team-chat.files_too_big_together', 'php/support/messaging/chat_files.files_over_kb')),
                 voiceMessage: @js(__('livewire/operator/team-chat.voice_message')),
                 photo: @js(__('livewire/operator/team-chat.photo')),
                 file: @js(__('livewire/operator/team-chat.file')),
@@ -943,7 +948,7 @@
                         const ext = (file.name.split('.').pop() || '').toLowerCase();
                         const image = PICTURES.includes(file.type);
                         if (!image && !DOCS.includes(ext)) { this.error = T.wrongFileType; continue; }
-                        if (file.size > this.limits.fileBytes) { this.error = T.fileTooBig.replace(':mb', () => String(this.limits.mb)).replace(':name', () => file.name); continue; }
+                        if (file.size > this.limits.fileBytes) { this.error = T.fileTooBig.replace(':name', () => file.name); continue; }
                         this.pending.push({ key: 'f' + (++tempSeq), file, name: file.name, kind: image ? 'image' : 'file', preview: image ? URL.createObjectURL(file) : null });
                     }
                     this.$nextTick(() => this.$refs.text && this.$refs.text.focus());
@@ -1091,7 +1096,7 @@
                     if (!body && !this.pending.length && !voice) return;
                     if (body.length > this.limits.body) { this.error = T.messageTooLong; return; }
                     const size = this.pending.reduce((n, f) => n + f.file.size, 0) + (voice ? voice.blob.size : 0);
-                    if (size > this.limits.post) { this.error = T.filesTooBigTogether.replace(':mb', () => String(Math.floor(this.limits.post / 1048576))); return; }
+                    if (size > this.limits.post) { this.error = T.filesTooBigTogether; return; }
 
                     const form = new FormData();
                     if (body) form.append('body', body);

@@ -46,8 +46,8 @@ class OwnerMessageActionController extends Controller
     private function attachmentRules(): array
     {
         $limits = ChatFiles::limits();
-        $mb = $limits['mb'];
-        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
+        $fileBytes = $limits['file_bytes'];
+        $fileSize = ChatFiles::maxFileRule($fileBytes);
 
         return [
             'rules' => [
@@ -58,9 +58,9 @@ class OwnerMessageActionController extends Controller
             'messages' => [
                 'body.max' => __('php/http/controllers/operator/inbox_action_controller.body_max'),
                 'attachments.max' => __('php/http/controllers/operator/inbox_action_controller.attachments_max', ['max' => ChatFiles::MAX_FILES]),
-                'attachments.*.max' => __('php/http/controllers/operator/inbox_action_controller.attachment_too_big', ['mb' => $mb]),
+                'attachments.*.max' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/inbox_action_controller.attachment_too_big', 'php/support/messaging/chat_files.file_up_to_kb'),
                 'attachments.*.mimes' => __('php/http/controllers/operator/inbox_action_controller.attachment_type'),
-                'attachments.*.file' => __('php/http/controllers/operator/inbox_action_controller.attachment_unreadable', ['mb' => $mb]),
+                'attachments.*.file' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/inbox_action_controller.attachment_unreadable', 'php/support/messaging/chat_files.file_unreadable_kb'),
             ],
         ];
     }

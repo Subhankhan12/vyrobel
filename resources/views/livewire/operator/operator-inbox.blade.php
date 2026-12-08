@@ -331,9 +331,15 @@
                             @php
                                 $carriesFiles = $active['is_owner_thread'] || $active['is_direct'];
                                 $uploadLimits = \App\Support\Messaging\ChatFiles::limits();
+                                // the refusals' sizes said by ChatFiles' one rule (MB from 1 MB up, at most one decimal; KB below) —
+                                // finished here, so the script only fills in a file's :name
+                                $uploadWords = [
+                                    'tooLarge' => \App\Support\Messaging\ChatFiles::limitSentence($uploadLimits['file_bytes'], 'livewire/operator/operator-inbox.file_too_large', 'php/support/messaging/chat_files.file_over_kb', ['name' => ':name']),
+                                    'over' => \App\Support\Messaging\ChatFiles::limitSentence($uploadLimits['post_bytes'], 'livewire/operator/operator-inbox.files_over_limit', 'php/support/messaging/chat_files.files_over_kb'),
+                                ];
                             @endphp
                             <form method="POST" action="{{ route('app.inbox.reply', $active['id']) }}" class="vy-composer-form" enctype="multipart/form-data"
-                                  x-data="vyInboxComposer({{ \Illuminate\Support\Js::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'mb' => $uploadLimits['mb'], 'post' => $uploadLimits['post_bytes'], 'fileBytes' => $uploadLimits['file_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS]) }})"
+                                  x-data="vyInboxComposer({{ \Illuminate\Support\Js::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'post' => $uploadLimits['post_bytes'], 'fileBytes' => $uploadLimits['file_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS] + $uploadWords) }})"
                                   @submit="submit($event)">
                                 @csrf
                                 @php $replyWord = $active['is_direct'] ? __('livewire/operator/operator-inbox.reply_placeholder_direct') : __('livewire/operator/operator-inbox.reply_placeholder_channel', ['channel' => $active['channel_label']]); @endphp
@@ -814,7 +820,7 @@
                         this.error = '';
                         for (const file of Array.from(e.target.files || [])) {
                             if (this.pending.length >= cfg.max) { this.error = @js(trans_choice('livewire/operator/operator-inbox.too_many_files', \App\Support\Messaging\ChatFiles::MAX_FILES, ['count' => \App\Support\Messaging\ChatFiles::MAX_FILES])); break; }
-                            if (file.size > cfg.fileBytes) { this.error = @js(__('livewire/operator/operator-inbox.file_too_large', ['name' => ':name', 'mb' => ':mb'])).replace(':name', () => file.name).replace(':mb', () => cfg.mb); continue; }
+                            if (file.size > cfg.fileBytes) { this.error = cfg.tooLarge.replace(':name', () => file.name); continue; }
                             this.pending.push({ key: 'f' + (++seq), file, name: file.name, preview: PICTURES.includes(file.type) ? URL.createObjectURL(file) : null });
                         }
                         e.target.value = '';   // the files travel in the list above, never twice
@@ -879,7 +885,7 @@
                         if (this.sending) return;
                         if (this.rec.state === 'recording' || this.rec.state === 'starting') { this.error = @js(__('livewire/operator/operator-inbox.stop_recording_first')); return; }
                         const size = this.pending.reduce((n, p) => n + p.file.size, 0) + (this.rec.blob ? this.rec.blob.size : 0);
-                        if (size > cfg.post) { this.error = @js(__('livewire/operator/operator-inbox.files_over_limit', ['mb' => ':mb'])).replace(':mb', () => Math.floor(cfg.post / 1048576)); return; }
+                        if (size > cfg.post) { this.error = cfg.over; return; }
                         const form = this.$root;
                         const data = new FormData();
                         data.append('_token', form.querySelector('input[name=_token]').value);

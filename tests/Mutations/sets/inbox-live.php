@@ -241,8 +241,9 @@ return [
         'id' => 'IA-M15',
         'name' => 'the refusal says 10 MB where this server takes less',
         'file' => $reply,
-        'old' => "            'attachments.*.max' => __('php/http/controllers/operator/inbox_action_controller.attachment_too_big', ['mb' => \$mb]),",
-        'new' => "            'attachments.*.max' => __('php/http/controllers/operator/inbox_action_controller.attachment_too_big', ['mb' => 10]),",
+        // 2026-12-08 (D-UPLOAD-MESSAGE-WORDING): the line now says the size through ChatFiles::limitSentence — same intent
+        'old' => "            'attachments.*.max' => ChatFiles::limitSentence(\$fileBytes, 'php/http/controllers/operator/inbox_action_controller.attachment_too_big', 'php/support/messaging/chat_files.file_up_to_kb'),",
+        'new' => "            'attachments.*.max' => ChatFiles::limitSentence(10 * 1048576, 'php/http/controllers/operator/inbox_action_controller.attachment_too_big', 'php/support/messaging/chat_files.file_up_to_kb'),",
         'tests' => [['file' => $files, 'filter' => 'tells the size this server takes']],
     ],
 ];

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Support\Messaging;
 
+use App\Support\I18n\LocalNumber;
+
 /**
  * WHAT A FILE IN A CONVERSATION MAY BE — the one definition (2026-10-06), read by team chat, the owner chat and the
  * Inbox's replies to guests and owners, so a picture or a voice note that one of them accepts the others accept too.
@@ -55,6 +57,9 @@ final class ChatFiles
      * sending — past PHP's ceiling the files would arrive as nothing and the refusal would name the wrong cause (the
      * independent review, 2026-10-06).
      *
+     * ⚠️ `mb` is the raw figure (0.0625 at a 64 KB limit) — data for a page's script, never words: a sentence names a limit
+     *    through {@see limitSentence()} (2026-12-08).
+     *
      * @return array{file_bytes: int, mb: int|float, post_bytes: int}
      */
     public static function limits(): array
@@ -74,6 +79,47 @@ final class ChatFiles
     public static function maxFileRule(int $fileBytes): string
     {
         return 'max:'.($fileBytes / 1024);
+    }
+
+    /**
+     * A size LIMIT as a person reads it — the ONE rule for every sentence that names one (a file, a voice note, a whole
+     * message; the server's refusals and the pages' own checks alike). 2026-12-08, D-UPLOAD-MESSAGE-WORDING: the sentences
+     * printed the raw figure — "0.0625 MB" at a 64 KB limit, and the request budget floored to whole MB, "over 0 MB".
+     *
+     *   · from 1 MB up: MB, at most one decimal ("10", "1.5"), in the reader's decimal mark;
+     *   · below 1 MB: whole KB ("960");
+     *   · rounded DOWN, so the figure never promises more than the server takes ("up to 1.4 MB" at 1.46 MB — and a file
+     *     "over 1.4 MB" is still over it), and never 0: the smallest said is 1 KB (a limit under 1 KB holds no real file).
+     *
+     * @return array{unit: 'mb'|'kb', figure: string}
+     */
+    public static function limitFigure(int $bytes): array
+    {
+        if ($bytes >= 1048576) {
+            // whole MB, then the tenths of the rest — never $bytes * 10, which overflows at "no request limit" (PHP_INT_MAX)
+            $whole = intdiv($bytes, 1048576);
+            $tenth = intdiv(($bytes % 1048576) * 10, 1048576);
+
+            return ['unit' => 'mb', 'figure' => LocalNumber::decimal($tenth === 0 ? (string) $whole : $whole.'.'.$tenth)];
+        }
+
+        return ['unit' => 'kb', 'figure' => (string) max(1, intdiv($bytes, 1024))];
+    }
+
+    /**
+     * A sentence that names a size limit, in the reader's language ({@see limitFigure()}): $mbKey with the figure as
+     * :$mbName from 1 MB up, else $kbKey with it as :kb. ⚠️ Both keys are written out whole at every call: the translation
+     * tools find a key by its literal text, so a key built from a prefix would read to them as unused.
+     *
+     * @param  array<string, string>  $replace  the sentence's other parts — a file's :name, or ':name' kept for a page's script
+     */
+    public static function limitSentence(int $bytes, string $mbKey, string $kbKey, array $replace = [], string $mbName = 'mb'): string
+    {
+        $size = self::limitFigure($bytes);
+
+        return $size['unit'] === 'mb'
+            ? (string) __($mbKey, [$mbName => $size['figure']] + $replace)
+            : (string) __($kbKey, ['kb' => $size['figure']] + $replace);
     }
 
     /** A file's size, short. */

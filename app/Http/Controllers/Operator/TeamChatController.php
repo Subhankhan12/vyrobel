@@ -102,10 +102,11 @@ final class TeamChatController extends Controller
             return $this->notFound();
         }
 
-        // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words
+        // the size this server takes (ours, or PHP's own ceiling when lower) — and said in those words (ChatFiles::limitSentence:
+        // MB from 1 MB up with at most one decimal, KB below — never "0 MB" or "0.0625 MB")
         $limits = ChatFiles::limits();
-        $mb = $limits['mb'];
-        $fileSize = ChatFiles::maxFileRule($limits['file_bytes']);
+        $fileBytes = $limits['file_bytes'];
+        $fileSize = ChatFiles::maxFileRule($fileBytes);
         $data = Validator::make($request->all(), [
             'body' => ['nullable', 'string'],
             'files' => ['nullable', 'array', 'max:'.TeamChatFiles::MAX_FILES],
@@ -114,10 +115,10 @@ final class TeamChatController extends Controller
             'voice_seconds' => ['nullable', 'integer'],
         ], [
             'files.max' => __('php/http/controllers/operator/team_chat_controller.files_max', ['limit' => TeamChatFiles::MAX_FILES]),
-            'files.*.max' => __('php/http/controllers/operator/team_chat_controller.file_too_big', ['size' => $mb]),
+            'files.*.max' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/team_chat_controller.file_too_big', 'php/support/messaging/chat_files.file_up_to_kb', [], 'size'),
             'files.*.mimes' => __('php/http/controllers/operator/team_chat_controller.file_types'),
-            'files.*.file' => __('php/http/controllers/operator/team_chat_controller.file_unreadable', ['size' => $mb]),
-            'voice.max' => __('php/http/controllers/operator/team_chat_controller.voice_too_big', ['size' => $mb]),
+            'files.*.file' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/team_chat_controller.file_unreadable', 'php/support/messaging/chat_files.file_unreadable_kb', [], 'size'),
+            'voice.max' => ChatFiles::limitSentence($fileBytes, 'php/http/controllers/operator/team_chat_controller.voice_too_big', 'php/support/messaging/chat_files.voice_up_to_kb', [], 'size'),
             'voice.mimes' => __('php/http/controllers/operator/team_chat_controller.voice_unreadable'),
             'voice.file' => __('php/http/controllers/operator/team_chat_controller.voice_unreadable'),
         ]);

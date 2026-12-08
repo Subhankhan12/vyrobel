@@ -108,8 +108,9 @@
             'post' => $uploadLimits['post_bytes'],
             'fileBytes' => $uploadLimits['file_bytes'],
             'tooMany' => trans_choice('livewire/operator/operator-inbox.too_many_files', \App\Support\Messaging\ChatFiles::MAX_FILES, ['count' => \App\Support\Messaging\ChatFiles::MAX_FILES]),
-            'tooLarge' => __('livewire/operator/operator-inbox.file_too_large', ['name' => ':name', 'mb' => $uploadLimits['mb']]),
-            'over' => __('livewire/operator/operator-inbox.files_over_limit', ['mb' => (int) floor($uploadLimits['post_bytes'] / 1048576)]),
+            // the sizes said by ChatFiles' one rule (MB from 1 MB up, at most one decimal; KB below) — never "over 0 MB"
+            'tooLarge' => \App\Support\Messaging\ChatFiles::limitSentence($uploadLimits['file_bytes'], 'livewire/operator/operator-inbox.file_too_large', 'php/support/messaging/chat_files.file_over_kb', ['name' => ':name']),
+            'over' => \App\Support\Messaging\ChatFiles::limitSentence($uploadLimits['post_bytes'], 'livewire/operator/operator-inbox.files_over_limit', 'php/support/messaging/chat_files.files_over_kb'),
         ];
     @endphp
 
