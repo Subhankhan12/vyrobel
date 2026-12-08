@@ -2206,6 +2206,23 @@
         .vy-chan-count-sub { font-size: 11px; color: var(--vy-muted); }
         .vy-connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
         .vy-connect-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--vy-hairline); border-radius: 12px; }
+        /* Release 2 · C — Channels: a property's Channex connection, its OTAs, and what needs attention */
+        .vy-chx-prop { padding: 14px 0; border-bottom: 1px solid var(--vy-hairline); }
+        .vy-chx-prop:last-child { border-bottom: none; }
+        .vy-chx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .vy-chx-line { font-size: 12.5px; color: var(--vy-muted); margin-top: 4px; line-height: 1.5; }
+        .vy-chx-line.is-err { color: var(--vy-accent-text); }
+        .vy-chx-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .vy-chx-actions form { display: inline-flex; margin: 0; }
+        .vy-chx-otas { margin-top: 10px; border: 1px solid var(--vy-hairline); border-radius: 12px; padding: 2px 12px; }
+        .vy-chx-ota { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--vy-hairline); font-size: 13px; }
+        .vy-chx-ota:last-child { border-bottom: none; }
+        .vy-chx-ota form { margin: 0; }
+        .vy-chx-attn { padding: 12px 0; border-bottom: 1px solid var(--vy-hairline); }
+        .vy-chx-attn:last-child { border-bottom: none; }
+        .vy-chx-attn-title { font-family: var(--vy-display); font-size: 13.5px; font-weight: 600; }
+        .vy-chx-attn form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+        .vy-chx-attn select { min-width: 0; flex: 1 1 210px; padding: 7px 10px; border-radius: var(--vy-r-sm); border: 1px solid var(--vy-glass-border); background: rgba(255, 255, 255, 0.75); font-size: 12.5px; color: var(--vy-ink); }
 
         /* ---- Units table ----------------------------------------------------------------------- */
         .vy-utable-wrap { overflow-x: auto; }

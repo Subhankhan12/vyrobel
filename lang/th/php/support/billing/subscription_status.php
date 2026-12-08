@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'มอบให้ฟรี · ถึง :date',
     'complimentary_ended' => 'แผนมอบให้ฟรีสิ้นสุดแล้ว',
     'trial_ended' => 'สิ้นสุดช่วงทดลองใช้แล้ว',
-    'past_due' => 'ค้างชำระ',
     'canceled' => 'ยกเลิกแล้ว',
     'none' => 'ไม่มีการสมัครใช้งาน',
 ];

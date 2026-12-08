@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Kostenfrei · bis :date',
     'complimentary_ended' => 'Kostenfreier Tarif beendet',
     'trial_ended' => 'Testphase beendet',
-    'past_due' => 'Zahlung überfällig',
     'canceled' => 'Gekündigt',
     'none' => 'Kein Abonnement',
 ];

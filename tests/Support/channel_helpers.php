@@ -1,14 +1,30 @@
 <?php
 
 use App\Models\Channel;
-use App\Services\Channex\ChannexWebhookSignature;
+use App\Services\Channex\ChannelManagerClient;
+use App\Services\Channex\FakeChannexClient;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 
+/** Release 2 · C — the webhook token every test channel is given (only its hash is stored, as in production). */
+const VY_CHANNEX_TEST_TOKEN = 'test-channex-webhook-token-0123456789abcdef';
+
+if (! function_exists('fakeChannex')) {
+    /** The in-memory Channex every test talks to (a container singleton — the same instance a queued job uses). */
+    function fakeChannex(): FakeChannexClient
+    {
+        $client = app(ChannelManagerClient::class);
+        expect($client)->toBeInstanceOf(FakeChannexClient::class);
+
+        /** @var FakeChannexClient $client */
+        return $client;
+    }
+}
+
 if (! function_exists('channelScenario')) {
     /**
-     * A seedScenario() plus one connected Channel on that property (no mapping yet).
+     * A seedScenario() plus one connected Channel on that property (no mapping yet), with the test webhook token.
      *
      * @return array{scenario: array<string, mixed>, channel: Channel}
      */
@@ -19,6 +35,7 @@ if (! function_exists('channelScenario')) {
             'property_id' => $s['property']->id,
             'name' => 'Channex Main',
             'external_property_id' => 'chx-prop-1',
+            'webhook_token_hash' => hash('sha256', VY_CHANNEX_TEST_TOKEN),
         ]);
 
         return ['scenario' => $s, 'channel' => $channel];
@@ -27,8 +44,10 @@ if (! function_exists('channelScenario')) {
 
 if (! function_exists('channexBookingPayload')) {
     /**
-     * Build a simulated Channex webhook payload (documented-guess shape — see
-     * ChannexWebhookController). Override any top-level or booking key via $overrides.
+     * A booking in the IMPORT SERVICE's shape, wrapped as `{event, event_id, booking}` — the test's own description of "what the OTA
+     * sent". {@see postChannexWebhook()} turns it into what Channex really does: a revision held by the fake Channex (fetched by the
+     * job) and a notice posted to the webhook. `event`: booking | booking_modification | booking_cancellation; `event_id` becomes the
+     * revision id. Override any top-level or booking key via $overrides / $top.
      *
      * @param  array<string, mixed>  $overrides  merged into the `booking` sub-array
      * @param  array<string, mixed>  $top  merged into the top level (event, event_id)
@@ -99,20 +118,86 @@ if (! function_exists('drainSync')) {
     }
 }
 
+if (! function_exists('channexRevisionFromBooking')) {
+    /**
+     * The import shape → a Channex booking revision's attributes (docs.channex.io: booking-revisions), as the fake hands it back.
+     *
+     * @param  array<string, mixed>  $booking
+     * @return array<string, mixed>
+     */
+    function channexRevisionFromBooking(string $revisionId, array $booking, string $status, string $externalPropertyId): array
+    {
+        $money = fn (int $minor): string => intdiv($minor, 100).'.'.str_pad((string) ($minor % 100), 2, '0', STR_PAD_LEFT);
+        $customer = is_array($booking['customer'] ?? null) ? $booking['customer'] : [];
+        $revision = [
+            'id' => $revisionId,
+            'booking_id' => (string) $booking['ota_reservation_id'],
+            'property_id' => $externalPropertyId,
+            'status' => $status,
+            'currency' => $booking['currency'] ?? 'EUR',
+            'amount' => $money((int) ($booking['total_minor'] ?? 0)),
+            'customer' => array_filter([
+                'name' => $customer['first_name'] ?? null,
+                'surname' => $customer['last_name'] ?? null,
+                'mail' => $customer['email'] ?? null,
+                'phone' => $customer['phone'] ?? null,
+            ], fn ($v) => $v !== null),
+            'rooms' => array_map(fn (array $room): array => [
+                'room_type_id' => $room['external_room_type_id'] ?? null,
+                'rate_plan_id' => $room['external_rate_plan_id'] ?? null,
+                'checkin_date' => $room['checkin_date'] ?? null,
+                'checkout_date' => $room['checkout_date'] ?? null,
+                'amount' => $money((int) ($room['amount_minor'] ?? 0)),
+                'occupancy' => $room['occupancy'] ?? ['adults' => 1, 'children' => 0],
+            ], is_array($booking['rooms'] ?? null) ? $booking['rooms'] : []),
+        ];
+        foreach (['ota_name', 'ota_reservation_code', 'ota_commission'] as $optional) {
+            if (isset($booking[$optional])) {
+                $revision[$optional] = $booking[$optional];
+            }
+        }
+
+        return $revision;
+    }
+}
+
 if (! function_exists('postChannexWebhook')) {
     /**
-     * POST a signed Channex webhook to a channel's endpoint. Pass $signature=false to send a
-     * deliberately-bad signature (for the rejection test).
+     * POST a Channex webhook to a channel's endpoint the way Channex does (Release 2 · C): a booking payload from
+     * {@see channexBookingPayload()} is first held by the fake Channex as a revision (the job FETCHES it), then the real notice
+     * `{event, payload: {booking_id, property_id, revision_id}, property_id, …}` is posted with the channel's token header. Any other
+     * payload is posted as given. `$validToken = false` sends a wrong token (the rejection test).
      *
      * @param  array<string, mixed>  $payload
      */
-    function postChannexWebhook(Channel $channel, array $payload, bool $validSignature = true): TestResponse
+    function postChannexWebhook(Channel $channel, array $payload, bool $validToken = true): TestResponse
     {
-        $raw = json_encode($payload, JSON_THROW_ON_ERROR);
-        $secret = (string) config('services.channex.webhook_secret');
-        $signature = $validSignature
-            ? app(ChannexWebhookSignature::class)->sign($raw, $secret)
-            : 'deadbeef-invalid';
+        if ($channel->exists && $channel->webhook_token_hash === null) {
+            $channel->forceFill(['webhook_token_hash' => hash('sha256', VY_CHANNEX_TEST_TOKEN)])->saveQuietly();
+        }
+
+        $body = $payload;
+        if (is_array($payload['booking'] ?? null)) {
+            $revisionId = (string) ($payload['event_id'] ?? 'rev-'.Str::random(10));
+            [$event, $status] = match ($payload['event'] ?? 'booking') {
+                'booking_modification' => ['booking_modification', 'modified'],
+                'booking_cancellation' => ['booking_cancellation', 'cancelled'],
+                default => ['booking_new', 'new'],
+            };
+            $externalPropertyId = (string) $channel->external_property_id;
+            fakeChannex()->revisions[$revisionId] = channexRevisionFromBooking($revisionId, $payload['booking'], $status, $externalPropertyId);
+            $body = [
+                'event' => $event,
+                'payload' => [
+                    'booking_id' => (string) $payload['booking']['ota_reservation_id'],
+                    'property_id' => $externalPropertyId,
+                    'revision_id' => $revisionId,
+                ],
+                'property_id' => $externalPropertyId,
+                'user_id' => 'chx-user-1',
+                'timestamp' => now()->toIso8601String(),
+            ];
+        }
 
         return test()->call(
             'POST',
@@ -121,10 +206,10 @@ if (! function_exists('postChannexWebhook')) {
             [],
             [],
             [
-                'HTTP_'.str_replace('-', '_', strtoupper(ChannexWebhookSignature::HEADER)) => $signature,
+                'HTTP_'.str_replace('-', '_', strtoupper(Channel::WEBHOOK_TOKEN_HEADER)) => $validToken ? VY_CHANNEX_TEST_TOKEN : 'not-the-token',
                 'CONTENT_TYPE' => 'application/json',
             ],
-            $raw,
+            json_encode($body, JSON_THROW_ON_ERROR),
         );
     }
 }

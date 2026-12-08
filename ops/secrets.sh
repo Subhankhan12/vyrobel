@@ -11,6 +11,7 @@
 #   ops/secrets.sh stripe-live          the same for the LIVE keys — refused until F5 (OPEN.md); the site keeps its switch
 #   ops/secrets.sh stripe-mode test|live|off   which key set the site uses (only after that set's preflight passes); off = none
 #   ops/secrets.sh push-keys            Release 2 · B: the web-push key pair, MADE on the server (nobody types or sees it), then push:check
+#   ops/secrets.sh channex              Release 2 · C: which Channex (staging or production) and its API key, then channex:check
 #
 # ⚠️⚠️ HARD RULES 1 AND 2: HE TYPES EVERY SECRET. This script asks for it at a HIDDEN prompt (nothing echoed, nothing in the shell
 #    history, nothing in a file on this Mac), sends it over SSH on STANDARD INPUT (never an argument — arguments show in `ps`), and
@@ -33,8 +34,8 @@ say() { echo "  $*"; }
 step() { echo; echo "── $* ──"; }
 
 CMD="${1:-}"
-case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups|stripe-test|stripe-live|stripe-mode|push-keys) ;; *)
-  sed -n '4,13p' "$0"; exit 2 ;;
+case "${CMD}" in mail|backup-passphrase|heartbeat|app-key|prune-env-backups|stripe-test|stripe-live|stripe-mode|push-keys|channex) ;; *)
+  sed -n '4,14p' "$0"; exit 2 ;;
 esac
 
 # ⚠️ A TERMINAL, OR NOTHING: the secret must come from his keyboard.
@@ -303,6 +304,29 @@ push-keys)
   step "push:check on the release now live (read only — it names the settings, never a key)"
   artisan_ push:check || die "push is not set up after all — tell the session"
   say "✓ web push is set up. Turn it on for your own browser at https://vyrobel.com/app/notification-preferences"
+  ;;
+
+# ── Release 2 · C: Channex ───────────────────────────────────────────────────────────────────────
+channex)
+  step "Channex — which one"
+  say "staging    = Channex's practice copy (free; OTAs there are test listings — start here)"
+  say "production = the real Channex: once a property is connected, its rooms and prices go to the OTAs you switch on"
+  read -r -p "  staging or production? " WHICH
+  case "${WHICH}" in
+    staging) URL="https://staging.channex.io/api/v1" ;;
+    production) URL="https://app.channex.io/api/v1"
+      confirm "Production Channex: connecting a property there sends its real rooms and prices to every OTA switched on. Continue?" \
+        || die "nothing changed" ;;
+    *) die "type staging or production — nothing changed" ;;
+  esac
+  step "the API key — in Channex (${WHICH}): your name → Profile → API Keys → create one (the two Channexes have different keys)"
+  ask_secret "Channex API key" 16
+  put_secret secret CHANNEX_API_KEY; SECRET=
+  put_plain CHANNEX_BASE_URL "${URL}"
+  go_live
+  step "channex:check on the release now live (read only — one call to Channex; it names the settings, never the key)"
+  artisan_ channex:check || die "Channex did not accept the key (the ✗ lines above say why) — run 'ops/secrets.sh channex' again; tell the session"
+  say "✓ Channex (${WHICH}) is set up. Connect a property at https://vyrobel.com/app/channels"
   ;;
 
 # ── F2: APP_KEY into his password manager ────────────────────────────────────────────────────────

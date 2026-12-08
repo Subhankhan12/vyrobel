@@ -103,11 +103,10 @@ return [
     'channex' => [
         'base_url' => env('CHANNEX_BASE_URL', 'https://staging.channex.io/api/v1'),
         'api_key' => env('CHANNEX_API_KEY'),
+        // Ignored on production (ChannexConfig::practice()): production always binds the real client.
         'fake' => env('CHANNEX_FAKE', true),
-        // Shared secret for validating INBOUND Channex webhook signatures (HMAC-SHA256 over the
-        // raw request body). Documented guess at Channex's scheme — validated only against
-        // simulated payloads, not live Channex (the deferred integration checkpoint).
-        'webhook_secret' => env('CHANNEX_WEBHOOK_SECRET'),
+        // No shared webhook secret: each channel carries its own token (a hash in `channels.webhook_token_hash`),
+        // sent by Channex as a header on the webhook it was given when the property connected.
     ],
 
     /*

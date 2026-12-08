@@ -51,7 +51,7 @@ function weReason(string $path, string $type, ?string $account = null): ?string
 it('every event type the platform endpoint is sent is one its receiver acts on — and billing\'s own list is all in it', function () {
     foreach (StripeWebhookEvents::ACCOUNT as $type) {
         $notHandled = str_starts_with($type, 'payment_intent.') ? [WE_NOT_ACTED_ON] : [WE_NOT_ACTED_ON, WE_NO_PAYMENT];
-        expect($notHandled)->not->toContain(weReason('/webhooks/stripe', $type), $type);
+        expect(in_array(weReason('/webhooks/stripe', $type), $notHandled, true))->toBeFalse($type);
     }
     expect([WE_NOT_ACTED_ON, WE_NO_PAYMENT])->toContain(weReason('/webhooks/stripe', 'customer.created'));   // the control
 

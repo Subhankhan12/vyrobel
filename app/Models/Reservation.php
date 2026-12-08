@@ -43,6 +43,8 @@ class Reservation extends Model
         'deposit',
         'deposit_minor',
         'ota_commission_minor',
+        'ota_name',
+        'ota_code',
         'payment_status',
         'lead_guest_id',
         'group_id',

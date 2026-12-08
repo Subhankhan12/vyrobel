@@ -324,3 +324,35 @@ it('Release 2 · B: ops/secrets.sh offers push-keys, which makes the pair on the
     $noTty->run();
     expect($noTty->getExitCode())->not->toBe(0)->and($noTty->getErrorOutput())->toContain('run this yourself, in Terminal');
 });
+
+// ── Release 2 · C — Channex (`ops/secrets.sh channex`) ─────────────────────────────────────────────────────────────────────────
+
+it('⚠️⚠️ Release 2 · C: the Channex key arrives on standard input only, in its shape; the address is one of Channex\'s two', function () {
+    $s = vyEnvSandbox();
+    $original = (string) file_get_contents($s['env']);
+    $key = 'chx_'.str_repeat('a1B2', 8);
+
+    foreach (['short', 'has spaces in it and more', str_repeat('k', 300)] as $wrong) {
+        $p = vyEnvSet($s, ['secret', 'CHANNEX_API_KEY'], $wrong."\n");
+        expect($p->getExitCode())->toBe(1)->and($p->getErrorOutput())->toContain('not in the shape of a Channex API key');
+    }
+    expect(vyEnvSet($s, ['set', 'CHANNEX_API_KEY', $key])->getExitCode())->toBe(2)                       // never from an argument
+        ->and(vyEnvSet($s, ['set', 'CHANNEX_BASE_URL', 'https://evil.example/api/v1'])->getExitCode())->toBe(2)
+        ->and(vyEnvSet($s, ['set', 'CHANNEX_BASE_URL', 'http://staging.channex.io/api/v1'])->getExitCode())->toBe(2);
+    expect(file_get_contents($s['env']))->toBe($original);
+
+    $p = vyEnvSet($s, ['secret', 'CHANNEX_API_KEY'], $key."\n");
+    expect($p->getExitCode())->toBe(0, $p->getErrorOutput())
+        ->and($p->getOutput())->not->toContain($key)
+        ->and(vyEnvSet($s, ['set', 'CHANNEX_BASE_URL', 'https://staging.channex.io/api/v1'])->getExitCode())->toBe(0);
+
+    $env = Dotenv\Dotenv::parse((string) file_get_contents($s['env']));
+    expect($env['CHANNEX_API_KEY'])->toBe($key)
+        ->and($env['CHANNEX_BASE_URL'])->toBe('https://staging.channex.io/api/v1')
+        ->and($env['DB_PASSWORD'])->toBe('quoted value with spaces');
+
+    $script = (string) file_get_contents(base_path('ops/secrets.sh'));
+    $step = substr($script, (int) strpos($script, "\nchannex)"), 1600);
+    expect($step)->toContain('ask_secret "Channex API key"')->toContain('put_secret secret CHANNEX_API_KEY')
+        ->toContain('go_live')->toContain('channex:check');
+});

@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Комплиментарни план · до :date',
     'complimentary_ended' => 'Комплиментарни план је завршен',
     'trial_ended' => 'Пробни период је завршен',
-    'past_due' => 'Плаћање у доцњи',
     'canceled' => 'Отказана',
     'none' => 'Нема претплате',
 ];

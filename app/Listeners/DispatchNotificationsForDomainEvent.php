@@ -35,6 +35,7 @@ use App\Notifications\Operator\InboxMessageNotification;
 use App\Notifications\Operator\LowRatingNotification;
 use App\Notifications\Operator\NewBookingNotification;
 use App\Notifications\Operator\NewReviewNotification;
+use App\Notifications\Operator\OverbookingConflictNotification;
 use App\Notifications\Operator\OwnerPayoutSentNotification;
 use App\Notifications\Operator\StatementFinalizedNotification;
 use App\Notifications\Operator\TeamMessageNotification;
@@ -102,6 +103,10 @@ class DispatchNotificationsForDomainEvent
         'team_chat.message_sent',
         // THE GUESTS SIDE (2026-10-06) — a guest or a unit owner wrote: nobody on the staff was told before.
         'inbox.message_received',
+        // VY-19 (Release 2 · C) — a booking a CHANNEL made (Channex) told nobody: no bell, no owner, no alert when it had no room.
+        'reservation.imported',
+        // …and a channel's CHANGE to a booking that left a room with no room free.
+        'reservation.modified',
     ];
 
     /**
@@ -180,6 +185,8 @@ class DispatchNotificationsForDomainEvent
                     'payment.refunded' => $this->guestRefundProcessed($domainEvent),
                     'team_chat.message_sent' => $this->teamMessage($domainEvent, $orgId),
                     'inbox.message_received' => $this->inboxMessage($domainEvent, $orgId),
+                    'reservation.imported' => $this->channelBooking($domainEvent, $orgId, isNew: true),
+                    'reservation.modified' => $this->channelBooking($domainEvent, $orgId, isNew: false),
                 };
             });
         } catch (Throwable $e) {
@@ -249,6 +256,32 @@ class DispatchNotificationsForDomainEvent
         // the stay. `Guest` already uses `Notifiable`, so this needs no schema change (#28: the notifiable IS
         // the subject of the booking, so no third party is told anything).
         $reservation->leadGuest?->notify(new GuestBookingConfirmedNotification($reservation));
+    }
+
+    /**
+     * VY-19 (Release 2 · C) — a booking a channel made or changed. A NEW one is told like any new booking — the staff and the owner of
+     * each unit on it (the same fan-out as {@see newBooking()}), but NOT the guest: the channel confirmed it to them, and Vyrobel did
+     * not. Either way, if any of its rooms could not be seated (`overbooking_conflicts` in the payload, counted by AssignmentService)
+     * the staff are ALERTED — a guest is coming with no room.
+     */
+    private function channelBooking(DomainEvent $domainEvent, string $orgId, bool $isNew): void
+    {
+        $reservation = Reservation::query()->find($domainEvent->subject_id);
+        if (! $reservation instanceof Reservation) {
+            return;
+        }
+
+        if ($isNew) {
+            $this->toOperators($orgId, new NewBookingNotification($reservation));
+            foreach ($this->ownersOfReservation($reservation) as [$owner, $unit]) {
+                $owner->user?->notify(new OwnerNewBookingNotification($reservation, $unit));
+            }
+        }
+
+        $conflicts = (int) (($domainEvent->payload ?? [])['overbooking_conflicts'] ?? 0);
+        if ($conflicts > 0) {
+            $this->toOperators($orgId, new OverbookingConflictNotification($reservation, $conflicts));
+        }
     }
 
     /**

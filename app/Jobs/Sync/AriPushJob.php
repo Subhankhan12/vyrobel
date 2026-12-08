@@ -53,6 +53,11 @@ class AriPushJob extends RetryableSyncJob
             $payload['end_date'],
         );
 
-        app(ChannelManagerClient::class)->pushAri($channel, $snapshot);
+        // Release 2 · C — Channex takes a push and may still WARN about some of its values (a rate under a minimum, a date out of
+        // range). The push succeeded, so this is not a failure to retry; the warnings are kept in the job's log for the Channels page.
+        $warnings = app(ChannelManagerClient::class)->pushAriMany($channel, [$snapshot]);
+        if ($warnings !== []) {
+            $this->note($syncJob, 'warning', 'Channex accepted the update with warnings.', ['warnings' => array_slice($warnings, 0, 20)]);
+        }
     }
 }

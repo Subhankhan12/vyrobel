@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Ücretsiz paket · :date tarihine kadar',
     'complimentary_ended' => 'Ücretsiz paket bitti',
     'trial_ended' => 'Deneme süresi bitti',
-    'past_due' => 'Ödemenin vadesi geçti',
     'canceled' => 'İptal edildi',
     'none' => 'Abonelik yok',
 ];

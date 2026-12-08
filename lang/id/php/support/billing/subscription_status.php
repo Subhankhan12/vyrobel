@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Komplimen · hingga :date',
     'complimentary_ended' => 'Paket komplimen berakhir',
     'trial_ended' => 'Uji coba berakhir',
-    'past_due' => 'Lewat jatuh tempo',
     'canceled' => 'Dibatalkan',
     'none' => 'Tidak ada langganan',
 ];

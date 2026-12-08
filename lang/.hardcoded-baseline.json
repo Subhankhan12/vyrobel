@@ -128,7 +128,9 @@
         "2b07e7ec8a28": "Arrival details viewed",
         "ceef1cc0d864": "Someone viewed a stored door code or wifi password for your unit — always on",
         "636f71ed33e8": "Property archived",
-        "75bedb6da434": "A property holding your units was archived — permanent, and always on"
+        "75bedb6da434": "A property holding your units was archived — permanent, and always on",
+        "534c2ba46ccd": "Channel overbooking",
+        "2365c65bb350": "A channel booking arrives with no room free"
     },
     "app/Services/OwnerAttributionService.php": {
         "a3f873e8a615": "Guest refund adjustment",

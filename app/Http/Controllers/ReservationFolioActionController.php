@@ -152,29 +152,28 @@ class ReservationFolioActionController extends Controller
     /** Release 2 · A8 — email the payment link to the lead guest; returns the sentence that says what happened. */
     private function emailCardLink(Reservation $reservation, string $url, int $amountMinor, int $balanceMinor): string
     {
-        $key = 'php/http/controllers/reservation_folio_action_controller.';
         $guest = $reservation->leadGuest;
         $email = $guest?->email;   // encrypted cast → plaintext here, never shown on this page (#28)
 
         if ($amountMinor !== $balanceMinor) {
-            return __($key.'card_link_email_full_only');
+            return __('php/http/controllers/reservation_folio_action_controller.card_link_email_full_only');
         }
         if ($guest === null || ! is_string($email) || $email === '') {
-            return __($key.'card_link_email_no_address');
+            return __('php/http/controllers/reservation_folio_action_controller.card_link_email_no_address');
         }
         if (! EmailTemplateResolver::enabled((string) $reservation->organization_id, 'payment-reminder')
             || ! GuestEmailPreferences::mayReceive($guest, 'payment')) {
-            return __($key.'card_link_email_turned_off');
+            return __('php/http/controllers/reservation_folio_action_controller.card_link_email_turned_off');
         }
         if (config('mail.default') === 'log') {
-            return __($key.'card_link_email_mail_off');   // this server's mail is off (OPEN F13/F15): nothing is delivered
+            return __('php/http/controllers/reservation_folio_action_controller.card_link_email_mail_off');   // this server's mail is off (OPEN F13/F15): nothing is delivered
         }
 
         Mail::to($email)
             ->locale(EmailTemplateResolver::localeFor((string) $reservation->organization_id, 'payment-reminder', $guest->preferredLocale()))
             ->send(new PaymentReminderMail($reservation, $balanceMinor, $url));
 
-        return __($key.'card_link_emailed');
+        return __('php/http/controllers/reservation_folio_action_controller.card_link_emailed');
     }
 
     /**

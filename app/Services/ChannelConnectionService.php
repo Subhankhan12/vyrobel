@@ -76,6 +76,23 @@ class ChannelConnectionService
     }
 
     /**
+     * Release 2 · C — Channex REPORTED a problem (`sync_error` / `rate_error`: an OTA refused an update). The staff are told (the
+     * `channel.error` domain event drives ChannelSyncErrorNotification) and the reason is kept on the row — but the status is NOT
+     * changed: one OTA's refusal must not stop the availability push that keeps the OTHER channels from overselling.
+     */
+    public function reportProblem(Channel $channel, string $problem): Channel
+    {
+        return DB::transaction(function () use ($channel, $problem): Channel {
+            $channel->forceFill(['last_error' => mb_substr($problem, 0, 500)])->save();
+
+            $this->domainEvents->record('channel.error', $channel, ['provider' => (string) $channel->provider, 'status_kept' => (string) $channel->status]);
+            $this->audit->record('channel.problem_reported', $channel, null, ['last_error' => mb_substr($problem, 0, 500)]);
+
+            return $channel;
+        });
+    }
+
+    /**
      * Activate a channel mapping — the status {@see ChannelMappingGuard} + {@see AriSnapshotBuilder}
      * require to include it in a push. Stamps `last_verified_at` and clears any prior error. Idempotent.
      */

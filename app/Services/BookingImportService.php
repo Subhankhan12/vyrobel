@@ -282,6 +282,18 @@ class BookingImportService
             'total_minor' => (int) ($booking['total_minor'] ?? 0),
         ];
 
+        // Release 2 · C — what the channel told us about itself, when it did: its name, its own booking code, and the commission it
+        // takes on THIS booking (the reservation-level override the owner ledger already reads first, OwnerAttributionService).
+        // Absent → not written, so a channel that sends none keeps the channel default exactly as before.
+        foreach (['ota_name' => 60, 'ota_code' => 100] as $field => $max) {
+            if (is_string($booking[$field] ?? null) && trim($booking[$field]) !== '') {
+                $attributes[$field] = mb_substr(trim($booking[$field]), 0, $max);
+            }
+        }
+        if (is_int($booking['ota_commission_minor'] ?? null) && $booking['ota_commission_minor'] >= 0) {
+            $attributes['ota_commission_minor'] = $booking['ota_commission_minor'];
+        }
+
         return [$attributes, $lines];
     }
 

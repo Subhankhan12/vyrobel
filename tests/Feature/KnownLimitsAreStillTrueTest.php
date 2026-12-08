@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Middleware\EnsurePlatformAdminTwoFactor;
+use App\Services\Channex\ChannexClient;
+use App\Services\Channex\ChannexNotSetUp;
+use App\Support\Channex\ChannexConfig;
 use App\Support\Retention\RetentionPolicy;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 // ══ THE KNOWN LIMITS — PINNED TO THE CODE THAT MAKES THEM TRUE ════════════════════════════════════
@@ -49,14 +53,18 @@ it('⚠️ L1 — warns about the country BEFORE the account exists, not after',
     expect($guard)->not->toBeFalse();
 });
 
-// ── L2 · no OTA channel can be connected ─────────────────────────────────────────────────────────
-it('⚠️ L2 — binds the fake channel client, so no live sync exists to have stopped', function () {
-    // ⚠️ "Never started" rather than "stopped": the real client has never been the bound default.
-    // ⚠️ Cast deliberately — phpunit.xml supplies this as an env STRING ('1'), so a strict `toBeTrue()`
-    //    would fail on the type rather than on the fact, which is what the document actually claims.
-    expect((bool) config('services.channex.fake'))->toBeTrue();
+// ── L2 · the Channex connection is built, and sends nothing until the key is set ──────────────────
+it('⚠️ L2 — has the channel surface and pipeline, and sends nothing to Channex while no key is set', function () {
     expect(Route::has('app.channels'))->toBeTrue();          // the surface exists…
-    expect(Route::has('webhooks.channex'))->toBeTrue();      // …and so does the pipeline
+    expect(Route::has('webhooks.channex'))->toBeTrue();      // …the pipeline…
+    expect(Route::has('app.channels.connect'))->toBeTrue();  // …and the connect flow
+
+    // ⚠️ The limit itself: with no key, the REAL client (the one production binds) refuses before any request.
+    Http::fake();
+    config(['services.channex.api_key' => null]);
+    expect(ChannexConfig::ready())->toBeFalse();
+    expect(fn () => (new ChannexClient)->ping())->toThrow(ChannexNotSetUp::class);
+    Http::assertNothingSent();
 });
 
 // ── L3 · a guest can erase, but cannot export ────────────────────────────────────────────────────

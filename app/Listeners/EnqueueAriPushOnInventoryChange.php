@@ -11,10 +11,12 @@ use App\Models\DomainEvent;
 use App\Models\Reservation;
 use App\Models\ReservationUnit;
 use App\Models\RoomType;
+use App\Models\SyncJob;
 use App\Services\SyncJobDispatcher;
 use App\Support\Tenancy\TenantContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Enqueues an outbound ARI push (Step 3) whenever a domain event changes the sellable picture
@@ -45,6 +47,19 @@ class EnqueueAriPushOnInventoryChange
         'unit.deactivated',
         'rate_calendar.updated',
         'restriction.updated',
+        // VY-19 (Release 2 · C) — a unit paused or resumed (owner or operator, one or many: OwnerUnitStatusService). Before these,
+        // a pause wrote no domain event at all, so a paused unit stayed on sale on every channel.
+        'unit.paused',
+        'unit.resumed',
+    ];
+
+    /**
+     * VY-19 (Release 2 · C) — a whole property's bookings paused or resumed (PropertyBookingPauseService): every room type of the
+     * property (the event's subject) over the payload's {start_date, end_date}.
+     */
+    private const PROPERTY_TRIGGERS = [
+        'property.bookings_paused',
+        'property.bookings_resumed',
     ];
 
     /** Reservation-lifecycle events — affected room_type(s)+range derived from the subject. */
@@ -60,6 +75,12 @@ class EnqueueAriPushOnInventoryChange
     private const RESERVATION_UNIT_TRIGGERS = [
         'reservation_unit.extended',
         'reservation_unit.cancelled',
+        // VY-19 (Release 2 · C) — a stay moved to other dates frees the OLD nights and takes the NEW ones. It queued no push at
+        // all, so the channels kept selling the new nights and refusing the old. The old range is in the payload's `from`.
+        'reservation_unit.rescheduled',
+        // VY-19 (Release 2 · C) — a channel booking that had no room is SEATED in a unit (AssignmentService::seatOverbookedLine):
+        // the line now counts on its (possibly new) room type's nights, which the channels must stop selling.
+        'reservation_unit.seated',
     ];
 
     public function __construct(
@@ -72,7 +93,7 @@ class EnqueueAriPushOnInventoryChange
         $domainEvent = $event->domainEvent;
         $eventType = $domainEvent->event_type;
 
-        $allTriggers = [...self::RANGE_PAYLOAD_TRIGGERS, ...self::RESERVATION_TRIGGERS, ...self::RESERVATION_UNIT_TRIGGERS];
+        $allTriggers = [...self::RANGE_PAYLOAD_TRIGGERS, ...self::PROPERTY_TRIGGERS, ...self::RESERVATION_TRIGGERS, ...self::RESERVATION_UNIT_TRIGGERS];
         if (! in_array($eventType, $allTriggers, true)) {
             return;
         }
@@ -83,6 +104,7 @@ class EnqueueAriPushOnInventoryChange
             // re-check it explicitly (and PHPStan can prove that).
             $ranges = match (true) {
                 in_array($eventType, self::RANGE_PAYLOAD_TRIGGERS, true) => $this->rangesFromPayload($domainEvent->payload ?? []),
+                in_array($eventType, self::PROPERTY_TRIGGERS, true) => $this->rangesFromProperty($domainEvent),
                 in_array($eventType, self::RESERVATION_TRIGGERS, true) => $this->rangesFromReservation($domainEvent),
                 default => $this->rangesFromReservationUnit($domainEvent),
             };
@@ -108,6 +130,28 @@ class EnqueueAriPushOnInventoryChange
         }
 
         return [['room_type_id' => $roomTypeId, 'start_date' => $start, 'end_date' => $end]];
+    }
+
+    /**
+     * Every room type of the property (the event's subject), over the payload's range.
+     *
+     * @return list<array{room_type_id: string, start_date: string, end_date: string}>
+     */
+    private function rangesFromProperty(DomainEvent $domainEvent): array
+    {
+        $payload = $domainEvent->payload ?? [];
+        $start = $payload['start_date'] ?? null;
+        $end = $payload['end_date'] ?? null;
+        if (! is_string($start) || ! is_string($end) || ! is_string($domainEvent->subject_id)) {
+            return [];
+        }
+
+        return RoomType::query()
+            ->where('property_id', $domainEvent->subject_id)
+            ->pluck('id')
+            ->map(fn ($id): array => ['room_type_id' => (string) $id, 'start_date' => $start, 'end_date' => $end])
+            ->values()
+            ->all();
     }
 
     /**
@@ -140,7 +184,18 @@ class EnqueueAriPushOnInventoryChange
             return [];
         }
 
-        return $this->mergeByRoomType(collect([$reservationUnit]));
+        $ranges = $this->mergeByRoomType(collect([$reservationUnit]));
+
+        // A reschedule: one push over the old AND the new nights. ONE range per room type, not two — the idempotency key is
+        // (channel, room type, event), so a second range for the same event would be swallowed by the first.
+        $from = ($domainEvent->payload ?? [])['from'] ?? null;
+        if ($domainEvent->event_type === 'reservation_unit.rescheduled' && is_array($from)
+            && is_string($from['check_in'] ?? null) && is_string($from['check_out'] ?? null) && $ranges !== []) {
+            $ranges[0]['start_date'] = min($ranges[0]['start_date'], CarbonImmutable::parse($from['check_in'])->toDateString());
+            $ranges[0]['end_date'] = max($ranges[0]['end_date'], CarbonImmutable::parse($from['check_out'])->toDateString());
+        }
+
+        return $ranges;
     }
 
     /**
@@ -183,6 +238,10 @@ class EnqueueAriPushOnInventoryChange
             ->get();
 
         foreach ($channels as $channel) {
+            if ($this->widenWaitingPush((string) $channel->id, $roomTypeId, $startDate, $endDate)) {
+                continue;
+            }
+
             $this->dispatcher->dispatch(
                 type: 'ari_push',
                 direction: 'outbound',
@@ -197,5 +256,42 @@ class EnqueueAriPushOnInventoryChange
                 channelId: $channel->id,
             );
         }
+    }
+
+    /**
+     * ⚠️ RELEASE 2 · C — ONE WAITING PUSH PER CHANNEL AND ROOM TYPE. Channex takes 10 ARI calls a minute per property, and a push
+     * that keeps failing gives up after five tries (~9 minutes, {@see RetryableSyncJob::backoff()}) — so a burst of changes (a
+     * bulk pause, a busy morning of bookings) queued one push each and the ones past the limit could be LOST, leaving a channel
+     * selling rooms Vyrobel no longer has. A push that has not started yet reads the CURRENT state when it runs, so a second change
+     * for the same channel and room type only needs that push's range WIDENED to cover it.
+     *
+     * Only a `pending` push is widened. The row is locked, and the worker claims a push with an UPDATE that waits on that lock and
+     * reads the range after claiming it — so the widened range is the one it sends. A push already running (or failed and waiting
+     * to retry) is left alone and a new one is queued, as before.
+     */
+    private function widenWaitingPush(string $channelId, string $roomTypeId, string $startDate, string $endDate): bool
+    {
+        return DB::transaction(function () use ($channelId, $roomTypeId, $startDate, $endDate): bool {
+            $waiting = SyncJob::query()
+                ->where('channel_id', $channelId)
+                ->where('type', 'ari_push')
+                ->where('status', 'pending')
+                ->where('attempts', 0)
+                ->where('payload_summary->room_type_id', $roomTypeId)
+                ->orderBy('created_at')
+                ->lockForUpdate()
+                ->first();
+
+            if ($waiting === null) {
+                return false;
+            }
+
+            $payload = $waiting->payload_summary ?? [];
+            $payload['start_date'] = min((string) ($payload['start_date'] ?? $startDate), $startDate);
+            $payload['end_date'] = max((string) ($payload['end_date'] ?? $endDate), $endDate);
+            $waiting->update(['payload_summary' => $payload]);
+
+            return true;
+        });
     }
 }

@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Δωρεάν πακέτο · έως τις :date',
     'complimentary_ended' => 'Έληξε το δωρεάν πακέτο',
     'trial_ended' => 'Έληξε η δωρεάν δοκιμή',
-    'past_due' => 'Ληξιπρόθεσμη πληρωμή',
     'canceled' => 'Ακυρώθηκε',
     'none' => 'Χωρίς συνδρομή',
 ];

@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'طرح رایگان · تا :date',
     'complimentary_ended' => 'پایان طرح رایگان',
     'trial_ended' => 'پایان دوره آزمایشی',
-    'past_due' => 'پرداخت معوق',
     'canceled' => 'لغوشده',
     'none' => 'بدون اشتراک',
 ];

@@ -30,7 +30,7 @@ table.
 | **`taxes.manage`** | `POST /app/settings/tax-fees` → **`properties.manage`** |
 | **`fees.manage`** | `POST /app/settings/fees/add` → **`properties.manage`** |
 | `restrictions.manage` | stay restrictions ride the rates surface → `rates.manage` |
-| `availability.manage` | availability is written only through `AssignmentService` → `rates.manage` / `reservations.manage` |
+| ~~`availability.manage`~~ | ✅ **left the list on 2026-12-09** — Release 2 · C gates the channel controls on it (connect a property to Channex, send everything, the OTA switches, disconnect) |
 | `availability.view` | read through the calendar and rack → `rates.view` / `reservations.view` |
 | `housekeeping.view` | the board has **no gate at all**; every write → `housekeeping.manage` |
 
@@ -39,6 +39,8 @@ table.
 > ✅ **2026-11-24 — the seventeen are SIXTEEN.** `guest_documents.manage` left this list: the audit's VY-18 built the audited
 > ID viewer on the reservation's page (the founder's ruling, "build the viewer"), and that permission gates both of its routes.
 > The figures above this line (51/17/19, "the 17") are the measurement of their date; the register in `tests/` holds sixteen.
+> ✅ **2026-12-09 — fifteen.** `availability.manage` left the list too: Release 2 · C made it the gate on the channel controls
+> on `/app/channels` (Group Admin, Hotel Manager and Revenue Manager hold it; Front Desk does not).
 
 `invoices.view` · `invoices.issue` (invoice numbering is an explicit "Soon") · `amenities.manage` ·
 `corporate_accounts.manage` · `api.manage` (platform-admin CLI only) ·

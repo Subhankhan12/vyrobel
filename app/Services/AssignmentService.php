@@ -652,6 +652,70 @@ class AssignmentService
     }
 
     /**
+     * VY-19 (Release 2 · C) — SEAT a channel booking that arrived with no room free: the line {@see occupyOrFlag()} kept as
+     * `overbooked` (recorded, never counted in `sold`) takes a real unit now that one is free — through THIS path, the one
+     * inventory write path, with both of its checks: the room type has a free count on every night (Level A) and the unit itself
+     * has no overlapping stay (Level B). The unit may be of ANOTHER room type in the same property (an upgrade): the line then
+     * belongs to that room type and counts on its nights. The conflict closes as `reassigned` (same type) or `upgraded`.
+     *
+     * Before this nothing could seat such a line: a conflict could only be closed by cancelling the booking.
+     */
+    public function seatOverbookedLine(ReservationUnit $reservationUnit, string $unitId, ?string $actorId = null): ReservationUnit
+    {
+        if ($reservationUnit->status !== 'overbooked') {
+            throw new InvalidArgumentException('Only a line kept as overbooked can be seated.');
+        }
+
+        $unit = Unit::query()->findOrFail($unitId);
+        $reservation = Reservation::query()->findOrFail($reservationUnit->reservation_id);
+        if ((string) $unit->property_id !== (string) $reservation->property_id) {
+            throw new InvalidArgumentException('The unit belongs to another property.');
+        }
+        if (! $unit->isBookable()) {
+            throw UnitUnavailableException::blocked($unitId);
+        }
+
+        $fromRoomTypeId = (string) $reservationUnit->room_type_id;
+        $toRoomTypeId = (string) $unit->room_type_id;
+        $resolution = $toRoomTypeId === $fromRoomTypeId ? 'reassigned' : 'upgraded';
+        $checkIn = CarbonImmutable::parse($reservationUnit->check_in)->startOfDay();
+        $checkOut = CarbonImmutable::parse($reservationUnit->check_out)->startOfDay();
+
+        DB::transaction(function () use ($reservationUnit, $unitId, $toRoomTypeId, $checkIn, $checkOut, $resolution, $actorId): void {
+            $nights = $this->nights($checkIn, $checkOut);
+            $rows = $this->lockAvailability($toRoomTypeId, $nights);
+            $this->assertCountsAvailable($rows, $nights, $toRoomTypeId);                                  // Level A
+            $this->assertUnitFree($unitId, $checkIn, $checkOut, (string) $reservationUnit->getKey());   // Level B
+            $this->adjustSold($rows, $nights, +1);
+
+            $reservationUnit->update(['status' => 'active', 'unit_id' => $unitId, 'room_type_id' => $toRoomTypeId]);
+
+            OverbookingConflict::query()
+                ->where('reservation_unit_id', $reservationUnit->getKey())
+                ->where('status', OverbookingConflict::STATUS_OPEN)
+                ->update([
+                    'status' => OverbookingConflict::STATUS_RESOLVED,
+                    'resolution' => $resolution,
+                    'resolved_by' => $actorId,
+                    'resolved_at' => now(),
+                ]);
+        });
+
+        $this->domainEvents->record('reservation_unit.seated', $reservationUnit, [
+            'unit_id' => $unitId,
+            'room_type_id' => $toRoomTypeId,
+            'from_room_type_id' => $fromRoomTypeId,
+            'resolution' => $resolution,
+        ]);
+        $this->audit->record('reservation_unit.seated', $reservationUnit,
+            ['status' => 'overbooked', 'room_type_id' => $fromRoomTypeId],
+            ['status' => 'active', 'unit_id' => $unitId, 'room_type_id' => $toRoomTypeId, 'resolution' => $resolution],
+            actorType: $actorId !== null ? 'user' : null, actorId: $actorId);
+
+        return $reservationUnit->refresh();
+    }
+
+    /**
      * Recompute a reservation's aggregate [check_in, check_out) from its ACTIVE lines (min check-in, max
      * check-out) so the header stay dates stay truthful after a line move. Runs inside the caller's
      * transaction. No active lines ⇒ left unchanged (a fully-cancelled reservation keeps its record).

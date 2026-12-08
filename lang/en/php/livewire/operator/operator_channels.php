@@ -1,10 +1,12 @@
 <?php
 
-// app/Livewire/Operator/OperatorChannels.php — a channel's status as people read it, keyed by the status CODE.
+// app/Livewire/Operator/OperatorChannels.php — the sync jobs as people read them; a channel's problem with no reason given.
 
 return [
-    'status_connected' => 'Connected',
-    'status_error' => 'Action needed',
-    'status_disabled' => 'Disabled',
-    'status_disconnected' => 'Disconnected',
+    'needs_attention' => 'The connection needs attention.',
+    'activity_ari_push' => 'Availability and prices sent',
+    'activity_full_sync' => 'Everything sent',
+    'activity_connect' => 'Connected to Channex',
+    'activity_booking' => 'Booking received',
+    'activity_other' => 'Channel update',
 ];

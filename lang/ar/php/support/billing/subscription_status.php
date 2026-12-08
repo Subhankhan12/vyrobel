@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'باقة مجانية · حتى :date',
     'complimentary_ended' => 'انتهت الباقة المجانية',
     'trial_ended' => 'انتهت الفترة التجريبية',
-    'past_due' => 'دفعة متأخرة السداد',
     'canceled' => 'ملغى',
     'none' => 'لا يوجد اشتراك',
 ];

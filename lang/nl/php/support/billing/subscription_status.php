@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Kosteloos · tot :date',
     'complimentary_ended' => 'Kosteloos pakket afgelopen',
     'trial_ended' => 'Proefperiode afgelopen',
-    'past_due' => 'Betaling achterstallig',
     'canceled' => 'Opgezegd',
     'none' => 'Geen abonnement',
 ];

@@ -35,7 +35,8 @@ class NewBookingNotification extends FeedNotification
 
         return [
             'title' => $this->t('title', 'php/notifications/operator/new_booking_notification.title', ['reference' => (string) $this->reservation->reference]),
-            'context' => $this->t('context', 'php/notifications/operator/new_booking_notification.context', ['source' => FeedParams::source((string) $this->reservation->source), 'check_in' => $checkIn, 'check_out' => $checkOut]),
+            // Release 2 · C — a channel booking names its channel ("Booking.com"), a proper noun, kept as it came
+            'context' => $this->t('context', 'php/notifications/operator/new_booking_notification.context', ['source' => is_string($this->reservation->ota_name) && $this->reservation->ota_name !== '' ? $this->reservation->ota_name : FeedParams::source((string) $this->reservation->source), 'check_in' => $checkIn, 'check_out' => $checkOut]),
             'url' => route('app.reservations', [], false),
             'category' => 'front_desk',
         ];

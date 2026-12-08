@@ -191,8 +191,8 @@ allowlist — otherwise every request appears to come from the proxy and the all
 (audit F6-10; the direction is safe, but the control silently stops working).
 
 ### Founder go-live flips (deliberately deferred, each honest in-product today)
-`STRIPE_*` live keys + Connect · `PAYOUT_ENGINE_ENABLED=true` · `CHANNEX_*` (+ run
-`docs/prompts/live-integration-checkpoint.md` steps 1–2) · Twilio · FCM/APNs · `passport:keys` per
+`STRIPE_*` live keys + Connect · `PAYOUT_ENGINE_ENABLED=true` · `CHANNEX_*` (`ops/secrets.sh channex`, then
+connect one staging property — the checkpoint) · Twilio · FCM/APNs · `passport:keys` per
 environment · `tax:set-rate` per jurisdiction (the seeded rates are **EXAMPLE only**) · email SPF/DKIM/DMARC.
 See `docs/STRIPE-PRODUCTION.md`, `docs/EMAIL-PRODUCTION.md`, `docs/OAUTH-DESIGN.md`.
 
@@ -560,12 +560,13 @@ deploy pre-flight refuses.
 | `PASSPORT_PRIVATE_KEY` · `PASSPORT_PUBLIC_KEY` | OAuth signing keypair | `config/passport.php` | **required** *(if the owner API is used)* | 🔴 token issue/verify fails. Normally **files** generated per environment by `php artisan passport:keys` (gitignored), not env values |
 | `BACKUP_PASSPHRASE` | AES-256 passphrase for the encrypted DB dump | ⚠️ **the shell env**, not `.env` — `ops/backup.sh:73` `openssl … -pass env:BACKUP_PASSPHRASE` | **required at deploy time** | ⛔ pre-flight refuses. ⚠️ **Lost ⇒ every backup is permanently unreadable.** See §7.4.4 |
 | `AWS_ACCESS_KEY_ID` · `AWS_SECRET_ACCESS_KEY` (+ bucket/region) | object storage / offsite backup target | `config/filesystems.php` | required *if* S3 is the disk or the offsite target | 🟡 uploads / offsite copies fail |
-| `CHANNEX_API_KEY` · `CHANNEX_WEBHOOK_SECRET` | channel manager | `config/services.php` | account-gated | 🟡 `CHANNEX_FAKE` defaults **true**; live sync stays off until set |
+| `CHANNEX_API_KEY` · `CHANNEX_BASE_URL` | channel manager | `config/services.php` | account-gated — set with `ops/secrets.sh channex` | 🟡 production always binds the real client, which **refuses to send** until the key is set (Release 2 · C); no shared webhook secret — each channel has its own token |
 | `ANTHROPIC_API_KEY` | LLM features | `config/services.php` | optional | 🟡 `LLM_FAKE` defaults **true** |
 | `SLACK_BOT_USER_OAUTH_TOKEN` · `LOG_SLACK_WEBHOOK_URL` | ops alerting | `config/logging.php` | optional | 🟡 alerts do not arrive |
 
 ⚠️ **Safe-by-default posture, worth keeping:** `STRIPE_FAKE`, `CHANNEX_FAKE` and `LLM_FAKE` **all default to
-`true`**. An environment provisioned with none of those secrets runs harmlessly on fakes rather than
+`true`** (since Release 2 · C, `CHANNEX_FAKE` is ignored on production: the real Channex client is bound there and
+refuses to send until its key is set). An environment provisioned with none of those secrets runs harmlessly on fakes rather than
 half-integrating with live third parties. Going live is a series of deliberate opt-ins, never an accident of
 a missing variable.
 

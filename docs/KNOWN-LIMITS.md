@@ -47,18 +47,24 @@ copy is a founder decision, not a correction.**
 
 ---
 
-## L2 · No OTA channel can be connected
+## L2 · No OTA channel is connected yet — the Channex connection is built and waits for the key
 
-**What is true.** The pipeline exists and is tested — routes `app.channels`, `webhooks.channex`,
-`admin.integrations.*` are registered — but `FakeChannexClient` is the bound default
-(`config/services.php:47`), so **nothing reaches a real channel**.
+**What is true (Release 2 · C, 2026-12-09).** The whole Channex connection is built and tested: connect a
+property (its twin in Channex, room types, rate plans, its own webhook token), turn Booking.com, Airbnb, Expedia
+and Vrbo on or off, open Channex's channel setup, send everything once a day, availability pushes on every change,
+bookings in by webhook and by a pull every ten minutes, acknowledged only after they are imported, and
+overbooking conflicts shown on `/app/channels` with a way to seat or settle them.
 
-⚠️ **"Stopped" is the wrong word: it never started.** No live sync was ever switched off; the real client
-has never been bound outside a test. The `/integrations` page already states this plainly and carries the
-disclosure markers the founder ruled must stay.
+⚠️ **Nothing reaches Channex until the key is set.** Production always binds the real `ChannexClient`
+(`ChannexConfig::practice()` is false there, whatever `CHANNEX_FAKE` says), and that client **refuses to send**
+(`ChannexNotSetUp`) while `CHANNEX_API_KEY` is empty or `CHANNEX_BASE_URL` is not one of Channex's two
+addresses. The key is the founder's step: `ops/secrets.sh channex`, which ends with `php artisan channex:check`.
 
-**Where it is told — ✅ pre-sale, on `/integrations`.** That is the correct place: it is a buying
-criterion, and someone comparing Vyrobel to a channel manager must meet it before signing up, not after.
+⚠️ **Checked against Channex's documentation only, never against Channex itself.** The first staging connect
+is the checkpoint (`OPEN.md`).
+
+**Where it is told — ✅ pre-sale, on `/integrations`**, which still says live channel sync is not running. It
+must change on the day the key is set and a property connects, not before.
 
 ---
 
@@ -966,7 +972,7 @@ per permission over every `.php` file in `app/`, `routes/` and `resources/` — 
 |---|---|---|
 | **Coarser gate** — the write exists and is protected, by a *broader* permission | `taxes.manage`, `fees.manage`, `invoices.issue` | `/settings/tax-fees` and `/settings/fees/add` are `can:properties.manage`; `/settings/invoice` is `can:settings.manage` |
 | **Wrong realm** — an operator-catalogue entry for a non-operator capability | `invoices.view`, `payments.view` | the matching routes are guest-realm (`/reservation/{r}/invoice.pdf`, `/payments`) |
-| **No distinct action** — nothing in the product performs this as a separate operator write | `amenities.manage`, `availability.manage`, `availability.view`, `restrictions.manage`, `corporate_accounts.manage`, `addons.manage` (✅ `guest_documents.manage` left this row on 2026-11-24 — VY-18's ID viewer is gated on it) | no route matches the capability at all; `availability.view` is named nowhere in the codebase |
+| **No distinct action** — nothing in the product performs this as a separate operator write | `amenities.manage`, `availability.view`, `restrictions.manage`, `corporate_accounts.manage`, `addons.manage` (✅ `guest_documents.manage` left this row on 2026-11-24 — VY-18's ID viewer is gated on it; ✅ `availability.manage` left it on 2026-12-09 — the channel controls on `/app/channels` are gated on it) | no route matches the capability at all; `availability.view` is named nowhere in the codebase |
 
 **The options, reported — none implemented, because this is a product decision.**
 

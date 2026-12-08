@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\Property;
 use App\Models\RoomType;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\Events\DomainEventRecorder;
 use Illuminate\Support\Carbon;
 
 /**
@@ -28,6 +29,7 @@ class PropertyBookingPauseService
     public function __construct(
         private AvailabilityService $availability,
         private AuditEventRecorder $audit,
+        private DomainEventRecorder $domainEvents,
     ) {}
 
     /** Pause new bookings for the property (idempotent). The actor auto-resolves from auth() in the recorder. */
@@ -40,6 +42,7 @@ class PropertyBookingPauseService
         $property->forceFill(['bookings_paused_at' => Carbon::now()])->save();
         $this->recomputeAll($property);
         $this->audit->record('property.bookings_paused', $property, null, ['fields' => ['bookings_paused_at']]);
+        $this->recordForChannels('property.bookings_paused', $property);
     }
 
     /** Resume new bookings for the property (idempotent). */
@@ -52,6 +55,20 @@ class PropertyBookingPauseService
         $property->forceFill(['bookings_paused_at' => null])->save();
         $this->recomputeAll($property);
         $this->audit->record('property.bookings_resumed', $property, null, ['fields' => ['bookings_paused_at']]);
+        $this->recordForChannels('property.bookings_resumed', $property);
+    }
+
+    /**
+     * ⚠️ VY-19 (Release 2 · C) — the DOMAIN event the channel push listens to. Before this a property pause wrote the audit row only,
+     * so the property's rooms stayed on sale on every connected channel. The range is the window {@see recomputeAll()} covered.
+     */
+    private function recordForChannels(string $event, Property $property): void
+    {
+        $today = Carbon::today();
+        $this->domainEvents->record($event, $property, [
+            'start_date' => $today->toDateString(),
+            'end_date' => $today->copy()->addDays(self::WINDOW_DAYS)->toDateString(),
+        ]);
     }
 
     /** Recompute the forward window for every room type in the property so `total` reflects the pause now. */

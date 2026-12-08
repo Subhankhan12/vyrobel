@@ -102,6 +102,7 @@ use App\Services\Channex\FakeChannexClient;
 use App\Services\Push\PushSender;
 use App\Services\Push\WebPushSender;
 use App\Support\Auth\PasswordPolicy;
+use App\Support\Channex\ChannexConfig;
 use App\Support\I18n\CarbonFixes;
 use App\Support\I18n\Locales;
 use App\Support\Llm\AnthropicLlmClient;
@@ -255,19 +256,13 @@ class AppServiceProvider extends ServiceProvider
         // Release 2 · B — web push: the real sender (it refuses to send until the VAPID keys are set); tests bind FakePushSender.
         $this->app->bind(PushSender::class, fn (): PushSender => new WebPushSender);
 
-        // Config-gated (services.channex.fake, default true): FakeChannexClient everywhere
-        // until real staging credentials are deliberately configured. Singleton so a fake
-        // bound in a test stays inspectable after a queued AriPushJob runs against it.
-        $this->app->singleton(ChannelManagerClient::class, function ($app) {
-            if (config('services.channex.fake', true)) {
-                return new FakeChannexClient;
-            }
-
-            return new ChannexClient(
-                (string) config('services.channex.base_url'),
-                (string) config('services.channex.api_key'),
-            );
-        });
+        // Release 2 · C — the channel manager. ⚠️ ON PRODUCTION IT IS ALWAYS THE REAL CLIENT. It used to follow
+        // `services.channex.fake` (default TRUE) everywhere, which on production would have swallowed every push and every
+        // connect into an in-memory fake while the page said "connected". The real client refuses to send anything until
+        // `ops/secrets.sh channex` has set the key and the base URL (ChannexConfig) — so "not set up" is what production shows
+        // until then, and true once it is. Everywhere else (tests, local) CHANNEX_FAKE still chooses the fake. Singleton so a fake
+        // bound in a test stays inspectable after a queued job runs against it.
+        $this->app->singleton(ChannelManagerClient::class, fn (): ChannelManagerClient => ChannexConfig::practice() ? new FakeChannexClient : new ChannexClient);
 
         // Config-gated LLM seam (services.llm.fake, default true): FakeLlmClient everywhere
         // (deterministic, no network, no cost) until a real key is deliberately configured in production.

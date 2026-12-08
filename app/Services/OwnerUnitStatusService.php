@@ -8,6 +8,7 @@ use App\Exceptions\Booking\InventoryOversoldException;
 use App\Models\Availability;
 use App\Models\Unit;
 use App\Support\Events\AuditEventRecorder;
+use App\Support\Events\DomainEventRecorder;
 use App\Support\Inventory\RoomCapacity;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,7 @@ class OwnerUnitStatusService
     public function __construct(
         private AvailabilityService $availability,
         private AuditEventRecorder $audit,
+        private DomainEventRecorder $domainEvents,
     ) {}
 
     /** Pause the unit — un-list it + recompute so its capacity is removed (new bookings refused). */
@@ -181,6 +183,19 @@ class OwnerUnitStatusService
 
     private function record(Unit $unit, bool $active, string $event, ?string $actorId): void
     {
+        // ⚠️ VY-19 (Release 2 · C) — A PAUSE CHANGES WHAT THE CHANNELS MAY SELL, so it records a DOMAIN event as well as the audit
+        // row. Before this, a pause wrote the audit row only, and the channel push listens to domain events: a paused unit stayed on
+        // sale on Booking.com / Airbnb until something else happened to push that room type. Named `unit.paused` / `unit.resumed`
+        // (the same for both realms — the realm is in the audit row), NOT `unit.deactivated`: the availability-recompute listener
+        // hears that name and would run the year-long recompute a second time, which this service has just done under its lock.
+        // The range is the window the recompute covered.
+        $today = Carbon::today();
+        $this->domainEvents->record($active ? 'unit.resumed' : 'unit.paused', $unit, [
+            'room_type_id' => (string) $unit->room_type_id,
+            'start_date' => $today->toDateString(),
+            'end_date' => $today->copy()->addDays(self::WINDOW_DAYS)->toDateString(),
+        ]);
+
         // ⚠️ `$actorId` WAS ACCEPTED AND THEN DROPPED — found while wiring the operator entrance (F-6). The
         // recorder falls back to auth()->user(), which resolves over HTTP, so the trail was correct for both
         // realms' real callers; but a job or console caller passing an actor explicitly would have written a

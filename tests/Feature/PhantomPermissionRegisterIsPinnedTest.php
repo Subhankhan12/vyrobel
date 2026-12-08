@@ -40,9 +40,8 @@ uses(DatabaseTransactions::class);
 
 // ── THE REGISTER, IN THE THREE SHAPES THE RULING KEPT THEM IN ───────────────────────────────────────
 
-/** A · The capability IS enforced — under a DIFFERENT permission. Six. */
+/** A · The capability IS enforced — under a DIFFERENT permission. Five — `availability.manage` left on 2026-12-09: Release 2 · C gates the channel controls (connect, send everything, the OTA switches, disconnect) on it. */
 const VYP_SHAPE_A_ENFORCED_ELSEWHERE = [
-    'availability.manage',
     'availability.view',
     'fees.manage',
     'housekeeping.view',
@@ -68,13 +67,13 @@ const VYP_SHAPE_C_ROLE_GATED = [
     'payments.view',
 ];
 
-// ── 1. ⚠️⚠️ THE EXACT SIXTEEN, BY NAME (seventeen until 2026-11-24) ────────────────────────────────────────────────────────────
+// ── 1. ⚠️⚠️ THE EXACT FIFTEEN, BY NAME (seventeen until 2026-11-24, sixteen until 2026-12-09) ────────────────────────────────────────────────────────────
 /**
  * ⚠️⚠️ THE PIN. Adding a permission that nothing reads, removing one of these from the catalogue, renaming
  * one, or wiring one to a real check — every one of those changes this set, and every one must be a
  * deliberate act with a ruling behind it rather than a side effect of a tidy-up.
  */
-it('⚠️⚠️ R-PHANTOM — the sixteen unread permissions are EXACTLY these, by name', function () {
+it('⚠️⚠️ R-PHANTOM — the fifteen unread permissions are EXACTLY these, by name', function () {
     $expected = [...VYP_SHAPE_A_ENFORCED_ELSEWHERE, ...VYP_SHAPE_B_NO_SURFACE, ...VYP_SHAPE_C_ROLE_GATED];
     sort($expected);
 
@@ -85,7 +84,7 @@ it('⚠️⚠️ R-PHANTOM — the sixteen unread permissions are EXACTLY these,
         "The set of permissions NOTHING reads has changed.\n"
         .'  appeared: '.implode(', ', array_diff($actual, $expected))."\n"
         .'  gone:     '.implode(', ', array_diff($expected, $actual))."\n"
-        .'R-PHANTOM ruled these are KEPT and DOCUMENTED (seventeen then; sixteen since VY-18 gave `guest_documents.manage` a real gate). If one is now enforced, that is good — '
+        .'R-PHANTOM ruled these are KEPT and DOCUMENTED (seventeen then; sixteen since VY-18 gave `guest_documents.manage` a real gate; fifteen since Release 2 · C gave `availability.manage` one). If one is now enforced, that is good — '
         .'move it out of docs/PHANTOM-PERMISSIONS.md and this register. If one vanished from the catalogue, '
         .'that moves role_has_permissions and needs a ruling.');
 });
@@ -97,13 +96,13 @@ it('⚠️⚠️ R-PHANTOM — the sixteen unread permissions are EXACTLY these,
  * Keeping them separate means a later pass cannot quietly move a permission between categories.
  */
 it('⚠️ keeps the three shapes distinct — six, eight and three', function () {
-    expect(VYP_SHAPE_A_ENFORCED_ELSEWHERE)->toHaveCount(6);
+    expect(VYP_SHAPE_A_ENFORCED_ELSEWHERE)->toHaveCount(5);
     expect(VYP_SHAPE_B_NO_SURFACE)->toHaveCount(7);
     expect(VYP_SHAPE_C_ROLE_GATED)->toHaveCount(3);
 
     // ⚠️ No permission may sit in two shapes — that would make the total right and the reasoning wrong.
     $all = [...VYP_SHAPE_A_ENFORCED_ELSEWHERE, ...VYP_SHAPE_B_NO_SURFACE, ...VYP_SHAPE_C_ROLE_GATED];
-    expect(array_unique($all))->toHaveCount(16, 'a permission appears in more than one shape');
+    expect(array_unique($all))->toHaveCount(15, 'a permission appears in more than one shape');
 });
 
 // ── 3. ⚠️⚠️ THE SCAN EXCLUDES ITSELF — ASSERTED, NOT CLAIMED IN A COMMENT ───────────────────────────

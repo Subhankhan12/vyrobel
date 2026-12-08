@@ -17,6 +17,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  *
  * `idempotency_key` is unique — the single mechanism that keeps retried/redelivered sync work
  * from double-applying. Status/attempts are mutated only by {@see RetryableSyncJob}.
+ *
+ * @property array<string, mixed>|null $payload_summary
  */
 class SyncJob extends Model
 {

@@ -26,6 +26,9 @@ class ChannelMapping extends Model
 
     public const STATUS_ACTIVE = 'active';
 
+    /** Created, not yet usable (Release 2 · C: a Channex twin just made, activated by ChannelConnectionService::activateMapping). */
+    public const STATUS_PENDING = 'pending';
+
     protected $fillable = [
         'organization_id',
         'channel_id',

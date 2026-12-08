@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Gói tặng · đến :date',
     'complimentary_ended' => 'Gói tặng đã kết thúc',
     'trial_ended' => 'Hết hạn dùng thử',
-    'past_due' => 'Quá hạn thanh toán',
     'canceled' => 'Đã hủy',
     'none' => 'Chưa có gói đăng ký',
 ];

@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Offert · jusqu’au :date',
     'complimentary_ended' => 'Formule offerte terminée',
     'trial_ended' => 'Essai terminé',
-    'past_due' => 'Paiement en retard',
     'canceled' => 'Résilié',
     'none' => 'Aucun abonnement',
 ];

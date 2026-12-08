@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Plan gratisowy · do :date',
     'complimentary_ended' => 'Plan gratisowy zakończony',
     'trial_ended' => 'Okres testowy zakończony',
-    'past_due' => 'Zaległa płatność',
     'canceled' => 'Anulowana',
     'none' => 'Brak subskrypcji',
 ];

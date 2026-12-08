@@ -8,7 +8,6 @@ return [
     'complimentary_until' => '無償提供 · :dateまで',
     'complimentary_ended' => '無償提供プラン終了',
     'trial_ended' => '無料トライアル終了',
-    'past_due' => '支払期限超過',
     'canceled' => '解約済み',
     'none' => 'サブスクリプションなし',
 ];

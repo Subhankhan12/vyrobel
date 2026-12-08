@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Tasuta plaan · kuni :date',
     'complimentary_ended' => 'Tasuta plaan lõppenud',
     'trial_ended' => 'Prooviperiood lõppenud',
-    'past_due' => 'Maksega hilinenud',
     'canceled' => 'Tühistatud',
     'none' => 'Abonementi pole',
 ];

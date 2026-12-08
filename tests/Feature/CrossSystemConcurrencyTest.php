@@ -265,7 +265,7 @@ it('imports exactly one reservation when the same webhook is delivered N times (
         drainSync();
     }
 
-    expect(WebhookEvent::query()->where('external_event_id', $payload['event_id'])->count())->toBe(1)
+    expect(WebhookEvent::query()->where('external_event_id', 'revision:'.$payload['event_id'])->count())->toBe(1)
         ->and(Reservation::query()->where('ota_reservation_id', 'OTA-SEQ-1')->count())->toBe(1)
         ->and(SyncJob::query()->where('type', 'booking_import')->where('status', 'succeeded')->count())->toBe(1);
 

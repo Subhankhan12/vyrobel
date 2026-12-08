@@ -10,16 +10,19 @@ use App\Models\SyncJob;
 use App\Models\Unit;
 use App\Models\WebhookEvent;
 use App\Services\AvailabilityService;
+use App\Services\BookingImportService;
 use App\Services\Channex\ChannelManagerClient;
 use App\Services\Channex\FakeChannexClient;
+use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Artisan;
 
 // Phase 2 Step 4 — inbound booking import. Like AriPushTest, this file does NOT use
 // RefreshDatabase: the webhook enqueues afterCommit and the flow needs genuine commits. Each
 // test uses a fresh org (channelScenario), so org-scoping isolates them. The queue runs on the
 // `database` connection so the controller returns 202 fast and we drive the worker explicitly.
-// All Channex interaction is against the FakeChannexClient + simulated signed payloads — no
-// network. The webhook shape and HMAC scheme are documented guesses (see DECISIONS.md).
+// All Channex interaction is against the FakeChannexClient — no network. Release 2 · C: the webhook is Channex's real notice
+// (`{event, payload: {booking_id, property_id, revision_id}}`, with the channel's token header); the job FETCHES the revision from
+// the fake Channex, applies it, and acknowledges it (postChannexWebhook() sets both up from the test's booking).
 
 beforeEach(function () {
     config(['queue.default' => 'database']);
@@ -85,8 +88,9 @@ it('is idempotent on the webhook event id — a redelivered webhook imports once
     postChannexWebhook($channel, $payload)->assertStatus(202); // same event_id redelivered
     drainSync();
 
-    expect(WebhookEvent::query()->where('external_event_id', $payload['event_id'])->count())->toBe(1)
-        ->and(Reservation::query()->where('source', 'ota')->count())->toBe(1);
+    expect(WebhookEvent::query()->where('external_event_id', 'revision:'.$payload['event_id'])->count())->toBe(1)
+        ->and(Reservation::query()->where('source', 'ota')->count())->toBe(1)
+        ->and(fakeChannex()->acknowledged)->toBe([$payload['event_id']]);   // acknowledged once, after the booking was in
 });
 
 it('is idempotent on ota_reservation_id — two different events for the same booking import once', function () {
@@ -195,16 +199,19 @@ it('applies an OTA cancellation: frees sold and is idempotent; cancel of an unkn
         ->and(WebhookEvent::query()->where('status', WebhookEvent::STATUS_PROCESSED)->count())->toBeGreaterThanOrEqual(3);
 });
 
-it('matches an existing guest by external ref across two different bookings', function () {
+it('matches an existing guest by external ref across two different bookings (the import service)', function () {
     ['channel' => $channel] = mappedChannelScenario(units: 2);
+    // Release 2 · C — Channex gives a guest no id of its own (the booking is the identity), so this rule of the import service is
+    // exercised on the service itself; through Channex every revision of ONE booking finds one guest (the modification test).
+    $import = fn (array $booking) => app(TenantContext::class)->forOrganization((string) $channel->organization_id,
+        fn () => app(BookingImportService::class)->import($channel, $booking));
 
-    postChannexWebhook($channel, channexBookingPayload([
+    $import(channexBookingPayload([
         'ota_reservation_id' => 'OTA-G1',
         'customer' => ['ota_guest_id' => 'guest-shared', 'first_name' => 'Sam', 'last_name' => 'Traveller'],
-    ]))->assertStatus(202);
-    drainSync();
+    ])['booking']);
 
-    postChannexWebhook($channel, channexBookingPayload([
+    $import(channexBookingPayload([
         'ota_reservation_id' => 'OTA-G2',
         'check_in' => '2026-09-05',
         'rooms' => [[
@@ -213,17 +220,16 @@ it('matches an existing guest by external ref across two different bookings', fu
             'occupancy' => ['adults' => 1, 'children' => 0], 'amount_minor' => 15000,
         ]],
         'customer' => ['ota_guest_id' => 'guest-shared', 'first_name' => 'Sam', 'last_name' => 'Traveller'],
-    ]))->assertStatus(202);
-    drainSync();
+    ])['booking']);
 
     expect(Reservation::query()->where('source', 'ota')->count())->toBe(2)
         ->and(Guest::query()->where('external_refs->'.$channel->id, 'guest-shared')->count())->toBe(1);
 });
 
-it('rejects a webhook with an invalid signature and records nothing', function () {
+it('rejects a webhook with a wrong token and records nothing', function () {
     ['channel' => $channel] = mappedChannelScenario();
 
-    postChannexWebhook($channel, channexBookingPayload(), validSignature: false)->assertStatus(401);
+    postChannexWebhook($channel, channexBookingPayload(), validToken: false)->assertStatus(401);
 
     expect(WebhookEvent::query()->count())->toBe(0)
         ->and(Reservation::query()->where('source', 'ota')->count())->toBe(0);

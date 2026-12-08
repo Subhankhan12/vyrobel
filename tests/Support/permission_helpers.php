@@ -147,7 +147,6 @@ if (! defined('VY_UNREAD_PERMISSIONS')) {
         'taxes.manage' => 'Tax editing exists at POST /app/settings/tax-fees but is gated by `properties.manage`. ⚠️ MEASURED: a Hotel Manager holding `taxes.manage` is refused 403. Needs a ruling — wire the route to this permission, or drop it.',
         'fees.manage' => 'Same as taxes.manage — /app/settings/fees/add is gated by `properties.manage`.',
         'restrictions.manage' => 'Stay restrictions are edited through the rates surface, gated by `rates.manage`.',
-        'availability.manage' => 'Availability is written only through AssignmentService, reached via `rates.manage`/`reservations.manage`.',
         'availability.view' => 'Availability is read through the calendar and rack, gated by `rates.view`/`reservations.view`.',
         'housekeeping.view' => 'The housekeeping board (GET /app/housekeeping) carries no gate at all; every WRITE is gated by `housekeeping.manage`. See the ungated-screens section of the doc.',
 

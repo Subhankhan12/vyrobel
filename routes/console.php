@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\Ops\QueueHeartbeatJob;
+use App\Support\Channex\ChannexConfig;
 use App\Support\Ops\BackupStatus;
 use App\Support\Ops\Heartbeat;
 use Illuminate\Foundation\Inspiring;
@@ -76,6 +77,10 @@ Schedule::command('billing:reconcile --repair')->hourly()->withoutOverlapping();
 
 // Release 2 · A7 — a failed subscription payment: whoever can renew is emailed on days 0, 3 and 6 of the 7-day grace (each once)
 Schedule::command('billing:payment-failed-reminders')->hourly()->withoutOverlapping();
+
+// Release 2 · C — the safety net for a missed Channex webhook: bookings Channex still holds unacknowledged are fetched and queued
+// through the webhook's own path (keyed on the revision, so nothing twice). Only when Channex is set up.
+Schedule::command('channex:pull')->everyTenMinutes()->when(fn (): bool => ChannexConfig::ready())->withoutOverlapping();
 
 // Payout engine (Phase 2) — the automated owner payout run, daily. INERT unless PAYOUT_ENGINE_ENABLED is on
 // (the command self-guards), and TEST-MODE unless live keys + production. The command selects owners due today

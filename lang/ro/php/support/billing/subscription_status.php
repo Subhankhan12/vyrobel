@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'De cortesie · până la :date',
     'complimentary_ended' => 'Plan de cortesie încheiat',
     'trial_ended' => 'Perioadă de încercare încheiată',
-    'past_due' => 'Plată restantă',
     'canceled' => 'Anulat',
     'none' => 'Fără abonament',
 ];

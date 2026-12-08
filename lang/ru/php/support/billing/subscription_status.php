@@ -8,7 +8,6 @@ return [
     'complimentary_until' => 'Комплиментарный план · до :date',
     'complimentary_ended' => 'Комплиментарный план завершён',
     'trial_ended' => 'Пробный период завершён',
-    'past_due' => 'Платёж просрочен',
     'canceled' => 'Отменена',
     'none' => 'Нет подписки',
 ];

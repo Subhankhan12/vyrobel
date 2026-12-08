@@ -32,14 +32,18 @@ const SECRET_KEYS = ['MAIL_PASSWORD', 'MAIL_SECOND_PASSWORD', 'OPS_HEARTBEAT_PIN
     'STRIPE_LIVE_SECRET', 'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET',
     // Release 2 · B — the web-push private key: MADE on the server by `artisan push:keys --pipe` and piped straight in
     // (`ops/secrets.sh push-keys`) — nobody types it and nobody sees it
-    'VAPID_PRIVATE_KEY'];
+    'VAPID_PRIVATE_KEY',
+    // Release 2 · C — the Channex API key, typed by HIM (`ops/secrets.sh channex`)
+    'CHANNEX_API_KEY'];
 const PLAIN_KEYS = ['MAIL_MAILER', 'MAIL_SECOND_USERNAME', 'MAIL_DAILY_LIMIT', 'OPS_BACKUP_OFFSITE_PULL',
     // Release 2 · A10 — a publishable key is public by design (it is in every card page); the switches. ⚠️ STRIPE_MODE=live and
     // STRIPE_LIVE_CONFIRMED=true are HIS step after F5 (`ops/secrets.sh stripe-mode live`), never a session's (hard rule 3) — and
     // live stays refused without STRIPE_LIVE_SECRET, which only arrives on standard input, from his keyboard.
     'STRIPE_TEST_PUBLISHABLE', 'STRIPE_LIVE_PUBLISHABLE', 'STRIPE_MODE', 'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED',
     // Release 2 · B — the web-push public key (public by design: every browser that turns push on is given it) and the sender address
-    'VAPID_PUBLIC_KEY', 'VAPID_SUBJECT'];
+    'VAPID_PUBLIC_KEY', 'VAPID_SUBJECT',
+    // Release 2 · C — WHICH Channex (staging or production — nothing else is accepted, so a typo never sends to an unknown host)
+    'CHANNEX_BASE_URL'];
 const FILE_KEYS = ['OPS_BACKUP_PASSPHRASE_FILE'];
 const MAX_LENGTH = 1024;
 /** How many of its own .env copies this tool keeps (D-ENV-BACKUPS-ACCUMULATE). */
@@ -111,6 +115,9 @@ switch ($mode) {
             'STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_LIVE_CONNECT_WEBHOOK_SECRET' => '/^whsec_[A-Za-z0-9]{16,}$/',
             default => null,
         };
+        if ($key === 'CHANNEX_API_KEY' && preg_match('/^[A-Za-z0-9_\-+\/=.]{16,256}$/', $value) !== 1) {
+            fail('that is not in the shape of a Channex API key — nothing was written');
+        }
         if ($key === 'VAPID_PRIVATE_KEY' && preg_match('/^[A-Za-z0-9_-]{43}$/', $value) !== 1) {
             fail('that is not a web-push private key (43 base64url characters) — nothing was written');
         }
@@ -143,6 +150,7 @@ switch ($mode) {
             'STRIPE_MODE' => in_array($value, ['test', 'live'], true),
             'STRIPE_FAKE', 'STRIPE_LIVE_CONFIRMED' => in_array($value, ['true', 'false'], true),
             'VAPID_PUBLIC_KEY' => preg_match('/^B[A-Za-z0-9_-]{86}$/', $value) === 1,
+            'CHANNEX_BASE_URL' => in_array($value, ['https://staging.channex.io/api/v1', 'https://app.channex.io/api/v1'], true),
             'VAPID_SUBJECT' => preg_match('#^(mailto:[^\s@]+@[^\s@]+\.[A-Za-z]{2,}|https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/\S*)?)$#', $value) === 1,
             default => false,
         };

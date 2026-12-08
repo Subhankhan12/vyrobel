@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'A guest leaves a review rated under 4 stars',
     'channel_sync_error_label' => 'Channel sync error',
     'channel_sync_error_description' => 'A channel stops syncing',
+    'overbooking_conflict_label' => 'Channel overbooking',
+    'overbooking_conflict_description' => 'A channel booking arrives with no room free',
     'new_device_login_label' => 'Login from a new device',
     'new_device_login_description' => 'Your account signs in somewhere new',
     'daily_summary_label' => 'Daily morning summary',

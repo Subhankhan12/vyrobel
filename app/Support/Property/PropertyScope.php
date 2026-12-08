@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Support\Property;
 
+use App\Models\Channel;
 use App\Models\Group;
 use App\Models\GuestChangeRequest;
 use App\Models\HousekeepingTask;
 use App\Models\MaintenanceTicket;
 use App\Models\MessageThread;
+use App\Models\OverbookingConflict;
 use App\Models\Property;
 use App\Models\RateProposal;
 use App\Models\Reservation;
@@ -182,5 +184,23 @@ final class PropertyScope
         return RateProposal::query()
             ->whereHas('roomType', fn (Builder $r) => $r->whereIn('property_id', $ids))
             ->findOrFail($id);
+    }
+
+    /** VY-19 (Release 2 · C) — an overbooking conflict, on a property in the person's allow-list (404 otherwise). */
+    public function overbookingConflict(string $id): OverbookingConflict
+    {
+        return OverbookingConflict::query()->whereIn('property_id', $this->ids())->findOrFail($id);
+    }
+
+    /** Release 2 · C — a property's channel connection, on a property in the person's allow-list (404 otherwise). */
+    public function channel(string $id): Channel
+    {
+        return Channel::query()->whereIn('property_id', $this->ids())->findOrFail($id);
+    }
+
+    /** Release 2 · C — a property in the person's allow-list (404 otherwise). */
+    public function property(string $id): Property
+    {
+        return Property::query()->whereIn('id', $this->ids())->findOrFail($id);
     }
 }

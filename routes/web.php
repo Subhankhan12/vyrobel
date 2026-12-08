@@ -74,6 +74,8 @@ use App\Http\Controllers\MessageAttachmentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\NotificationPreferenceController;
 use App\Http\Controllers\Operator\BillingActionController;
+use App\Http\Controllers\Operator\ChannelConflictController;
+use App\Http\Controllers\Operator\ChannelConnectionController;
 use App\Http\Controllers\Operator\EmailPreviewController;
 use App\Http\Controllers\Operator\EmailTemplateActionController;
 use App\Http\Controllers\Operator\EmailTemplateController;
@@ -1016,6 +1018,22 @@ Route::middleware([EnterBreakGlassSession::class, 'auth', 'verified', RefuseSusp
     // an Essential org gets the honest "not in your plan" page). HONEST-GATED: real channel STATE, but live
     // OTA two-way sync/import is account-gated (no real Channex integration) — never a fabricated sync.
     Route::get('/channels', OperatorChannels::class)->middleware(EnsurePlanFeature::class.':channels')->name('channels');
+    // VY-19 (Release 2 · C) — close an overbooking conflict: seat the channel booking in a free unit (the inventory path) or mark it
+    // handled outside Vyrobel. The room-move permission; inside the person's properties (404 otherwise).
+    Route::post('/channels/conflicts/{conflict}/seat', [ChannelConflictController::class, 'seat'])
+        ->middleware([EnsurePlanFeature::class.':channels', 'can:reservations.assign'])->whereUlid('conflict')->name('channels.conflicts.seat');
+    Route::post('/channels/conflicts/{conflict}/settle', [ChannelConflictController::class, 'settle'])
+        ->middleware([EnsurePlanFeature::class.':channels', 'can:reservations.assign'])->whereUlid('conflict')->name('channels.conflicts.settle');
+    // Release 2 · C — a property's Channex connection (gated like every edit of what is for sale: availability.manage + Pro)
+    Route::middleware([EnsurePlanFeature::class.':channels', 'can:availability.manage'])->group(function (): void {
+        Route::post('/channels/properties/{property}/connect', [ChannelConnectionController::class, 'connect'])->whereUlid('property')->name('channels.connect');
+        Route::post('/channels/{channel}/sync', [ChannelConnectionController::class, 'sync'])->whereUlid('channel')->name('channels.sync');
+        Route::post('/channels/{channel}/refresh', [ChannelConnectionController::class, 'refresh'])->whereUlid('channel')->name('channels.refresh');
+        Route::post('/channels/{channel}/link', [ChannelConnectionController::class, 'link'])->whereUlid('channel')->name('channels.link');
+        Route::post('/channels/{channel}/ota', [ChannelConnectionController::class, 'ota'])->whereUlid('channel')->name('channels.ota');
+        Route::post('/channels/{channel}/disconnect', [ChannelConnectionController::class, 'disconnect'])->whereUlid('channel')->name('channels.disconnect');
+        Route::post('/channels/imports/{syncJob}/retry', [ChannelConnectionController::class, 'retry'])->whereUlid('syncJob')->name('channels.retry');
+    });
 
     // Rates & availability (Wave 4) — the READ grid + the guarded rate/restriction write, which is the
     // FIRST production caller of RateAndRestrictionService (setRate/setRestriction). PER-ROOM-TYPE (the
