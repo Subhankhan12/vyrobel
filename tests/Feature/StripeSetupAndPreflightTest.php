@@ -30,7 +30,7 @@ const SP_HOOK = 'whsec_SpAccountHookSecret000001';
 const SP_CONNECT_HOOK = 'whsec_SpConnectHookSecret00001';
 
 /** Both key sets configured, two active flat plans of our own (every other plan switched off), and the fake Stripe account bound. */
-function spWorld(): FakeStripeAccountSetup
+function stripeSetupWorld(): FakeStripeAccountSetup
 {
     config([
         'services.stripe.mode' => 'test',
@@ -97,7 +97,7 @@ function spNoSecretIn(string $output, FakeStripeAccountSetup $fake): void
 // ── 1. preflight ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 it('⚠️⚠️ preflight: a ready test set passes — and it only READ: nothing created or changed, no key printed', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
 
     [$code, $out] = spRun('stripe:preflight --mode=test');
@@ -112,7 +112,7 @@ it('⚠️⚠️ preflight: a ready test set passes — and it only READ: nothin
 });
 
 it('⚠️⚠️ preflight: a Price that charges a DIFFERENT amount than the plan shows fails — the dashboard check, done', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     $plan = spPlans()[0];
     $fake->prices[$plan->stripe_price_id]['unit_amount'] = 8900;
@@ -125,7 +125,7 @@ it('⚠️⚠️ preflight: a Price that charges a DIFFERENT amount than the pla
 });
 
 it('preflight: a Price of the other mode, archived, renewing yearly instead of monthly, or exclusive on a VAT-inclusive plan fails', function (string $field, mixed $value, string $says) {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     $plan = spPlans()[0];   // the monthly one
     $fake->prices[$plan->stripe_price_id][$field] = $value;
@@ -142,7 +142,7 @@ it('preflight: a Price of the other mode, archived, renewing yearly instead of m
 ]);
 
 it('⚠️ preflight: a PER-UNIT plan whose tax Stripe adds needs an EXCLUSIVE Price — an inclusive one fails', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     config(['billing.stripe_tax_behavior' => 'exclusive']);
     $unit = Plan::query()->create(['code' => 'zz'.Str::lower(Str::random(6)).'_monthly', 'name' => 'Per unit', 'price_minor' => 0, 'unit_rate_minor' => 900,
         'currency' => 'EUR', 'pricing_type' => Plan::PRICING_PER_UNIT, 'interval' => 'monthly', 'is_active' => true]);
@@ -158,7 +158,7 @@ it('⚠️ preflight: a PER-UNIT plan whose tax Stripe adds needs an EXCLUSIVE P
 });
 
 it('preflight: a plan with no Price, or a placeholder one, fails — and Stripe is not asked about it', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     [$a, $b] = spPlans();
     $a->forceFill(['stripe_price_id' => null])->save();
@@ -173,7 +173,7 @@ it('preflight: a plan with no Price, or a placeholder one, fails — and Stripe 
 });
 
 it('⚠️ preflight: an endpoint that is missing, switched off, short of events, or there TWICE fails; "every event" passes', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     $account = route('webhooks.stripe');
     $connect = route('webhooks.stripe.connect');
@@ -200,7 +200,7 @@ it('⚠️ preflight: an endpoint that is missing, switched off, short of events
 });
 
 it('⚠️ preflight: a missing or wrong-mode key, a missing signing secret, or the SAME secret twice fails — named, never shown', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     config(['services.stripe.test.connect_webhook_secret' => SP_HOOK]);
 
@@ -225,7 +225,7 @@ it('⚠️ preflight: a missing or wrong-mode key, a missing signing secret, or 
 });
 
 it('⚠️⚠️ preflight: a Stripe failure is named by its kind and code — NEVER by its message, which repeats part of the key', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     $fake->failWith = AuthenticationException::factory('Invalid API Key provided: '.SP_TEST_SECRET, 401, null, null, null, 'api_key_expired');
 
@@ -238,7 +238,7 @@ it('⚠️⚠️ preflight: a Stripe failure is named by its kind and code — N
 });
 
 it('preflight: Connect that does not answer fails', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake);
     $fake->connectFailsWith = new RuntimeException('Connect is not enabled');
 
@@ -248,7 +248,7 @@ it('preflight: Connect that does not answer fails', function () {
 });
 
 it('⚠️⚠️ preflight live: refused outside production; in production it needs F5 — a test-mode transfer Stripe confirmed', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spReady($fake, 'live');
 
     [$code, $out] = spRun('stripe:preflight --mode=live');
@@ -290,7 +290,7 @@ it('⚠️⚠️ preflight live: refused outside production; in production it ne
 // ── 2. setup ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 it('⚠️⚠️ setup: makes each plan its Price and both endpoints, wires the plans (audited), prints no secret — and preflight then passes', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     $before = PlatformAdminAction::query()->where('action', 'platform.plan.stripe_price_wired')->count();
 
     [$code, $out] = spRun('stripe:setup --mode=test');
@@ -318,7 +318,7 @@ it('⚠️⚠️ setup: makes each plan its Price and both endpoints, wires the 
 });
 
 it('⚠️ setup run AGAIN creates nothing, rewires nothing, audits nothing', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spRun('stripe:setup --mode=test');
     $prices = $fake->prices;
     $endpoints = $fake->endpoints;
@@ -338,7 +338,7 @@ it('⚠️ setup run AGAIN creates nothing, rewires nothing, audits nothing', fu
 });
 
 it('setup completes an existing endpoint (events added, switched back on) — never a second one; two for one address are refused', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     $id = $fake->addEndpoint(route('webhooks.stripe'), ['invoice.paid', 'customer.created'], 'disabled');
 
     [$code, $out] = spRun('stripe:setup --mode=test');
@@ -358,7 +358,7 @@ it('setup completes an existing endpoint (events added, switched back on) — ne
 });
 
 it('⚠️ setup never reuses a Price under the plan\'s key that charges something else — and does not rewire the plan', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     $plan = spPlans()[0];
     $spec = StripePriceSpec::for($plan);
     $fake->products[$spec['product_id']] = 'x';
@@ -372,7 +372,7 @@ it('⚠️ setup never reuses a Price under the plan\'s key that charges somethi
 });
 
 it('⚠️⚠️ setup live: refused outside production; in production only when HE types LIVE — and it wires the LIVE column', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
 
     [$code, $out] = spRun('stripe:setup --mode=live');
     expect($code)->toBe(1)->and($out)->toContain('Live mode is refused outside production.')->and($fake->calls)->toBe([]);
@@ -395,7 +395,7 @@ it('⚠️⚠️ setup live: refused outside production; in production only when
 });
 
 it('setup refuses webhook endpoints without the site\'s public https address — the prices are still made', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     config(['app.url' => 'http://localhost']);
 
     [$code, $out] = spRun('stripe:setup --mode=test');
@@ -407,7 +407,7 @@ it('setup refuses webhook endpoints without the site\'s public https address —
 });
 
 it('setup refuses a plan with nothing to charge, and a key set it may not use', function () {
-    $fake = spWorld();
+    $fake = stripeSetupWorld();
     spPlans()[0]->forceFill(['price_minor' => 0])->save();
     [$code, $out] = spRun('stripe:setup --mode=test');
     expect($code)->toBe(1)->and($out)->toContain('the plan has no price to charge — not created');
@@ -420,7 +420,7 @@ it('setup refuses a plan with nothing to charge, and a key set it may not use', 
 });
 
 it('the real resolver never speaks to Stripe from a test', function () {
-    spWorld();
+    stripeSetupWorld();
     app()->forgetInstance(StripeAccountSetupResolver::class);
 
     expect(fn () => app(StripeAccountSetupResolver::class)->for('test'))
