@@ -181,7 +181,7 @@ class OwnerInviteService
      * ⚠️⚠️ 2026-12-08 (his list: "saves the invitation but fails to send an email … Update the invitation status and confirmation
      *    message to accurately reflect the email delivery status") — the email goes out AFTER the invite is committed, and what
      *    happened to it is RECORDED on the invite: `sent` only when a real mail server took it ({@see MailSafetyGuard::sendingNow()}),
-     *    `not_sent` while email is off, `failed` when the mail server refused it or could not be reached.
+     *    `not_sent` while email is off, `failed` when a real mail server refused it or could not be reached.
      *    🔬 Before: a mail-server error escaped as a RuntimeException AFTER the invite, the user and the owner were saved, and the
      *    controller's catch told the operator "That email can't be invited — it may already have a Vyrobel account": untrue, and
      *    the saved invite then sat in the list as if sent. Only a TRANSPORT failure is caught here; anything else is a bug and stays
@@ -202,7 +202,10 @@ class OwnerInviteService
             };
         } catch (TransportExceptionInterface $e) {
             Log::warning('owner invite: the email could not be sent', ['invite' => (string) $invite->getKey(), 'error' => class_basename($e)]);
-            $status = OwnerInvite::MAIL_FAILED;
+            // ⚠️ "failed" only from a REAL mail server. While email is off the mailer can still be a local catcher (Mailpit on this
+            //    machine): its refusal is no failed delivery, and Resend refuses while email is off — so the row never offers a
+            //    Resend that would be refused (seen in the local browser 2026-12-08, Mailpit stopped)
+            $status = $realSend ? OwnerInvite::MAIL_FAILED : OwnerInvite::MAIL_NOT_SENT;
         }
         $invite->forceFill(['mail_status' => $status, 'mail_status_at' => now()])->save();
 

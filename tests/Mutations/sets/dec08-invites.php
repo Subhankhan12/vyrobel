@@ -124,4 +124,12 @@ return [
         'new' => "'mail' => null,",
         'tests' => [['file' => $t, 'filter' => 'records "not sent" while email is off']],
     ],
+    [
+        'id' => 'DEC08-INV-M15',
+        'name' => 'A local catcher that is down (email off) is recorded "failed" — a Resend that is then refused',
+        'file' => $svc,
+        'old' => '$status = $realSend ? OwnerInvite::MAIL_FAILED : OwnerInvite::MAIL_NOT_SENT;',
+        'new' => '$status = OwnerInvite::MAIL_FAILED;',
+        'tests' => [['file' => $t, 'filter' => 'a local mail catcher that is down']],
+    ],
 ];

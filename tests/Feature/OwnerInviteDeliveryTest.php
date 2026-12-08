@@ -109,6 +109,19 @@ it('⚠️⚠️ a mail server that refuses the email: the invite is saved, reco
         ->toContain('the email could not be sent just now')->toContain('in a few minutes, or cancel the invite there.')->not->toContain('We emailed');
 });
 
+it('⚠️ a local mail catcher that is down while email is off records "not sent" — never a "failed" whose Resend is refused', function () {
+    // email off: `smtp` on this machine (a catcher such as Mailpit — never a real send), and nothing listening on its port
+    config(['mail.default' => 'smtp', 'mail.mailers.smtp' => ['transport' => 'smtp', 'host' => '127.0.0.1', 'port' => 9, 'timeout' => 2]]);
+    $root = Mail::getFacadeRoot();
+    $manager = $root instanceof MailFake ? $root->manager : $root;
+    Mail::swap($manager);
+    $manager->purge('smtp');
+    $s = seedScenario(1);
+
+    oidInvite($s, 'catcher@probe-inbox.net')->assertSessionHas('owners_notice', 'Invite saved for catcher@probe-inbox.net. Email isn’t being sent from Vyrobel yet, so they haven’t been told.');
+    expect(OwnerInvite::query()->where('email', 'catcher@probe-inbox.net')->sole()->mail_status)->toBe(OwnerInvite::MAIL_NOT_SENT);
+});
+
 it('⚠️⚠️ an address that can never receive email is recorded "undeliverable" — never "sent", even with email on', function () {
     emailIsBeingSent();
     $s = seedScenario(1);
