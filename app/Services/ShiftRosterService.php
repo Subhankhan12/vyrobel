@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Exceptions\Schedule\ScheduleException;
 use App\Exceptions\Schedule\ShiftBatchConflictException;
 use App\Exceptions\Schedule\ShiftBatchTooLargeException;
+use App\Exceptions\Schedule\ShiftOnApprovedLeaveException;
 use App\Models\Property;
 use App\Models\Shift;
 use App\Models\User;
@@ -57,7 +58,7 @@ class ShiftRosterService
         // 🪤 REAL CONFLICT — a working shift can't land on a day the staff member is on APPROVED leave (a
         // computed check against the real leave record, never a fabricated warning). Clearing (`off`) is fine.
         if (ShiftType::isWorking($type) && $this->leave->isOnApprovedLeave((string) $staff->getKey(), $dateString)) {
-            throw new ScheduleException($staff->name.' is on approved leave that day — clear the leave first.');
+            throw new ShiftOnApprovedLeaveException((string) $staff->getKey(), (string) $staff->name, $dateString);
         }
 
         $existing = Shift::query()
@@ -77,6 +78,11 @@ class ShiftRosterService
         }
 
         if ($existing !== null) {
+            // Already that shift: nothing changes, so nothing is written or audited (2026-12-08, D-SCHEDULE-BULK-NITS — a
+            // bulk save over a filled week wrote an audit row per untouched cell). An audit row records a real change only.
+            if ((string) $existing->shift_type === $type) {
+                return $existing;
+            }
             $before = ['shift_type' => $existing->shift_type];
             $existing->update(['shift_type' => $type]);
             $this->audit->record('schedule.shift.assigned', $existing, $before, ['shift_type' => $type]);
@@ -105,7 +111,8 @@ class ShiftRosterService
      * ⚠️ ALL OR NOTHING, and the conflict rule is the single add's: a WORKING shift never lands on approved leave. The batch
      *    asks that same question ({@see LeaveService::isOnApprovedLeave()}) for EVERY pair BEFORE writing any, and refuses
      *    the whole batch with every conflict listed ({@see ShiftBatchConflictException}). The writes then run in ONE
-     *    transaction, so a conflict that appears mid-batch (assign() still checks each pair) rolls everything back too.
+     *    transaction, so a conflict that appears mid-batch (assign() still checks each pair) rolls everything back too —
+     *    and is refused as the batch's own conflict, naming that pair (never assign()'s English sentence).
      *    An existing shift on a chosen day is not a conflict — the single add replaces it, and so does this (counted as
      *    "changed" in the result). `off` clears, as it does for one cell.
      *
@@ -174,7 +181,14 @@ class ShiftRosterService
                 $date = CarbonImmutable::parse($day);
                 foreach ($people as $id => $user) {
                     $was = $before[$id.'|'.$day] ?? null;
-                    $this->assign($property, $user, $date, $type);
+                    try {
+                        $this->assign($property, $user, $date, $type);
+                    } catch (ShiftOnApprovedLeaveException $e) {
+                        // Leave approved between the check above and this write: assign()'s own refusal. Re-thrown as the
+                        // batch's refusal, so the caller words it like the check's (never assign()'s English sentence), and
+                        // the transaction takes every earlier write back.
+                        throw new ShiftBatchConflictException([['user_id' => $e->userId, 'name' => $e->name, 'date' => $e->date]]);
+                    }
 
                     if ($type === ShiftType::OFF) {
                         $cleared += $was !== null && ShiftType::isWorking($was) ? 1 : 0;

@@ -291,8 +291,10 @@
 
                                     {{-- Only THIS form's refusal (day_mode is its own field): $errors also carries the time-off forms'. --}}
                                     @if (old('day_mode') !== null && (session('schedule_bulk_error') || $errors->any()))
-                                        {{-- A refused save, in words: what happened, then each person and day that stood in the way. --}}
-                                        <div class="vy-sch-dlg-error" role="alert">
+                                        {{-- A refused save, in words: what happened, then each person and day that stood in the way.
+                                             Only the CURRENT refusal shows: while the choices are over the limit, the live line
+                                             below says so and this earlier one hides (2026-12-08, D-SCHEDULE-BULK-NITS). --}}
+                                        <div class="vy-sch-dlg-error" role="alert" x-show="! overLimit()">
                                             @if (session('schedule_bulk_error'))
                                                 <p>{{ session('schedule_bulk_error') }}</p>
                                             @endif
@@ -594,9 +596,10 @@
                 weekDates: @js(array_column($days, 'date')),
                 maxDays: @js($maxDays), maxShifts: @js($maxShifts),
                 words: {
-                    // one sentence per possible total, so every language's plural forms are its own (trans_choice, never by hand)
-                    save: @js($canManage ? collect(range(0, $maxShifts))->map(fn ($n) => trans_choice('livewire/operator/schedule.preview_save', $n, ['count' => $n]))->all() : []),
-                    clear: @js($canManage ? collect(range(0, $maxShifts))->map(fn ($n) => trans_choice('livewire/operator/schedule.preview_clear', $n, ['count' => $n]))->all() : []),
+                    // each plural form ONCE and, per possible total, which form — every language's own forms, picked by the
+                    // translator (App\Support\I18n\PluralTable; say() fills in :count). Never a sentence per total (2026-12-08).
+                    save: @js($canManage ? \App\Support\I18n\PluralTable::for('livewire/operator/schedule.preview_save', $maxShifts) : ['forms' => [], 'pick' => []]),
+                    clear: @js($canManage ? \App\Support\I18n\PluralTable::for('livewire/operator/schedule.preview_clear', $maxShifts) : ['forms' => [], 'pick' => []]),
                     empty: @js(__('livewire/operator/schedule.preview_empty')),
                     tooManyDays: @js(trans_choice('php/http/controllers/operator/schedule_controller.bulk_days_too_many', $maxDays, ['max' => $maxDays])),
                     tooLarge: @js(trans_choice('php/http/controllers/operator/schedule_controller.bulk_too_large', $maxShifts, ['max' => $maxShifts])),
@@ -697,7 +700,12 @@
                     if (! this.nMembers || ! days) return this.words.empty;
                     if (days > this.maxDays) return this.words.tooManyDays;
                     if (total > this.maxShifts) return this.words.tooLarge;
-                    return (this.mType === 'off' ? this.words.clear : this.words.save)[total] || '';
+                    return this.say(this.mType === 'off' ? this.words.clear : this.words.save, total);
+                },
+                // A total in words: its plural form with :count filled in — exactly what trans_choice() prints (PluralTableTest).
+                say(table, n) {
+                    const form = table.forms[table.pick[n]];
+                    return form === undefined ? '' : form.replace(/:count|:Count|:COUNT/g, String(n));
                 },
                 // The browser already refuses a missing choice (required); the bound is checked here, and read out.
                 submitBulk(e) {

@@ -392,3 +392,113 @@ it('lets a click inside the dialog reach the document, where the select engine p
     // the select engine's fields really are inside it (the reason the stop mattered)
     expect($html)->toContain('name="user_ids[]"');
 });
+
+// ── 13. A LEAVE CLASH FOUND MID-BATCH IS WORDED LIKE THE REST (D-SCHEDULE-BULK-NITS a, 2026-12-08) ────────────────────
+// ⚠️ Leave approved BETWEEN the batch's own check and the writes is refused by assign() itself. That refusal reached the
+//    dialog as assign()'s English sentence ("… is on approved leave that day — clear the leave first."), in every
+//    language. It is now the batch's own refusal: who and which day, in the same keyed sentences as the pre-check's.
+it('words a leave clash found mid-batch through the same keys as the batch check, and saves nothing', function () {
+    $s = bulkShiftScenario();
+
+    // The leave answer is scripted per pair: Frank on Tue 11 Aug is free when the batch checks every pair, and on approved
+    // leave when his own write asks again (approved in between). Every other answer is "free".
+    $asks = [];
+    $leave = Mockery::mock(LeaveService::class)->makePartial();
+    $leave->shouldReceive('isOnApprovedLeave')->andReturnUsing(function (string $userId, string $date) use (&$asks, $s): bool {
+        $pair = $userId.'|'.$date;
+        $asks[$pair] = ($asks[$pair] ?? 0) + 1;
+
+        return $pair === $s['desk']->id.'|2026-08-11' && $asks[$pair] === 2;
+    });
+    $this->app->instance(LeaveService::class, $leave);
+
+    bulkShiftPost($this, $s['manager'], $s['propertyB'], [
+        'user_ids' => [$s['desk']->id, $s['house']->id], 'dates' => ['2026-08-10', '2026-08-11', '2026-08-12'], 'week' => 2,
+    ])->assertRedirect(route('app.schedule', ['week' => 2, 'dept' => 'all']))
+        ->assertSessionHas('schedule_bulk_error', 'Nothing was saved — 1 shift would land on approved leave:')
+        ->assertSessionHas('schedule_bulk_conflicts', ['Frank Desk is on approved leave on Tue 11 Aug.'])
+        ->assertSessionHasInput('day_mode', 'pick')
+        ->assertSessionMissing('schedule_status');
+
+    expect($asks[$s['desk']->id.'|2026-08-11'])->toBe(2)   // the write's own check is what refused…
+        // …after Frank's and Hana's Monday shifts were written, and the transaction took both back
+        ->and(Shift::where('property_id', $s['propertyB']->id)->count())->toBe(0)
+        ->and(AuditEvent::where('action', 'schedule.shift.assigned')->where('actor_id', $s['manager']->id)->count())->toBe(0);
+});
+
+// ── 14. A SHIFT THAT IS ALREADY SET WRITES NO AUDIT ROW (D-SCHEDULE-BULK-NITS b, 2026-12-08) ─────────────────────────────
+// ⚠️ Counts kept UNEQUAL (2 added, 1 changed, 2 already set) so a swap of any two is seen (SCHED-BULK-M6's lesson).
+it('writes an audit row for each real change only, never for a shift already set that way', function () {
+    $s = bulkShiftScenario();
+    $roster = app(ShiftRosterService::class);
+    $this->actingAs($s['manager']);
+    $changed = $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-28'), ShiftType::DAY);
+    $same1 = $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-29'), ShiftType::LATE);
+    $same2 = $roster->assign($s['propertyB'], $s['desk'], CarbonImmutable::parse('2026-07-30'), ShiftType::LATE);
+    $auditsOf = fn (?Shift $shift): int => AuditEvent::where('action', 'schedule.shift.assigned')->where('subject_id', (string) $shift?->id)->count();
+    $before = AuditEvent::where('action', 'schedule.shift.assigned')->count();
+
+    bulkShiftPost($this, $s['manager'], $s['propertyB'], [
+        'user_ids' => [$s['desk']->id], 'dates' => ['2026-07-28', '2026-07-29', '2026-07-30', '2026-07-31', '2026-08-01'], 'shift_type' => ShiftType::LATE,
+    ])->assertSessionHas('schedule_status', '2 shifts added.')
+        ->assertSessionHas('schedule_status_more', ['1 existing shift changed.', '2 shifts were already set that way.']);
+
+    $added = Shift::where('property_id', $s['propertyB']->id)->whereIn('date', ['2026-07-31', '2026-08-01'])->get();
+    expect(AuditEvent::where('action', 'schedule.shift.assigned')->count() - $before)->toBe(3)   // 2 added + 1 changed
+        ->and($auditsOf($changed))->toBe(2)                     // its first add, then the change
+        ->and($auditsOf($same1))->toBe(1)->and($auditsOf($same2))->toBe(1)   // their first add only
+        ->and($added->map(fn (Shift $x): int => $auditsOf($x))->all())->toBe([1, 1]);
+
+    // The single add is the same path: the same type again writes nothing; a different type is one row.
+    $this->actingAs($s['manager'])->withSession(['current_property_id' => $s['propertyB']->id])
+        ->post('/app/schedule/shift', ['user_id' => $s['desk']->id, 'date' => '2026-07-29', 'shift_type' => ShiftType::LATE, 'week' => 0, 'dept' => 'all'])
+        ->assertSessionHas('schedule_status', 'Shift updated.');
+    expect($auditsOf($same1))->toBe(1);
+    $this->actingAs($s['manager'])->withSession(['current_property_id' => $s['propertyB']->id])
+        ->post('/app/schedule/shift', ['user_id' => $s['desk']->id, 'date' => '2026-07-29', 'shift_type' => ShiftType::EARLY, 'week' => 0, 'dept' => 'all']);
+    expect(AuditEvent::where('action', 'schedule.shift.assigned')->where('subject_id', (string) $same1?->id)->get()
+        ->map(fn (AuditEvent $a): array => [$a->before, $a->after])->sortBy(fn (array $row): string => json_encode($row))->values()->all())
+        ->toBe([
+            [null, ['shift_type' => ShiftType::LATE]],                                   // its first add
+            [['shift_type' => ShiftType::LATE], ['shift_type' => ShiftType::EARLY]],     // the one real change
+        ]);
+});
+
+// ── 15. THE LIVE "N shifts will be saved" LINE CARRIES EACH PLURAL FORM ONCE (D-SCHEDULE-BULK-NITS c, 2026-12-08) ────────
+// ⚠️ It carried one finished sentence per possible total — 0 … 200, twice (save and clear): 402 trans_choice() calls on every
+//    render for a manager, and every one of them in the page (12 KB in English, ~50 KB in Russian or Arabic). It now carries
+//    each form once with the index of the form for every total; the script fills in :count. PluralTableTest proves the
+//    sentence a total reads as is exactly trans_choice()'s.
+it('sends the dialog each plural form once, not a sentence for every possible total', function () {
+    $s = bulkShiftScenario();
+
+    $html = $this->actingAs($s['manager'])->withSession(['current_property_id' => $s['propertyB']->id])
+        ->get('/app/schedule?week=0&dept=all')->assertOk()->getContent();
+
+    expect(substr_count($html, 'will be saved'))->toBe(2)            // ":count shift will be saved." and ":count shifts will be saved."
+        ->and(substr_count($html, 'will be cleared'))->toBe(2)
+        ->and($html)->not->toContain('200 shifts will be saved')
+        ->and($html)->toContain(':count shifts will be saved.');
+});
+
+// ── 16. ONLY THE CURRENT REFUSAL SHOWS (D-SCHEDULE-BULK-NITS d, 2026-12-08) ───────────────────────────────────────────────
+// ⚠️ After a refused save the dialog re-opens with the server's reason. Choosing more people or days until the live line
+//    says the save is over the limit left the earlier leave refusal shown beside it — two refusals, only one current. The
+//    server's box now hides while the dialog's own over-limit refusal is the current one.
+it('hides the earlier refusal while the dialog’s own over-limit message is the current one', function () {
+    $s = bulkShiftScenario();
+    bulkShiftLeave($s, $s['house'], '2026-07-30', '2026-07-30');
+
+    $html = $this->actingAs($s['manager'])->withSession(['current_property_id' => $s['propertyB']->id])
+        ->followingRedirects()
+        ->post('/app/schedule/shifts', ['week' => 0, 'dept' => 'all', 'shift_type' => 'day', 'day_mode' => 'pick',
+            'user_ids' => [$s['house']->id], 'dates' => ['2026-07-30']])
+        ->assertOk()
+        ->assertSee('Hana Housekeeping is on approved leave on Thu 30 Jul.')
+        ->getContent();
+
+    expect(preg_match('~<div\b[^>]*\bclass="vy-sch-dlg-error"[^>]*>~', $html, $box))->toBe(1)
+        ->and($box[0])->toContain('x-show="! overLimit()"')
+        // the live line is the one that says "over the limit" — the same overLimit() decides both
+        ->and($html)->toContain(':class="overLimit() ? \'is-over\' : \'\'"');
+});

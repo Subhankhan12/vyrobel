@@ -148,6 +148,9 @@ class ScheduleController extends Controller
         $ids = array_values(array_unique(array_map('strval', (array) $validated['user_ids'])));
         $staff = User::query()->whereIn('id', $ids)->orderBy('name')->get()->all();
 
+        // ⚠️ Every refusal the batch can give is one of these two, worded here in the reader's language — a leave clash found
+        //    mid-batch included (the service re-throws assign()'s own refusal as the batch's conflict, 2026-12-08). There is
+        //    deliberately no catch-all passing a service's English message on to the dialog.
         try {
             $result = $this->roster->assignMany($property, $staff, $dates, (string) $validated['shift_type']);
         } catch (ShiftBatchConflictException $e) {
@@ -156,10 +159,6 @@ class ScheduleController extends Controller
                 ->with('schedule_bulk_conflicts', $this->conflictLines($e->conflicts));
         } catch (ShiftBatchTooLargeException) {
             return $this->back($request)->withInput()->with('schedule_bulk_error', $tooLarge);
-        } catch (ScheduleException $e) {
-            // assign()'s own refusal mid-batch (leave approved between the check and the write) — the transaction rolled
-            // everything back, so nothing was saved either way.
-            return $this->back($request)->withInput()->with('schedule_bulk_error', $e->getMessage());
         }
 
         // Land on the week the shifts are in: stay when the batch touches the week on screen, otherwise its first week.
