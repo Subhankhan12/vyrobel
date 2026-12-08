@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Payments\Stripe;
 
 use App\Models\WebhookEvent;
+use App\Support\Payments\FolioCardPage;
 
 /**
  * The thin Stripe SDK seam. {@see StripeGateway} depends on this, never on \Stripe\* directly, so
@@ -102,6 +103,13 @@ interface StripeClientInterface
      * @param  array<string, string>  $metadata
      */
     public function createPaymentCheckout(int $amountMinor, string $currency, string $description, string $successUrl, string $cancelUrl, array $metadata = [], ?string $idempotencyKey = null, ?string $connectedAccountId = null, ?int $expiresAt = null): StripeCheckoutSession;
+
+    /**
+     * Release 2 · A5 — close an OPEN Checkout page so it can no longer be paid. Returns Stripe's resulting status: 'expired' when
+     * the page is closed (now or before) and 'complete' when it was PAID first, in which case nothing was closed. Used before a
+     * folio's second page is opened, so a folio never has two payable pages ({@see FolioCardPage}).
+     */
+    public function expireCheckoutSession(string $sessionId, ?string $connectedAccountId = null): string;
 
     /**
      * Verify a webhook signature (Stripe's `Stripe-Signature` scheme) and return the event, or

@@ -8,12 +8,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Guest\Concerns\ResolvesGuest;
 use App\Models\Folio;
 use App\Models\Organization;
-use App\Payments\Stripe\StripeClientInterface;
-use App\Payments\Stripe\StripeIdempotency;
 use App\Services\FolioService;
 use App\Services\OperatorConnectService;
 use App\Support\Folio\FolioTotals;
 use App\Support\Money\Money;
+use App\Support\Payments\FolioCardPage;
+use App\Support\Payments\FolioCardPageResult;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,14 +27,14 @@ use Throwable;
  *
  * 🔒 GUEST ISOLATION (#28): the booking is resolved THROUGH the authenticated guest's own reservations
  * ({@see ResolvesGuest}), never a request id — a foreign booking id simply doesn't resolve (404). A double-click
- * can't double-charge — the deterministic Idempotency-Key returns the SAME Checkout session, and the pending
- * Payment is `firstOrCreate` on the intent id.
+ * can't double-charge — {@see FolioCardPage} (Release 2 · A5) sends a second press for the same balance to the SAME open page,
+ * under a lock on the folio, and never lets a folio have two payable pages.
  */
 class GuestFolioPaymentController extends Controller
 {
     use ResolvesGuest;
 
-    public function pay(Request $request, FolioService $folios, string $reservation): RedirectResponse
+    public function pay(Request $request, string $reservation): RedirectResponse
     {
         // 🔒 The guest's OWN booking only — resolved through their reservations relation.
         $booking = $this->guest()->reservations()->whereKey($reservation)->firstOrFail();
@@ -61,29 +61,18 @@ class GuestFolioPaymentController extends Controller
                 ),
             );
 
-            $session = app(StripeClientInterface::class)->createPaymentCheckout(
-                amountMinor: $amount->amountMinor(),
-                currency: $amount->currency(),
+            // ⚠️⚠️ Release 2 · A5 + A6 — ONE way a folio's card page opens (FolioCardPage): the pending payment comes first and
+            //    Stripe finds it by its id (real Stripe names no PaymentIntent when a page is created, so this used to refuse every
+            //    payment as "couldn't start"); a second press for the same balance reuses the open page; never two payable pages.
+            $page = app(TenantContext::class)->forOrganization($orgId, fn (): FolioCardPageResult => app(FolioCardPage::class)->open(
+                folio: $folio,
+                amount: $amount,
                 description: 'Booking '.$booking->reference,
                 successUrl: route('guest.payments').'?paid=1',
                 cancelUrl: route('guest.payments').'?canceled=1',
-                metadata: ['organization_id' => $orgId, 'reservation_id' => (string) $booking->getKey(), 'folio_id' => (string) $folio->getKey()],
-                idempotencyKey: StripeIdempotency::keyFor('folio_checkout', (string) $folio->getKey()),
                 connectedAccountId: $connectedAccountId,
-            );
-
-            if ($session->paymentIntentId === null) {
-                throw new \RuntimeException('Stripe Checkout returned no PaymentIntent.');
-            }
-
-            // The pending Payment is org-scoped — create it in the booking's org context. It settles on the webhook.
-            app(TenantContext::class)->forOrganization($orgId, fn () => $folios->recordCheckoutIntent(
-                $folio,
-                $amount,
-                $session->paymentIntentId,
-                ['reservation_id' => (string) $booking->getKey(), 'source' => 'guest_checkout'],
-                $connectedAccountId,
-                $session,
+                stripeMetadata: ['organization_id' => $orgId, 'reservation_id' => (string) $booking->getKey(), 'folio_id' => (string) $folio->getKey()],
+                paymentMetadata: ['reservation_id' => (string) $booking->getKey(), 'source' => 'guest_checkout'],
             ));
         } catch (Throwable $e) {
             report($e);
@@ -91,7 +80,11 @@ class GuestFolioPaymentController extends Controller
             return redirect()->to(route('guest.payments'))->with('pay_error', __('php/http/controllers/guest/guest_folio_payment_controller.start_failed'));
         }
 
+        if ($page->isProcessing()) {
+            return redirect()->to(route('guest.payments'))->with('pay_notice', __('php/http/controllers/guest/guest_folio_payment_controller.processing'));
+        }
+
         // UX only — the folio is settled on the webhook. Off-site to Stripe's hosted, PCI-scoped card page.
-        return redirect()->away($session->url);
+        return redirect()->away((string) $page->url);
     }
 }

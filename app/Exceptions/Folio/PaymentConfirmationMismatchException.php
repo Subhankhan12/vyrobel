@@ -28,4 +28,14 @@ class PaymentConfirmationMismatchException extends RuntimeException
             strtoupper($expectedCurrency),
         ));
     }
+
+    /** Release 2 · A6 — Stripe's event names a PaymentIntent other than the one this payment is already tied to. */
+    public static function otherIntent(string $paymentId, string $statedIntent): self
+    {
+        return new self(sprintf(
+            'Stripe reported PaymentIntent %s for payment %s, which is already tied to another — it is NOT counted as paid; check it by hand',
+            $statedIntent,
+            $paymentId,
+        ));
+    }
 }

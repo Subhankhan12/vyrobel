@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+// Release 2 · A5 + A6 (2026-12-08): a folio's Stripe card page (FolioCardPage) — never two payable pages, the same balance reuses
+// the open page, a changed one closes the old page at Stripe first, a paid page opens nothing; the pending payment comes before its
+// PaymentIntent and the webhooks find it by our id (same Stripe account only) or by its completed page. Tests: FolioCardPageTest.
+// ⚠️ Not mutated: the folio row lock (`lockForUpdate`) — only a two-process race shows it; recorded in OPEN.md (D-A5-LOCK-RACE).
+
+$t = 'tests/Feature/FolioCardPageTest.php';
+$page = 'app/Support/Payments/FolioCardPage.php';
+$concern = 'app/Http/Controllers/Concerns/HandlesStripeLifecycleEvents.php';
+
+return [
+    ['id' => 'R2-PAGE-M1', 'name' => 'The same balance opens a second page', 'file' => $page,
+        'old' => '&& $this->sameCharge($payment, $amount, $connectedAccountId) && $this->hasTimeLeft($page)) {',
+        'new' => '&& false) {',
+        'tests' => [['file' => $t, 'filter' => 'a second press for the same balance goes to the SAME page']]],
+    ['id' => 'R2-PAGE-M2', 'name' => 'The old page is left payable at Stripe', 'file' => $page,
+        'old' => "\$status = \$this->stripe->expireCheckoutSession((string) data_get(\$payment->metadata, 'checkout_session_id'), \$payment->stripe_account_id);",
+        'new' => "\$status = 'expired';",
+        'tests' => [['file' => $t, 'filter' => 'when the balance changes, the old page is CLOSED']]],
+    ['id' => 'R2-PAGE-M3', 'name' => 'A page paid at Stripe is replaced anyway', 'file' => $page,
+        'old' => "                    if (\$status === 'complete') {",
+        'new' => '                    if (false) {',
+        'tests' => [['file' => $t, 'filter' => 'a page PAID at Stripe before it could be closed']]],
+    ['id' => 'R2-PAGE-M4', 'name' => 'A page reported complete is replaced anyway', 'file' => $page,
+        'old' => 'if ($payment->confirmation_mismatch_at !== null || $page?->completed_at !== null) {',
+        'new' => 'if ($payment->confirmation_mismatch_at !== null) {',
+        'tests' => [['file' => $t, 'filter' => 'a page Stripe already reported COMPLETE']]],
+    ['id' => 'R2-PAGE-M5', 'name' => 'The replaced page\'s payment stays pending', 'file' => $page,
+        'old' => "                \$this->folios->settlePayment(\$payment, 'failed');   // closed unpaid: never counted\n",
+        'new' => '',
+        'tests' => [['file' => $t, 'filter' => 'when the balance changes, the old page is CLOSED']]],
+    ['id' => 'R2-PAGE-M6', 'name' => 'A replaced storefront page loses its storefront mark (the sweep never releases it)', 'file' => $page,
+        'old' => '            if ($replacedStorefrontPage) {',
+        'new' => '            if (false) {',
+        'tests' => [['file' => $t, 'filter' => 'VY-23 holds across a replaced page']]],
+    ['id' => 'R2-PAGE-M7', 'name' => 'A page about to close is handed out again', 'file' => $page,
+        'old' => 'return $closes !== null && $closes->greaterThan(now()->addMinutes(self::REUSE_MARGIN_MINUTES));',
+        'new' => 'return $closes !== null && $closes->greaterThan(now());',
+        'tests' => [['file' => $t, 'filter' => 'a page about to close is not handed out again']]],
+    ['id' => 'R2-PAGE-M8', 'name' => 'The idempotency key is the folio again (reused with new parameters)', 'file' => $page,
+        'old' => "idempotencyKey: StripeIdempotency::keyFor('folio_checkout', (string) \$payment->getKey()),",
+        'new' => "idempotencyKey: StripeIdempotency::keyFor('folio_checkout', (string) \$locked->getKey()),",
+        'tests' => [['file' => $t, 'filter' => 'the storefront still sends the guest to pay by card']]],
+    ['id' => 'R2-PAGE-M9', 'name' => 'The page does not carry our payment id', 'file' => $page,
+        'old' => "metadata: \$stripeMetadata + ['payment_id' => (string) \$payment->getKey()],",
+        'new' => 'metadata: $stripeMetadata,',
+        'tests' => [['file' => $t, 'filter' => 'the storefront still sends the guest to pay by card']]],
+    ['id' => 'R2-PAGE-M10', 'name' => 'The page\'s address is not kept (no reuse possible)', 'file' => 'app/Services/FolioService.php',
+        'old' => "'metadata' => ['checkout_session_id' => \$session->id, 'checkout_url' => \$session->url] + ",
+        'new' => "'metadata' => ['checkout_session_id' => \$session->id] + ",
+        'tests' => [['file' => $t, 'filter' => 'a second press for the same balance goes to the SAME page']]],
+    ['id' => 'R2-PAGE-M11', 'name' => 'An intent event cannot find a payment by our id', 'file' => $concern,
+        'old' => "\$ours = \$event->metadataValue('payment_id');",
+        'new' => '$ours = null;',
+        'tests' => [['file' => $t, 'filter' => 'the storefront still sends the guest to pay by card']]],
+    ['id' => 'R2-PAGE-M12', 'name' => 'Another operator\'s Stripe account can settle our payment by naming its id', 'file' => $concern,
+        'old' => "                && (string) (\$payment->stripe_account_id ?? '') === (is_string(\$account) ? \$account : '')\n",
+        'new' => '',
+        'tests' => [['file' => $t, 'filter' => 'an intent on ANOTHER operator']]],
+    ['id' => 'R2-PAGE-M13', 'name' => 'Our id reaches a payment already tied to another intent', 'file' => $concern,
+        'old' => "                && (string) (\$payment->gateway_ref ?? '') === ''\n",
+        'new' => '',
+        'tests' => [['file' => $t, 'filter' => 'our id does not reach a payment already tied to another intent']]],
+    ['id' => 'R2-PAGE-M14', 'name' => 'A payment tied to one intent is re-pointed to another', 'file' => 'app/Services/FolioService.php',
+        'old' => "            if (\$current !== '' || (string) \$locked->type !== 'payment' || (string) \$locked->gateway !== 'stripe') {",
+        'new' => "            if ((string) \$locked->type !== 'payment' || (string) \$locked->gateway !== 'stripe') {",
+        'tests' => [['file' => $t, 'filter' => 'a completed page naming ANOTHER intent']]],
+    ['id' => 'R2-PAGE-M15', 'name' => 'A completed, paid page does not settle', 'file' => $concern,
+        'old' => "        if (\$event->objectField('payment_status') === 'paid') {",
+        'new' => '        if (false) {',
+        'tests' => [['file' => $t, 'filter' => 'a completed, PAID page settles the payment by itself']]],
+    ['id' => 'R2-PAGE-M16', 'name' => 'A completed page is not looked at for its payment', 'file' => $concern,
+        'old' => "                \$this->settleFromCompletedPage(\$event, app(FolioService::class));\n",
+        'new' => '',
+        'tests' => [['file' => $t, 'filter' => 'a completed page that is not paid yet']]],
+    ['id' => 'R2-PAGE-M17', 'name' => 'A completed page that disagrees is answered 500 — Stripe retries it for days', 'file' => $concern,
+        'old' => "        } catch (PaymentConfirmationMismatchException) {\n            return response()->json(['status' => 'unresolved'], 202);   // recorded `failed`",
+        'new' => "        } catch (\\LogicException) {\n            return response()->json(['status' => 'unresolved'], 202);   // recorded `failed`",
+        'tests' => [['file' => $t, 'filter' => 'a completed page naming ANOTHER intent']]],
+];

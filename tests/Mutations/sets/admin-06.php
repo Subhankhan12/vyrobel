@@ -628,13 +628,12 @@ return [
     ],
     [
         'id' => 'A06-M68',
-        'name' => 'R2-4 — the guest page controller never hands the session over',
-        'file' => 'app/Http/Controllers/Guest/GuestFolioPaymentController.php',
-        'old' => '                $connectedAccountId,
-                $session,
-            ));',
-        'new' => '                $connectedAccountId,
-            ));',
+        // re-anchored 2026-12-08 (Release 2 · A5/A6): both card pages now open through FolioCardPage, and the page is recorded in
+        // FolioService::attachCheckoutPage() — the same guard (an open payment page is recorded), one place for both callers
+        'name' => 'R2-4 — a guest card page is never recorded',
+        'file' => 'app/Services/FolioService.php',
+        'old' => "        CheckoutSessions::record(\$session, 'payment');\n\n        \$payment->forceFill([",
+        'new' => '        $payment->forceFill([',
         'tests' => [['file' => $t, 'filter' => 'R2-4']],
     ],
     [

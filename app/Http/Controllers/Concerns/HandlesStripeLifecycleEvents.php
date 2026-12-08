@@ -93,11 +93,78 @@ trait HandlesStripeLifecycleEvents
     private function settlePaymentFromEvent(StripeEvent $event, Payment $payment, string $toStatus, FolioService $folios): JsonResponse
     {
         try {
-            return $this->once($event, fn () => $folios->settlePayment(
-                $payment, $toStatus, $event->livemode(), $event->amountReceived(), $event->objectField('currency'),
-            ));
+            return $this->once($event, function () use ($event, $payment, $toStatus, $folios): void {
+                // ⚠️ Release 2 · A6 — a payment found by its own id (it waited for Stripe to create the intent) is tied to it first
+                $intent = $event->paymentIntentId();
+                if ($intent !== null && ! $folios->attachPaymentIntent($payment, $intent)) {
+                    throw PaymentConfirmationMismatchException::otherIntent((string) $payment->getKey(), $intent);
+                }
+
+                $folios->settlePayment($payment, $toStatus, $event->livemode(), $event->amountReceived(), $event->objectField('currency'));
+            });
         } catch (PaymentConfirmationMismatchException) {
             return response()->json(['status' => 'unresolved'], 202);
+        }
+    }
+
+    /**
+     * ⚠️ Release 2 · A6 — the pending card payment a PaymentIntent event is about: by the intent itself, or — for a payment that
+     * waited for Stripe to create its intent (a Checkout page names none at creation) — by our own `payment_id` in the intent's
+     * metadata. That second way is taken only for a Stripe card payment tied to no intent yet, and only when the event comes from
+     * the SAME Stripe account the payment was charged on (none, for the platform's own): metadata is written by whoever creates
+     * the intent, so an operator's own account must never be able to settle another organisation's payment. Super-admin read —
+     * the webhook has no tenant yet; the caller places it.
+     */
+    private function paymentForIntentEvent(StripeEvent $event, TenantContext $tenant, string $intentId): ?Payment
+    {
+        return $tenant->runAsSuperAdmin(function () use ($event, $intentId): ?Payment {
+            $byIntent = Payment::query()->where('gateway_ref', $intentId)->first();
+            if ($byIntent !== null) {
+                return $byIntent;
+            }
+
+            $ours = $event->metadataValue('payment_id');
+            if ($ours === null) {
+                return null;
+            }
+            $payment = Payment::query()->whereKey($ours)->where('type', 'payment')->where('gateway', 'stripe')->first();
+            $account = $event->payload['account'] ?? null;
+
+            return $payment !== null
+                && (string) ($payment->gateway_ref ?? '') === ''
+                && (string) ($payment->stripe_account_id ?? '') === (is_string($account) ? $account : '')
+                ? $payment
+                : null;
+        });
+    }
+
+    /**
+     * ⚠️ Release 2 · A6 — a guest's card page COMPLETED: its PaymentIntent is written onto the pending payment that waited for it, and
+     * when Stripe says the page is `paid` the payment settles here too (the A4 check on `amount_total`/`currency` applies) — so the
+     * folio learns whichever of this and `payment_intent.succeeded` arrives first; the settlement is idempotent under its row lock.
+     * Found ONLY by the page's own id (Stripe's, unforgeable). A page opened before A6 (keyed on its intent) is left to that
+     * intent's own events. Runs inside the delivery's claim and the organisation's tenant context.
+     */
+    private function settleFromCompletedPage(StripeEvent $event, FolioService $folios): void
+    {
+        $sessionId = $event->objectField('id');
+        if ($sessionId === null || $event->objectField('mode') !== 'payment') {
+            return;
+        }
+
+        $payment = Payment::query()->where('type', 'payment')->where('gateway', 'stripe')
+            ->where('metadata->checkout_session_id', $sessionId)->first();
+        if ($payment === null) {
+            return;
+        }
+
+        $intent = $event->objectField('payment_intent');
+        if ($intent !== null && ! $folios->attachPaymentIntent($payment, $intent)) {
+            throw PaymentConfirmationMismatchException::otherIntent((string) $payment->getKey(), $intent);
+        }
+
+        if ($event->objectField('payment_status') === 'paid') {
+            $folios->settlePayment($payment, 'succeeded', $event->livemode(), $event->objectInt('amount_total'), $event->objectField('currency'));
         }
     }
 
@@ -120,8 +187,22 @@ trait HandlesStripeLifecycleEvents
             return $this->unresolved($event, $tenant, 'a Checkout page this deployment has no record of — never opened here, or its organisation was deleted', routine: $routine);
         }
 
-        return $tenant->forOrganization($org, fn (): JsonResponse => $this->once($event, function () use ($event): void {
+        try {
+            return $tenant->forOrganization($org, fn (): JsonResponse => $this->checkoutSessionOnce($event));
+        } catch (PaymentConfirmationMismatchException) {
+            return response()->json(['status' => 'unresolved'], 202);   // recorded `failed` with the reason by the claim (A4/A6)
+        }
+    }
+
+    private function checkoutSessionOnce(StripeEvent $event): JsonResponse
+    {
+        return $this->once($event, function () use ($event): void {
             CheckoutSessions::closeFromEvent($event);
+
+            // ⚠️ Release 2 · A6 — a guest's card page completed: tie its intent to the payment, and settle it when Stripe says paid
+            if ($event->type === 'checkout.session.completed') {
+                $this->settleFromCompletedPage($event, app(FolioService::class));
+            }
 
             // ⚠️⚠️ VY-23 (audit of 2026-11-24) — A STOREFRONT PAGE THAT EXPIRED UNPAID GIVES ITS ROOM BACK, NOW. This line is where the audit
             //    pointed: the expiry closed the page's record and nothing else, so the booking it was for stayed confirmed for ever. The
@@ -130,7 +211,7 @@ trait HandlesStripeLifecycleEvents
             if ($event->type === 'checkout.session.expired') {
                 app(UnpaidBookingRelease::class)->afterCheckoutExpired($event->objectField('id'), $event->metadataValue('reservation_id'));
             }
-        }));
+        });
     }
 
     private function handleDispute(StripeEvent $event, TenantContext $tenant): JsonResponse

@@ -25,6 +25,7 @@ use App\Support\Billing\CheckoutSessions;
 use App\Support\Events\AuditEventRecorder;
 use App\Support\Events\DomainEventRecorder;
 use App\Support\Money\Money;
+use App\Support\Payments\FolioCardPage;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -369,6 +370,82 @@ class FolioService
         }
 
         return $payment;
+    }
+
+    /**
+     * ⚠️⚠️ RELEASE 2 · A6 (D-VY23-PI-AT-CREATION, 2026-12-08) — a PENDING card payment created BEFORE its Stripe page.
+     *
+     * {@see recordCheckoutIntent()} keys the pending payment on the PaymentIntent the new page names. REAL Stripe names none: since
+     * API version 2022-08-01 a Checkout page's PaymentIntent is created when the guest pays. So the storefront quietly fell back to
+     * "pay on arrival" and the guest portal refused to start. Now the payment comes first; its OWN id goes to Stripe in the page's
+     * metadata (and the PaymentIntent's), it is the page's idempotency key, and the webhooks find it by that id whichever event
+     * arrives first ({@see attachPaymentIntent()}). Pending is not counted as paid. Called by {@see FolioCardPage}
+     * inside its folio lock, then {@see attachCheckoutPage()} once Stripe has opened the page.
+     *
+     * @param  array<string, mixed>  $metadata
+     */
+    public function startCheckoutPayment(Folio $folio, Money $amount, array $metadata, ?string $connectedAccountId): Payment
+    {
+        $payment = Payment::query()->create([
+            'folio_id' => $folio->getKey(),
+            'reservation_id' => $folio->reservation_id,
+            'gateway' => 'stripe',
+            'stripe_account_id' => $connectedAccountId,   // ⚠️ stamped at charge time, so the refund path finds the right account
+            'type' => 'payment',
+            'amount' => $amount,
+            'currency' => $amount->currency(),
+            'status' => 'pending',
+            'metadata' => $metadata,
+            'processed_at' => now(),
+        ]);
+
+        $this->recompute($folio);   // pending is NOT counted as paid — the folio changes on the webhook
+        $this->domainEvents->record('payment.recorded', $payment, ['amount_minor' => $amount->amountMinor(), 'status' => 'pending']);
+        $this->audit->record('payment.checkout_started', $payment, null, ['amount_minor' => $amount->amountMinor()]);
+
+        return $payment;
+    }
+
+    /**
+     * Release 2 · A5/A6 — the page Stripe opened for a pending payment from {@see startCheckoutPayment()}: its id and address (so a
+     * second request for the same amount is sent to the SAME page), Stripe's mode, and its PaymentIntent when Stripe already named one.
+     * The page itself is recorded too ({@see CheckoutSessions}, ADMIN 06).
+     */
+    public function attachCheckoutPage(Payment $payment, StripeCheckoutSession $session): Payment
+    {
+        CheckoutSessions::record($session, 'payment');
+
+        $payment->forceFill([
+            'metadata' => ['checkout_session_id' => $session->id, 'checkout_url' => $session->url] + (is_array($payment->metadata) ? $payment->metadata : []),
+        ] + ($session->livemode !== null ? ['livemode' => $session->livemode] : [])
+          + ($session->paymentIntentId !== null ? ['gateway_ref' => $session->paymentIntentId] : []))->save();
+
+        return $payment;
+    }
+
+    /**
+     * Release 2 · A6 — the PaymentIntent Stripe created when the guest paid, written onto the pending payment that waited for it, so
+     * the settlement, a refund and a dispute all find it. Only onto a payment that names no intent yet: one already tied to ANOTHER
+     * intent is never re-pointed. Returns whether the payment now names this intent. Under the row lock, like the settlement.
+     */
+    public function attachPaymentIntent(Payment $payment, string $paymentIntentId): bool
+    {
+        return DB::transaction(function () use ($payment, $paymentIntentId): bool {
+            $locked = Payment::query()->lockForUpdate()->findOrFail($payment->getKey());
+            $current = (string) ($locked->gateway_ref ?? '');
+
+            if ($current === $paymentIntentId) {
+                return true;
+            }
+            if ($current !== '' || (string) $locked->type !== 'payment' || (string) $locked->gateway !== 'stripe') {
+                return false;
+            }
+
+            $locked->forceFill(['gateway_ref' => $paymentIntentId])->save();
+            $this->audit->record('payment.intent_attached', $locked, ['gateway_ref' => null], ['gateway_ref' => $paymentIntentId]);
+
+            return true;
+        });
     }
 
     /**

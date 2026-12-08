@@ -216,6 +216,20 @@ class StripeClient implements StripeClientInterface
         return new StripeCheckoutSession((string) $session->id, (string) $session->url, is_string($paymentIntent) ? $paymentIntent : null, (bool) $session->livemode, $session->expires_at);
     }
 
+    public function expireCheckoutSession(string $sessionId, ?string $connectedAccountId = null): string
+    {
+        try {
+            $session = $this->sdk->checkout->sessions->expire($sessionId, [], $this->options(null, $connectedAccountId));
+
+            return (string) $session->status;
+        } catch (InvalidRequestException) {
+            // 📖 Stripe expires only an `open` page — one already paid or already closed is refused. Read which it is.
+            $session = $this->sdk->checkout->sessions->retrieve($sessionId, [], $this->options(null, $connectedAccountId));
+
+            return (string) $session->status === 'complete' ? 'complete' : 'expired';
+        }
+    }
+
     public function constructWebhookEvent(string $payload, ?string $signatureHeader): StripeEvent
     {
         if (! is_string($this->webhookSecret) || $this->webhookSecret === '' || $signatureHeader === null) {

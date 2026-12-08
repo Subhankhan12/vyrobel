@@ -15,8 +15,6 @@ use App\Models\Property;
 use App\Models\Reservation;
 use App\Models\RoomType;
 use App\Models\Tax;
-use App\Payments\Stripe\StripeClientInterface;
-use App\Payments\Stripe\StripeIdempotency;
 use App\Services\BookingEngineService;
 use App\Services\FolioService;
 use App\Services\GuestWalletService;
@@ -30,6 +28,7 @@ use App\Support\Folio\StayEstimator;
 use App\Support\I18n\LocalDate;
 use App\Support\Money\Money;
 use App\Support\Money\MoneyFormatter;
+use App\Support\Payments\FolioCardPage;
 use App\Support\Pricing\NightlyRate;
 use App\Support\Reservations\CancellationPolicy;
 use App\Support\Reservations\CancellationReason;
@@ -64,7 +63,6 @@ class BookingEngineController extends Controller
 
     public function __construct(
         private readonly BookingEngineService $engine,
-        private readonly FolioService $folios,
         // STOREFRONT SEO (D10) — presentation only. It reads the property, its room types and the certified
         // engine probe to build <head> output; it touches no quote, no availability and no reserve path.
         private readonly StorefrontSeo $seo,
@@ -660,38 +658,33 @@ class BookingEngineController extends Controller
         // VY-23 — the deposit's share of what is owed (rounded up, never more), or the whole balance
         $chargeMinor = $depositPercent !== null ? StorefrontPayment::depositMinor($balanceMinor, $depositPercent) : $balanceMinor;
 
-        $session = app(StripeClientInterface::class)->createPaymentCheckout(
-            amountMinor: $chargeMinor,
-            currency: $currency,
+        // ⚠️⚠️ Release 2 · A5 + A6 — ONE way a folio's card page opens (FolioCardPage): the pending payment comes first and Stripe
+        //    finds it by its id, so a page that names no PaymentIntent yet (real Stripe never does at creation) is no longer
+        //    turned into a silent "pay on arrival" (D-VY23-PI-AT-CREATION); and the folio never has two payable pages.
+        $page = app(FolioCardPage::class)->open(
+            folio: $folio,
+            amount: Money::of($chargeMinor, $currency),
             description: 'Booking '.$reservation->reference,
             successUrl: $confirmationUrl.'?paid=1',
             cancelUrl: $confirmationUrl.'?canceled=1',
-            metadata: [
+            connectedAccountId: $connectedAccountId,
+            stripeMetadata: [
                 'organization_id' => (string) $reservation->organization_id,
                 'reservation_id' => (string) $reservation->getKey(),
                 'folio_id' => (string) $folio->getKey(),
             ],
-            idempotencyKey: StripeIdempotency::keyFor('folio_checkout', (string) $folio->getKey()),
-            connectedAccountId: $connectedAccountId,
+            // VY-23 — the page's id is added by FolioCardPage: its expiry is what releases the booking (UnpaidBookingRelease)
+            paymentMetadata: ['booking_quote_id' => $quote->getKey(), 'source' => 'storefront'],
             // ⚠️ VY-23 — the page closes after UnpaidBookingRelease::HOLD_MINUTES; unpaid by then, the booking is released and the room freed
             expiresAt: UnpaidBookingRelease::pageExpiresAt(),
         );
 
-        // No payment intent on the session (shouldn't happen for a payment-mode session) → don't strand
-        // the guest; show the confirmation with the balance still due (honest).
-        if ($session->paymentIntentId === null) {
+        // a page for this booking was already paid — the confirmation tells the truth about the balance
+        if ($page->isProcessing()) {
             return redirect()->to($confirmationUrl);
         }
 
-        // Pre-create the PENDING payment keyed on the intent id (idempotent) — settled on the webhook.
-        $this->folios->recordCheckoutIntent($folio, Money::of($chargeMinor, $currency), $session->paymentIntentId, [
-            'booking_quote_id' => $quote->getKey(),
-            'source' => 'storefront',
-            // VY-23 — which page this payment waits on: its expiry is what releases the booking (UnpaidBookingRelease)
-            'checkout_session_id' => $session->id,
-        ], $connectedAccountId, $session);
-
-        return redirect()->away($session->url);
+        return redirect()->away((string) $page->url);
     }
 
     /**

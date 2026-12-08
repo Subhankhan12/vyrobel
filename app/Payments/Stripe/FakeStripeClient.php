@@ -53,7 +53,8 @@ class FakeStripeClient implements StripeClientInterface
      */
     public bool $livemode = false;
 
-    /** Seconds until a fake Checkout page expires — 📖 Stripe's default is 24 hours. */
+    /** Seconds until a fake Checkout page expires — 📖 Stripe's default is 24 hours. Counted from the APP's clock (`now()`), so a
+     *  test that travels in time sees pages close in its own time (Release 2 · A5; it read the wall clock before). */
     public int $checkoutLifetimeSeconds = 86400;
 
     /** @var list<array{id: string, amount_minor: int, currency: string, destination: string, metadata: array<string, string>}> — created transfers, inspectable in tests. */
@@ -79,6 +80,17 @@ class FakeStripeClient implements StripeClientInterface
 
     /** @var list<?string> the connected account each PaymentIntent named — the DESK charge path. */
     public array $intentAccounts = [];
+
+    /**
+     * Release 2 · A6 — whether a new payment page names its PaymentIntent at once. ⚠️ REAL Stripe does NOT (since API version
+     * 2022-08-01 the PaymentIntent is created when the guest pays); the fake's default still does, for the older tests that read
+     * `gateway_ref` as the intent id (OPEN D-FAKE-PI-AT-CREATION). Set false to behave like Stripe; the intent id is still kept
+     * in `checkoutSessions[...]['payment_intent']` so a test can send its events.
+     */
+    public bool $paymentIntentAtCreation = true;
+
+    /** @var list<string> the pages {@see expireCheckoutSession()} closed, in order */
+    public array $expiredCheckouts = [];
 
     public function __construct(
         private readonly ?string $webhookSecret = null,
@@ -202,7 +214,7 @@ class FakeStripeClient implements StripeClientInterface
         if ($idempotencyKey !== null && isset($this->idempotency[$idempotencyKey])) {
             $existing = $this->checkoutSessions[$this->idempotency[$idempotencyKey]];
 
-            return new StripeCheckoutSession((string) $existing['id'], (string) $existing['url'], null, $this->livemode, time() + $this->checkoutLifetimeSeconds);
+            return new StripeCheckoutSession((string) $existing['id'], (string) $existing['url'], null, $this->livemode, now()->getTimestamp() + $this->checkoutLifetimeSeconds);
         }
 
         $id = 'cs_fake_'.Str::lower(Str::random(20));
@@ -226,7 +238,7 @@ class FakeStripeClient implements StripeClientInterface
             $this->idempotency[$idempotencyKey] = $id;
         }
 
-        return new StripeCheckoutSession($id, $url, null, $this->livemode, time() + $this->checkoutLifetimeSeconds);
+        return new StripeCheckoutSession($id, $url, null, $this->livemode, now()->getTimestamp() + $this->checkoutLifetimeSeconds);
     }
 
     public function createPaymentCheckout(int $amountMinor, string $currency, string $description, string $successUrl, string $cancelUrl, array $metadata = [], ?string $idempotencyKey = null, ?string $connectedAccountId = null, ?int $expiresAt = null): StripeCheckoutSession
@@ -236,7 +248,7 @@ class FakeStripeClient implements StripeClientInterface
         if ($idempotencyKey !== null && isset($this->idempotency[$idempotencyKey])) {
             $existing = $this->checkoutSessions[$this->idempotency[$idempotencyKey]];
 
-            return new StripeCheckoutSession((string) $existing['id'], (string) $existing['url'], (string) $existing['payment_intent'], $this->livemode, $expiresAt ?? time() + $this->checkoutLifetimeSeconds);
+            return new StripeCheckoutSession((string) $existing['id'], (string) $existing['url'], $this->paymentIntentAtCreation ? (string) $existing['payment_intent'] : null, $this->livemode, $expiresAt ?? now()->getTimestamp() + $this->checkoutLifetimeSeconds);
         }
 
         $id = 'cs_fake_'.Str::lower(Str::random(20));
@@ -246,17 +258,38 @@ class FakeStripeClient implements StripeClientInterface
             'id' => $id,
             'url' => $url,
             'mode' => 'payment',
+            'status' => 'open',
             'amount_minor' => $amountMinor,
             'currency' => $currency,
             'payment_intent' => $paymentIntent,
             'metadata' => $metadata,
-            'expires_at' => $expiresAt ?? time() + $this->checkoutLifetimeSeconds,
+            'expires_at' => $expiresAt ?? now()->getTimestamp() + $this->checkoutLifetimeSeconds,
         ];
         if ($idempotencyKey !== null) {
             $this->idempotency[$idempotencyKey] = $id;
         }
 
-        return new StripeCheckoutSession($id, $url, $paymentIntent, $this->livemode, $expiresAt ?? time() + $this->checkoutLifetimeSeconds);
+        return new StripeCheckoutSession($id, $url, $this->paymentIntentAtCreation ? $paymentIntent : null, $this->livemode, $expiresAt ?? now()->getTimestamp() + $this->checkoutLifetimeSeconds);
+    }
+
+    public function expireCheckoutSession(string $sessionId, ?string $connectedAccountId = null): string
+    {
+        $status = $this->checkoutSessions[$sessionId]['status'] ?? 'open';
+        if ($status === 'complete') {
+            return 'complete';   // paid first — Stripe refuses to close it
+        }
+        if (isset($this->checkoutSessions[$sessionId])) {
+            $this->checkoutSessions[$sessionId]['status'] = 'expired';
+        }
+        $this->expiredCheckouts[] = $sessionId;
+
+        return 'expired';
+    }
+
+    /** Test helper: the guest paid this page at Stripe (its events are the test's to send). */
+    public function completeCheckout(string $sessionId): void
+    {
+        $this->checkoutSessions[$sessionId]['status'] = 'complete';
     }
 
     public function constructWebhookEvent(string $payload, ?string $signatureHeader): StripeEvent

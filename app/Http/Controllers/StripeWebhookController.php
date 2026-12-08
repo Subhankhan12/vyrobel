@@ -163,9 +163,8 @@ class StripeWebhookController extends Controller
             return $this->unresolved($event, $tenant, 'an event type this deployment does not act on');
         }
 
-        $payment = $tenant->runAsSuperAdmin(
-            fn () => Payment::query()->where('gateway_ref', $paymentIntentId)->first(),
-        );
+        // ⚠️ Release 2 · A6 — by the intent, or by our own id for a payment that waited for Stripe to create its intent
+        $payment = $this->paymentForIntentEvent($event, $tenant, $paymentIntentId);
         if ($payment === null) {
             return $this->unresolved($event, $tenant, 'a payment this deployment has no record of — its organisation may have been deleted');
         }
