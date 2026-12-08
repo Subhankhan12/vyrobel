@@ -49,7 +49,7 @@ it('sends an owner invite and renders the exact "Invite sent" confirmation with 
 
     $this->actingAs($op)->post('/app/owners/invite', ['current_password' => 'password',
         'name' => 'Marisol Vega',
-        'email' => 'marisol@example.test',
+        'email' => 'marisol@probe-inbox.net',
         'role' => 'owner',
         'commission_pct' => '18',
         'unit_ids' => [$s['units'][0]->id],
@@ -60,14 +60,14 @@ it('sends an owner invite and renders the exact "Invite sent" confirmation with 
         ->assertSessionHas('owner_invite_sent');
 
     $sent = session('owner_invite_sent');
-    expect($sent['email'])->toBe('marisol@example.test')
+    expect($sent['email'])->toBe('marisol@probe-inbox.net')
         ->and($sent['expires'])->not->toBeNull();   // the real 7-day expiry, formatted
 
     // The redirected owners page renders the "Invite sent" confirmation with the real invited email.
     $this->actingAs($op)->get('/app/owners')
         ->assertOk()
         ->assertSee('Invite sent')
-        ->assertSee('marisol@example.test');
+        ->assertSee('marisol@probe-inbox.net');
 });
 
 // ── "Preview the invite email" renders the REAL Mailable, operator-admin gated ─────────────────────

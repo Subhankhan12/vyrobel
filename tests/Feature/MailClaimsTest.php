@@ -30,12 +30,12 @@ it('⚠️⚠️ an owner invite is SAVED and says so — never "sent" — while
     $s = seedScenario(1);
     $admin = operatorUser($s, [], 'Property Owner');
 
-    $this->actingAs($admin)->post(route('app.owners.invite'), ['current_password' => 'password', 'name' => 'Marisol Vega', 'email' => 'marisol@example.test',
+    $this->actingAs($admin)->post(route('app.owners.invite'), ['current_password' => 'password', 'name' => 'Marisol Vega', 'email' => 'marisol@probe-inbox.net',
         'role' => 'owner', 'commission_pct' => '18', 'unit_ids' => [$s['units'][0]->id]])
         ->assertRedirect(route('app.owners'))
-        ->assertSessionHas('owners_notice', 'Invite saved for marisol@example.test. Email isn’t being sent from Vyrobel yet, so they haven’t been told.')
-        ->assertSessionHas('owner_invite_sent', fn (array $sent): bool => $sent['mail_sends'] === false && $sent['email'] === 'marisol@example.test');
-    expect(OwnerInvite::query()->where('email', 'marisol@example.test')->exists())->toBeTrue();   // the invite itself is made
+        ->assertSessionHas('owners_notice', 'Invite saved for marisol@probe-inbox.net. Email isn’t being sent from Vyrobel yet, so they haven’t been told.')
+        ->assertSessionHas('owner_invite_sent', fn (array $sent): bool => $sent['mail_sends'] === false && $sent['email'] === 'marisol@probe-inbox.net');
+    expect(OwnerInvite::query()->where('email', 'marisol@probe-inbox.net')->exists())->toBeTrue();   // the invite itself is made
 
     $page = $this->actingAs($admin)->get(route('app.owners'))->assertOk()->getContent();
     expect($page)->toContain('Invite saved')->toContain('haven’t been told')->toContain('Nothing has been sent')

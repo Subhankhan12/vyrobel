@@ -35,7 +35,6 @@ return [
     'page_of' => 'Halaman :page dari :last',
     'invites_heading' => 'Undangan menunggu',
     'invites_sub' => 'Setiap orang membuat kata sandi dari tautan di emailnya. Sampai saat itu, tautan dapat dikirim ulang atau dibatalkan.',
-    'invite_sent_on' => 'Dikirim :date',
     'link_expired' => 'Tautan kedaluwarsa',
     'invite_expires' => 'berlaku hingga :date',
     'invite_pending' => 'menunggu',

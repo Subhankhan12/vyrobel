@@ -35,7 +35,6 @@ return [
     'page_of' => 'Pagina :page din :last',
     'invites_heading' => 'Invitații în așteptare',
     'invites_sub' => 'Fiecare persoană își setează parola din linkul primit pe e-mail. Până atunci, linkul poate fi retrimis sau anulat.',
-    'invite_sent_on' => 'Trimisă pe :date',
     'link_expired' => 'Link expirat',
     'invite_expires' => 'expiră pe :date',
     'invite_pending' => 'în așteptare',

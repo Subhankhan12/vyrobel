@@ -35,7 +35,6 @@ return [
     'page_of' => 'Страница :page од :last',
     'invites_heading' => 'Позивнице на чекању',
     'invites_sub' => 'Свака особа поставља лозинку преко линка из е-поруке. До тада линк може поново да се пошаље или откаже.',
-    'invite_sent_on' => 'Послато: :date',
     'link_expired' => 'Линк је истекао',
     'invite_expires' => 'истиче: :date',
     'invite_pending' => 'на чекању',

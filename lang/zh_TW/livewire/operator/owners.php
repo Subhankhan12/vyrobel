@@ -35,7 +35,6 @@ return [
     'page_of' => '第 :page 頁，共 :last 頁',
     'invites_heading' => '待接受的邀請',
     'invites_sub' => '每位受邀者會透過電子郵件中的連結設定密碼。在此之前，可以重新寄送或取消該連結。',
-    'invite_sent_on' => '寄送時間：:date',
     'link_expired' => '連結已失效',
     'invite_expires' => '將於 :date 過期',
     'invite_pending' => '待處理',

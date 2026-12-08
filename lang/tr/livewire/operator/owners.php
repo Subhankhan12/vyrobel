@@ -35,7 +35,6 @@ return [
     'page_of' => 'Sayfa :page / :last',
     'invites_heading' => 'Bekleyen davetler',
     'invites_sub' => 'Her kişi, e-postasındaki bağlantıdan bir şifre belirler. O zamana kadar bağlantı yeniden gönderilebilir veya iptal edilebilir.',
-    'invite_sent_on' => 'Gönderildi: :date',
     'link_expired' => 'Bağlantı süresi doldu',
     'invite_expires' => 'bitiş: :date',
     'invite_pending' => 'beklemede',

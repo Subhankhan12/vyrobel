@@ -35,7 +35,6 @@ return [
     'page_of' => 'Faqja :page nga :last',
     'invites_heading' => 'Ftesa në pritje',
     'invites_sub' => 'Çdo person cakton një fjalëkalim nga lidhja në email-in e vet. Deri atëherë lidhja mund të dërgohet përsëri ose të anulohet.',
-    'invite_sent_on' => 'Dërguar më :date',
     'link_expired' => 'Lidhja ka skaduar',
     'invite_expires' => 'skadon më :date',
     'invite_pending' => 'në pritje',

@@ -35,7 +35,6 @@ return [
     'page_of' => ':last페이지 중 :page페이지',
     'invites_heading' => '대기 중인 초대',
     'invites_sub' => '각 사용자는 이메일의 링크에서 비밀번호를 설정합니다. 그 전까지는 링크를 다시 보내거나 취소할 수 있습니다.',
-    'invite_sent_on' => '발송: :date',
     'link_expired' => '링크 만료됨',
     'invite_expires' => '만료: :date',
     'invite_pending' => '대기 중',

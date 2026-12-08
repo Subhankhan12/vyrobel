@@ -19,4 +19,8 @@ return [
     'invite_sent' => 'Invite sent to :email.',
     // D-MAIL-CLAIMS: while email is not sent from Vyrobel
     'invite_saved_no_mail' => 'Invite saved for :email. Email isn’t being sent from Vyrobel yet, so they haven’t been told.',
+    // 2026-12-08 — the mail server refused the email or could not be reached; the invite is kept
+    // 2026-12-08 — an address that can never receive email (a reserved domain, or one that bounced before)
+    'invite_saved_undeliverable' => 'Invite saved for :email, but that address can’t receive email, so nothing was sent. Check the address, cancel this invite and invite the right one.',
+    'invite_saved_mail_failed' => 'Invite saved for :email, but the email could not be sent just now, so they haven’t been told. Use Resend in a few minutes.',
 ];

@@ -35,7 +35,6 @@ return [
     'page_of' => ':page / :lastページ',
     'invites_heading' => '承諾待ちの招待',
     'invites_sub' => '招待された人は、メールのリンクからパスワードを設定します。それまではリンクを再送信またはキャンセルできます。',
-    'invite_sent_on' => '送信日：:date',
     'link_expired' => 'リンク期限切れ',
     'invite_expires' => '有効期限：:date',
     'invite_pending' => '承諾待ち',

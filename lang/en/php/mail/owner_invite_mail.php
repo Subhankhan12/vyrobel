@@ -4,6 +4,11 @@
 
 return [
     'subject' => 'You’re invited to Vyrobel',
+    // 2026-12-08 (his list: "a professionally designed, role-specific invitation email") — each role's own subject (:org is the organisation)
+    'subject_owner' => ':org has invited you to your owner portal on Vyrobel',
+    'subject_manager' => ':org has invited you to Vyrobel as Hotel Manager',
+    'subject_accountant' => ':org has invited you to Vyrobel as Accountant',
+    'subject_founder' => 'Your Vyrobel workspace for :org is ready',
     // the footer lines when the role's copy sets none
     'footer_note' => 'Sent automatically when an operator invites someone to their organization.',
     'ignore_note' => 'If you didn’t expect this, you can safely ignore this email — no account is created until you set a password.',

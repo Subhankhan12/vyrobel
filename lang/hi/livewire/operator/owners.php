@@ -35,7 +35,6 @@ return [
     'page_of' => ':last में से पेज :page',
     'invites_heading' => 'लंबित आमंत्रण',
     'invites_sub' => 'हर व्यक्ति अपने ईमेल के लिंक से पासवर्ड सेट करता है। तब तक लिंक फिर से भेजा या रद्द किया जा सकता है।',
-    'invite_sent_on' => 'भेजा गया: :date',
     'link_expired' => 'लिंक की अवधि समाप्त',
     'invite_expires' => 'समाप्ति: :date',
     'invite_pending' => 'लंबित',

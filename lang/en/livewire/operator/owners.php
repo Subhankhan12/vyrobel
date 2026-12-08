@@ -40,7 +40,12 @@ return [
     // invites waiting
     'invites_heading' => 'Invites waiting',
     'invites_sub' => 'Each person sets a password from the link in their email. Until then the link can be sent again or cancelled.',
-    'invite_sent_on' => 'Sent :date',
+    // 2026-12-08 — what happened to the invite's email, as recorded on it (an invite made before then claims nothing: "Invited :date")
+    'invite_made_on' => 'Invited :date',
+    'invite_emailed_on' => 'Emailed :date',
+    'invite_not_emailed' => 'Not emailed — email is off',
+    'invite_email_failed' => 'Email failed :date — use Resend',
+    'invite_undeliverable' => 'Not emailed — this address can’t receive email',
     'link_expired' => 'Link expired',
     'invite_expires' => 'expires :date',
     'invite_pending' => 'pending',
@@ -129,6 +134,11 @@ return [
     'saved_title' => 'Invite saved',
     'saved_text' => 'We saved the invite for <strong>:email</strong>, but email isn’t being sent from Vyrobel yet, so they haven’t been told. They show as <strong>Invited</strong>.',
     'saved_note' => 'Nothing has been sent, so there is no link yet. Send it again once email is on, or cancel it from <strong>Invites waiting</strong>.',
+    // 2026-12-08 — the mail server refused the email or could not be reached
+    'failed_text' => 'We saved the invite for <strong>:email</strong>, but the email could not be sent just now, so they haven’t been told. They show as <strong>Invited</strong>.',
+    'undeliverable_text' => 'We saved the invite for <strong>:email</strong>, but that address can’t receive email, so nothing was sent.',
+    'undeliverable_note' => 'Check the address, then cancel this invite in <strong>Invites waiting</strong> and invite the right one.',
+    'failed_note' => 'Use <strong>Resend</strong> in <strong>Invites waiting</strong> in a few minutes, or cancel the invite there.',
     'sent_expires_fallback' => 'in 7 days',
     'preview_email' => 'Preview the email',
     // resend

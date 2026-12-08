@@ -35,7 +35,6 @@ return [
     'page_of' => 'หน้า :page จาก :last',
     'invites_heading' => 'คำเชิญที่รอตอบรับ',
     'invites_sub' => 'แต่ละคนตั้งรหัสผ่านจากลิงก์ในอีเมล ระหว่างนี้ส่งลิงก์อีกครั้งหรือยกเลิกได้',
-    'invite_sent_on' => 'ส่งเมื่อ :date',
     'link_expired' => 'ลิงก์หมดอายุ',
     'invite_expires' => 'หมดอายุ :date',
     'invite_pending' => 'รอดำเนินการ',

@@ -30,7 +30,13 @@ class OwnerInviteMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: __('php/mail/owner_invite_mail.subject'));
+        // 2026-12-08 (his list: "role-specific invitation email") — each role's own subject, naming the organisation; an
+        // unknown role keeps the general one
+        $role = (string) $this->invite->role;
+        $key = in_array($role, ['owner', 'manager', 'accountant', 'founder'], true) ? 'subject_'.$role : 'subject';
+        $orgName = (string) (Organization::query()->whereKey($this->invite->organization_id)->value('name') ?? 'Vyrobel');
+
+        return new Envelope(subject: __('php/mail/owner_invite_mail.'.$key, ['org' => $orgName]));
     }
 
     public function content(): Content

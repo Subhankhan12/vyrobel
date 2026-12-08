@@ -35,7 +35,6 @@ return [
     'page_of' => 'Page :page sur :last',
     'invites_heading' => 'Invitations en attente',
     'invites_sub' => 'Chaque personne définit un mot de passe à partir du lien reçu par e-mail. D’ici là, le lien peut être renvoyé ou annulé.',
-    'invite_sent_on' => 'Envoyée le :date',
     'link_expired' => 'Lien expiré',
     'invite_expires' => 'expire le :date',
     'invite_pending' => 'en attente',

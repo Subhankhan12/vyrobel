@@ -14,6 +14,8 @@ use App\Models\Unit;
 use App\Models\User;
 use App\Support\Events\AuditEventRecorder;
 use App\Support\I18n\Locales;
+use App\Support\Mail\MailSafetyGuard;
+use App\Support\Mail\UndeliverableRecipients;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +26,7 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * Invite flow (Auth Phase B). The operator invites someone into THEIR OWN organization (this service
@@ -81,7 +84,7 @@ class OwnerInviteService
      *
      * @param  list<string>  $unitIds  owner-only — units to assign on acceptance (ignored for staff)
      * @param  string  $trail  the audit action this send is recorded as (`owner_invite.sent`, or `.resent` from {@see resend()})
-     * @return array{invite: OwnerInvite, token: string}
+     * @return array{invite: OwnerInvite, token: string, mail: string}
      */
     public function invite(string $name, string $email, array $unitIds = [], ?float $commissionPct = null, string $role = 'owner', string $trail = 'owner_invite.sent'): array
     {
@@ -171,9 +174,39 @@ class OwnerInviteService
             return [$invite, $plain];
         });
 
-        Mail::to($email)->locale(Locales::resolve(Locales::organizationDefault((string) $invite->organization_id)))->send(new OwnerInviteMail($invite, $token, $name));
+        return ['invite' => $invite, 'token' => $token, 'mail' => $this->deliver($invite, $email, $token, $name)];
+    }
 
-        return ['invite' => $invite, 'token' => $token];
+    /**
+     * ⚠️⚠️ 2026-12-08 (his list: "saves the invitation but fails to send an email … Update the invitation status and confirmation
+     *    message to accurately reflect the email delivery status") — the email goes out AFTER the invite is committed, and what
+     *    happened to it is RECORDED on the invite: `sent` only when a real mail server took it ({@see MailSafetyGuard::sendingNow()}),
+     *    `not_sent` while email is off, `failed` when the mail server refused it or could not be reached.
+     *    🔬 Before: a mail-server error escaped as a RuntimeException AFTER the invite, the user and the owner were saved, and the
+     *    controller's catch told the operator "That email can't be invited — it may already have a Vyrobel account": untrue, and
+     *    the saved invite then sat in the list as if sent. Only a TRANSPORT failure is caught here; anything else is a bug and stays
+     *    loud. The log line names the invite, never the address (#28).
+     */
+    private function deliver(OwnerInvite $invite, string $email, string $token, string $name): string
+    {
+        $realSend = MailSafetyGuard::sendingNow();
+        // ⚠️ an address that can never receive mail (a reserved domain, or on the suppression list) is dropped by the mail listener
+        //    before sending, with no error — so it is read HERE, first: never recorded "sent" for a message nobody could receive
+        $undeliverable = UndeliverableRecipients::reason($email) !== null;
+        try {
+            Mail::to($email)->locale(Locales::resolve(Locales::organizationDefault((string) $invite->organization_id)))->send(new OwnerInviteMail($invite, $token, $name));
+            $status = match (true) {
+                $undeliverable => OwnerInvite::MAIL_UNDELIVERABLE,
+                $realSend => OwnerInvite::MAIL_SENT,
+                default => OwnerInvite::MAIL_NOT_SENT,
+            };
+        } catch (TransportExceptionInterface $e) {
+            Log::warning('owner invite: the email could not be sent', ['invite' => (string) $invite->getKey(), 'error' => class_basename($e)]);
+            $status = OwnerInvite::MAIL_FAILED;
+        }
+        $invite->forceFill(['mail_status' => $status, 'mail_status_at' => now()])->save();
+
+        return $status;
     }
 
     /**
@@ -323,7 +356,7 @@ class OwnerInviteService
      * through {@see invite()}, so the token discipline, the active-account refusal and the email are the same ones; units
      * that have gained an owner since are left out (an invite never moves a unit's owner).
      *
-     * @return array{invite: OwnerInvite, token: string}
+     * @return array{invite: OwnerInvite, token: string, mail: string}
      */
     public function resend(OwnerInvite $invite): array
     {

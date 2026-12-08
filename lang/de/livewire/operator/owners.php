@@ -35,7 +35,6 @@ return [
     'page_of' => 'Seite :page von :last',
     'invites_heading' => 'Offene Einladungen',
     'invites_sub' => 'Jede Person legt über den Link in ihrer E-Mail ein Passwort fest. Bis dahin kann der Link erneut gesendet oder widerrufen werden.',
-    'invite_sent_on' => 'Gesendet am :date',
     'link_expired' => 'Link abgelaufen',
     'invite_expires' => 'läuft am :date ab',
     'invite_pending' => 'ausstehend',

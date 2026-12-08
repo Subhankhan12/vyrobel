@@ -35,7 +35,6 @@ return [
     'page_of' => 'Lehekülg :page / :last',
     'invites_heading' => 'Ootel kutsed',
     'invites_sub' => 'Iga inimene määrab parooli oma e-kirjas oleva lingi kaudu. Seni saab lingi uuesti saata või tühistada.',
-    'invite_sent_on' => 'Saadetud: :date',
     'link_expired' => 'Link on aegunud',
     'invite_expires' => 'aegub :date',
     'invite_pending' => 'ootel',

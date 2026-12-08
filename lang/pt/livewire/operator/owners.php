@@ -35,7 +35,6 @@ return [
     'page_of' => 'Página :page de :last',
     'invites_heading' => 'Convites pendentes',
     'invites_sub' => 'Cada pessoa define uma palavra-passe através da ligação no seu e-mail. Até lá, a ligação pode ser reenviada ou cancelada.',
-    'invite_sent_on' => 'Enviado: :date',
     'link_expired' => 'Ligação expirada',
     'invite_expires' => 'expira: :date',
     'invite_pending' => 'pendente',

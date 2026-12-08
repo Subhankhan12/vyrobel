@@ -35,7 +35,6 @@ return [
     'page_of' => 'Страница :page от :last',
     'invites_heading' => 'Чакащи покани',
     'invites_sub' => 'Всеки задава парола от връзката в имейла си. Дотогава връзката може да бъде изпратена отново или оттеглена.',
-    'invite_sent_on' => 'Изпратена: :date',
     'link_expired' => 'Връзката е изтекла',
     'invite_expires' => 'изтича на :date',
     'invite_pending' => 'в изчакване',

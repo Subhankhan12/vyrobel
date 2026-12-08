@@ -35,7 +35,6 @@ return [
     'page_of' => 'Página :page de :last',
     'invites_heading' => 'Convites pendentes',
     'invites_sub' => 'Cada pessoa define uma senha pelo link enviado por e-mail. Até lá, o link pode ser reenviado ou cancelado.',
-    'invite_sent_on' => 'Enviado em :date',
     'link_expired' => 'Link expirado',
     'invite_expires' => 'expira em :date',
     'invite_pending' => 'pendente',

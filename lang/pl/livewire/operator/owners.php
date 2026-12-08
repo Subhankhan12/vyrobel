@@ -35,7 +35,6 @@ return [
     'page_of' => 'Strona :page z :last',
     'invites_heading' => 'Oczekujące zaproszenia',
     'invites_sub' => 'Każda osoba ustawia hasło za pomocą linku z e-maila. Do tego czasu link można wysłać ponownie lub anulować.',
-    'invite_sent_on' => 'Wysłano: :date',
     'link_expired' => 'Link wygasł',
     'invite_expires' => 'wygasa: :date',
     'invite_pending' => 'oczekuje',

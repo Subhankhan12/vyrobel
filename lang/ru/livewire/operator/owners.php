@@ -35,7 +35,6 @@ return [
     'page_of' => 'Страница :page из :last',
     'invites_heading' => 'Ожидающие приглашения',
     'invites_sub' => 'Каждый задаёт пароль по ссылке из письма. До этого ссылку можно отправить ещё раз или отменить.',
-    'invite_sent_on' => 'Отправлено :date',
     'link_expired' => 'Срок ссылки истёк',
     'invite_expires' => 'истекает :date',
     'invite_pending' => 'в ожидании',

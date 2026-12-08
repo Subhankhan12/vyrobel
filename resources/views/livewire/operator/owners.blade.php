@@ -322,7 +322,20 @@
                                         <div class="vyo-invite-name">{{ $invite['name'] }} <span class="vyo-role">{{ $invite['role'] }}</span></div>
                                         <div class="vyo-invite-meta">
                                             <span>{{ $invite['email'] }}</span>
-                                            <span>{{ __('livewire/operator/owners.invite_sent_on', ['date' => $invite['sent']]) }}</span>
+                                            {{-- 2026-12-08 — "Sent" only when its email was handed to a mail server; otherwise what really happened --}}
+                                            @if ($invite['mail'] === 'sent')
+                                                <span>{{ __('livewire/operator/owners.invite_emailed_on', ['date' => $invite['mail_on']]) }}</span>
+                                            @elseif ($invite['mail'] === 'failed')
+                                                <span class="is-late">{{ __('livewire/operator/owners.invite_email_failed', ['date' => $invite['mail_on']]) }}</span>
+                                            @elseif ($invite['mail'] === 'undeliverable')
+                                                <span>{{ __('livewire/operator/owners.invite_made_on', ['date' => $invite['sent']]) }}</span>
+                                                <span class="is-late">{{ __('livewire/operator/owners.invite_undeliverable') }}</span>
+                                            @elseif ($invite['mail'] === 'not_sent')
+                                                <span>{{ __('livewire/operator/owners.invite_made_on', ['date' => $invite['sent']]) }}</span>
+                                                <span class="is-late">{{ __('livewire/operator/owners.invite_not_emailed') }}</span>
+                                            @else
+                                                <span>{{ __('livewire/operator/owners.invite_made_on', ['date' => $invite['sent']]) }}</span>
+                                            @endif
                                             <span class="{{ $invite['expired'] ? 'is-late' : '' }}">{{ $invite['expired'] ? __('livewire/operator/owners.link_expired') : ($invite['expires'] ? __('livewire/operator/owners.invite_expires', ['date' => $invite['expires']]) : __('livewire/operator/owners.invite_pending')) }}</span>
                                             @if ($invite['units'] > 0)<span>{{ trans_choice('livewire/operator/owners.invite_units', $invite['units'], ['count' => $invite['units']]) }}</span>@endif
                                             @if ($invite['commission'])<span>{{ __('livewire/operator/owners.invite_commission', ['commission' => $invite['commission']]) }}</span>@endif
@@ -603,7 +616,16 @@
                         <div class="vyo-sent">
                             <span class="vyo-sent-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
                             {{-- ⚠️ D-MAIL-CLAIMS (2026-11-11): "We emailed <address> a link" only while email IS sent from Vyrobel; otherwise the invite is saved and nothing went out --}}
-                            @if (($vySent['mail_sends'] ?? true) === false)
+                            @if (($vySent['mail'] ?? null) === 'failed')
+                                {{-- 2026-12-08 — the mail server refused it or could not be reached: saved, nobody told, Resend tries again --}}
+                                <h3 class="vy-modal-title" id="vyo-sent-t">{{ __('livewire/operator/owners.saved_title') }}</h3>
+                                <p class="vyo-sent-sub">{!! __('livewire/operator/owners.failed_text', ['email' => e($vySent['email'] ?? '')]) !!}</p>
+                                <p class="vyo-sent-note">{!! __('livewire/operator/owners.failed_note') !!}</p>
+                            @elseif (($vySent['mail'] ?? null) === 'undeliverable')
+                                <h3 class="vy-modal-title" id="vyo-sent-t">{{ __('livewire/operator/owners.saved_title') }}</h3>
+                                <p class="vyo-sent-sub">{!! __('livewire/operator/owners.undeliverable_text', ['email' => e($vySent['email'] ?? '')]) !!}</p>
+                                <p class="vyo-sent-note">{!! __('livewire/operator/owners.undeliverable_note') !!}</p>
+                            @elseif (($vySent['mail_sends'] ?? true) === false)
                                 <h3 class="vy-modal-title" id="vyo-sent-t">{{ __('livewire/operator/owners.saved_title') }}</h3>
                                 <p class="vyo-sent-sub">{!! __('livewire/operator/owners.saved_text', ['email' => e($vySent['email'] ?? '')]) !!}</p>
                                 <p class="vyo-sent-note">{!! __('livewire/operator/owners.saved_note') !!}</p>
@@ -614,7 +636,8 @@
                             @endif
                         </div>
                         <div class="vy-modal-foot">
-                            <a class="vy-btn vy-btn--ghost" href="{{ route('app.owners.invite.preview') }}" target="_blank" rel="noopener">{{ __('livewire/operator/owners.preview_email') }}</a>
+                            {{-- the email of the role just invited (2026-12-08: it always previewed the Owner one) --}}
+                            <a class="vy-btn vy-btn--ghost" href="{{ route('app.owners.invite.preview', ['role' => in_array($vySent['role'] ?? null, ['owner', 'manager', 'accountant'], true) ? $vySent['role'] : 'owner']) }}" target="_blank" rel="noopener">{{ __('livewire/operator/owners.preview_email') }}</a>
                             <button type="button" class="vy-btn vy-btn--accent" x-on:click="sentOpen = false" autofocus>{{ __('common.done') }}</button>
                         </div>
                     </div>

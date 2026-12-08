@@ -73,18 +73,19 @@ it('⚠️⚠️ gives an invite only units inside the properties the person may
 
 it('⚠️ resends a waiting invite with a fresh link — only with your password — and records it', function () {
     emailIsBeingSent();   // D-MAIL-CLAIMS: this path SAYS an email was sent, so email must be sent
+    // (an address that can receive email: a `.test` one is now refused as undeliverable — OwnerInviteDeliveryTest, 2026-12-08)
     $s = seedScenario(1);
     $admin = owpAdmin($s);
-    opfInvite($s, $admin, ['name' => 'Marisol Vaz', 'email' => 'marisol@owner.test', 'role' => 'owner', 'commission_pct' => '15'])
+    opfInvite($s, $admin, ['name' => 'Marisol Vaz', 'email' => 'marisol@probe-inbox.net', 'role' => 'owner', 'commission_pct' => '15'])
         ->assertSessionHasNoErrors();
-    $invite = OwnerInvite::query()->where('email', 'marisol@owner.test')->firstOrFail();
+    $invite = OwnerInvite::query()->where('email', 'marisol@probe-inbox.net')->firstOrFail();
     $firstHash = (string) $invite->token_hash;
 
     $this->actingAs($admin)->post(route('app.owners.invites.resend', $invite->id))->assertSessionHasErrors('current_password');
     expect((string) $invite->fresh()->token_hash)->toBe($firstHash);
 
     $this->actingAs($admin)->post(route('app.owners.invites.resend', $invite->id), ['current_password' => 'password'])
-        ->assertSessionHas('owners_notice', fn (string $m): bool => str_contains($m, 'marisol@owner.test'));
+        ->assertSessionHas('owners_notice', fn (string $m): bool => str_contains($m, 'marisol@probe-inbox.net'));
 
     $fresh = $invite->fresh();
     expect((string) $fresh->token_hash)->not->toBe($firstHash)
@@ -124,15 +125,15 @@ it('⚠️⚠️ resends without a unit that gained an owner since — the secon
     emailIsBeingSent();   // D-MAIL-CLAIMS: this path SAYS an email was sent, so email must be sent
     $s = seedScenario(2);
     $admin = owpAdmin($s);
-    opfInvite($s, $admin, ['name' => 'Two Units', 'email' => 'two@owner.test', 'role' => 'owner',
+    opfInvite($s, $admin, ['name' => 'Two Units', 'email' => 'two@probe-inbox.net', 'role' => 'owner',
         'unit_ids' => [$s['units'][0]->id, $s['units'][1]->id]])->assertSessionHasNoErrors();
     $s['units'][0]->update(['owner_id' => owpOwner($s)->id]);
 
-    $invite = OwnerInvite::query()->where('email', 'two@owner.test')->firstOrFail();
+    $invite = OwnerInvite::query()->where('email', 'two@probe-inbox.net')->firstOrFail();
     $this->actingAs($admin)->post(route('app.owners.invites.resend', $invite->id), ['current_password' => 'password'])
         ->assertSessionHas('owners_notice');
 
-    expect(OwnerInvite::query()->where('email', 'two@owner.test')->where('status', 'pending')->firstOrFail()->assigned_unit_ids)
+    expect(OwnerInvite::query()->where('email', 'two@probe-inbox.net')->where('status', 'pending')->firstOrFail()->assigned_unit_ids)
         ->toBe([(string) $s['units'][1]->id]);
 })->group('money');
 

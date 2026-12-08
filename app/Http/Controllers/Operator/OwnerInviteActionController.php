@@ -56,6 +56,12 @@ class OwnerInviteActionController extends Controller
             return $this->back($request, $model)->with('owners_error', __('php/http/controllers/operator/owner_invite_action_controller.cannot_resend'));
         }
 
+        // ⚠️ 2026-12-08 — the mail server refused it or could not be reached: said, never "Invite re-sent" (the invite records it too)
+        if (in_array($result['mail'], [OwnerInvite::MAIL_FAILED, OwnerInvite::MAIL_UNDELIVERABLE], true)) {
+            return $this->back($request, $model)->with('owners_error', __('php/http/controllers/operator/owner_invite_action_controller.'
+                .($result['mail'] === OwnerInvite::MAIL_FAILED ? 'resend_mail_failed' : 'resend_undeliverable'), ['email' => $model->email]));
+        }
+
         $expiresAt = $result['invite']->expires_at;
 
         return $this->back($request, $model)->with('owners_notice', $expiresAt !== null

@@ -35,7 +35,6 @@ return [
     'page_of' => 'Página :page de :last',
     'invites_heading' => 'Invitaciones pendientes',
     'invites_sub' => 'Cada persona establece una contraseña desde el enlace de su correo. Hasta entonces, el enlace se puede volver a enviar o cancelar.',
-    'invite_sent_on' => 'Enviada el :date',
     'link_expired' => 'Enlace caducado',
     'invite_expires' => 'caduca el :date',
     'invite_pending' => 'pendiente',

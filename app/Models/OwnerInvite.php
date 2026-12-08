@@ -40,7 +40,21 @@ class OwnerInvite extends Model
         'status',
         'expires_at',
         'accepted_at',
+        'mail_status',
+        'mail_status_at',
     ];
+
+    /** What happened to the invite's email (2026-12-08): handed to a real mail server. */
+    public const MAIL_SENT = 'sent';
+
+    /** Email is off (production's mailer is `log` until mail is switched on): saved, and nobody was told. */
+    public const MAIL_NOT_SENT = 'not_sent';
+
+    /** The mail server refused it or could not be reached: saved, nobody was told, Resend can try again. */
+    public const MAIL_FAILED = 'failed';
+
+    /** The address can never receive mail (a reserved domain, or on the suppression list): saved, nothing sent. */
+    public const MAIL_UNDELIVERABLE = 'undeliverable';
 
     /**
      * @var list<string>
@@ -57,6 +71,7 @@ class OwnerInvite extends Model
             'commission_pct' => 'decimal:2',
             'expires_at' => 'datetime',
             'accepted_at' => 'datetime',
+            'mail_status_at' => 'datetime',
         ];
     }
 

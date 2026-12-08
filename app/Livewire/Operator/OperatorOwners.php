@@ -369,6 +369,9 @@ class OperatorOwners extends Component
                 default => __('php/livewire/operator/operator_owners.role_owner'),
             },
             'sent' => $i->created_at?->translatedFormat(LocalDate::pattern('j M')) ?? '',
+            // what happened to its email (2026-12-08), as recorded on the invite — null on an older invite: nothing claimed
+            'mail' => in_array($i->mail_status, [OwnerInvite::MAIL_SENT, OwnerInvite::MAIL_NOT_SENT, OwnerInvite::MAIL_FAILED, OwnerInvite::MAIL_UNDELIVERABLE], true) ? $i->mail_status : null,
+            'mail_on' => ($i->mail_status_at ?? $i->created_at)?->translatedFormat(LocalDate::pattern('j M')) ?? '',
             'expires' => $i->expires_at?->translatedFormat(LocalDate::pattern('j M Y')),
             'expired' => $i->expires_at !== null && $i->expires_at->isPast(),
             'units' => count($i->assigned_unit_ids ?? []),

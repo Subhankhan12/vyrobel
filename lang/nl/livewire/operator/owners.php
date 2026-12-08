@@ -35,7 +35,6 @@ return [
     'page_of' => 'Pagina :page van :last',
     'invites_heading' => 'Openstaande uitnodigingen',
     'invites_sub' => 'Elke persoon stelt een wachtwoord in via de link in de e-mail. Tot die tijd kan de link opnieuw worden verstuurd of worden geannuleerd.',
-    'invite_sent_on' => 'Verstuurd op :date',
     'link_expired' => 'Link verlopen',
     'invite_expires' => 'verloopt op :date',
     'invite_pending' => 'in afwachting',

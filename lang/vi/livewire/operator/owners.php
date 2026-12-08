@@ -35,7 +35,6 @@ return [
     'page_of' => 'Trang :page trên :last',
     'invites_heading' => 'Lời mời đang chờ',
     'invites_sub' => 'Mỗi người đặt mật khẩu qua liên kết trong email. Trước đó, bạn có thể gửi lại hoặc hủy liên kết.',
-    'invite_sent_on' => 'Đã gửi: :date',
     'link_expired' => 'Liên kết đã hết hạn',
     'invite_expires' => 'hết hạn: :date',
     'invite_pending' => 'đang chờ',

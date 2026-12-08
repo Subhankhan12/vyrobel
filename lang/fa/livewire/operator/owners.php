@@ -35,7 +35,6 @@ return [
     'page_of' => 'صفحه :page از :last',
     'invites_heading' => 'دعوت‌های در انتظار',
     'invites_sub' => 'هر فرد با پیوند داخل ایمیل خود رمز عبور تعیین می‌کند. تا آن زمان می‌توان پیوند را دوباره ارسال یا لغو کرد.',
-    'invite_sent_on' => 'ارسال: :date',
     'link_expired' => 'پیوند منقضی‌شده',
     'invite_expires' => 'انقضا: :date',
     'invite_pending' => 'در انتظار',

@@ -35,7 +35,6 @@ return [
     'page_of' => '第 :page 页，共 :last 页',
     'invites_heading' => '待接受的邀请',
     'invites_sub' => '每位受邀者通过邮件中的链接设置密码。在此之前，可以重新发送或取消该链接。',
-    'invite_sent_on' => '发送时间：:date',
     'link_expired' => '链接已过期',
     'invite_expires' => '到期：:date',
     'invite_pending' => '待处理',

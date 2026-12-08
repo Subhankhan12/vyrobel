@@ -35,7 +35,6 @@ return [
     'page_of' => 'Pagina :page di :last',
     'invites_heading' => 'Inviti in attesa',
     'invites_sub' => 'Ogni persona imposta una password dal link ricevuto via e-mail. Fino ad allora il link può essere inviato di nuovo o annullato.',
-    'invite_sent_on' => 'Inviato: :date',
     'link_expired' => 'Link scaduto',
     'invite_expires' => 'scadenza: :date',
     'invite_pending' => 'in attesa',
