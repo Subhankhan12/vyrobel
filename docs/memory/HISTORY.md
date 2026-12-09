@@ -2015,7 +2015,8 @@ FULL · render 929 pages × 10 languages 0 problems · 63 pages × 7 languages f
   - **Changing only the URL's `#` does not reload the page** — a screenshot after it showed the old page; reload with a query string.
   - **`zsh` does not split an unquoted variable** — `phpstan analyse $files` passed one long path and said nothing useful; use `xargs`.
   - **GitHub's image is not the host.** Its Gates found what neither local engine could: without gmp/bcmath the push library's notice was thrown into every send. Production has both (read from the host) — but the fix belongs in the code (a logger), not only in the image. Read the remote run to the end before saying "GitHub is green": I first reported it running, and it failed.
-- **Then (V):** `33aea1d3` (the push logger, `push:check`, `Dockerfile.ci`, a test, R2-PUSH-M35) → both engines 5,525 / 46,007 / 0 / 0 / 0 → **`rel_DC @ 33aea1d3`** (3 files, no migration, swap 4 ms at 12:46:22 UTC, public checks 13 / 0 / 0 around it) → pushed. D-REL2-HASH-REWRITE closed.
+- **Then (V):** `33aea1d3` (the push logger, `push:check`, `Dockerfile.ci`, a test, R2-PUSH-M35) → both engines 5,525 / 46,007 / 0 / 0 / 0 → **`rel_DC @ 33aea1d3`** (3 files, no migration, swap 4 ms at 12:46:22 UTC, public checks 13 / 0 / 0 around it). Stop 4 then found **my own memory text quoting the two fake keys** (STATE, OPEN, RULES) — GitHub would have refused again; the three unpushed commits were rewritten to shorten the quotes (`33aea1d3` → `8922c891`, docs only), so D-REL2-HASH-REWRITE stays open in a second form.
+  - **A secret-shaped string is one wherever it is written.** I removed the fake keys from the test and then quoted them in the lesson about them. Describe a key's shape (`sk_test_` + 24 characters); never paste one, in code, docs or commit messages.
 
 ## 2 · Mistakes to learn from (each one cited above)
 
