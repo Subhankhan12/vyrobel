@@ -308,7 +308,8 @@ it('never surfaces a guest catalog entry on the operator or owner preferences sc
 
     // ⚠️ 17 since ADMIN 01 · PHASE 3 added the operator's always-on `support_access` notice (break-glass) — nothing to
     //    do with this gate, which is the guest realm; the count moved because the OPERATOR catalog grew.
-    expect($operator)->toHaveCount(17);
+    // ⚠️ 18 since Release 2 · C (VY-19): `overbooking_conflict` — a channel booking that arrives with no unit free.
+    expect($operator)->toHaveCount(18);
     // ⚠️ 11 since FIX 43 (R-ARCHIVE, F-24) added the owner's always-on property-archived notice — still
     // nothing to do with THIS gate, which is the guest realm; the count moved because the OWNER catalog
     // grew, exactly as it did at 10 for the arrival-secret REVEAL notification.

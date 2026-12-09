@@ -115,7 +115,7 @@ return [
         'new' => '        return Property::query()->findOrFail($id);',
         'tests' => [['file' => $chx, 'filter' => 'changes nothing from a read-only workspace']]],
     ['id' => 'R2-CHX-M19', 'name' => 'A read-only workspace connects a property', 'file' => $controller,
-        'old' => "        return app(OperatorWorkspace::class)->isReadOnly() ? \$this->back('channels_error', __(self::T.'read_only')) : null;",
+        'old' => "        return app(OperatorWorkspace::class)->isReadOnly() ? \$this->back('channels_error', __('php/http/controllers/operator/channel_connection_controller.read_only')) : null;",
         'new' => '        return null;',
         'tests' => [['file' => $chx, 'filter' => 'changes nothing from a read-only workspace']]],
 

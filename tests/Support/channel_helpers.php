@@ -113,8 +113,32 @@ if (! function_exists('drainSync')) {
             'connection' => 'database',
             '--queue' => 'sync',
             '--stop-when-empty' => true,
-            '--memory' => VY_QUEUE_WORKER_MEMORY_MB,
+            '--memory' => vyQueueWorkerMemoryMb(),
         ]);
+    }
+}
+
+if (! function_exists('vyQueueWorkerMemoryMb')) {
+    /**
+     * ⚠️ PHP'S LIMIT AS IT IS NOW, never below the constant. `lang:check` and `lang:todo` raise `memory_limit` to 1G for the
+     *    rest of the process, so a fixed 512 sat BELOW PHP's real limit late in a full run: 🔬 2026-12-09, Vy19's two webhook
+     *    tests failed only in the full suite — the worker ran ONE job (the ARI push), saw 565 MB ≥ 512 and stopped, leaving
+     *    the booking import `pending` with 0 attempts. Same trap as above, a new way in.
+     */
+    function vyQueueWorkerMemoryMb(): int
+    {
+        $limit = trim((string) ini_get('memory_limit'));
+        if ($limit === '' || $limit === '-1') {
+            return 1 << 20;   // no PHP limit: no worker limit either
+        }
+        $mb = match (strtolower(substr($limit, -1))) {
+            'g' => (int) $limit * 1024,
+            'm' => (int) $limit,
+            'k' => intdiv((int) $limit, 1024),
+            default => intdiv((int) $limit, 1048576),
+        };
+
+        return max(VY_QUEUE_WORKER_MEMORY_MB, $mb);
     }
 }
 

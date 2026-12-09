@@ -89,7 +89,7 @@ class SendPaymentFailedReminders extends Command
      */
     private function renewers(string $organizationId): array
     {
-        $userIds = Membership::query()->withoutGlobalScopes()
+        $userIds = Membership::query()   // a tenancy-linking pivot: no tenant scope to drop
             ->where('organization_id', $organizationId)->where('status', 'active')->pluck('user_id');
 
         $registrar = app(PermissionRegistrar::class);

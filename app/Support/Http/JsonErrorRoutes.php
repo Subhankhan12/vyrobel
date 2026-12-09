@@ -28,6 +28,11 @@ final class JsonErrorRoutes
         'booking.quote',
         'booking.book',
         'booking.confirmation',
+        // Release 2 · B — push on this browser: the Notification Preferences page's script reads every answer. As a redirect, a refused
+        // request would have been followed to an HTML page answering 200, which the script would have taken for success.
+        'app.push.store',
+        'app.push.destroy',
+        'app.push.test',
     ];
 
     public static function matches(Request $request): bool

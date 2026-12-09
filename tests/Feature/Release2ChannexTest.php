@@ -98,7 +98,7 @@ it('finishes a connect that failed half way without making a second property in 
     $fake->failCreating = 'rate_plan';
 
     $channel = app(ChannexSetupService::class)->start($s['property']);
-    Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'sync', '--once' => true, '--memory' => VY_QUEUE_WORKER_MEMORY_MB]);
+    Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'sync', '--once' => true, '--memory' => vyQueueWorkerMemoryMb()]);
     expect($channel->fresh()->status)->not->toBe('connected')
         ->and(SyncJob::query()->where('type', 'channex_connect')->value('status'))->toBe('failed');
 
@@ -174,7 +174,7 @@ it('does not acknowledge a booking that could not be imported, and the page can 
 
     postChannexWebhook($channel, channexBookingPayload())->assertStatus(202);
     foreach (range(1, 5) as $ignored) {
-        Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'sync', '--once' => true, '--memory' => VY_QUEUE_WORKER_MEMORY_MB]);
+        Artisan::call('queue:work', ['connection' => 'database', '--queue' => 'sync', '--once' => true, '--memory' => vyQueueWorkerMemoryMb()]);
         Carbon::setTestNow(now()->addMinutes(10));
     }
     $dead = SyncJob::query()->where('type', 'booking_import')->firstOrFail();

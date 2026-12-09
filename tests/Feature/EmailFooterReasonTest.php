@@ -119,6 +119,8 @@ it('⚠️ every template extending the layout resolves to a TRUE reason — the
         'owner-email-change' => 'email_change', 'admin-email-change' => 'email_change', 'guest-password-reset' => 'security',
         'account-deletion' => 'account', 'verify-email' => 'account', 'maintenance-cost-report' => 'account',
         'waitlist-notification' => 'waitlist',
+        // Release 2 · A7 — to the people who manage billing, about their own workspace's subscription.
+        'subscription-payment-failed' => 'account',
         // Deliberately undeclared → the generic-true line: `notification` carries any feed event, and `winback`
         // is pure marketing which supplies its own footer.
         // ⚠️ `operator-guest-message` is NOT undeclared. It is a property writing to a guest about their stay, so
