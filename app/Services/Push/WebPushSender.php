@@ -11,6 +11,7 @@ use GuzzleHttp\Client as GuzzleClient;
 use Minishlink\WebPush\Subscription;
 use Minishlink\WebPush\WebPush;
 use Psr\Http\Client\ClientInterface;
+use Psr\Log\LoggerInterface;
 use Throwable;
 
 /**
@@ -68,6 +69,11 @@ final class WebPushSender implements PushSender
             ]],
             ['TTL' => self::TTL_SECONDS],
             $this->http ?? new GuzzleClient(['timeout' => 10, 'connect_timeout' => 5, 'allow_redirects' => false, 'http_errors' => false]),
+            // ⚠️ A LOGGER, so the library's requirement check LOGS instead of calling trigger_error(): with neither gmp nor bcmath
+            //    it raises an E_USER_NOTICE ("highly recommended … GMP or BCMath"), which Laravel turns into an ErrorException —
+            //    every send then failed with 'ErrorException'. 🔬 2026-12-09: GitHub's image has neither and the real-sender test
+            //    failed there only; this Mac and production have both. Slower maths is fine; a push that never leaves is not.
+            logger: app(LoggerInterface::class),
         );
     }
 }

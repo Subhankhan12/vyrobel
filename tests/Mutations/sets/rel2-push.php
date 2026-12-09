@@ -171,4 +171,8 @@ return [
         'old' => '@if (\\App\\Support\\Push\\WebPushConfig::ready()) data-push-signout=',
         'new' => '@if (true) data-push-signout=',
         'tests' => [['file' => $wp, 'filter' => 'removes every push device on a password change']]],
+    ['id' => 'R2-PUSH-M35', 'name' => 'The push library gets no logger (its GMP/BCMath notice is thrown into every send)', 'file' => 'app/Services/Push/WebPushSender.php',
+        'old' => '            logger: app(LoggerInterface::class),',
+        'new' => '',
+        'tests' => [['file' => $wp, 'filter' => 'hands the push library a logger']]],
 ];

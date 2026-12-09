@@ -36,6 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libzip-dev libxml2-dev libsodium-dev \
         libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
         libicu-dev \
+        libgmp-dev \
         default-mysql-client \
     && rm -rf /var/lib/apt/lists/*
 
@@ -50,6 +51,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 #  ⚠️ pcntl  → Horizon forks its workers. §7.5.1(c): the FUNCTIONS must also be callable, which the
 #              contract script checks — this image sets no disable_functions, so they are.
 RUN docker-php-ext-install -j"$(nproc)" pdo_mysql zip sodium pcntl
+
+# ── gmp + bcmath — the production host has both (🔬 read 2026-12-09 from its php84 binary). Optional for the app: the web-push and
+#    JWT libraries fall back to plain-PHP maths without them, and the push sender hands the library a logger so the "install GMP or
+#    BCMath" notice is logged, not thrown. Installed here so this image matches the host rather than hiding a difference.
+RUN docker-php-ext-install -j"$(nproc)" gmp bcmath
 
 # ── ⚠️ §7.5.1(a) — ext-redis, the trap `composer check-platform-reqs` CANNOT SEE ────────────────────
 # config/database.php:148 defaults REDIS_CLIENT to `phpredis`, which is this C extension — and it is NOT

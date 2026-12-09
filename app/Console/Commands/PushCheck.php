@@ -35,6 +35,8 @@ class PushCheck extends Command
         $this->line('  VAPID_PRIVATE_KEY: '.(WebPushConfig::privateKey() !== '' ? 'set (the value is not shown)' : 'not set'));
         $this->line('  sender address (VAPID_SUBJECT, or the site): '.WebPushConfig::subject());
         $this->line('  devices with push on: '.PushSubscription::query()->count());
+        // Optional: without either, the push library's maths falls back to plain PHP — slower, still correct (it is logged, never fatal).
+        $this->line('  maths speed-up (gmp or bcmath): '.(extension_loaded('gmp') || extension_loaded('bcmath') ? 'present' : 'missing — pushes still work, more slowly'));
 
         if ($problems !== []) {
             foreach ($problems as $problem) {

@@ -27,7 +27,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Jose\Component\Core\JWK;
 use Jose\Component\Signature\Algorithm\ES256;
+use Minishlink\WebPush\Utils;
 use Minishlink\WebPush\VAPID;
+use Psr\Log\LoggerInterface;
 
 uses(DatabaseTransactions::class);
 
@@ -324,6 +326,21 @@ it('asks for push only for a person with a device, and holds it in their quiet h
     config(['services.webpush.private_key' => null]);                                      // the keys gone: nothing pushes
     $user->forceFill(['quiet_hours_start' => null, 'quiet_hours_end' => null])->save();
     expect(wpNotice('new_booking')->via($user))->not->toContain(WebPushChannel::class);
+});
+
+// ── 5b. 🔬 2026-12-09 — GitHub's image has neither gmp nor bcmath: the library's "install GMP or BCMath" notice went through
+//    trigger_error(), Laravel threw it, and the real sender failed every push with 'ErrorException' — on GitHub only.
+it('hands the push library a logger — its "install GMP or BCMath" notice is logged, never thrown into a send', function () {
+    wpKeys();
+    $sender = new WebPushSender(new GuzzleClient(['handler' => HandlerStack::create(new MockHandler([new Response(201)]))]));
+    $client = (fn () => $this->client())->call($sender);
+    $logger = (fn () => $this->logger)->call($client);
+    expect($logger)->toBeInstanceOf(LoggerInterface::class);
+
+    // The danger it removes, on the library's own notice path: with no logger the notice is an exception in this app.
+    $notice = new ReflectionMethod(Utils::class, 'logNotice');
+    expect(fn () => $notice->invoke(null, 'It is highly recommended to install the GMP or BCMath extension', null))->toThrow(ErrorException::class);
+    expect(fn () => $notice->invoke(null, 'It is highly recommended to install the GMP or BCMath extension', $logger))->not->toThrow(Throwable::class);
 });
 
 // ── 6. The REAL sender: the request captured, the signature checked, the message decrypted with the device's key ─────────────────
