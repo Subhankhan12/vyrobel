@@ -164,7 +164,11 @@
                         </div>
 
                         <template x-for="item in timeline" :key="item.key">
-                            <div class="vy-tc-item">
+                            {{-- ⚠️ `vy-tc-entry`, never `vy-tc-item`: the operator layout styles `.vy-tc-item` for the guest Inbox's
+                                 reservation strip (an inline flex chip) — under that name every run here shrank to its text, so a
+                                 bubble's 76% limit was taken of the bubble itself (2026-12-10: short lines wrapped, own runs ended
+                                 at different edges). --}}
+                            <div class="vy-tc-entry">
                                 <template x-if="item.type === 'day'">
                                     <div class="vy-tc-day"><span x-text="item.label"></span></div>
                                 </template>
@@ -191,7 +195,7 @@
                                                         </div>
                                                     </template>
                                                     <template x-if="m.body && editing !== m.id">
-                                                        <p class="vy-tc-bubble"><span x-text="m.body"></span><span class="vy-tc-edited" x-show="m.edited">{{ __('livewire/operator/team-chat.edited') }}</span></p>
+                                                        <p class="vy-tc-bubble" dir="auto"><span x-text="m.body"></span><span class="vy-tc-edited" x-show="m.edited">{{ __('livewire/operator/team-chat.edited') }}</span></p>
                                                     </template>
                                                     <template x-if="editing === m.id">
                                                         <div class="vy-tc-edit" @click.stop>
@@ -276,7 +280,12 @@
                                             </template>
                                             <span class="vy-tc-meta">
                                                 <span x-text="clockOf(item.items[item.items.length - 1])"></span>
-                                                <span x-show="item.mine && item.items.some(m => m.id === lastMineId)" x-text="receipt"></span>
+                                                <span class="vy-tc-receipt" :class="{ 'is-seen': receiptSeen }" x-show="item.mine && item.items.some(m => m.id === lastMineId)">
+                                                    <span x-text="receipt"></span>
+                                                    {{-- one tick = sent, two = seen; the word beside it is what a screen reader hears --}}
+                                                    <svg x-show="!receiptSeen" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                                                    <svg x-show="receiptSeen" width="17" height="14" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12.5L7 17l9.5-9.5"/><path d="M12 16l1 1 9.5-9.5"/></svg>
+                                                </span>
                                             </span>
                                         </div>
                                     </div>
@@ -680,6 +689,11 @@
                         if (this.messages[i].mine && !this.messages[i].pending) return this.messages[i].id;
                     }
                     return null;
+                },
+                /** Your last message has been read by at least one other member (the two-tick state). */
+                get receiptSeen() {
+                    const id = this.lastMineId;
+                    return !!id && !!this.current && this.reads.some((r) => r.message_id && r.message_id >= id);
                 },
                 get receipt() {
                     const id = this.lastMineId;
@@ -1301,7 +1315,7 @@
     /* avatars */
     .vy-tc-av { width: 42px; height: 42px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--vy-avatar-bg, #F0A57A); color: var(--vy-on-peach, #5A2A12); font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
     .vy-tc-av.is-group { background: rgba(194, 65, 12, 0.10); color: var(--vy-accent-text); }
-    .vy-tc-av--sm { width: 28px; height: 28px; font-size: 10.5px; align-self: flex-end; margin-bottom: 20px; }
+    .vy-tc-av--sm { width: 28px; height: 28px; font-size: 10.5px; align-self: flex-end; margin-bottom: 20px; }   /* 20 = the meta line (16) + its 2px margin + the 2px gap: the avatar sits beside the run's LAST bubble */
     .vy-tc-av--lg { width: 40px; height: 40px; }
     .vy-tc-av--xl { width: 64px; height: 64px; font-size: 20px; }
 
@@ -1325,20 +1339,30 @@
     .vy-tc-hello strong { color: var(--vy-ink); font-size: 15px; }
     .vy-tc-day { display: flex; justify-content: center; margin: 14px 0 8px; }
     .vy-tc-day span { padding: 4px 12px; border-radius: var(--vy-r-pill); background: rgba(255, 255, 255, 0.7); border: 1px solid var(--vy-hairline); font-size: 11.5px; font-weight: 600; color: var(--vy-muted); }
-    .vy-tc-run { display: flex; gap: 8px; align-items: flex-end; margin: 4px 0; max-width: 100%; }
+    /* ── Messages — the guest Inbox's bubble (CRM standard: 10×14 padding, 16px corners with a 6px tail, 13.5/1.5 text, the
+          cream received plate and the brand gradient for your own), grouped like a modern chat: a run of one sender's messages
+          keeps its sender-side corners tight and only the run's first bubble opens full. Logical corners, so Arabic mirrors. */
+    .vy-tc-entry { display: block; min-width: 0; }
+    .vy-tc-run { display: flex; gap: 8px; align-items: flex-end; margin: 6px 0; width: 100%; min-width: 0; }
     .vy-tc-run.is-mine { justify-content: flex-end; }
-    .vy-tc-run-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: min(76%, 560px); align-items: flex-start; }
+    .vy-tc-run-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: min(76%, 560px); align-items: flex-start; }
     .vy-tc-run.is-mine .vy-tc-run-body { align-items: flex-end; }
-    .vy-tc-who { margin: 0 0 1px 12px; font-size: 11.5px; font-weight: 600; color: var(--vy-muted); }
-    .vy-tc-msg { display: flex; flex-direction: column; gap: 4px; max-width: 100%; align-items: inherit; }
-    .vy-tc-bubble { margin: 0; padding: 9px 14px; border-radius: 18px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; color: var(--vy-ink); border: 1px solid var(--vy-hairline); box-shadow: 0 1px 2px rgba(120, 70, 40, 0.05); }
-    .vy-tc-run:not(.is-mine) .vy-tc-msg:last-child .vy-tc-bubble { border-bottom-left-radius: 6px; }
-    .vy-tc-run.is-mine .vy-tc-bubble { background: var(--vy-grad); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(194, 65, 12, 0.18); }
-    .vy-tc-run.is-mine .vy-tc-msg:last-child .vy-tc-bubble { border-bottom-right-radius: 6px; }
+    .vy-tc-who { margin: 0 0 2px; margin-inline-start: 14px; font-size: 11.5px; font-weight: 600; color: var(--vy-muted); }
+    .vy-tc-msg { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 100%; align-items: inherit; }
+    /* ⚠️ `break-word`, never `anywhere`: a word is split only when it cannot fit on a line of its own (a long link), and the
+          bubble's narrowest size stays its longest word — `anywhere` let a squeezed bubble cut ordinary words mid-way. */
+    .vy-tc-bubble { margin: 0; width: fit-content; max-width: 100%; padding: 10px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; text-align: start; background: rgba(255, 252, 248, 0.92); color: var(--vy-ink); border: 1px solid var(--vy-glass-border, var(--vy-hairline)); box-shadow: 0 1px 2px rgba(120, 70, 40, 0.06); }
+    .vy-tc-run:not(.is-mine) .vy-tc-bubble { border-start-start-radius: 6px; border-end-start-radius: 6px; }
+    .vy-tc-run:not(.is-mine) .vy-tc-msg:first-of-type .vy-tc-bubble { border-start-start-radius: 16px; }
+    .vy-tc-run.is-mine .vy-tc-bubble { background: var(--vy-grad); color: #fff; border-color: transparent; box-shadow: var(--vy-shadow-accent, 0 2px 8px rgba(194, 65, 12, 0.18)); border-start-end-radius: 6px; border-end-end-radius: 6px; }
+    .vy-tc-run.is-mine .vy-tc-msg:first-of-type .vy-tc-bubble { border-start-end-radius: 16px; }
     .vy-tc-msg.is-pending { opacity: .7; }
     .vy-tc-msg.is-failed .vy-tc-bubble { background: rgba(192, 57, 43, 0.12); color: #8E2A1F; }
     .vy-tc-failed { margin: 0; font-size: 12px; color: #8E2A1F; }
-    .vy-tc-meta { display: inline-flex; gap: 4px; margin: 1px 6px 0; font-size: 11px; color: var(--vy-faint); font-variant-numeric: tabular-nums; }
+    .vy-tc-meta { display: inline-flex; align-items: center; gap: 4px; margin: 2px 4px 0; font-size: 10.5px; line-height: 16px; color: var(--vy-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .vy-tc-receipt { display: inline-flex; align-items: center; gap: 3px; }
+    .vy-tc-receipt svg { flex: none; }
+    .vy-tc-receipt.is-seen { color: var(--vy-accent-text); }
     .vy-tc-progress { display: block; width: 140px; height: 3px; border-radius: 3px; background: rgba(120, 70, 40, 0.12); overflow: hidden; }
     .vy-tc-progress span { display: block; height: 100%; background: var(--vy-accent); transition: width .2s ease; }
 

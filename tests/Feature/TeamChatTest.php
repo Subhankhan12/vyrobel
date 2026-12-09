@@ -1082,3 +1082,30 @@ it('⚠️ gives every back-office page the desktop notification — counts only
     expect($page)->toContain("store.get(DESKTOP_KEY) === 'on'")->toContain("tag: 'vy-messages'")->toContain('window.Notification.requestPermission()')
         ->toContain('VyLive.desktopNotify()');
 });
+
+// ⚠️ 2026-12-10 (his "fix the message bubble sizing and text wrapping … incoming left, outgoing right"): the run wrapper was
+// `vy-tc-item`, a name the operator layout already styles for the guest Inbox's reservation strip (`display: inline-flex` at
+// 11.5px) — so every run shrank to its own text, a bubble's 76% limit was taken of that shrunken width, short lines wrapped and
+// your own runs ended at different edges. And `overflow-wrap: anywhere` let a squeezed bubble cut ordinary words mid-way.
+it('⚠️ lays the conversation out with its own names — a run spans the stream, a word breaks only when it cannot fit, each bubble reads in its own direction', function () {
+    $s = tcWorld();
+    $page = (string) $this->actingAs($s['anna'])->get(route('app.inbox.team'))->assertOk()->getContent();
+
+    // the layout still styles `.vy-tc-item` (the Inbox strip) — so the chat must never wear that name
+    expect($page)->toContain('.vy-tc-item {')
+        ->and($page)->not->toContain('class="vy-tc-item"')
+        ->and($page)->toContain('<div class="vy-tc-entry">')
+        ->and($page)->toMatch('~\.vy-tc-entry \{ display: block;~')
+        ->and($page)->toMatch('~\.vy-tc-run \{[^}]*width: 100%;~');
+
+    expect(preg_match('~\.vy-tc-bubble \{([^}]*)\}~', $page, $m))->toBe(1);
+    expect($m[1])->toContain('overflow-wrap: break-word')->not->toContain('anywhere')->toContain('width: fit-content');
+
+    // the tail sits on the run's LAST bubble: msgs are the run body's only <div>s, `:last-child` would be the meta line
+    expect($page)->toContain('.vy-tc-run:not(.is-mine) .vy-tc-msg:first-of-type .vy-tc-bubble')
+        ->and($page)->not->toContain('.vy-tc-msg:last-child .vy-tc-bubble');
+
+    // a message reads in its own direction (English in an Arabic page keeps its full stop at the end), and the receipt has its ticks
+    expect($page)->toContain('<p class="vy-tc-bubble" dir="auto">')
+        ->and($page)->toContain('get receiptSeen()')->toContain("'is-seen': receiptSeen");
+});
