@@ -7,7 +7,7 @@ It runs on Laravel 13 · PHP 8.4 · **MariaDB 11.8.9 on production** (MySQL 8 lo
 roles in teams mode · ULIDs · Pest. **Live and public on https://vyrobel.com, with 0 customers** (15 internal test
 organisations). The map is `docs/memory/SYSTEMS.md`.
 
-**LATEST (2026-12-08) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_DA @ cb113993`**: Release 1 of his 8 December list (the rack follow-ups, the owner's special-rate line, the schedule and upload fixes, the Reservations and Roles alignment, the invite-email statuses). **Release 2 is next — Stripe (two key sets + one switch, his keys), push, Channex channels** (`briefs/LIST-2026-12-08.md`, OPEN's 2026-12-08 block). Before it, **`rel_CZ @ 84fef4c8`**: the Codex small jobs
+**LATEST (2026-12-09) — read `docs/memory/STATE.md`'s top section first.** Live on **`rel_DB @ f8c24611`** (GitHub `main` = **`70ee2d09`**, the same shipped files — the eleven commits were rewritten to get past GitHub's push protection, OPEN D-REL2-HASH-REWRITE): **Release 2 of his 8 December list — Stripe (two key sets + `STRIPE_MODE`, webhook checks, card pages, 7 days' grace then read-only, the desk payment link, an hourly reconcile, `stripe:preflight`/`stripe:setup`), push notifications (`minishlink/web-push`), channels through Channex (Booking.com, Airbnb, Expedia, Vrbo) and VY-19.** ⚠️ **All of it is dormant until HIS keys:** `ops/secrets.sh push-keys`, `ops/secrets.sh channex` (then one staging connect — the checkpoint; everything Channex was built from its docs only), `ops/secrets.sh stripe-test` (live Stripe still behind F5). ⚠️ **New rule (RULES 2026-12-09): never commit a key-shaped test fixture — GitHub refuses the push; and run the WHOLE suite before calling a part done.** Before it, **`rel_DA @ cb113993`**: Release 1 of his 8 December list (the rack follow-ups, the owner's special-rate line, the schedule and upload fixes, the Reservations and Roles alignment, the invite-email statuses). Before it, **`rel_CZ @ 84fef4c8`**: the Codex small jobs
 (7 items; D-DEC4's public notice only), his four fixes (the rack prices and a one-booking nightly price; the Reservations list
 headers; Check rack inside New reservation; bulk Add shift), the hotels card, and the security updates (Symfony, the build
 tools, the passkey libraries). ⚠️ `rel_CY` failed on the host (no `/dev/fd`) and was removed, never live. Before it, **`rel_CX
@@ -18,8 +18,8 @@ no-shows skip channel bookings; owners' request photos private; the ping URL kep
 Left: D-VY28-UNSAFE-EVAL (a pass of its own), D-VILLA-PRICES-END and the old `.env` copies (his). Before it, `rel_CW @ c99b5c10`:
 VY-10 / VY-12's code side — HIS steps are one command each (`ops/secrets.sh mail | backup-passphrase | heartbeat | app-key`).
 ⚠️ **Both still wait on him — and FIRST on OPEN F15: `vyrobel.com` has NO MX/SPF/DKIM/DMARC record (V 2026-11-25).** Before them,
-`rel_CV` (VY-23 … VY-35), `rel_CU` (VY-01, VY-09, VY-11, VY-13 … VY-18), `rel_CS` (VY-02 … VY-08). **6 audit findings are still
-open — the list is in `OPEN.md`; VY-10 and VY-12 wait on his steps (F15 first, then F1, F2, F4 — one command each).**
+`rel_CV` (VY-23 … VY-35), `rel_CU` (VY-01, VY-09, VY-11, VY-13 … VY-18), `rel_CS` (VY-02 … VY-08). **5 audit findings are still
+open (VY-19 closed on `rel_DB`) — the list is in `OPEN.md`; VY-10 and VY-12 wait on his steps (F15 first, then F1, F2, F4 — one command each).**
 ⚠️ **D-VY23-PI-AT-CREATION must be fixed before any live Stripe key** (OPEN).
 **Read `RULES.md` Part 1 before pushing:** push hard stop 1 (repository private) is **waived while the repository stays public** —
 his word, 2026-11-14 — and stops 2–4 still run every time.
