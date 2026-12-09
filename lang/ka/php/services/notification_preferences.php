@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'სტუმარი ტოვებს შეფასებას 4 ვარსკვლავზე დაბალი ქულით',
     'channel_sync_error_label' => 'არხის სინქრონიზაციის შეცდომა',
     'channel_sync_error_description' => 'არხი სინქრონიზაციას წყვეტს',
+    'overbooking_conflict_label' => 'ჭარბი დაჯავშნა არხიდან',
+    'overbooking_conflict_description' => 'არხიდან შემოდის ჯავშანი, რომლისთვისაც თავისუფალი ოთახი არ არის',
     'new_device_login_label' => 'შესვლა ახალი მოწყობილობიდან',
     'new_device_login_description' => 'თქვენს ანგარიშში ახალი ადგილიდან შედიან',
     'daily_summary_label' => 'ყოველდღიური დილის შეჯამება',

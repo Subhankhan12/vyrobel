@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferenze di notifica',
     'paused_title' => 'Organizzazione in pausa — in sola lettura (ripresa: :date)',
     'paused_sub' => 'È possibile visualizzare tutto, ma non modificare nulla: i canali hanno smesso di vendere, le nuove prenotazioni e le modifiche sono disattivate. Gli ospiti in casa possono comunque effettuare il check-out.',
+    'payment_grace_title' => 'L’ultimo pagamento del Suo abbonamento non è riuscito — accesso completo fino alla data :date',
+    'payment_grace_sub' => 'Stripe riproverà ad addebitare la carta. È possibile pagare la fattura in sospeso in Fatturazione, con la stessa carta o con una nuova; dopo quella data l’organizzazione passa in sola lettura fino al pagamento.',
+    'payment_failed_title' => 'Pagamento dell’abbonamento non riuscito — l’organizzazione è in sola lettura',
+    'payment_failed_sub' => 'È possibile visualizzare tutto, ma non modificare nulla: le nuove prenotazioni e le modifiche sono disattivate e il sito di prenotazione è chiuso. Gli ospiti in casa possono comunque effettuare il check-out. Tutto si riapre non appena il pagamento va a buon fine.',
+    'update_payment' => 'Paga la fattura',
     'resume_now' => 'Riprendi ora',
 ];

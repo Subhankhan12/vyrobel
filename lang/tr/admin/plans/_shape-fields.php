@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'KDV (%) <span style="color: var(--ad-faint); font-weight: 400;">· isteğe bağlı</span>',
     'stripe_price_heading' => 'Stripe Price',
     'stripe_price_intro' => 'Price nesnesini Stripe panelinde oluşturun, ardından kimliğini buraya yapıştırın — bu panel onu oluşturamaz. Birim başına bir Price <strong>birim başına faturalandırma (per-unit), vergi davranışı hariç (exclusive)</strong> olmalıdır; sabit bir Price ise <strong>lisanslı (licensed), dahil (inclusive)</strong>. Bkz. <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe Price kimliği',
+    'stripe_price_id_label' => 'Stripe Price kimliği (test modu)',
+    'stripe_price_id_live_label' => 'Stripe Price kimliği (canlı mod)',
     'draft_not_offered' => 'Taslak — müşterilere sunulmuyor.',
 ];

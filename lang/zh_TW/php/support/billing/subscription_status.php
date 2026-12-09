@@ -8,6 +8,8 @@ return [
     'complimentary_until' => '免費贈送 · 至 :date',
     'complimentary_ended' => '贈送方案已結束',
     'trial_ended' => '免費試用已結束',
+    'past_due_grace' => '付款失敗 · :date 前可使用完整功能',
+    'past_due_read_only' => '付款失敗 · 唯讀',
     'canceled' => '已終止',
     'none' => '無訂閱',
 ];

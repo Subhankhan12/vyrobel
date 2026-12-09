@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'тип цены',
     'vat_pct' => 'НДС, %',
     'stripe_price_id' => 'ID цены Stripe',
+    'stripe_price_id_live' => 'ID цены Stripe (реальный режим)',
     'country' => 'страна',
     'default_locale' => 'язык',
     'billing_email' => 'эл. почта для счетов',

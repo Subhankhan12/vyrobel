@@ -29,6 +29,8 @@ return [
     'low_rating_description' => '房客留下低於 4 顆星的評價',
     'channel_sync_error_label' => '通路同步錯誤',
     'channel_sync_error_description' => '通路停止同步',
+    'overbooking_conflict_label' => '通路超額訂房',
+    'overbooking_conflict_description' => '收到通路訂房但已無空房',
     'new_device_login_label' => '新裝置登入',
     'new_device_login_description' => '您的帳號從新的地方登入',
     'daily_summary_label' => '每日早晨摘要',

@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'MwSt.-Satz in % <span style="color: var(--ad-faint); font-weight: 400;">· optional</span>',
     'stripe_price_heading' => 'Stripe-Preis',
     'stripe_price_intro' => 'Legen Sie den Preis im Stripe-Dashboard an und fügen Sie dann hier seine ID ein — diese Seite kann ihn nicht anlegen. Ein Preis pro Einheit muss <strong>Abrechnung pro Einheit, Steuerverhalten exklusiv</strong> sein; ein pauschaler <strong>lizenziert, inklusiv</strong>. Siehe <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe-Preis-ID',
+    'stripe_price_id_label' => 'Stripe-Preis-ID (Testmodus)',
+    'stripe_price_id_live_label' => 'Stripe-Preis-ID (Live-Modus)',
     'draft_not_offered' => 'Entwurf — wird Kunden nicht angeboten.',
 ];

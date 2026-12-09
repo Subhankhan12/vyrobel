@@ -36,6 +36,7 @@ return [
     'type_portfolio' => '포트폴리오',
     'terms_title' => '예약 약관 — :property',
     'privacy_title' => '개인정보 안내 — :property',
+    'payment_link_title' => '카드 결제',
     'terms_required' => '계속하려면 예약 약관과 개인정보 안내에 동의하세요.',
     'terms_changed' => '숙소에서 예약 약관을 변경했습니다. 약관을 다시 읽고 동의한 후 계속하세요.',
     'checkout_page_stale' => '이 페이지가 오랫동안 열려 있어 최신 상태가 아닙니다. 입력하신 정보를 확인하고 다시 확정해 주세요.',

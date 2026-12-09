@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'hinnastamise viis',
     'vat_pct' => 'KM %',
     'stripe_price_id' => 'Stripe’i hinna ID',
+    'stripe_price_id_live' => 'Stripe’i hinna ID (reaalrežiim)',
     'country' => 'riik',
     'default_locale' => 'keel',
     'billing_email' => 'arvelduse e-post',

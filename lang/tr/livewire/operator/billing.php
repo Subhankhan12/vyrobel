@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Ücretsiz paketiniz sona erdi. Tam erişimi yeniden etkinleştirmek için aşağıdan bir paket seçin.',
     'trial_ended' => 'Deneme süreniz sona erdi. Tam erişimi yeniden etkinleştirmek için aşağıdan bir paket seçin.',
     'choose_a_plan' => 'Abone olmak için bir paket seçin.',
+    'past_due_grace_line' => 'Son ödemeniz başarısız oldu. Stripe kartı yeniden deneyecek; :date tarihine kadar tam erişiminiz sürer, ardından kuruluş fatura ödenene kadar salt okunur olur.',
+    'past_due_read_only_line' => 'Son ödemeniz başarısız oldu ve 7 günlük ek süre doldu: kuruluş, fatura ödenene kadar salt okunur.',
+    'pay_open_invoice' => 'Açık faturayı öde',
     'disclaimer' => 'Fiyatlandırma kesinleşene kadar fiyatlar geçicidir. Abonelikler Stripe üzerinden güvenle faturalandırılır — kart bilgileriniz hiçbir zaman Vyrobel sistemlerine ulaşmaz ve test modunda ücret alınmaz.',
     'dev_expire_trial' => 'Yalnızca test · deneme süresini bitir',
 ];

@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'Offert · jusqu’au :date',
     'complimentary_ended' => 'Formule offerte terminée',
     'trial_ended' => 'Essai terminé',
+    'past_due_grace' => 'Paiement échoué · accès complet jusqu’au :date',
+    'past_due_read_only' => 'Paiement échoué · lecture seule',
     'canceled' => 'Résilié',
     'none' => 'Aucun abonnement',
 ];

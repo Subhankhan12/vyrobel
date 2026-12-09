@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => '부가세 % <span style="color: var(--ad-faint); font-weight: 400;">· 선택 사항</span>',
     'stripe_price_heading' => 'Stripe 가격',
     'stripe_price_intro' => 'Stripe 대시보드에서 가격을 만든 후 여기에 ID를 붙여 넣으세요 — 이 패널에서는 만들 수 없습니다. 객실당 가격은 <strong>단위당 청구, 세금 별도</strong>여야 하고, 정액 가격은 <strong>라이선스 방식, 세금 포함</strong>이어야 합니다. <code>docs/BILLING-STRIPE-PRICES.md</code>를 참조하세요.',
-    'stripe_price_id_label' => 'Stripe 가격 ID',
+    'stripe_price_id_label' => 'Stripe 가격 ID(테스트 모드)',
+    'stripe_price_id_live_label' => 'Stripe 가격 ID(라이브 모드)',
     'draft_not_offered' => '초안 — 고객사에 제공되지 않습니다.',
 ];

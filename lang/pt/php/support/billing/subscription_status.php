@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'De cortesia · até :date',
     'complimentary_ended' => 'Plano de cortesia terminado',
     'trial_ended' => 'Período de teste terminado',
+    'past_due_grace' => 'Pagamento falhado · acesso total até :date',
+    'past_due_read_only' => 'Pagamento falhado · só de leitura',
     'canceled' => 'Cancelada',
     'none' => 'Sem subscrição',
 ];

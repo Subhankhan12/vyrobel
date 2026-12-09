@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Një vizitor lë një vlerësim me më pak se 4 yje',
     'channel_sync_error_label' => 'Gabim sinkronizimi i kanalit',
     'channel_sync_error_description' => 'Një kanal ndalon sinkronizimin',
+    'overbooking_conflict_label' => 'Mbirezervim nga kanali',
+    'overbooking_conflict_description' => 'Mbërrin një rezervim nga kanali pa asnjë dhomë të lirë',
     'new_device_login_label' => 'Hyrje nga një pajisje e re',
     'new_device_login_description' => 'Llogaria juaj hyn nga një vend i ri',
     'daily_summary_label' => 'Përmbledhja e mëngjesit çdo ditë',

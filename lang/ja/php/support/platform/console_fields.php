@@ -22,6 +22,7 @@ return [
     'pricing_type' => '料金体系',
     'vat_pct' => 'VAT税率（%）',
     'stripe_price_id' => 'Stripe価格ID',
+    'stripe_price_id_live' => 'Stripe価格ID（本番）',
     'country' => '国',
     'default_locale' => '言語',
     'billing_email' => '請求先メールアドレス',

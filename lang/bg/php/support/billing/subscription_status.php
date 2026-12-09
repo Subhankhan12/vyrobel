@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'Комплиментарен план · до :date',
     'complimentary_ended' => 'Комплиментарният план е изтекъл',
     'trial_ended' => 'Пробният период е изтекъл',
+    'past_due_grace' => 'Неуспешно плащане · пълен достъп до :date',
+    'past_due_read_only' => 'Неуспешно плащане · само за четене',
     'canceled' => 'Прекратен',
     'none' => 'Няма абонамент',
 ];

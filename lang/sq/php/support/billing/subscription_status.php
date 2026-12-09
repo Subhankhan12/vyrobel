@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'Plan falas · deri më :date',
     'complimentary_ended' => 'Plani falas përfundoi',
     'trial_ended' => 'Prova falas përfundoi',
+    'past_due_grace' => 'Pagesa dështoi · qasje e plotë deri më :date',
+    'past_due_read_only' => 'Pagesa dështoi · vetëm për lexim',
     'canceled' => 'Anuluar',
     'none' => 'Pa abonim',
 ];

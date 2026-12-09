@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Teie tasuta plaan on lõppenud. Täieliku ligipääsu taastamiseks valige allpool plaan.',
     'trial_ended' => 'Teie prooviperiood on lõppenud. Täieliku ligipääsu taastamiseks valige allpool plaan.',
     'choose_a_plan' => 'Abonemendi alustamiseks valige plaan.',
+    'past_due_grace_line' => 'Teie viimane makse ebaõnnestus. Stripe proovib kaarti uuesti debiteerida; teil on täielik ligipääs kuni :date, seejärel muutub organisatsioon ainult vaatamiseks, kuni arve on tasutud.',
+    'past_due_read_only_line' => 'Teie viimane makse ebaõnnestus ja 7-päevane ajapikendus on läbi: organisatsioon on ainult vaatamiseks, kuni arve on tasutud.',
+    'pay_open_invoice' => 'Tasu avatud arve',
     'disclaimer' => 'Hinnad on ajutised, kuni me hinnastuse lõplikult paika paneme. Abonemente arveldatakse turvaliselt Stripe’i kaudu — Vyrobel ei näe kunagi teie kaardiandmeid ja testrežiimis tasu ei võeta.',
     'dev_expire_trial' => 'Ainult testimiseks · lõpeta prooviperiood',
 ];

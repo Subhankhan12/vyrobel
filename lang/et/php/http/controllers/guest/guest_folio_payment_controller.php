@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Selle broneeringu eest ei ole midagi tasuda.',
     'start_failed' => 'Makset ei õnnestunud alustada — proovige uuesti.',
+    'processing' => 'Selle broneeringu kaardimakse on juba töötlemisel. Tulemus ilmub siia peagi.',
 ];

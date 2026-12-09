@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'ДДС % <span style="color: var(--ad-faint); font-weight: 400;">· по избор</span>',
     'stripe_price_heading' => 'Цена в Stripe',
     'stripe_price_intro' => 'Създайте цената (Price) в таблото на Stripe и поставете идентификатора ѝ тук – този панел не може да я създаде. Цената на единица трябва да е с <strong>таксуване на единица, данъкът не е включен (exclusive)</strong>; фиксираната – <strong>лицензна (licensed), с включен данък (inclusive)</strong>. Вижте <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe Price ID',
+    'stripe_price_id_label' => 'Stripe Price ID (тестов режим)',
+    'stripe_price_id_live_label' => 'Stripe Price ID (реален режим)',
     'draft_not_offered' => 'Чернова – не се предлага на клиентите.',
 ];

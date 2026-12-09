@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => '增值税率（%）<span style="color: var(--ad-faint); font-weight: 400;">· 可选</span>',
     'stripe_price_heading' => 'Stripe 价格',
     'stripe_price_intro' => '请在 Stripe 管理平台中创建价格，然后将其 ID 粘贴到这里——本面板无法创建价格。按房间计价的价格必须为<strong>按单位计费、税费行为为不含税</strong>；固定价格则必须为<strong>许可计费、含税</strong>。请参阅 <code>docs/BILLING-STRIPE-PRICES.md</code>。',
-    'stripe_price_id_label' => 'Stripe 价格 ID',
+    'stripe_price_id_label' => 'Stripe 价格 ID（测试模式）',
+    'stripe_price_id_live_label' => 'Stripe 价格 ID（正式模式）',
     'draft_not_offered' => '草稿——不向客户提供。',
 ];

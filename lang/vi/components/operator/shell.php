@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Tùy chọn thông báo',
     'paused_title' => 'Tổ chức đang tạm dừng — chỉ đọc đến :date',
     'paused_sub' => 'Bạn có thể xem mọi thứ nhưng không thể thay đổi gì: các kênh đã ngừng bán, đặt phòng mới và chỉnh sửa đều bị tắt. Khách đang lưu trú vẫn có thể trả phòng.',
+    'payment_grace_title' => 'Lần thanh toán gói đăng ký gần nhất không thành công — toàn quyền truy cập đến :date',
+    'payment_grace_sub' => 'Stripe sẽ thử trừ tiền thẻ lại. Bạn có thể thanh toán hóa đơn còn mở trên trang “Gói & hóa đơn”, bằng thẻ cũ hoặc thẻ mới; sau ngày đó, tổ chức sẽ chuyển sang chế độ chỉ đọc cho đến khi hóa đơn được thanh toán.',
+    'payment_failed_title' => 'Thanh toán gói đăng ký không thành công — tổ chức đang ở chế độ chỉ đọc',
+    'payment_failed_sub' => 'Bạn có thể xem mọi thứ nhưng không thể thay đổi gì: đặt phòng mới và chỉnh sửa đều bị tắt, trang đặt phòng đã đóng. Khách đang lưu trú vẫn có thể trả phòng. Mọi thứ sẽ mở lại ngay khi thanh toán thành công.',
+    'update_payment' => 'Thanh toán hóa đơn',
     'resume_now' => 'Tiếp tục ngay',
 ];

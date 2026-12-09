@@ -22,6 +22,7 @@ return [
     'pricing_type' => '计价方式',
     'vat_pct' => '增值税率（%）',
     'stripe_price_id' => 'Stripe 价格 ID',
+    'stripe_price_id_live' => 'Stripe 价格 ID（正式）',
     'country' => '国家/地区',
     'default_locale' => '语言',
     'billing_email' => '计费邮箱',

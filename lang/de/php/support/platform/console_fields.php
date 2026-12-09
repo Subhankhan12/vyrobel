@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'Preismodell',
     'vat_pct' => 'MwSt. (%)',
     'stripe_price_id' => 'Stripe-Preis-ID',
+    'stripe_price_id_live' => 'Stripe-Preis-ID (Live)',
     'country' => 'Land',
     'default_locale' => 'Sprache',
     'billing_email' => 'Rechnungs-E-Mail',

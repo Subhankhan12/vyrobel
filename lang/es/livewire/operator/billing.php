@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Su plan de cortesía ha terminado. Elija un plan a continuación para recuperar el acceso completo.',
     'trial_ended' => 'Su prueba gratuita ha terminado. Elija un plan a continuación para recuperar el acceso completo.',
     'choose_a_plan' => 'Elija un plan para suscribirse.',
+    'past_due_grace_line' => 'Falló su último pago. Stripe volverá a intentar el cobro en la tarjeta; mantiene el acceso completo hasta el :date y después la organización pasa a solo lectura hasta que se pague la factura.',
+    'past_due_read_only_line' => 'Falló su último pago y terminó el periodo de gracia de 7 días: la organización está en modo de solo lectura hasta que se pague la factura.',
+    'pay_open_invoice' => 'Pagar la factura pendiente',
     'disclaimer' => 'Los precios son provisionales mientras cerramos los definitivos. Las suscripciones se facturan de forma segura a través de Stripe — los datos de su tarjeta nunca pasan por Vyrobel, y en modo de prueba no se cobra nada.',
     'dev_expire_trial' => 'Solo pruebas · finalizar prueba gratuita',
 ];

@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'Portföy',
     'terms_title' => 'Rezervasyon koşulları — :property',
     'privacy_title' => 'Gizlilik bildirimi — :property',
+    'payment_link_title' => 'Kartla ödeme',
     'terms_required' => 'Devam etmek için lütfen rezervasyon koşullarını ve gizlilik bildirimini kabul edin.',
     'terms_changed' => 'Tesis rezervasyon koşullarını güncelledi. Devam etmek için lütfen yeniden okuyun ve kabul edin.',
     'checkout_page_stale' => 'Bu sayfa bir süredir açıktı ve güncelliğini yitirdi. Lütfen bilgilerinizi kontrol edip yeniden onaylayın.',

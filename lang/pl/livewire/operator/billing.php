@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Plan gratisowy dobiegł końca. Wybierz plan poniżej, aby przywrócić pełny dostęp.',
     'trial_ended' => 'Okres testowy dobiegł końca. Wybierz plan poniżej, aby przywrócić pełny dostęp.',
     'choose_a_plan' => 'Wybierz plan, aby wykupić subskrypcję.',
+    'past_due_grace_line' => 'Ostatnia płatność nie powiodła się. Stripe ponowi próbę obciążenia karty; pełny dostęp pozostaje do :date, potem organizacja będzie tylko do odczytu, dopóki faktura nie zostanie opłacona.',
+    'past_due_read_only_line' => 'Ostatnia płatność nie powiodła się, a 7-dniowy okres karencji minął: organizacja jest tylko do odczytu, dopóki faktura nie zostanie opłacona.',
+    'pay_open_invoice' => 'Opłać otwartą fakturę',
     'disclaimer' => 'Ceny są tymczasowe do czasu ustalenia cennika. Subskrypcje są rozliczane bezpiecznie przez Stripe – dane karty nigdy nie trafiają do systemu Vyrobel, a w trybie testowym nic nie jest pobierane.',
     'dev_expire_trial' => 'Tylko test · zakończ okres testowy',
 ];

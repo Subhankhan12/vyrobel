@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Essa reserva não tem nada em aberto.',
     'start_failed' => 'Não foi possível iniciar o pagamento — tente novamente.',
+    'processing' => 'Um pagamento com cartão desta reserva já está sendo processado. O resultado aparecerá aqui em instantes.',
 ];

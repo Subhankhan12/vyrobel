@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'ΦΠΑ % <span style="color: var(--ad-faint); font-weight: 400;">· προαιρετικό</span>',
     'stripe_price_heading' => 'Τιμή Stripe',
     'stripe_price_intro' => 'Δημιουργήστε την τιμή (Price) στον πίνακα εργαλείων του Stripe και επικολλήστε εδώ το ID της — αυτή η φόρμα δεν μπορεί να τη δημιουργήσει. Μια τιμή ανά μονάδα πρέπει να έχει <strong>τιμολόγηση ανά μονάδα (per-unit) και φόρο εκτός τιμής (exclusive)</strong>, ενώ μια σταθερή τιμή πρέπει να έχει <strong>μοντέλο licensed και φόρο εντός τιμής (inclusive)</strong>. Δείτε το <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID τιμής Stripe',
+    'stripe_price_id_label' => 'ID τιμής Stripe (δοκιμαστική λειτουργία)',
+    'stripe_price_id_live_label' => 'ID τιμής Stripe (πραγματική λειτουργία)',
     'draft_not_offered' => 'Πρόχειρο — δεν προσφέρεται στους πελάτες.',
 ];

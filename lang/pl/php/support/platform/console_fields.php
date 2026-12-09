@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'model cenowy',
     'vat_pct' => 'stawka VAT (%)',
     'stripe_price_id' => 'identyfikator ceny Stripe',
+    'stripe_price_id_live' => 'identyfikator ceny Stripe (na żywo)',
     'country' => 'kraj',
     'default_locale' => 'język',
     'billing_email' => 'e-mail do rozliczeń',

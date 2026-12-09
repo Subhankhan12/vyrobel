@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Uw kosteloze pakket is afgelopen. Kies hieronder een pakket om weer volledige toegang te krijgen.',
     'trial_ended' => 'Uw proefperiode is afgelopen. Kies hieronder een pakket om weer volledige toegang te krijgen.',
     'choose_a_plan' => 'Kies een pakket om een abonnement af te sluiten.',
+    'past_due_grace_line' => 'Uw laatste betaling is mislukt. Stripe probeert de kaart opnieuw te belasten; u houdt volledige toegang tot :date, daarna wordt de organisatie alleen-lezen tot de factuur is betaald.',
+    'past_due_read_only_line' => 'Uw laatste betaling is mislukt en de respijtperiode van 7 dagen is voorbij: de organisatie is alleen-lezen tot de factuur is betaald.',
+    'pay_open_invoice' => 'Openstaande factuur betalen',
     'disclaimer' => 'De prijzen zijn voorlopig zolang we ze nog vaststellen. Abonnementen worden veilig via Stripe gefactureerd — uw kaartgegevens komen nooit bij Vyrobel, en in testmodus wordt niets afgeschreven.',
     'dev_expire_trial' => 'Alleen test · proefperiode laten verlopen',
 ];

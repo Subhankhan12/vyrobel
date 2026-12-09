@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'model harga',
     'vat_pct' => 'PPN %',
     'stripe_price_id' => 'ID harga Stripe',
+    'stripe_price_id_live' => 'ID harga Stripe (live)',
     'country' => 'negara',
     'default_locale' => 'bahasa',
     'billing_email' => 'email penagihan',

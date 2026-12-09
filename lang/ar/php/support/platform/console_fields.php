@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'التسعير',
     'vat_pct' => 'نسبة ضريبة القيمة المضافة',
     'stripe_price_id' => 'معرف سعر Stripe',
+    'stripe_price_id_live' => 'معرف سعر Stripe (الوضع الفعلي)',
     'country' => 'الدولة',
     'default_locale' => 'اللغة',
     'billing_email' => 'بريد الفوترة',

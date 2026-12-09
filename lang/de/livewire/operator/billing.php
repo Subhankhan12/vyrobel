@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Ihr kostenfreier Tarif ist beendet. Wählen Sie unten einen Tarif, um wieder vollen Zugriff zu erhalten.',
     'trial_ended' => 'Ihre Testphase ist beendet. Wählen Sie unten einen Tarif, um wieder vollen Zugriff zu erhalten.',
     'choose_a_plan' => 'Wählen Sie einen Tarif zum Abonnieren.',
+    'past_due_grace_line' => 'Ihre letzte Zahlung ist fehlgeschlagen. Stripe versucht erneut, die Karte zu belasten; Sie behalten vollen Zugriff bis :date, danach hat die Organisation nur noch Lesezugriff, bis die Rechnung bezahlt ist.',
+    'past_due_read_only_line' => 'Ihre letzte Zahlung ist fehlgeschlagen und die 7-tägige Nachfrist ist abgelaufen: Die Organisation hat nur noch Lesezugriff, bis die Rechnung bezahlt ist.',
+    'pay_open_invoice' => 'Offene Rechnung bezahlen',
     'disclaimer' => 'Die Preise sind vorläufig, solange wir sie festlegen. Abonnements werden sicher über Stripe abgerechnet — Ihre Kartendaten gelangen nie zu Vyrobel, und im Testmodus wird nichts belastet.',
     'dev_expire_trial' => 'Nur Test · Testphase beenden',
 ];

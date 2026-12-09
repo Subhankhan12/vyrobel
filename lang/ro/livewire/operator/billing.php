@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Planul dumneavoastră de cortesie s-a încheiat. Alegeți mai jos un plan pentru a reactiva accesul complet.',
     'trial_ended' => 'Perioada de încercare s-a încheiat. Alegeți mai jos un plan pentru a reactiva accesul complet.',
     'choose_a_plan' => 'Alegeți un plan pentru abonare.',
+    'past_due_grace_line' => 'Ultima plată a eșuat. Stripe va încerca din nou să debiteze cardul; păstrați accesul complet până la :date, apoi organizația trece în modul doar în citire până când factura este plătită.',
+    'past_due_read_only_line' => 'Ultima plată a eșuat, iar perioada de grație de 7 zile s-a încheiat: organizația este doar în citire până când factura este plătită.',
+    'pay_open_invoice' => 'Plată factură restantă',
     'disclaimer' => 'Prețurile sunt provizorii până la stabilirea prețurilor finale. Abonamentele sunt facturate securizat prin Stripe — datele cardului nu ajung niciodată la Vyrobel, iar în modul de testare nu se debitează nimic.',
     'dev_expire_trial' => 'Doar test · expirare perioadă de încercare',
 ];

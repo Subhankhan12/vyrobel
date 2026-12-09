@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'დღგ % <span style="color: var(--ad-faint); font-weight: 400;">· არასავალდებულო</span>',
     'stripe_price_heading' => 'Stripe Price',
     'stripe_price_intro' => 'შექმენით Price Stripe-ის მართვის პანელში, შემდეგ კი მისი ID აქ ჩასვით – ამ პანელს მისი შექმნა არ შეუძლია. ერთეულზე დაფუძნებული Price უნდა იყოს <strong>ერთეულზე ანგარიშსწორებით (per-unit), გადასახადი ფასში არ შედის (exclusive)</strong>; ფიქსირებული – <strong>ლიცენზირებული (licensed), გადასახადი ფასში შედის (inclusive)</strong>. იხ. <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe Price-ის ID',
+    'stripe_price_id_label' => 'Stripe Price-ის ID (სატესტო რეჟიმი)',
+    'stripe_price_id_live_label' => 'Stripe Price-ის ID (რეალური რეჟიმი)',
     'draft_not_offered' => 'მონახაზი – კლიენტებისთვის არ არის ხელმისაწვდომი.',
 ];

@@ -48,5 +48,10 @@ return [
     'notification_preferences' => '通知偏好设置',
     'paused_title' => '组织已暂停——:date 前为只读',
     'paused_sub' => '您可以查看所有内容，但无法做任何更改：渠道已停止销售，新预订和编辑均已关闭。在住客人仍可办理退房。',
+    'payment_grace_title' => '您上一次订阅付款失败——:date 前仍可完整使用',
+    'payment_grace_sub' => 'Stripe 将再次尝试从该银行卡扣款。您可以在“计费”页面支付未结发票，使用同一张卡或新卡均可；该日期之后，组织将变为只读，直到付款完成。',
+    'payment_failed_title' => '订阅付款失败——组织为只读',
+    'payment_failed_sub' => '您可以查看所有内容，但无法做任何更改：新预订和编辑均已关闭，预订页面也已关闭。在住客人仍可办理退房。付款成功后立即恢复。',
+    'update_payment' => '支付发票',
     'resume_now' => '立即恢复',
 ];

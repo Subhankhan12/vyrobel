@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Đặt phòng đó không còn khoản nào phải thanh toán.',
     'start_failed' => 'Chúng tôi không thể bắt đầu thanh toán — vui lòng thử lại.',
+    'processing' => 'Một khoản thanh toán thẻ cho đặt phòng này đang được xử lý. Kết quả sẽ sớm hiển thị tại đây.',
 ];

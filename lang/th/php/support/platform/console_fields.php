@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'รูปแบบราคา',
     'vat_pct' => 'อัตรา VAT %',
     'stripe_price_id' => 'รหัสราคาใน Stripe',
+    'stripe_price_id_live' => 'รหัสราคาใน Stripe (โหมดใช้งานจริง)',
     'country' => 'ประเทศ',
     'default_locale' => 'ภาษา',
     'billing_email' => 'อีเมลสำหรับเรียกเก็บเงิน',

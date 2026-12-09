@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'TVSH % <span style="color: var(--ad-faint); font-weight: 400;">· opsionale</span>',
     'stripe_price_heading' => 'Price në Stripe',
     'stripe_price_intro' => 'Krijoni objektin Price në panelin e Stripe, pastaj ngjitni këtu ID-në e tij — ky panel nuk mund ta krijojë. Një Price për njësi duhet të jetë <strong>me faturim për njësi (per-unit), me taksën të përjashtuar (exclusive)</strong>; një Price fiks <strong>me licencë (licensed), me taksën të përfshirë (inclusive)</strong>. Shihni <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID-ja e Price në Stripe',
+    'stripe_price_id_label' => 'ID-ja e Price në Stripe (modaliteti i testimit)',
+    'stripe_price_id_live_label' => 'ID-ja e Price në Stripe (modaliteti real)',
     'draft_not_offered' => 'Skicë — nuk u ofrohet klientëve.',
 ];

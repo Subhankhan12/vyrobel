@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'निःशुल्क प्लान · :date तक',
     'complimentary_ended' => 'निःशुल्क प्लान समाप्त',
     'trial_ended' => 'ट्रायल समाप्त',
+    'past_due_grace' => 'भुगतान विफल · :date तक पूरा एक्सेस',
+    'past_due_read_only' => 'भुगतान विफल · केवल देखने के लिए',
     'canceled' => 'रद्द',
     'none' => 'कोई सदस्यता नहीं',
 ];

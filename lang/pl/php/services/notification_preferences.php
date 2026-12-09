@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Gość wystawia opinię z oceną poniżej 4 gwiazdek',
     'channel_sync_error_label' => 'Błąd synchronizacji kanału',
     'channel_sync_error_description' => 'Kanał przestaje się synchronizować',
+    'overbooking_conflict_label' => 'Nadrezerwacja w kanale',
+    'overbooking_conflict_description' => 'Rezerwacja z kanału wpływa, gdy nie ma wolnego pokoju',
     'new_device_login_label' => 'Logowanie z nowego urządzenia',
     'new_device_login_description' => 'Ktoś loguje się na Państwa konto w nowym miejscu',
     'daily_summary_label' => 'Codzienne poranne podsumowanie',

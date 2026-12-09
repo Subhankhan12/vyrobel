@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'نسبة ضريبة القيمة المضافة % <span style="color: var(--ad-faint); font-weight: 400;">· اختياري</span>',
     'stripe_price_heading' => 'سعر Stripe (Price)',
     'stripe_price_intro' => 'يرجى إنشاء السعر (Price) في لوحة تحكم Stripe، ثم لصق معرفه هنا — لا يمكن لهذه اللوحة إنشاؤه. يجب أن يكون السعر لكل وحدة <strong>فوترة لكل وحدة (per-unit)، وسلوك ضريبي غير شامل (exclusive)</strong>؛ والسعر الثابت <strong>مرخص (licensed)، شامل (inclusive)</strong>. التفاصيل في <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'معرف سعر Stripe',
+    'stripe_price_id_label' => 'معرف سعر Stripe (وضع الاختبار)',
+    'stripe_price_id_live_label' => 'معرف سعر Stripe (الوضع الفعلي)',
     'draft_not_offered' => 'مسودة — غير معروضة على العملاء.',
 ];

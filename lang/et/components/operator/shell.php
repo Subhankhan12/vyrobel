@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Teavituste seaded',
     'paused_title' => 'Organisatsioon peatatud — ainult vaatamiseks kuni :date',
     'paused_sub' => 'Saate kõike vaadata, kuid midagi muuta ei saa: müük müügikanalites on peatatud, uued broneeringud ja muudatused on välja lülitatud. Majutatud külalisi saab endiselt välja registreerida.',
+    'payment_grace_title' => 'Teie viimane abonemendimakse ebaõnnestus — täielik ligipääs kuni :date',
+    'payment_grace_sub' => 'Stripe proovib kaarti uuesti debiteerida. Avatud arve saate tasuda lehel „Arveldus“ sama või uue kaardiga; pärast seda kuupäeva muutub organisatsioon ainult vaatamiseks, kuni arve on tasutud.',
+    'payment_failed_title' => 'Abonemendimakse ebaõnnestus — organisatsioon on ainult vaatamiseks',
+    'payment_failed_sub' => 'Saate kõike vaadata, kuid midagi muuta ei saa: uued broneeringud ja muudatused on välja lülitatud ning avalik broneerimisleht on suletud. Majutatud külalisi saab endiselt välja registreerida. Kõik avaneb uuesti kohe, kui makse läbi läheb.',
+    'update_payment' => 'Tasu arve',
     'resume_now' => 'Jätka kohe',
 ];

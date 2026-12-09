@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'Tasuta plaan · kuni :date',
     'complimentary_ended' => 'Tasuta plaan lõppenud',
     'trial_ended' => 'Prooviperiood lõppenud',
+    'past_due_grace' => 'Makse ebaõnnestus · täielik ligipääs kuni :date',
+    'past_due_read_only' => 'Makse ebaõnnestus · ainult vaatamiseks',
     'canceled' => 'Tühistatud',
     'none' => 'Abonementi pole',
 ];

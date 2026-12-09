@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Seu plano de cortesia terminou. Escolha um plano abaixo para reativar o acesso total.',
     'trial_ended' => 'Seu período de teste terminou. Escolha um plano abaixo para reativar o acesso total.',
     'choose_a_plan' => 'Escolha um plano para assinar.',
+    'past_due_grace_line' => 'Seu último pagamento falhou. A Stripe vai tentar cobrar o cartão novamente; você mantém o acesso total até :date e, depois, a organização fica em modo somente leitura até que a fatura seja paga.',
+    'past_due_read_only_line' => 'Seu último pagamento falhou e o prazo de carência de 7 dias terminou: a organização está em modo somente leitura até que a fatura seja paga.',
+    'pay_open_invoice' => 'Pagar a fatura em aberto',
     'disclaimer' => 'Os preços são provisórios enquanto definimos os preços finais. As assinaturas são cobradas com segurança pela Stripe — os dados do seu cartão nunca passam pela Vyrobel, e nada é cobrado em modo de teste.',
     'dev_expire_trial' => 'Somente teste · encerrar período de teste',
 ];

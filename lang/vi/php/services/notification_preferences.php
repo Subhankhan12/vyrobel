@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Có khách để lại đánh giá dưới 4 sao',
     'channel_sync_error_label' => 'Lỗi đồng bộ kênh',
     'channel_sync_error_description' => 'Có kênh ngừng đồng bộ',
+    'overbooking_conflict_label' => 'Bán vượt từ kênh',
+    'overbooking_conflict_description' => 'Có đặt phòng từ kênh nhưng không còn phòng trống',
     'new_device_login_label' => 'Đăng nhập từ thiết bị mới',
     'new_device_login_description' => 'Tài khoản của bạn được đăng nhập ở một nơi mới',
     'daily_summary_label' => 'Tóm tắt buổi sáng hằng ngày',

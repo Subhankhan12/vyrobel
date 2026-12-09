@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'VAT % <span style="color: var(--ad-faint); font-weight: 400;">· वैकल्पिक</span>',
     'stripe_price_heading' => 'Stripe प्राइस',
     'stripe_price_intro' => 'Stripe डैशबोर्ड में प्राइस बनाएँ, फिर उसकी आईडी यहाँ पेस्ट करें — यह पैनल इसे नहीं बना सकता। प्रति-कमरा प्राइस <strong>प्रति-यूनिट बिलिंग, टैक्स बिहेवियर एक्सक्लूसिव</strong> होना चाहिए; फ़्लैट प्राइस <strong>लाइसेंस्ड, इनक्लूसिव</strong>। देखें <code>docs/BILLING-STRIPE-PRICES.md</code>।',
-    'stripe_price_id_label' => 'Stripe प्राइस आईडी',
+    'stripe_price_id_label' => 'Stripe प्राइस आईडी (टेस्ट मोड)',
+    'stripe_price_id_live_label' => 'Stripe प्राइस आईडी (लाइव मोड)',
     'draft_not_offered' => 'ड्राफ़्ट — ग्राहकों को ऑफ़र नहीं किया जाता।',
 ];

@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Benachrichtigungseinstellungen',
     'paused_title' => 'Organisation pausiert — nur Lesezugriff bis :date',
     'paused_sub' => 'Sie können alles ansehen, aber nichts ändern: Die Kanäle verkaufen nicht mehr, neue Buchungen und Änderungen sind deaktiviert. Gäste im Haus können weiterhin auschecken.',
+    'payment_grace_title' => 'Ihre letzte Abonnementzahlung ist fehlgeschlagen — voller Zugriff bis :date',
+    'payment_grace_sub' => 'Stripe versucht erneut, die Karte zu belasten. Sie können die offene Rechnung unter „Abrechnung“ bezahlen, mit derselben oder einer neuen Karte; nach diesem Datum hat die Organisation nur noch Lesezugriff, bis die Rechnung bezahlt ist.',
+    'payment_failed_title' => 'Abonnementzahlung fehlgeschlagen — nur Lesezugriff',
+    'payment_failed_sub' => 'Sie können alles ansehen, aber nichts ändern: Neue Buchungen und Änderungen sind deaktiviert, und die Buchungsseite ist geschlossen. Gäste im Haus können weiterhin auschecken. Sobald die Zahlung durchgeht, ist alles wieder freigeschaltet.',
+    'update_payment' => 'Rechnung bezahlen',
     'resume_now' => 'Jetzt fortsetzen',
 ];

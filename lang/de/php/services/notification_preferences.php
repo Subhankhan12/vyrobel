@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Ein Gast hinterlässt eine Bewertung mit weniger als 4 Sternen',
     'channel_sync_error_label' => 'Sync-Fehler beim Kanal',
     'channel_sync_error_description' => 'Ein Kanal synchronisiert nicht mehr',
+    'overbooking_conflict_label' => 'Kanal-Überbuchung',
+    'overbooking_conflict_description' => 'Eine Kanalbuchung kommt an, aber kein Zimmer ist frei',
     'new_device_login_label' => 'Anmeldung von einem neuen Gerät',
     'new_device_login_description' => 'Ihr Konto wird an einem neuen Ort angemeldet',
     'daily_summary_label' => 'Tägliche Morgenübersicht',

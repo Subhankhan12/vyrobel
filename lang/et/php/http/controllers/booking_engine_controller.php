@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'Portfell',
     'terms_title' => 'Broneerimistingimused — :property',
     'privacy_title' => 'Privaatsusteade — :property',
+    'payment_link_title' => 'Kaardimakse',
     'terms_required' => 'Jätkamiseks nõustuge broneerimistingimuste ja privaatsusteatega.',
     'terms_changed' => 'Majutusasutus on oma broneerimistingimusi uuendanud. Jätkamiseks lugege need uuesti läbi ja nõustuge nendega.',
     'checkout_page_stale' => 'See leht oli mõnda aega avatud ja on aegunud. Kontrollige oma andmeid ja kinnitage uuesti.',

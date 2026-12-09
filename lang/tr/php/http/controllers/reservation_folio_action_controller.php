@@ -3,7 +3,17 @@
 // I18N-01 — tr translation of lang/en/php/http/controllers/reservation_folio_action_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'card_not_live' => 'Kart ödemeleri Stripe üzerinden (test modu) alınır — canlı anahtara geçildiğinde kullanılabilir olacak. Ön büroda hemen ödeme almak için nakit veya banka havalesi kaydedin.',
+    'card_link_ready' => 'Ödeme bağlantısı hazır — aşağıdan kopyalayıp misafire gönderin. Stripe onayladığında ödeme burada görünür.',
+    'card_link_nothing_due' => 'Bu rezervasyonda ödenecek tutar yok, bu nedenle ödeme bağlantısı oluşturulacak bir şey yok.',
+    'card_link_over_balance' => 'Ödeme bağlantısı en fazla kalan ödenecek tutar kadar olabilir: :amount.',
+    'card_link_no_stripe' => 'Kart ödemeleri için bu kuruluşun Stripe hesabının kurulmuş ve onaylanmış olması gerekir (Faturalandırma → Kartla ödeme kabulü). Bu arada nakit veya banka havalesi kaydedin.',
+    'card_link_failed' => 'Ödeme bağlantısı şu anda oluşturulamadı — lütfen bir dakika sonra tekrar deneyin.',
+    'card_link_processing' => 'Bu rezervasyon için bir kart ödemesi zaten işleniyor. Sonucu kısa süre içinde burada görünecek.',
+    'card_link_emailed' => 'Misafire e-postayla da gönderildi.',
+    'card_link_email_full_only' => 'E-postayla gönderilmedi: e-posta bakiyenin tamamını belirtir, bu yüzden yalnızca bakiyenin tamamı için oluşturulan bir bağlantıyla gönderilir.',
+    'card_link_email_no_address' => 'E-postayla gönderilmedi: misafirin kayıtlı e-posta adresi yok.',
+    'card_link_email_turned_off' => 'E-postayla gönderilmedi: ödeme e-postaları bu tesis için veya misafir tarafından kapatılmış.',
+    'card_link_email_mail_off' => 'E-postayla gönderilmedi: bu sunucuda e-posta şimdilik kapalı — bağlantıyı kendiniz gönderin.',
     'payment_amount_invalid' => 'Sıfırdan büyük bir ödeme tutarı girin.',
     'payment_recorded' => 'Ödeme kaydedildi.',
     'charge_amount_invalid' => 'Sıfırdan büyük bir kalem tutarı girin.',

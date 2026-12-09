@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Plani juaj falas ka mbaruar. Zgjidhni një plan më poshtë për të riaktivizuar qasjen e plotë.',
     'trial_ended' => 'Prova juaj ka mbaruar. Zgjidhni një plan më poshtë për të riaktivizuar qasjen e plotë.',
     'choose_a_plan' => 'Zgjidhni një plan dhe abonohuni.',
+    'past_due_grace_line' => 'Pagesa juaj e fundit dështoi. Stripe do ta provojë përsëri kartën; qasja e plotë vazhdon deri më :date, pastaj organizata kalon në modalitet vetëm për lexim derisa të paguhet fatura.',
+    'past_due_read_only_line' => 'Pagesa juaj e fundit dështoi dhe periudha 7-ditore e tolerancës ka mbaruar: organizata është vetëm për lexim derisa të paguhet fatura.',
+    'pay_open_invoice' => 'Paguaj faturën e hapur',
     'disclaimer' => 'Çmimet janë provizore derisa të finalizohet çmimi. Abonimet faturohen në mënyrë të sigurt përmes Stripe — të dhënat e kartës suaj nuk kalojnë kurrë në Vyrobel, dhe në modalitetin e testimit nuk debitohet asgjë.',
     'dev_expire_trial' => 'Vetëm për testim · përfundo provën',
 ];

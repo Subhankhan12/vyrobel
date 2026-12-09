@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Un oaspete lasă o recenzie cu mai puțin de 4 stele',
     'channel_sync_error_label' => 'Eroare de sincronizare canal',
     'channel_sync_error_description' => 'Un canal nu se mai sincronizează',
+    'overbooking_conflict_label' => 'Suprarezervare din canal',
+    'overbooking_conflict_description' => 'Sosește o rezervare din canal fără nicio cameră liberă',
     'new_device_login_label' => 'Conectare de pe un dispozitiv nou',
     'new_device_login_description' => 'Cineva se conectează la contul dumneavoastră dintr-un loc nou',
     'daily_summary_label' => 'Rezumat zilnic de dimineață',

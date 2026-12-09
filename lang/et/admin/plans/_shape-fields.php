@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'KM % <span style="color: var(--ad-faint); font-weight: 400;">· valikuline</span>',
     'stripe_price_heading' => 'Stripe’i hind',
     'stripe_price_intro' => 'Looge hind (Price) Stripe’i töölaual ja kleepige selle ID siia — see paneel ei saa seda luua. Üksusepõhisel hinnal peavad Stripe’is olema seaded <strong>per-unit billing, tax behaviour exclusive</strong>; ühtsel hinnal <strong>licensed, inclusive</strong>. Vt <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe’i hinna ID',
+    'stripe_price_id_label' => 'Stripe’i hinna ID (testrežiim)',
+    'stripe_price_id_live_label' => 'Stripe’i hinna ID (reaalrežiim)',
     'draft_not_offered' => 'Mustand — klientidele ei pakuta.',
 ];

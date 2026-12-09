@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'कीमत का ढाँचा',
     'vat_pct' => 'VAT %',
     'stripe_price_id' => 'Stripe प्राइस आईडी',
+    'stripe_price_id_live' => 'Stripe प्राइस आईडी (लाइव)',
     'country' => 'देश',
     'default_locale' => 'भाषा',
     'billing_email' => 'बिलिंग ईमेल',

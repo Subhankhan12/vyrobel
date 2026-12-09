@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => '您的贈送方案已結束。請在下方選擇方案，以恢復完整功能。',
     'trial_ended' => '您的免費試用已結束。請在下方選擇方案，以恢復完整功能。',
     'choose_a_plan' => '請選擇要訂閱的方案。',
+    'past_due_grace_line' => '您上一筆付款失敗。Stripe 會再次嘗試向該信用卡扣款；:date 前您仍可使用完整功能，之後組織將轉為唯讀，直到發票付清為止。',
+    'past_due_read_only_line' => '您上一筆付款失敗，且 7 天寬限期已結束：組織目前為唯讀，直到發票付清為止。',
+    'pay_open_invoice' => '支付未付發票',
     'disclaimer' => '價格為暫定，正式定價仍在確定中。訂閱透過 Stripe 安全計費——您的信用卡資料絕不會經過 Vyrobel，測試模式下也不會收費。',
     'dev_expire_trial' => '僅供測試 · 讓免費試用到期',
 ];

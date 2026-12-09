@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Il piano in omaggio è terminato. Scegliere un piano qui sotto per riattivare l’accesso completo.',
     'trial_ended' => 'La prova gratuita è terminata. Scegliere un piano qui sotto per riattivare l’accesso completo.',
     'choose_a_plan' => 'Scegliere un piano per abbonarsi.',
+    'past_due_grace_line' => 'L’ultimo pagamento non è riuscito. Stripe riproverà ad addebitare la carta; l’accesso completo resta fino alla data :date, poi l’organizzazione passa in sola lettura fino al pagamento della fattura.',
+    'past_due_read_only_line' => 'L’ultimo pagamento non è riuscito e il periodo di tolleranza di 7 giorni è terminato: l’organizzazione è in sola lettura fino al pagamento della fattura.',
+    'pay_open_invoice' => 'Paga la fattura in sospeso',
     'disclaimer' => 'I prezzi sono provvisori, in attesa della definizione dei prezzi. Gli abbonamenti vengono addebitati in modo sicuro tramite Stripe — i dati della carta non passano mai da Vyrobel e in modalità di test non viene effettuato alcun addebito.',
     'dev_expire_trial' => 'Solo test · fai scadere la prova',
 ];

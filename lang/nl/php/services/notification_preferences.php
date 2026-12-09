@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Een gast laat een beoordeling met minder dan 4 sterren achter',
     'channel_sync_error_label' => 'Synchronisatiefout kanaal',
     'channel_sync_error_description' => 'Een kanaal synchroniseert niet meer',
+    'overbooking_conflict_label' => 'Overboeking via kanaal',
+    'overbooking_conflict_description' => 'Er komt een kanaalreservering binnen zonder vrije kamer',
     'new_device_login_label' => 'Inlog vanaf een nieuw apparaat',
     'new_device_login_description' => 'Er wordt vanaf een nieuwe plek ingelogd op uw account',
     'daily_summary_label' => 'Dagelijkse ochtendsamenvatting',

@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Un client laisse un avis noté moins de 4 étoiles',
     'channel_sync_error_label' => 'Erreur de synchronisation d’un canal',
     'channel_sync_error_description' => 'Un canal ne se synchronise plus',
+    'overbooking_conflict_label' => 'Surréservation d’un canal',
+    'overbooking_conflict_description' => 'Une réservation de canal arrive sans chambre libre',
     'new_device_login_label' => 'Connexion depuis un nouvel appareil',
     'new_device_login_description' => 'Une connexion à votre compte a lieu depuis un nouvel endroit',
     'daily_summary_label' => 'Récapitulatif quotidien du matin',

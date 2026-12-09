@@ -22,6 +22,7 @@ return [
     'pricing_type' => '가격 방식',
     'vat_pct' => '부가세 %',
     'stripe_price_id' => 'Stripe 가격 ID',
+    'stripe_price_id_live' => 'Stripe 가격 ID(라이브)',
     'country' => '국가',
     'default_locale' => '언어',
     'billing_email' => '청구 이메일',

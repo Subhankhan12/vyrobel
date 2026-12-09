@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Bildirim tercihleri',
     'paused_title' => 'Kuruluş duraklatıldı — :date tarihine kadar salt okunur',
     'paused_sub' => 'Her şeyi görüntüleyebilirsiniz ama hiçbir şey değiştirilemez: kanallar satışı durdurdu, yeni rezervasyonlar ve düzenlemeler kapalı. Konaklayan misafirler yine de check-out yapabilir.',
+    'payment_grace_title' => 'Son abonelik ödemeniz başarısız oldu — :date tarihine kadar tam erişim',
+    'payment_grace_sub' => 'Stripe kartı yeniden deneyecek. Açık faturayı aynı kartla veya yeni bir kartla “Faturalandırma” sayfasından ödeyebilirsiniz; bu tarihten sonra kuruluş, fatura ödenene kadar salt okunur olur.',
+    'payment_failed_title' => 'Abonelik ödemesi başarısız oldu — kuruluş salt okunur',
+    'payment_failed_sub' => 'Her şeyi görüntüleyebilirsiniz ama hiçbir şey değiştirilemez: yeni rezervasyonlar ve düzenlemeler kapalı, rezervasyon sayfası kapatıldı. Konaklayan misafirler yine de check-out yapabilir. Ödeme gerçekleştiği anda her şey yeniden açılır.',
+    'update_payment' => 'Faturayı öde',
     'resume_now' => 'Şimdi sürdür',
 ];

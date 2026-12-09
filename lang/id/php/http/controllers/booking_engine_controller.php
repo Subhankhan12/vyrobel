@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'Portofolio',
     'terms_title' => 'Ketentuan reservasi — :property',
     'privacy_title' => 'Pemberitahuan privasi — :property',
+    'payment_link_title' => 'Pembayaran kartu',
     'terms_required' => 'Silakan setujui ketentuan reservasi dan pemberitahuan privasi untuk melanjutkan.',
     'terms_changed' => 'Properti telah memperbarui ketentuan reservasinya. Silakan baca kembali dan setujui untuk melanjutkan.',
     'checkout_page_stale' => 'Halaman ini sudah terbuka cukup lama dan tidak lagi mutakhir. Silakan periksa data Anda dan konfirmasi kembali.',

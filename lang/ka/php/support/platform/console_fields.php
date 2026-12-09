@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'ფასის მოდელი',
     'vat_pct' => 'დღგ %',
     'stripe_price_id' => 'Stripe Price-ის ID',
+    'stripe_price_id_live' => 'Stripe Price-ის ID (რეალური)',
     'country' => 'ქვეყანა',
     'default_locale' => 'ენა',
     'billing_email' => 'ელფოსტა ინვოისისთვის',

@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'fiyatlandırma',
     'vat_pct' => 'KDV (%)',
     'stripe_price_id' => 'Stripe Price kimliği',
+    'stripe_price_id_live' => 'Stripe Price kimliği (canlı)',
     'country' => 'ülke',
     'default_locale' => 'dil',
     'billing_email' => 'fatura e-postası',

@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'cách tính giá',
     'vat_pct' => '% thuế GTGT',
     'stripe_price_id' => 'ID Stripe Price',
+    'stripe_price_id_live' => 'ID Stripe Price (chế độ thực)',
     'country' => 'quốc gia',
     'default_locale' => 'ngôn ngữ',
     'billing_email' => 'email nhận hóa đơn',

@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'ผู้เข้าพักให้รีวิวคะแนนต่ำกว่า 4 ดาว',
     'channel_sync_error_label' => 'ข้อผิดพลาดการซิงค์ช่องทางขาย',
     'channel_sync_error_description' => 'ช่องทางขายหยุดซิงค์',
+    'overbooking_conflict_label' => 'การจองเกินจากช่องทางขาย',
+    'overbooking_conflict_description' => 'มีการจองจากช่องทางขายเข้ามาโดยไม่มีห้องพักว่าง',
     'new_device_login_label' => 'เข้าสู่ระบบจากอุปกรณ์ใหม่',
     'new_device_login_description' => 'บัญชีของคุณเข้าสู่ระบบจากที่ใหม่',
     'daily_summary_label' => 'สรุปประจำวันตอนเช้า',

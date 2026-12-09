@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferências de notificação',
     'paused_title' => 'Organização em pausa — em modo só de leitura até :date',
     'paused_sub' => 'Pode ver tudo, mas nada pode ser alterado: os canais deixaram de vender e as novas reservas e edições estão desativadas. Os hóspedes alojados podem continuar a fazer check-out.',
+    'payment_grace_title' => 'O último pagamento da sua subscrição falhou — acesso total até :date',
+    'payment_grace_sub' => 'A Stripe vai tentar cobrar novamente o cartão. Pode pagar a fatura em aberto em Faturação, com o mesmo cartão ou com um novo; depois dessa data, a organização passa a modo só de leitura até ser paga.',
+    'payment_failed_title' => 'O pagamento da subscrição falhou — a organização está em modo só de leitura',
+    'payment_failed_sub' => 'Pode ver tudo, mas nada pode ser alterado: as novas reservas e edições estão desativadas e a página de reservas está fechada. Os hóspedes alojados podem continuar a fazer check-out. Tudo volta a abrir assim que o pagamento for concluído.',
+    'update_payment' => 'Pagar a fatura',
     'resume_now' => 'Retomar agora',
 ];

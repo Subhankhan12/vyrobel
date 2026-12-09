@@ -29,6 +29,8 @@ return [
     'low_rating_description' => '고객이 별점 4점 미만 리뷰를 남길 때',
     'channel_sync_error_label' => '채널 동기화 오류',
     'channel_sync_error_description' => '채널 동기화가 중단될 때',
+    'overbooking_conflict_label' => '채널 초과 예약',
+    'overbooking_conflict_description' => '빈 객실이 없는 상태로 채널 예약이 들어올 때',
     'new_device_login_label' => '새 기기에서 로그인',
     'new_device_login_description' => '내 계정으로 새로운 곳에서 로그인할 때',
     'daily_summary_label' => '아침 일일 요약',

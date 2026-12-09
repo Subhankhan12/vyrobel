@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'قیمت‌گذاری',
     'vat_pct' => 'درصد مالیات بر ارزش افزوده',
     'stripe_price_id' => 'شناسه Price در Stripe',
+    'stripe_price_id_live' => 'شناسه Price در Stripe (حالت واقعی)',
     'country' => 'کشور',
     'default_locale' => 'زبان',
     'billing_email' => 'ایمیل فاکتور',

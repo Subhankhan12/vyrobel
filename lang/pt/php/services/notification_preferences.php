@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Um hóspede deixa uma avaliação com menos de 4 estrelas',
     'channel_sync_error_label' => 'Erro de sincronização do canal',
     'channel_sync_error_description' => 'Um canal deixa de sincronizar',
+    'overbooking_conflict_label' => 'Overbooking num canal',
+    'overbooking_conflict_description' => 'Chega uma reserva de canal sem nenhum quarto livre',
     'new_device_login_label' => 'Início de sessão num novo dispositivo',
     'new_device_login_description' => 'Foi iniciada sessão na sua conta num novo local',
     'daily_summary_label' => 'Resumo diário da manhã',

@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'Portofol strukturash',
     'terms_title' => 'Kushtet e rezervimit — :property',
     'privacy_title' => 'Njoftimi i privatësisë — :property',
+    'payment_link_title' => 'Pagesë me kartë',
     'terms_required' => 'Për të vazhduar, pranoni kushtet e rezervimit dhe njoftimin e privatësisë.',
     'terms_changed' => 'Struktura ka përditësuar kushtet e saj të rezervimit. Lexojini sërish dhe pranojini për të vazhduar.',
     'checkout_page_stale' => 'Kjo faqe ka qëndruar hapur për ca kohë dhe nuk është më e përditësuar. Kontrolloni të dhënat tuaja dhe konfirmoni sërish.',

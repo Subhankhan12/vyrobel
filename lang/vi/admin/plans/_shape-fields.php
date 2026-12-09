@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'Thuế GTGT % <span style="color: var(--ad-faint); font-weight: 400;">· không bắt buộc</span>',
     'stripe_price_heading' => 'Stripe Price',
     'stripe_price_intro' => 'Tạo Price trong trang quản trị Stripe, rồi dán ID của nó vào đây — bảng này không thể tạo Price. Price theo phòng phải là <strong>per-unit billing, tax behaviour exclusive</strong>; Price cố định là <strong>licensed, inclusive</strong>. Xem <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID Stripe Price',
+    'stripe_price_id_label' => 'ID Stripe Price (chế độ kiểm thử)',
+    'stripe_price_id_live_label' => 'ID Stripe Price (chế độ thực)',
     'draft_not_offered' => 'Nháp — chưa cung cấp cho khách hàng.',
 ];

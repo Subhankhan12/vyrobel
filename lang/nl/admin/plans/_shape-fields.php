@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'Btw-% <span style="color: var(--ad-faint); font-weight: 400;">· optioneel</span>',
     'stripe_price_heading' => 'Stripe-prijs',
     'stripe_price_intro' => 'Maak de prijs aan in het Stripe-dashboard en plak de ID hier — dit paneel kan die niet aanmaken. Een prijs per eenheid moet <strong>facturatie per eenheid, belasting exclusief</strong> zijn; een vaste prijs <strong>gelicentieerd, inclusief</strong>. Zie <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'Stripe-prijs-ID',
+    'stripe_price_id_label' => 'Stripe-prijs-ID (testmodus)',
+    'stripe_price_id_live_label' => 'Stripe-prijs-ID (livemodus)',
     'draft_not_offered' => 'Concept — niet aangeboden aan klanten.',
 ];

@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'prijsmodel',
     'vat_pct' => 'btw-%',
     'stripe_price_id' => 'Stripe-prijs-ID',
+    'stripe_price_id_live' => 'Stripe-prijs-ID (live)',
     'country' => 'land',
     'default_locale' => 'taal',
     'billing_email' => 'factuur-e-mailadres',

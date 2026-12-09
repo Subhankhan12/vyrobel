@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'VAT % <span style="color: var(--ad-faint); font-weight: 400;">· opcjonalnie</span>',
     'stripe_price_heading' => 'Cena w Stripe',
     'stripe_price_intro' => 'Utwórz cenę (Price) w panelu Stripe, a następnie wklej tutaj jej ID – ten panel nie może jej utworzyć. Cena za jednostkę musi mieć ustawienia <strong>rozliczanie za jednostkę (per-unit), podatek doliczany (exclusive)</strong>; cena ryczałtowa – <strong>licencja (licensed), podatek wliczony (inclusive)</strong>. Zob. <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID ceny w Stripe',
+    'stripe_price_id_label' => 'ID ceny w Stripe (tryb testowy)',
+    'stripe_price_id_live_label' => 'ID ceny w Stripe (tryb na żywo)',
     'draft_not_offered' => 'Wersja robocza – plan niedostępny dla klientów.',
 ];

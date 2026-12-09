@@ -48,5 +48,10 @@ return [
     'notification_preferences' => '通知偏好設定',
     'paused_title' => '組織已暫停——:date 前為唯讀模式',
     'paused_sub' => '您可以檢視所有內容，但無法進行任何變更：通路已停止銷售，新訂房與編輯功能皆已關閉。住宿中房客仍可辦理退房。',
+    'payment_grace_title' => '您上一筆訂閱付款失敗——:date 前仍可使用完整功能',
+    'payment_grace_sub' => 'Stripe 會再次嘗試向該信用卡扣款。您可以在「帳務」頁面以同一張或新的信用卡支付未付發票；該日期過後，組織將轉為唯讀，直到發票付清為止。',
+    'payment_failed_title' => '訂閱付款失敗——組織目前為唯讀',
+    'payment_failed_sub' => '您可以檢視所有內容，但無法進行任何變更：新訂房與編輯功能皆已關閉，訂房頁面也已關閉。住宿中房客仍可辦理退房。付款成功後即會立即恢復。',
+    'update_payment' => '支付發票',
     'resume_now' => '立即恢復',
 ];

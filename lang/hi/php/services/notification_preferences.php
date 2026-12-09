@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'कोई मेहमान 4 स्टार से कम रेटिंग वाला रिव्यू देता है',
     'channel_sync_error_label' => 'चैनल सिंक में एरर',
     'channel_sync_error_description' => 'कोई चैनल सिंक होना बंद कर देता है',
+    'overbooking_conflict_label' => 'चैनल ओवरबुकिंग',
+    'overbooking_conflict_description' => 'कोई चैनल बुकिंग आती है, पर कोई कमरा खाली नहीं होता',
     'new_device_login_label' => 'नए डिवाइस से लॉग इन',
     'new_device_login_description' => 'आपके अकाउंट में किसी नई जगह से लॉग इन होता है',
     'daily_summary_label' => 'रोज़ सुबह का सारांश',

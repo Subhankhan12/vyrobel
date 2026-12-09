@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'ポートフォリオ',
     'terms_title' => '予約条件 — :property',
     'privacy_title' => 'プライバシー通知 — :property',
+    'payment_link_title' => 'カードでのお支払い',
     'terms_required' => '予約条件とプライバシー通知に同意のうえ、続行してください。',
     'terms_changed' => '宿泊施設が予約条件を更新しました。もう一度お読みいただき、同意のうえ続行してください。',
     'checkout_page_stale' => 'このページはしばらく開いたままだったため、内容が古くなっています。ご入力内容を確認のうえ、もう一度確定してください。',

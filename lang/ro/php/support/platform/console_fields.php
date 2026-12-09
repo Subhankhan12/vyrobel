@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'tarifare',
     'vat_pct' => 'TVA %',
     'stripe_price_id' => 'ID de Price Stripe',
+    'stripe_price_id_live' => 'ID de Price Stripe (modul real)',
     'country' => 'țară',
     'default_locale' => 'limbă',
     'billing_email' => 'e-mail de facturare',

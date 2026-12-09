@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => '加值稅率（%）<span style="color: var(--ad-faint); font-weight: 400;">· 選填</span>',
     'stripe_price_heading' => 'Stripe 價格',
     'stripe_price_intro' => '請在 Stripe 管理平台中建立價格，然後將其 ID 貼到這裡——此面板無法建立價格。按房間計價的價格必須設為<strong>按單位計費、稅務行為為不含稅</strong>；固定價格則須設為<strong>授權制、含稅</strong>。請參閱 <code>docs/BILLING-STRIPE-PRICES.md</code>。',
-    'stripe_price_id_label' => 'Stripe 價格 ID',
+    'stripe_price_id_label' => 'Stripe 價格 ID（測試模式）',
+    'stripe_price_id_live_label' => 'Stripe 價格 ID（正式模式）',
     'draft_not_offered' => '草稿——不提供給客戶。',
 ];

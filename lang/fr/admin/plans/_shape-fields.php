@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'TVA (%) <span style="color: var(--ad-faint); font-weight: 400;">· facultatif</span>',
     'stripe_price_heading' => 'Prix Stripe',
     'stripe_price_intro' => 'Créez le prix dans le tableau de bord Stripe, puis collez son identifiant ici — ce panneau ne peut pas le créer. Un prix par unité doit être en <strong>facturation par unité, comportement fiscal exclusif</strong> ; un prix forfaitaire en <strong>licence, inclusif</strong>. Voir <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID du prix Stripe',
+    'stripe_price_id_label' => 'ID du prix Stripe (mode test)',
+    'stripe_price_id_live_label' => 'ID du prix Stripe (mode production)',
     'draft_not_offered' => 'Brouillon — non proposée aux organisations clientes.',
 ];

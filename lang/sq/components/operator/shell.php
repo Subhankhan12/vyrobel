@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferencat e njoftimeve',
     'paused_title' => 'Organizata në pauzë — vetëm për lexim deri më :date',
     'paused_sub' => 'Mund të shihni gjithçka, por asgjë nuk mund të ndryshohet: kanalet ndaluan shitjet, rezervimet e reja dhe ndryshimet janë çaktivizuar. Vizitorët e akomoduar mund të bëjnë ende check-out.',
+    'payment_grace_title' => 'Pagesa e fundit e abonimit dështoi — qasje e plotë deri më :date',
+    'payment_grace_sub' => 'Stripe do ta provojë përsëri kartën. Faturën e hapur mund ta paguani në faqen «Faturimi», me të njëjtën kartë ose me një të re; pas asaj date organizata kalon në modalitet vetëm për lexim derisa të paguhet.',
+    'payment_failed_title' => 'Pagesa e abonimit dështoi — organizata është vetëm për lexim',
+    'payment_failed_sub' => 'Mund të shihni gjithçka, por asgjë nuk mund të ndryshohet: rezervimet e reja dhe ndryshimet janë të çaktivizuara dhe faqja publike e rezervimeve është e mbyllur. Check-out për vizitorët e akomoduar mund të bëhet ende. Gjithçka rihapet sapo pagesa të kalojë.',
+    'update_payment' => 'Paguaj faturën',
     'resume_now' => 'Rifillo tani',
 ];

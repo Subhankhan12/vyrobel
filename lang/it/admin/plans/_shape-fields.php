@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'IVA % <span style="color: var(--ad-faint); font-weight: 400;">· facoltativa</span>',
     'stripe_price_heading' => 'Prezzo Stripe',
     'stripe_price_intro' => 'Creare il prezzo nella dashboard di Stripe, poi incollarne qui l’ID — questo pannello non può crearlo. Un prezzo per unità deve avere <strong>fatturazione per unità, comportamento fiscale esclusivo</strong>; uno forfettario <strong>con licenza, inclusivo</strong>. Vedere <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID del prezzo Stripe',
+    'stripe_price_id_label' => 'ID del prezzo Stripe (modalità di test)',
+    'stripe_price_id_live_label' => 'ID del prezzo Stripe (modalità live)',
     'draft_not_offered' => 'Bozza — non offerto ai clienti.',
 ];

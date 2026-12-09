@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'یک مهمان نظری با امتیاز کمتر از 4 ستاره ثبت می‌کند',
     'channel_sync_error_label' => 'خطای همگام‌سازی کانال',
     'channel_sync_error_description' => 'همگام‌سازی یک کانال متوقف می‌شود',
+    'overbooking_conflict_label' => 'رزرو بیش از ظرفیت در کانال',
+    'overbooking_conflict_description' => 'یک رزرو از کانال فروش می‌رسد و اتاقی برای آن خالی نیست',
     'new_device_login_label' => 'ورود از دستگاه جدید',
     'new_device_login_description' => 'از جایی جدید به حساب شما وارد می‌شوند',
     'daily_summary_label' => 'خلاصه صبحگاهی روزانه',

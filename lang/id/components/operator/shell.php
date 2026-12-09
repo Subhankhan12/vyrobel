@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferensi notifikasi',
     'paused_title' => 'Organisasi dijeda — hanya baca hingga :date',
     'paused_sub' => 'Anda dapat melihat semuanya, tetapi tidak ada yang dapat diubah: saluran berhenti menjual, reservasi baru dan pengeditan dinonaktifkan. Tamu yang sedang menginap tetap dapat check-out.',
+    'payment_grace_title' => 'Pembayaran langganan terakhir Anda gagal — akses penuh hingga :date',
+    'payment_grace_sub' => 'Stripe akan mencoba menagih kartu lagi. Anda dapat membayar faktur terbuka di halaman “Penagihan”, dengan kartu yang sama atau kartu baru; setelah tanggal tersebut, organisasi menjadi hanya baca hingga faktur dibayar.',
+    'payment_failed_title' => 'Pembayaran langganan gagal — organisasi hanya baca',
+    'payment_failed_sub' => 'Anda dapat melihat semuanya, tetapi tidak ada yang dapat diubah: reservasi baru dan pengeditan dinonaktifkan, dan halaman pemesanan ditutup. Tamu yang sedang menginap tetap dapat check-out. Semuanya terbuka kembali begitu pembayaran berhasil.',
+    'update_payment' => 'Bayar faktur',
     'resume_now' => 'Lanjutkan sekarang',
 ];

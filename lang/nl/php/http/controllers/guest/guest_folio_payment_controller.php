@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Voor die reservering staat niets open.',
     'start_failed' => 'We konden de betaling niet starten — probeer het opnieuw.',
+    'processing' => 'Er wordt al een kaartbetaling voor deze reservering verwerkt. Het resultaat verschijnt hier binnenkort.',
 ];

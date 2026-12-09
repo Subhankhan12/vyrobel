@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Bu rezervasyon için ödenecek tutar yok.',
     'start_failed' => 'Ödeme başlatılamadı — lütfen tekrar deneyin.',
+    'processing' => 'Bu rezervasyon için bir kart ödemesi zaten işleniyor. Sonucu kısa süre içinde burada görünecek.',
 ];

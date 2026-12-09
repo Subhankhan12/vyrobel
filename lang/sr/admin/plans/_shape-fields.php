@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'ПДВ % <span style="color: var(--ad-faint); font-weight: 400;">· опционо</span>',
     'stripe_price_heading' => 'Цена (Stripe Price)',
     'stripe_price_intro' => 'Направите цену (Price) на контролној табли система Stripe, па овде налепите њен ID – овај панел не може да је направи. Цена по јединици мора имати <strong>обрачун по јединици и порез који није укључен у цену</strong>; фиксна мора имати <strong>лиценцирани тип и порез укључен у цену</strong>. Погледајте <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID цене (Stripe Price)',
+    'stripe_price_id_label' => 'ID цене (Stripe Price) – тест режим',
+    'stripe_price_id_live_label' => 'ID цене (Stripe Price) – режим уживо',
     'draft_not_offered' => 'Нацрт – не нуди се клијентима.',
 ];

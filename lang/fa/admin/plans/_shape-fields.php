@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'مالیات بر ارزش افزوده (%) <span style="color: var(--ad-faint); font-weight: 400;">· اختیاری</span>',
     'stripe_price_heading' => 'قیمت (Price) در Stripe',
     'stripe_price_intro' => 'ابتدا Price را در داشبورد Stripe ایجاد کنید و سپس شناسه آن را اینجا وارد کنید — این پنل نمی‌تواند آن را ایجاد کند. Price به ازای هر واحد باید <strong>پرداخت به ازای هر واحد (per-unit) با رفتار مالیاتی exclusive</strong> باشد و Price ثابت <strong>licensed با رفتار مالیاتی inclusive</strong>. به <code>docs/BILLING-STRIPE-PRICES.md</code> مراجعه کنید.',
-    'stripe_price_id_label' => 'شناسه Price در Stripe',
+    'stripe_price_id_label' => 'شناسه Price در Stripe (حالت آزمایشی)',
+    'stripe_price_id_live_label' => 'شناسه Price در Stripe (حالت واقعی)',
     'draft_not_offered' => 'پیش‌نویس — به مشتریان ارائه نمی‌شود.',
 ];

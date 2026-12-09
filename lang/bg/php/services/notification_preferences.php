@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Гост оставя отзив с оценка под 4 звезди',
     'channel_sync_error_label' => 'Грешка при синхронизиране на канал',
     'channel_sync_error_description' => 'Канал спира да се синхронизира',
+    'overbooking_conflict_label' => 'Свръхрезервация от канал',
+    'overbooking_conflict_description' => 'Пристига резервация от канал без свободна стая',
     'new_device_login_label' => 'Вход от ново устройство',
     'new_device_login_description' => 'Акаунтът ви е използван за вход от ново място',
     'daily_summary_label' => 'Ежедневно сутрешно обобщение',

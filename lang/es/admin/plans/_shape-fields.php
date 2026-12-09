@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => '% de IVA <span style="color: var(--ad-faint); font-weight: 400;">· opcional</span>',
     'stripe_price_heading' => 'Precio de Stripe',
     'stripe_price_intro' => 'Cree el precio en el panel de Stripe y pegue aquí su ID; este panel no puede crearlo. Un precio por unidad debe tener <strong>facturación por unidad y comportamiento fiscal exclusivo</strong>; uno fijo, <strong>con licencia e inclusivo</strong>. Consulte <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID del precio de Stripe',
+    'stripe_price_id_label' => 'ID del precio de Stripe (modo de prueba)',
+    'stripe_price_id_live_label' => 'ID del precio de Stripe (modo real)',
     'draft_not_offered' => 'Borrador: no se ofrece a los clientes.',
 ];

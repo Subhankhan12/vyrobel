@@ -36,6 +36,7 @@ return [
     'type_portfolio' => 'Portfolio',
     'terms_title' => 'Buchungsbedingungen — :property',
     'privacy_title' => 'Datenschutzhinweise — :property',
+    'payment_link_title' => 'Kartenzahlung',
     'terms_required' => 'Bitte akzeptieren Sie die Buchungsbedingungen und die Datenschutzhinweise, um fortzufahren.',
     'terms_changed' => 'Die Unterkunft hat ihre Buchungsbedingungen aktualisiert. Bitte lesen Sie sie erneut und akzeptieren Sie sie, um fortzufahren.',
     'checkout_page_stale' => 'Diese Seite war längere Zeit geöffnet und ist nicht mehr aktuell. Bitte prüfen Sie Ihre Angaben und bestätigen Sie erneut.',

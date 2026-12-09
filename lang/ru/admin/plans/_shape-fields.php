@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'НДС, % <span style="color: var(--ad-faint); font-weight: 400;">· необязательно</span>',
     'stripe_price_heading' => 'Цена в Stripe',
     'stripe_price_intro' => 'Создайте цену (Price) в панели Stripe, затем вставьте сюда её ID — эта панель не может её создать. Цена за номер должна иметь <strong>поштучную тарификацию (per-unit), налог не включён (exclusive)</strong>; фиксированная — <strong>лицензионную тарификацию (licensed), налог включён (inclusive)</strong>. См. <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID цены в Stripe',
+    'stripe_price_id_label' => 'ID цены в Stripe (тестовый режим)',
+    'stripe_price_id_live_label' => 'ID цены в Stripe (реальный режим)',
     'draft_not_offered' => 'Черновик — не предлагается клиентам.',
 ];

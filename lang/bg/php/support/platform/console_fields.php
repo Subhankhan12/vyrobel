@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'ценообразуване',
     'vat_pct' => 'ДДС %',
     'stripe_price_id' => 'Stripe Price ID',
+    'stripe_price_id_live' => 'Stripe Price ID (реален режим)',
     'country' => 'държава',
     'default_locale' => 'език',
     'billing_email' => 'имейл за фактуриране',

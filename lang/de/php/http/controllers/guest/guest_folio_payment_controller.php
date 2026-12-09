@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Für diese Buchung ist nichts offen.',
     'start_failed' => 'Wir konnten die Zahlung nicht starten — bitte versuchen Sie es erneut.',
+    'processing' => 'Eine Kartenzahlung für diese Buchung wird bereits verarbeitet. Das Ergebnis erscheint in Kürze hier.',
 ];

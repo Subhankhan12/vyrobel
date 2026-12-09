@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'PPN % <span style="color: var(--ad-faint); font-weight: 400;">· opsional</span>',
     'stripe_price_heading' => 'Harga Stripe',
     'stripe_price_intro' => 'Buat Harga di dasbor Stripe, lalu tempel ID-nya di sini — panel ini tidak dapat membuatnya. Harga per unit harus <strong>penagihan per unit, perilaku pajak eksklusif</strong>; harga tetap harus <strong>berlisensi, inklusif</strong>. Lihat <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID Harga Stripe',
+    'stripe_price_id_label' => 'ID Harga Stripe (mode tes)',
+    'stripe_price_id_live_label' => 'ID Harga Stripe (mode live)',
     'draft_not_offered' => 'Draf — tidak ditawarkan ke pelanggan.',
 ];

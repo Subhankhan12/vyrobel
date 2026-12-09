@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferințe de notificare',
     'paused_title' => 'Organizație în pauză — doar în citire până la :date',
     'paused_sub' => 'Puteți vedea totul, dar nu se poate modifica nimic: vânzările pe canale sunt oprite, iar rezervările noi și modificările sunt dezactivate. Oaspeții cazați pot face în continuare check-out.',
+    'payment_grace_title' => 'Ultima plată a abonamentului a eșuat — acces complet până la :date',
+    'payment_grace_sub' => 'Stripe va încerca din nou să debiteze cardul. Puteți plăti factura restantă pe pagina „Facturare”, cu același card sau cu unul nou; după această dată, organizația trece în modul doar în citire până când factura este plătită.',
+    'payment_failed_title' => 'Plata abonamentului a eșuat — organizația este doar în citire',
+    'payment_failed_sub' => 'Puteți vedea totul, dar nu se poate modifica nimic: rezervările noi și editările sunt oprite, iar pagina publică de rezervări este închisă. Oaspeții cazați pot face în continuare check-out. Totul se redeschide imediat ce plata trece.',
+    'update_payment' => 'Plată factură',
     'resume_now' => 'Reluare acum',
 ];

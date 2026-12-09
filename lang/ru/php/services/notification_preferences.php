@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Гость оставил отзыв с оценкой ниже 4 звёзд',
     'channel_sync_error_label' => 'Ошибка синхронизации канала',
     'channel_sync_error_description' => 'Канал перестал синхронизироваться',
+    'overbooking_conflict_label' => 'Овербукинг в канале',
+    'overbooking_conflict_description' => 'Бронирование из канала поступило, а свободного номера нет',
     'new_device_login_label' => 'Вход с нового устройства',
     'new_device_login_description' => 'В ваш аккаунт вошли из нового места',
     'daily_summary_label' => 'Утренняя сводка за день',

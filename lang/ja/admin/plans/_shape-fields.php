@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'VAT税率（%） <span style="color: var(--ad-faint); font-weight: 400;">· 任意</span>',
     'stripe_price_heading' => 'Stripe価格',
     'stripe_price_intro' => 'Stripeダッシュボードで価格を作成し、そのIDをここに貼り付けてください。このパネルでは作成できません。客室単位の価格は<strong>単位ごとの請求、税の扱いは税別</strong>、定額の価格は<strong>ライセンス型、税込</strong>にする必要があります。<code>docs/BILLING-STRIPE-PRICES.md</code>を参照してください。',
-    'stripe_price_id_label' => 'Stripe価格ID',
+    'stripe_price_id_label' => 'Stripe価格ID（テストモード）',
+    'stripe_price_id_live_label' => 'Stripe価格ID（本番モード）',
     'draft_not_offered' => '下書き — 顧客には提供されていません。',
 ];

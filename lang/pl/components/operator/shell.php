@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Ustawienia powiadomień',
     'paused_title' => 'Organizacja wstrzymana – do :date tylko do odczytu',
     'paused_sub' => 'Wszystko można przeglądać, ale nic nie można zmienić: sprzedaż w kanałach jest wstrzymana, a nowe rezerwacje i edycja są wyłączone. Goście w trakcie pobytu nadal mogą się wymeldować.',
+    'payment_grace_title' => 'Ostatnia płatność za subskrypcję nie powiodła się – pełny dostęp do :date',
+    'payment_grace_sub' => 'Stripe ponowi próbę obciążenia karty. Otwartą fakturę można opłacić na stronie „Subskrypcja” tą samą lub nową kartą; po tej dacie organizacja będzie tylko do odczytu, dopóki faktura nie zostanie opłacona.',
+    'payment_failed_title' => 'Płatność za subskrypcję nie powiodła się – organizacja jest tylko do odczytu',
+    'payment_failed_sub' => 'Wszystko można przeglądać, ale niczego nie można zmienić: nowe rezerwacje i edycja są wyłączone, a strona rezerwacyjna jest zamknięta. Gości w trakcie pobytu nadal można wymeldować. Wszystko zostanie odblokowane, gdy tylko płatność przejdzie.',
+    'update_payment' => 'Opłać fakturę',
     'resume_now' => 'Wznów teraz',
 ];

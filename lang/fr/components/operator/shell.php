@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Préférences de notification',
     'paused_title' => 'Organisation en pause — lecture seule jusqu’au :date',
     'paused_sub' => 'Vous pouvez tout consulter, mais rien ne peut être modifié : les canaux ont cessé de vendre, les nouvelles réservations et les modifications sont désactivées. Les clients en séjour peuvent toujours faire leur check-out.',
+    'payment_grace_title' => 'Le dernier paiement de votre abonnement a échoué — accès complet jusqu’au :date',
+    'payment_grace_sub' => 'Stripe va retenter le débit de la carte. Vous pouvez payer la facture en attente sur la page « Facturation », avec la même carte ou une nouvelle ; après cette date, l’organisation passe en lecture seule jusqu’au paiement.',
+    'payment_failed_title' => 'Échec du paiement de l’abonnement — l’organisation est en lecture seule',
+    'payment_failed_sub' => 'Vous pouvez tout consulter, mais rien ne peut être modifié : les nouvelles réservations et les modifications sont désactivées et la page de réservation est fermée. Les clients en séjour peuvent toujours faire leur check-out. Tout est rétabli dès que le paiement passe.',
+    'update_payment' => 'Payer la facture',
     'resume_now' => 'Reprendre maintenant',
 ];

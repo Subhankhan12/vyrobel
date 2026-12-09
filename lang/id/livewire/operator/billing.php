@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Paket komplimen Anda telah berakhir. Pilih paket di bawah untuk mengaktifkan kembali akses penuh.',
     'trial_ended' => 'Masa uji coba Anda telah berakhir. Pilih paket di bawah untuk mengaktifkan kembali akses penuh.',
     'choose_a_plan' => 'Pilih paket untuk berlangganan.',
+    'past_due_grace_line' => 'Pembayaran terakhir Anda gagal. Stripe akan mencoba menagih kartu lagi; Anda tetap memiliki akses penuh hingga :date, lalu organisasi menjadi hanya baca hingga faktur dibayar.',
+    'past_due_read_only_line' => 'Pembayaran terakhir Anda gagal dan masa tenggang 7 hari telah berakhir: organisasi hanya baca hingga faktur dibayar.',
+    'pay_open_invoice' => 'Bayar faktur terbuka',
     'disclaimer' => 'Harga masih sementara selama kami menetapkan harga final. Langganan ditagih dengan aman melalui Stripe — detail kartu Anda tidak pernah melewati Vyrobel, dan tidak ada tagihan dalam mode tes.',
     'dev_expire_trial' => 'Khusus tes · akhiri masa uji coba',
 ];

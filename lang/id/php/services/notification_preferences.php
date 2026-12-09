@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Tamu memberikan ulasan dengan nilai di bawah 4 bintang',
     'channel_sync_error_label' => 'Kesalahan sinkronisasi saluran',
     'channel_sync_error_description' => 'Sinkronisasi saluran berhenti',
+    'overbooking_conflict_label' => 'Overbooking saluran',
+    'overbooking_conflict_description' => 'Reservasi saluran masuk tanpa kamar yang tersedia',
     'new_device_login_label' => 'Masuk dari perangkat baru',
     'new_device_login_description' => 'Akun Anda masuk dari tempat baru',
     'daily_summary_label' => 'Ringkasan pagi harian',

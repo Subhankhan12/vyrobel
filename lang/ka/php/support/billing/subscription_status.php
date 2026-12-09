@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'უფასო ტარიფი · ვადა: :date',
     'complimentary_ended' => 'უფასო ტარიფი დასრულდა',
     'trial_ended' => 'საცდელი დასრულდა',
+    'past_due_grace' => 'გადახდა წარუმატებელია · სრული წვდომა, ვადა: :date',
+    'past_due_read_only' => 'გადახდა წარუმატებელია · მხოლოდ ნახვა',
     'canceled' => 'გაუქმებული',
     'none' => 'გამოწერა არ არის',
 ];

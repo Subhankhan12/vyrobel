@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'ترك ضيف تقييمًا بأقل من 4 نجوم',
     'channel_sync_error_label' => 'خطأ في مزامنة القناة',
     'channel_sync_error_description' => 'توقف مزامنة إحدى القنوات',
+    'overbooking_conflict_label' => 'حجز زائد من قناة بيع',
+    'overbooking_conflict_description' => 'وصول حجز من قناة بيع دون غرفة متاحة',
     'new_device_login_label' => 'تسجيل دخول من جهاز جديد',
     'new_device_login_description' => 'تسجيل الدخول إلى حسابك من مكان جديد',
     'daily_summary_label' => 'الملخص الصباحي اليومي',

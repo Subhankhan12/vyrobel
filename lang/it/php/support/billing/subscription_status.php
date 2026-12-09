@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'In omaggio · fino alla data :date',
     'complimentary_ended' => 'Piano in omaggio terminato',
     'trial_ended' => 'Prova gratuita terminata',
+    'past_due_grace' => 'Pagamento non riuscito · accesso completo fino alla data :date',
+    'past_due_read_only' => 'Pagamento non riuscito · sola lettura',
     'canceled' => 'Disdetto',
     'none' => 'Nessun abbonamento',
 ];

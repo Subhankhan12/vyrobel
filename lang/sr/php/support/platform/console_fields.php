@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'модел цене',
     'vat_pct' => 'ПДВ %',
     'stripe_price_id' => 'ID цене (Stripe Price)',
+    'stripe_price_id_live' => 'ID цене (Stripe Price) – режим уживо',
     'country' => 'држава',
     'default_locale' => 'језик',
     'billing_email' => 'е-пошта за фактурисање',

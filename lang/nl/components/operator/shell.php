@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Meldingsvoorkeuren',
     'paused_title' => 'Organisatie gepauzeerd — alleen-lezen tot :date',
     'paused_sub' => 'U kunt alles bekijken, maar niets wijzigen: de kanalen verkopen niet meer en nieuwe reserveringen en wijzigingen staan uit. Gasten in huis kunnen nog wel uitchecken.',
+    'payment_grace_title' => 'Uw laatste abonnementsbetaling is mislukt — volledige toegang tot :date',
+    'payment_grace_sub' => 'Stripe probeert de kaart opnieuw te belasten. U kunt de openstaande factuur betalen bij Facturatie, met dezelfde kaart of een nieuwe; na die datum wordt de organisatie alleen-lezen tot de factuur is betaald.',
+    'payment_failed_title' => 'Abonnementsbetaling mislukt — de organisatie is alleen-lezen',
+    'payment_failed_sub' => 'U kunt alles bekijken, maar niets wijzigen: nieuwe reserveringen en wijzigingen staan uit en de boekingssite is gesloten. Gasten in huis kunnen nog wel uitchecken. Alles gaat weer open zodra de betaling is gelukt.',
+    'update_payment' => 'Factuur betalen',
     'resume_now' => 'Nu hervatten',
 ];

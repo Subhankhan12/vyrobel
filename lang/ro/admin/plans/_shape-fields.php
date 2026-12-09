@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'TVA % <span style="color: var(--ad-faint); font-weight: 400;">· opțional</span>',
     'stripe_price_heading' => 'Preț Stripe (Price)',
     'stripe_price_intro' => 'Creați obiectul Price în panoul Stripe, apoi lipiți aici ID-ul său — acest panou nu îl poate crea. Un Price per unitate trebuie să aibă <strong>facturare per unitate (per-unit) și taxe excluse (exclusive)</strong>; unul fix — <strong>licențiat (licensed), cu taxe incluse (inclusive)</strong>. Vedeți <code>docs/BILLING-STRIPE-PRICES.md</code>.',
-    'stripe_price_id_label' => 'ID de Price Stripe',
+    'stripe_price_id_label' => 'ID de Price Stripe (modul de testare)',
+    'stripe_price_id_live_label' => 'ID de Price Stripe (modul real)',
     'draft_not_offered' => 'Ciornă — nu este oferit clienților.',
 ];

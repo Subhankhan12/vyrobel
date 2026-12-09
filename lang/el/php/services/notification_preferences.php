@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Ένας επισκέπτης αφήνει κριτική με βαθμολογία κάτω από 4 αστέρια',
     'channel_sync_error_label' => 'Σφάλμα συγχρονισμού καναλιού',
     'channel_sync_error_description' => 'Ένα κανάλι σταματά να συγχρονίζεται',
+    'overbooking_conflict_label' => 'Υπερκράτηση καναλιού',
+    'overbooking_conflict_description' => 'Φτάνει κράτηση από κανάλι χωρίς ελεύθερο δωμάτιο',
     'new_device_login_label' => 'Σύνδεση από νέα συσκευή',
     'new_device_login_description' => 'Γίνεται σύνδεση στον λογαριασμό σας από νέο σημείο',
     'daily_summary_label' => 'Πρωινή ημερήσια σύνοψη',

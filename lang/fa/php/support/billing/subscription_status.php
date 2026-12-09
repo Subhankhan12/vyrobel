@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'طرح رایگان · تا :date',
     'complimentary_ended' => 'پایان طرح رایگان',
     'trial_ended' => 'پایان دوره آزمایشی',
+    'past_due_grace' => 'پرداخت ناموفق · دسترسی کامل تا :date',
+    'past_due_read_only' => 'پرداخت ناموفق · فقط خواندنی',
     'canceled' => 'لغوشده',
     'none' => 'بدون اشتراک',
 ];

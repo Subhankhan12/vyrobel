@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'modeli i çmimit',
     'vat_pct' => 'TVSH %',
     'stripe_price_id' => 'ID-ja e Price në Stripe',
+    'stripe_price_id_live' => 'ID-ja e Price në Stripe (modaliteti real)',
     'country' => 'shteti',
     'default_locale' => 'gjuha',
     'billing_email' => 'email-i për faturim',

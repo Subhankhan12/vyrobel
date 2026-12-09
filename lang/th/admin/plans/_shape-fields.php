@@ -19,6 +19,7 @@ return [
     'vat_pct_label' => 'อัตรา VAT % <span style="color: var(--ad-faint); font-weight: 400;">· ไม่บังคับ</span>',
     'stripe_price_heading' => 'ราคาใน Stripe',
     'stripe_price_intro' => 'สร้างราคา (Price) ในแดชบอร์ด Stripe แล้ววางรหัสของราคานั้นที่นี่ — แผงนี้สร้างราคาให้ไม่ได้ ราคาแบบต่อห้องพักต้องเป็น<strong>การเรียกเก็บเงินแบบต่อหน่วย (per-unit) และลักษณะภาษีแบบไม่รวมภาษี (exclusive)</strong> ส่วนราคาแบบคงที่ต้องเป็น<strong>แบบ licensed และรวมภาษี (inclusive)</strong> ดู <code>docs/BILLING-STRIPE-PRICES.md</code>',
-    'stripe_price_id_label' => 'รหัสราคาใน Stripe',
+    'stripe_price_id_label' => 'รหัสราคาใน Stripe (โหมดทดสอบ)',
+    'stripe_price_id_live_label' => 'รหัสราคาใน Stripe (โหมดใช้งานจริง)',
     'draft_not_offered' => 'ฉบับร่าง — ไม่ได้เสนอให้ลูกค้า',
 ];

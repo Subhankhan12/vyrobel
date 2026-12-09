@@ -3,7 +3,17 @@
 // I18N-01 — nl translation of lang/en/php/http/controllers/reservation_folio_action_controller.php (written by ops/i18n/apply.php; edit through the pipeline, not by hand)
 
 return [
-    'card_not_live' => 'Kaartbetalingen lopen via Stripe (testmodus) — beschikbaar zodra de livesleutel is ingesteld. Registreer contant geld of een bankoverschrijving om nu een betaling aan de receptie te ontvangen.',
+    'card_link_ready' => 'Betaallink staat klaar — kopieer hem hieronder en stuur hem naar de gast. De betaling verschijnt hier zodra Stripe die bevestigt.',
+    'card_link_nothing_due' => 'Op deze reservering staat niets open, dus er valt geen betaallink voor te maken.',
+    'card_link_over_balance' => 'Een betaallink kan hoogstens gelden voor wat nog openstaat: :amount.',
+    'card_link_no_stripe' => 'Voor kaartbetalingen moet het Stripe-account van deze organisatie zijn ingericht en goedgekeurd (Facturatie → kaartbetalingen). Registreer intussen contant geld of een bankoverschrijving.',
+    'card_link_failed' => 'We konden de betaallink nu niet maken — probeer het over een minuut opnieuw.',
+    'card_link_processing' => 'Er wordt al een kaartbetaling voor deze reservering verwerkt. Het resultaat verschijnt hier binnenkort.',
+    'card_link_emailed' => 'Hij is ook naar de gast gemaild.',
+    'card_link_email_full_only' => 'Niet gemaild: de e-mail vermeldt het volledige openstaande bedrag, dus die gaat alleen mee met een link voor het volledige bedrag.',
+    'card_link_email_no_address' => 'Niet gemaild: van de gast is geen e-mailadres bekend.',
+    'card_link_email_turned_off' => 'Niet gemaild: betalingsmails zijn uitgezet voor deze accommodatie of door de gast.',
+    'card_link_email_mail_off' => 'Niet gemaild: e-mail staat op deze server voorlopig uit — stuur de link zelf.',
     'payment_amount_invalid' => 'Voer een betalingsbedrag groter dan nul in.',
     'payment_recorded' => 'Betaling geregistreerd.',
     'charge_amount_invalid' => 'Voer een bedrag voor de post groter dan nul in.',

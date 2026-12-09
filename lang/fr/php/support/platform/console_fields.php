@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'tarification',
     'vat_pct' => 'TVA (%)',
     'stripe_price_id' => 'ID du prix Stripe',
+    'stripe_price_id_live' => 'ID du prix Stripe (production)',
     'country' => 'pays',
     'default_locale' => 'langue',
     'billing_email' => 'e-mail de facturation',

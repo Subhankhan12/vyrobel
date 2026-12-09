@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Un ospite lascia una recensione con meno di 4 stelle',
     'channel_sync_error_label' => 'Errore di sincronizzazione del canale',
     'channel_sync_error_description' => 'Un canale smette di sincronizzarsi',
+    'overbooking_conflict_label' => 'Overbooking da canale',
+    'overbooking_conflict_description' => 'Arriva una prenotazione da canale senza camere libere',
     'new_device_login_label' => 'Accesso da un nuovo dispositivo',
     'new_device_login_description' => 'Nuovo accesso al Suo account da un dispositivo o luogo diverso',
     'daily_summary_label' => 'Riepilogo mattutino giornaliero',

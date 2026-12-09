@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Külaline jätab arvustuse hindega alla 4 tärni',
     'channel_sync_error_label' => 'Kanali sünkroonimise tõrge',
     'channel_sync_error_description' => 'Kanali sünkroonimine peatub',
+    'overbooking_conflict_label' => 'Müügikanali ülebroneerimine',
+    'overbooking_conflict_description' => 'Müügikanali broneering saabub, kuid vaba tuba pole',
     'new_device_login_label' => 'Sisselogimine uuest seadmest',
     'new_device_login_description' => 'Teie kontole logitakse sisse mõnes uues kohas',
     'daily_summary_label' => 'Igapäevane hommikune kokkuvõte',

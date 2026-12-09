@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Гост оставља рецензију са оценом испод 4 звездице',
     'channel_sync_error_label' => 'Грешка синхронизације канала',
     'channel_sync_error_description' => 'Канал престаје да се синхронизује',
+    'overbooking_conflict_label' => 'Прекомерно резервисање са канала',
+    'overbooking_conflict_description' => 'Стиже резервација са канала, а нема слободне јединице',
     'new_device_login_label' => 'Пријављивање са новог уређаја',
     'new_device_login_description' => 'Ваш налог се пријављује са новог места',
     'daily_summary_label' => 'Дневни јутарњи преглед',

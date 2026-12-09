@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'ゲストが4つ星未満のクチコミを投稿したとき',
     'channel_sync_error_label' => 'チャネル同期エラー',
     'channel_sync_error_description' => 'チャネルの同期が停止したとき',
+    'overbooking_conflict_label' => 'チャネルのオーバーブッキング',
+    'overbooking_conflict_description' => '空室がない状態でチャネル予約が届いたとき',
     'new_device_login_label' => '新しいデバイスからのログイン',
     'new_device_login_description' => 'いつもと違う場所でアカウントにログインがあったとき',
     'daily_summary_label' => '毎朝のサマリー',

@@ -48,5 +48,10 @@ return [
     'notification_preferences' => 'Preferencias de notificaciones',
     'paused_title' => 'Organización en pausa: solo lectura hasta el :date',
     'paused_sub' => 'Puede verlo todo, pero no se puede cambiar nada: los canales dejaron de vender y las reservas nuevas y los cambios están desactivados. Los huéspedes alojados aún pueden hacer check-out.',
+    'payment_grace_title' => 'Falló el último pago de su suscripción — acceso completo hasta el :date',
+    'payment_grace_sub' => 'Stripe volverá a intentar el cobro en la tarjeta. Puede pagar la factura pendiente en Facturación, con la misma tarjeta o con una nueva; después de esa fecha, la organización pasa a solo lectura hasta que se pague.',
+    'payment_failed_title' => 'Falló el pago de la suscripción — la organización está en modo de solo lectura',
+    'payment_failed_sub' => 'Puede verlo todo, pero no se puede cambiar nada: las reservas nuevas y los cambios están desactivados y la página de reservas está cerrada. Los huéspedes alojados aún pueden hacer check-out. Todo vuelve a abrirse en cuanto se complete el pago.',
+    'update_payment' => 'Pagar la factura',
     'resume_now' => 'Reanudar ahora',
 ];

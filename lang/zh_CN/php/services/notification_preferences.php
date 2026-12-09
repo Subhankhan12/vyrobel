@@ -29,6 +29,8 @@ return [
     'low_rating_description' => '有客人发表了低于 4 星的评价',
     'channel_sync_error_label' => '渠道同步错误',
     'channel_sync_error_description' => '有渠道停止同步',
+    'overbooking_conflict_label' => '渠道超订',
+    'overbooking_conflict_description' => '渠道预订到达时没有空闲房间',
     'new_device_login_label' => '新设备登录',
     'new_device_login_description' => '您的账号在新的位置登录',
     'daily_summary_label' => '每日早间摘要',

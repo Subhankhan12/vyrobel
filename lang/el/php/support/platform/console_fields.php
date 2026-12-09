@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'μοντέλο τιμολόγησης',
     'vat_pct' => 'ΦΠΑ %',
     'stripe_price_id' => 'ID τιμής Stripe',
+    'stripe_price_id_live' => 'ID τιμής Stripe (πραγματική λειτουργία)',
     'country' => 'χώρα',
     'default_locale' => 'γλώσσα',
     'billing_email' => 'email τιμολόγησης',

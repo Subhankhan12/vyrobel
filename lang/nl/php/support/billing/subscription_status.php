@@ -8,6 +8,8 @@ return [
     'complimentary_until' => 'Kosteloos · tot :date',
     'complimentary_ended' => 'Kosteloos pakket afgelopen',
     'trial_ended' => 'Proefperiode afgelopen',
+    'past_due_grace' => 'Betaling mislukt · volledige toegang tot :date',
+    'past_due_read_only' => 'Betaling mislukt · alleen-lezen',
     'canceled' => 'Opgezegd',
     'none' => 'Geen abonnement',
 ];

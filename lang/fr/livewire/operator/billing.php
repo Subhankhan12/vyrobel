@@ -75,6 +75,9 @@ return [
     'complimentary_ended_line' => 'Votre formule offerte est terminée. Choisissez une formule ci-dessous pour rétablir l’accès complet.',
     'trial_ended' => 'Votre essai gratuit est terminé. Choisissez une formule ci-dessous pour rétablir l’accès complet.',
     'choose_a_plan' => 'Choisissez une formule pour vous abonner.',
+    'past_due_grace_line' => 'Votre dernier paiement a échoué. Stripe va retenter le débit de la carte ; vous gardez un accès complet jusqu’au :date, puis l’organisation passe en lecture seule jusqu’au paiement de la facture.',
+    'past_due_read_only_line' => 'Votre dernier paiement a échoué et le délai de grâce de 7 jours est écoulé : l’organisation est en lecture seule jusqu’au paiement de la facture.',
+    'pay_open_invoice' => 'Payer la facture en attente',
     'disclaimer' => 'Les prix sont provisoires, le temps de finaliser nos tarifs. Les abonnements sont facturés de manière sécurisée via Stripe — vos données de carte ne transitent jamais par Vyrobel, et aucun débit n’a lieu en mode test.',
     'dev_expire_trial' => 'Test uniquement · faire expirer l’essai',
 ];

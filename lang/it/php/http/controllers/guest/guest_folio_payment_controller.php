@@ -5,4 +5,5 @@
 return [
     'nothing_due' => 'Per questa prenotazione non c’è nulla da pagare.',
     'start_failed' => 'Non è stato possibile avviare il pagamento. Riprovare.',
+    'processing' => 'Un pagamento con carta per questa prenotazione è già in elaborazione. L’esito comparirà qui a breve.',
 ];

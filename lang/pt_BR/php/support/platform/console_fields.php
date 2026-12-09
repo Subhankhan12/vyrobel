@@ -22,6 +22,7 @@ return [
     'pricing_type' => 'modelo de preço',
     'vat_pct' => '% de IVA',
     'stripe_price_id' => 'ID do preço Stripe',
+    'stripe_price_id_live' => 'ID do preço Stripe (produção)',
     'country' => 'país',
     'default_locale' => 'idioma',
     'billing_email' => 'e-mail de faturamento',

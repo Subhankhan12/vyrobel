@@ -29,6 +29,8 @@ return [
     'low_rating_description' => 'Bir misafir 4 yıldızın altında puanlı bir değerlendirme bıraktığında',
     'channel_sync_error_label' => 'Kanal senkronizasyon hatası',
     'channel_sync_error_description' => 'Bir kanalın senkronizasyonu durduğunda',
+    'overbooking_conflict_label' => 'Kanal kaynaklı fazla rezervasyon',
+    'overbooking_conflict_description' => 'Müsait oda yokken bir kanal rezervasyonu geldiğinde',
     'new_device_login_label' => 'Yeni bir cihazdan oturum açma',
     'new_device_login_description' => 'Hesabınızda yeni bir yerden oturum açıldığında',
     'daily_summary_label' => 'Günlük sabah özeti',
