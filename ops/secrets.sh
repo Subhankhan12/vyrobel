@@ -56,7 +56,18 @@ ask_secret() { # $1 prompt  $2 minimum length  → SECRET
   [ "${SECRET}" = "${again}" ] || { SECRET=; again=; die "the two did not match — nothing changed"; }
   again=
 }
-confirm() { local a; read -r -p "  $1 [y/N] " a; [ "${a}" = "y" ] || [ "${a}" = "Y" ]; }
+# yes = y or yes; no = n, no, Enter alone or no more input; anything else (a y with an invisible character beside it) is asked again
+confirm() {
+  local a
+  while :; do
+    read -r -p "  $1 [y/N] " a || return 1
+    case "${a}" in
+      y|Y|yes|Yes|YES) return 0 ;;
+      n|N|no|No|NO|"") return 1 ;;
+    esac
+    say "that was not a plain y or n — press one letter, y or n, then Enter"
+  done
+}
 
 # like ask_secret, but Enter alone keeps the one already set (SECRET stays empty) — for running a step again
 ask_secret_or_keep() { # $1 prompt  $2 minimum length  → SECRET (empty = keep)

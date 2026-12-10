@@ -325,6 +325,31 @@ it('Release 2 · B: ops/secrets.sh offers push-keys, which makes the pair on the
     expect($noTty->getExitCode())->not->toBe(0)->and($noTty->getErrorOutput())->toContain('run this yourself, in Terminal');
 });
 
+it('ops/secrets.sh asks its yes/no question again when the answer is unclear — and only a clear yes is a yes', function () {
+    // 2026-12-10: his "y" reached the script with an invisible character beside it, was read as "no", and the step ended there.
+    $script = (string) file_get_contents(base_path('ops/secrets.sh'));
+    expect(preg_match('/^confirm\(\) \{.*?^\}$/ms', $script, $m))->toBe(1);
+
+    $answer = function (string $typed) use ($m): string {
+        $p = new Process(['bash', '-c', "set -euo pipefail\nsay() { echo \"  \$*\"; }\n{$m[0]}\nif confirm 'Sure?'; then echo =YES; else echo =NO; fi"]);
+        $p->setInput($typed)->setTimeout(10)->mustRun();
+
+        return $p->getOutput();
+    };
+
+    foreach (["y\n", "Y\n", "y \n", "yes\n", "Yes\n"] as $yes) {
+        expect($answer($yes))->toContain('=YES')->not->toContain('not a plain');
+    }
+    foreach (["\n", "n\n", "N\n", "no\n", ''] as $no) {
+        expect($answer($no))->toContain('=NO')->not->toContain('not a plain');
+    }
+    foreach (["y\u{00A0}", "y\e[C", "y\r", 'yep', 'ny'] as $unclear) {
+        expect($answer($unclear."\ny\n"))->toContain('not a plain y or n')->toContain('=YES')    // asked again, then answered
+            ->and($answer($unclear."\nn\n"))->toContain('=NO')
+            ->and($answer($unclear."\n"))->toContain('=NO');                                     // never a yes by itself
+    }
+});
+
 // ── Release 2 · C — Channex (`ops/secrets.sh channex`) ─────────────────────────────────────────────────────────────────────────
 
 it('⚠️⚠️ Release 2 · C: the Channex key arrives on standard input only, in its shape; the address is one of Channex\'s two', function () {
