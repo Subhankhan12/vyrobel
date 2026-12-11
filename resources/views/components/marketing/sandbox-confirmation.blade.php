@@ -28,8 +28,13 @@
      ⚠️ #33 — every link the real mail computes (including `arrivalUrl`, the arrival-secrets page) is
      defused before the template renders, on the picked path as well as the default one. Asserted, with a
      positive control, in tests/Feature/MarketingTryBookingTest.php. --}}
+{{-- ⚠️ D-SITE-SMALL (2026-12-11): the page resolves the sandbox ONCE and hands it here (`:sandbox`), so its hero and
+     this section cannot disagree about whether the demo property exists. Production has no demo property, and the
+     hero used to invite a date picker that this section then said was not there. Left out, the component still
+     resolves it itself. --}}
+@props(['sandbox' => false])
 @php
-    $sandbox = \App\Support\Marketing\TryBookingSandbox::fromRequest();
+    $sandbox = $sandbox === false ? \App\Support\Marketing\TryBookingSandbox::fromRequest() : $sandbox;
     $preview = $sandbox === null ? null : \App\Support\Marketing\TryBookingSandbox::confirmationPreview($sandbox);
 @endphp
 
@@ -41,10 +46,15 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.01"></path></svg>
         </span>
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--vy-ink); max-width: 760px;">
+            @if ($sandbox !== null)
             <strong>This is a preview, not a booking.</strong> Pick any dates you like &mdash; nothing on
             this page reserves a room, holds a date, takes a payment or sends an email. It shows the real
             demo property, priced by the real booking engine, and the real confirmation email &mdash; so you
             can see exactly what your guests would see.
+            @else
+            <strong>This is a preview, not a booking.</strong> Nothing on this page reserves a room, holds a
+            date, takes a payment or sends an email.
+            @endif
             @if ($sandbox !== null)
                 To make a stay that actually happens, use
                 <a href="{{ $sandbox['bookForRealUrl'] }}" style="color: var(--vy-accent-text); font-weight: 600;">the live demo storefront</a>.

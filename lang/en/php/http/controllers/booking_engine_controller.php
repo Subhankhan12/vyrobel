@@ -53,4 +53,6 @@ return [
     'released_note' => 'The card payment was not completed in time, so this booking was released. To stay here, please book again.',
     'payment_not_completed' => 'Payment not completed',
     'payment_not_completed_note' => 'Your card payment was not completed, so this booking is not confirmed. If it is not paid, it is released shortly. To stay here, you can book again.',
+    'card_not_started' => 'Card payment did not start',
+    'card_not_started_note' => 'We could not open the card payment page, so nothing was charged. Your booking is made with the balance due — contact the property to pay it.',
 ];

@@ -8,6 +8,7 @@ use App\Http\Controllers\Operator\BillingActionController;
 use App\Livewire\Operator\Concerns\FormatsOperatorData;
 use App\Models\Organization;
 use App\Services\BillingService;
+use App\Support\Billing\BillableUnits;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -38,6 +39,12 @@ class OperatorBillingCheckout extends Component
         $currency = (string) ($tier['currency'] ?? 'EUR');
         $priceMinor = $interval === 'yearly' ? (int) $tier['yearly_minor'] : (int) $tier['monthly_minor'];
 
+        // ⚠️ VY-22 — on a per-unit tier the figure is a RATE, and the total is rate × the org's real units: the SAME
+        //    count the checkout sends Stripe as the quantity (`Plan::quantityFor()` → BillableUnits), so the summary
+        //    cannot quote one number while Stripe is sent another. Pre-tax: Stripe Tax adds the customer's own tax.
+        $perUnit = (bool) ($tier['per_unit'] ?? false);
+        $units = $perUnit ? BillableUnits::count() : 1;
+
         return view('livewire.operator.billing-checkout', [
             'viewer' => $this->viewer(),
             'tier' => [
@@ -46,7 +53,11 @@ class OperatorBillingCheckout extends Component
                 'blurb' => (string) $tier['blurb'],
             ],
             'interval' => $interval,
-            'price' => $this->money($priceMinor, $currency),
+            'per_unit' => $perUnit,
+            'units' => $units,
+            'unit_rate' => $this->money($priceMinor, $currency),
+            'price' => $this->money($priceMinor * $units, $currency),
+            'tax_note' => $perUnit ? __('php/livewire/operator/operator_billing.tax_at_checkout') : '',
             'period_label' => $interval === 'yearly' ? __('php/livewire/operator/operator_billing_checkout.per_year') : __('php/livewire/operator/operator_billing_checkout.per_month'),
             'company' => (string) ($org->billing_company ?? $org->name),
             'vat_id' => (string) ($org->billing_vat_id ?? ''),

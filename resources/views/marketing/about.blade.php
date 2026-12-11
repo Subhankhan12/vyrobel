@@ -90,7 +90,7 @@
         <div data-reveal="" data-reveal-delay="210" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 28px 26px;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"></path><path d="M9 20v-6h6v6"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Your data is yours</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Export everything, any time, in formats that open. We'd rather earn the next month than trap you in the last one.</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Export what each screen holds, any time, in formats that open. We'd rather earn the next month than trap you in the last one.</p>
         </div>
       </div>
     </section>

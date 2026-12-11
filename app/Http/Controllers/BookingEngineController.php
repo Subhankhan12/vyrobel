@@ -46,6 +46,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * Public booking engine (Step 7) — JSON endpoints + one bare, UNSTYLED contract-stub landing.
@@ -661,23 +662,33 @@ class BookingEngineController extends Controller
         // ⚠️⚠️ Release 2 · A5 + A6 — ONE way a folio's card page opens (FolioCardPage): the pending payment comes first and Stripe
         //    finds it by its id, so a page that names no PaymentIntent yet (real Stripe never does at creation) is no longer
         //    turned into a silent "pay on arrival" (D-VY23-PI-AT-CREATION); and the folio never has two payable pages.
-        $page = app(FolioCardPage::class)->open(
-            folio: $folio,
-            amount: Money::of($chargeMinor, $currency),
-            description: 'Booking '.$reservation->reference,
-            successUrl: $confirmationUrl.'?paid=1',
-            cancelUrl: $confirmationUrl.'?canceled=1',
-            connectedAccountId: $connectedAccountId,
-            stripeMetadata: [
-                'organization_id' => (string) $reservation->organization_id,
-                'reservation_id' => (string) $reservation->getKey(),
-                'folio_id' => (string) $folio->getKey(),
-            ],
-            // VY-23 — the page's id is added by FolioCardPage: its expiry is what releases the booking (UnpaidBookingRelease)
-            paymentMetadata: ['booking_quote_id' => $quote->getKey(), 'source' => 'storefront'],
-            // ⚠️ VY-23 — the page closes after UnpaidBookingRelease::HOLD_MINUTES; unpaid by then, the booking is released and the room freed
-            expiresAt: UnpaidBookingRelease::pageExpiresAt(),
-        );
+        // ⚠️ D-STOREFRONT-STRIPE-500 (2026-12-11) — Stripe refusing or unreachable here answered the guest with a server error,
+        //    after the booking was already made. `FolioCardPage::open()` runs in ONE transaction, so a throw leaves no pending
+        //    payment behind: nothing was charged and no page exists to expire. The booking stands with its balance due, and the
+        //    confirmation says exactly that (`?card=failed`). The guest portal does the same ("couldn't start").
+        try {
+            $page = app(FolioCardPage::class)->open(
+                folio: $folio,
+                amount: Money::of($chargeMinor, $currency),
+                description: 'Booking '.$reservation->reference,
+                successUrl: $confirmationUrl.'?paid=1',
+                cancelUrl: $confirmationUrl.'?canceled=1',
+                connectedAccountId: $connectedAccountId,
+                stripeMetadata: [
+                    'organization_id' => (string) $reservation->organization_id,
+                    'reservation_id' => (string) $reservation->getKey(),
+                    'folio_id' => (string) $folio->getKey(),
+                ],
+                // VY-23 — the page's id is added by FolioCardPage: its expiry is what releases the booking (UnpaidBookingRelease)
+                paymentMetadata: ['booking_quote_id' => $quote->getKey(), 'source' => 'storefront'],
+                // ⚠️ VY-23 — the page closes after UnpaidBookingRelease::HOLD_MINUTES; unpaid by then, the booking is released and the room freed
+                expiresAt: UnpaidBookingRelease::pageExpiresAt(),
+            );
+        } catch (Throwable $e) {
+            report($e);
+
+            return redirect()->to($confirmationUrl.'?card=failed');
+        }
 
         // a page for this booking was already paid — the confirmation tells the truth about the balance
         if ($page->isProcessing()) {
@@ -812,12 +823,15 @@ class BookingEngineController extends Controller
         // VY-23 — the two states an abandoned card page leads to, and a paid deposit, each said plainly
         $released = (string) $reservation->status === 'cancelled' && $reservation->cancellation_reason === CancellationReason::PAYMENT_NOT_COMPLETED;
         $cardAbandoned = $request->query('canceled') === '1' && $payStatus !== 'paid' && $payStatus !== 'partial';
+        // D-STOREFRONT-STRIPE-500 — the card page could not be opened (see reserve()): nothing charged, the balance is due
+        $cardFailed = $request->query('card') === 'failed' && $payStatus !== 'paid' && $payStatus !== 'partial';
         $owingMinor = $payStatus === 'partial' ? max(0, (int) ($reservation->balance_minor ?? 0)) : 0;
         $payment = match (true) {
             $released => ['label' => __('php/http/controllers/booking_engine_controller.released'), 'note' => __('php/http/controllers/booking_engine_controller.released_note')],
             $payStatus === 'paid' => ['label' => __('php/http/controllers/booking_engine_controller.payment_received'), 'note' => __('php/http/controllers/booking_engine_controller.payment_received_note')],
             $payStatus === 'partial' => ['label' => __('php/http/controllers/booking_engine_controller.deposit_received'), 'note' => __('php/http/controllers/booking_engine_controller.deposit_received_note', ['amount' => $this->money($owingMinor, (string) $reservation->currency)])],
             $cardAbandoned => ['label' => __('php/http/controllers/booking_engine_controller.payment_not_completed'), 'note' => __('php/http/controllers/booking_engine_controller.payment_not_completed_note')],
+            $cardFailed => ['label' => __('php/http/controllers/booking_engine_controller.card_not_started'), 'note' => __('php/http/controllers/booking_engine_controller.card_not_started_note')],
             // ⚠️ THIS PROMISED AN EMAIL THAT IS NEVER SENT. `SendGuestTransactionalEmails::HANDLED` covers
             //    reservation.confirmed / cancelled / payment.refunded / checked_out — NOT payment
             //    settlement, and no such Mailable exists. Found by the error-string sweep; it predates the
@@ -1131,7 +1145,7 @@ class BookingEngineController extends Controller
 
         try {
             return CarbonImmutable::parse($raw)->toDateString();
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }

@@ -18,9 +18,9 @@ uses(DatabaseTransactions::class);
 
 const WE_NOT_ACTED_ON = 'an event type this deployment does not act on';
 
-// ⚠️ the platform receiver's LAST branch: any event whose object carries an id is taken for a payment (StripeEvent::paymentIntentId()
-//    falls back to the object's id), so a type nobody handles there is recorded with THIS reason — for a payment_intent.* event it is
-//    the real handler's answer, for anything else it means "not handled" (D-WEBHOOK-UNKNOWN-TYPE-REASON, OPEN.md)
+// the platform receiver's payment path answers THIS for a payment_intent.* / charge.* event about a payment it does not know. ⚠️ Until
+//    2026-12-11 (D-WEBHOOK-UNKNOWN-TYPE-REASON) every OTHER type whose object carried an id fell into that path too and was recorded with
+//    this reason — false: it sent a reader looking for a deleted organisation. Kept in the list below so a type that falls in again reds.
 const WE_NO_PAYMENT = 'a payment this deployment has no record of — its organisation may have been deleted';
 
 /** Post a signed event of this type; the reason it was recorded with (null = acted on without a problem). */
@@ -53,7 +53,11 @@ it('every event type the platform endpoint is sent is one its receiver acts on �
         $notHandled = str_starts_with($type, 'payment_intent.') ? [WE_NOT_ACTED_ON] : [WE_NOT_ACTED_ON, WE_NO_PAYMENT];
         expect(in_array(weReason('/webhooks/stripe', $type), $notHandled, true))->toBeFalse($type);
     }
-    expect([WE_NOT_ACTED_ON, WE_NO_PAYMENT])->toContain(weReason('/webhooks/stripe', 'customer.created'));   // the control
+    // the control — and the exact reason: a type nobody handles is "not acted on", never "a payment … may have been deleted"
+    expect(weReason('/webhooks/stripe', 'customer.created'))->toBe(WE_NOT_ACTED_ON)
+        ->and(weReason('/webhooks/stripe', 'product.updated'))->toBe(WE_NOT_ACTED_ON);
+    // …while a charge's event, whose object names its intent, still takes the payment path
+    expect(weReason('/webhooks/stripe', 'charge.succeeded'))->toBe(WE_NO_PAYMENT);
 
     $billing = (new ReflectionClassConstant(BillingWebhookService::class, 'HANDLED'))->getValue();
     expect(array_diff($billing, StripeWebhookEvents::ACCOUNT))->toBe([]);

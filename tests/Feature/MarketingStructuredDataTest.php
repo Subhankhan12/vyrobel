@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Payments\Stripe\StripeMode;
 use App\Support\Marketing\MarketingPricing;
 use App\Support\Marketing\StructuredData;
 use PHPUnit\Framework\Assert;
@@ -12,7 +13,7 @@ use PHPUnit\Framework\Assert;
  * A machine-readable value is REPRINTED by whatever reads it, so a false one reaches a person BEFORE the
  * page and its caveats do. Only ONE schema type is true of this product today — `FAQPage`, because it
  * needs nothing but questions and answers that are visible on the page. Every other type needs a value
- * this repository does not have: a real price (`isPlaceholder()` is true), a domain (`APP_URL` is
+ * this repository does not have: a live price (nothing can be bought until live Stripe; VY-22 set the price), a domain (`APP_URL` is
  * localhost), a logo file (public/ has none), or a rating (there are no reviews).
  *
  * ⚠️ WHAT IS PROVEN HERE: the block parses, it carries no placeholder, and it says exactly what the page
@@ -79,13 +80,15 @@ it('⚠️⚠️ ships no machine-readable placeholder', function () {
     $html = $this->get('/pricing')->assertOk()->getContent();
     $blob = msdLd($html)[0];
 
-    // ⚠️ THE PRICE IS NOT SET. Asserted from the source of truth, not assumed, so that if a real price is
-    //    ever configured this line stops being the reason and somebody has to think again.
-    expect(MarketingPricing::isPlaceholder())->toBeTrue();
+    // ⚠️ VY-22 — THE PRICE IS SET NOW (his 2026-12-10 ruling: €9 / €14 a unit), so this line was thought about again,
+    //    as it asked. A price in the FAQ data is still refused: a search result reprints it long after the page has
+    //    changed, and nothing can be bought live yet (the line below). The old flat figures stay banned with the new ones.
+    expect(MarketingPricing::isPlaceholder())->toBeFalse()
+        ->and(StripeMode::configured())->not->toBe(StripeMode::LIVE);
 
-    // ⚠️ VALUES that could only be a placeholder. A domain or a price would reach a reader through a
+    // ⚠️ VALUES that could only be a placeholder or a price. A domain or a price would reach a reader through a
     //    search result before the page could qualify it.
-    foreach (['localhost', '49.00', '99.00', '€49', '€99', '127.0.0.1'] as $forbidden) {
+    foreach (['localhost', '49.00', '99.00', '€49', '€99', '€9.00', '€14.00', '127.0.0.1'] as $forbidden) {
         Assert::assertStringNotContainsStringIgnoringCase($forbidden, $blob,
             "the JSON-LD carries \"{$forbidden}\" — a placeholder reaches a reader through a search ".
             'result before the page can qualify it');
@@ -182,9 +185,12 @@ it('⚠️⚠️ NO address that is not a public site ever reaches structured da
     expect(StructuredData::graph('/pricing', index: false))->toBeNull();
 });
 
-it('⚠️⚠️ Product, Offer, SoftwareApplication and a rating stay REFUSED even on a real address — the price is a placeholder and there are no reviews', function () {
+it('⚠️⚠️ Product, Offer, SoftwareApplication and a rating stay REFUSED even on a real address — nothing can be bought live yet and there are no reviews', function () {
     config(['app.url' => 'https://vyrobel.com']);
-    expect(MarketingPricing::isPlaceholder())->toBeTrue();   // when a real price is configured this stops being the reason and somebody has to think again
+    // ⚠️ VY-22 — the price IS set now (his 2026-12-10 ruling), so the reason changed, as this line asked: an Offer says
+    //    "you can buy this at this price", and with no live Stripe key nobody can. When live billing is on, think again.
+    expect(MarketingPricing::isPlaceholder())->toBeFalse()
+        ->and(StripeMode::configured())->not->toBe(StripeMode::LIVE);
 
     foreach (['/', '/pricing', '/about', '/contact', '/product', '/features'] as $path) {
         $page = $this->get($path);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Operator;
 
+use App\Exceptions\Billing\TeamLimitReached;
 use App\Http\Controllers\Controller;
 use App\Models\Owner;
 use App\Models\OwnerInvite;
@@ -104,6 +105,9 @@ class InviteOwnerController extends Controller
 
         try {
             $result = $invites->invite($validated['name'], $validated['email'], $unitIds, $commissionPct, $validated['role']);
+        } catch (TeamLimitReached $e) {
+            // VY-21 — the plan's team places are all taken: its own sentence (how many, and the way on), and nothing was written
+            return $this->back($request)->withInput($request->except('current_password'))->with('owners_error', $e->getMessage());
         } catch (InviteNoLongerRedeemable $e) {
             // DEC-o — the address belongs to an owner whose portal access is switched off: its own sentence, and nothing was written
             return $this->back($request)->withInput($request->except('current_password'))->with('owners_error', $e->getMessage());

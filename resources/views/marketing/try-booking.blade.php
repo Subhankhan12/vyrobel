@@ -14,10 +14,15 @@
      ⚠️ Guarded by tests/Feature/MarketingTryBookingTest.php. --}}
 @php
     $testimonialQuotes = [];
+    // ⚠️ D-SITE-SMALL (2026-12-11): resolved ONCE, for the head, the hero and the section below. Production has no
+    //    demo property, and this page invited a date picker there that the section then said was missing.
+    $vySandbox = \App\Support\Marketing\TryBookingSandbox::fromRequest();
 @endphp
 <x-marketing.shell
     title="Try the booking engine — a Vyrobel direct-booking preview"
-    description="Pick your dates on our real demo property and see the price the live engine quotes — and the real confirmation email your guest would receive. ⚠️ A preview only: nothing is reserved, charged or sent."
+    :description="$vySandbox !== null
+        ? 'Pick your dates on our real demo property and see the price the live engine quotes — and the real confirmation email your guest would receive. ⚠️ A preview only: nothing is reserved, charged or sent.'
+        : 'What a direct booking on Vyrobel looks like. The demo property is not set up on this site, so ask us for a walkthrough on real data.'"
     canonical="/try-booking">
 <div data-screen-label="Marketing — Try booking" data-vy-rail="" style="min-height: 100vh; font-family: var(--vy-sans); color: var(--vy-ink); background: linear-gradient(135deg, #F6C89B 0%, #F1B896 20%, #EBD9CF 46%, #D9D6D2 70%, #E7DCD4 100%); background-attachment: fixed; position: relative; overflow-x: clip;">
 
@@ -35,11 +40,11 @@
           Sandbox · nothing is charged, no card needed
         </div>
         <h1 data-h1="" style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 46px; line-height: 1.08; letter-spacing: -.035em; color: var(--vy-ink); text-wrap: balance; animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .06s both;">See what a direct booking looks like</h1>
-        <p style="margin: 20px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .12s both;">Pick your dates on our real demo property and the live engine prices them, from the same rate calendar it charges from — then see the confirmation email a guest actually receives. Nothing is reserved and nothing is charged.</p>
+        <p style="margin: 20px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .12s both;">@if ($vySandbox !== null)Pick your dates on our real demo property and the live engine prices them, from the same rate calendar it charges from — then see the confirmation email a guest actually receives. Nothing is reserved and nothing is charged. @else The demo property is not set up on this site, so there is nothing real to price here yet. Ask us for a walkthrough and you will see a booking made on real data. @endif</p>
       </div>
     </section>
 
-    <x-marketing.sandbox-confirmation />
+    <x-marketing.sandbox-confirmation :sandbox="$vySandbox" />
   </main>
 
 </div>

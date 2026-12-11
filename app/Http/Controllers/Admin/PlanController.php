@@ -38,7 +38,7 @@ class PlanController extends Controller
     /** List every plan in the catalog (grouped tier × interval), with its feature entitlements. */
     public function index(): View
     {
-        $plans = Plan::query()->with('features')->orderBy('price_minor')->orderBy('interval')->get();
+        $plans = Plan::query()->with('features')->orderBy('price_minor')->orderBy('unit_rate_minor')->orderBy('interval')->get();   // VY-22: a per-unit plan's price_minor is 0 — its rate orders it
 
         return view('admin.plans.index', ['plans' => $plans]);
     }

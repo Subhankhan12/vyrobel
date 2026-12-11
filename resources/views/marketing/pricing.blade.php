@@ -12,8 +12,8 @@
     $testimonialQuotes = [];
 @endphp
 <x-marketing.shell
-    title="Pricing — one price per property account | Vyrobel"
-    description="Vyrobel pricing: one price per property account, whatever your unit count. Every plan includes the commission-free direct booking engine, the owner portal and the guest stay app. Monthly or annual, no setup fee."
+    title="Pricing — one price per unit | Vyrobel"
+    description="Vyrobel pricing: one price per unit on your rack, Essential or Pro. Every plan includes the commission-free direct booking engine, the owner portal and the guest stay app. Monthly or annual, no setup fee."
     canonical="/pricing">
 <div data-screen-label="Marketing — Pricing" data-vy-rail="" style="min-height: 100vh; font-family: var(--vy-sans); color: var(--vy-ink); background: linear-gradient(135deg, #F6C89B 0%, #F1B896 20%, #EBD9CF 46%, #D9D6D2 70%, #E7DCD4 100%); background-attachment: fixed; position: relative; overflow-x: clip;">
 
@@ -30,7 +30,7 @@
       <div style="position: relative; max-width: 660px; margin: 0 auto;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8F2F09; margin-bottom: 16px; animation: vyFadeUp .7s cubic-bezier(.22,.7,.3,1) both;">Pricing</div>
         <h1 data-h1="" style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 52px; line-height: 1.08; letter-spacing: -.035em; color: var(--vy-ink); text-wrap: balance; animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .06s both;">{{ \App\Support\Marketing\MarketingPricing::headline() }}</h1>
-        <p style="margin: 22px 0 0; font-size: 17.5px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .13s both;">Every plan includes the booking engine, the owner portal and the guest app. Figures below are illustrative — we'll quote your portfolio properly.</p>
+        <p style="margin: 22px 0 0; font-size: 17.5px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .13s both;">Every plan includes the booking engine, the owner portal and the guest app. You pay for the units on your rack — owners and guests pay nothing.</p>
 
         <div data-noprint="" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 26px; animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .32s both;">
           
@@ -57,7 +57,7 @@
       <div data-reveal="" style="position: relative; max-width: 620px; margin-bottom: 34px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8F2F09; margin-bottom: 14px;">Worth it?</div>
         <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 32px; line-height: 1.14; letter-spacing: -.03em; color: var(--vy-ink);">Check the subscription against the commission</h2>
-        <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.64; color: var(--vy-muted);">For most portfolios the plan costs a fraction of one month's OTA commission. Set your numbers and see.</p>
+        <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.64; color: var(--vy-muted);">Set the price per unit against what a booking site keeps of one night's stay. The calculator is not built yet, so ask us and we will work out your number with you.</p>
       </div>
       <div data-reveal="" style="position: relative;">
         <x-marketing.roi-placeholder />
@@ -75,11 +75,11 @@
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">What counts as a unit?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">A unit is anything you sell a night of — a hotel room, an apartment, a villa. ⚠️ It does not change your price: the subscription is one figure per account whatever your unit count.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">A unit is anything you sell a night of — a hotel room, an apartment, a villa. You pay the price per unit of your plan, times the active units on your rack. A unit you pause is not counted.</p>
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Is there a free trial?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Yes — start with one property, no card.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Yes — {{ (int) config('billing.trial_days', 14) }} days with every feature, and no card.</p>
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Do owners or guests pay anything?</summary>
@@ -87,11 +87,11 @@
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">What happens in the off-season?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">The subscription does not move with your unit count, so a quiet season costs the same as a busy one. Annual billing is the cheaper of the two cycles.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Pause the units you are not selling and they stop counting towards your bill until you turn them back on. Annual billing costs ten months for the year.</p>
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Can we cancel?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Monthly plans cancel at the end of the month, with no exit fee. You can export your bookings, statements and guest data in full before you go.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Monthly plans cancel at the end of the month, with no exit fee. Before you go, you can export your guest records, reports, units and owner list, and your owners can export their own statements.</p>
         </details>
       </div>
     </section>
@@ -113,6 +113,6 @@
 
 </div>
 
-@php($vyFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => [['@type' => 'Question', 'name' => 'What counts as a unit?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A unit is anything you sell a night of — a hotel room, an apartment, a villa. ⚠️ It does not change your price: the subscription is one figure per account whatever your unit count.']], ['@type' => 'Question', 'name' => 'Is there a free trial?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes — start with one property, no card.']], ['@type' => 'Question', 'name' => 'Do owners or guests pay anything?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. Owner portal access and the guest app are included in your plan. ' . (\App\Support\Marketing\MarketingPricing::whoPays())]], ['@type' => 'Question', 'name' => 'What happens in the off-season?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'The subscription does not move with your unit count, so a quiet season costs the same as a busy one. Annual billing is the cheaper of the two cycles.']], ['@type' => 'Question', 'name' => 'Can we cancel?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Monthly plans cancel at the end of the month, with no exit fee. You can export your bookings, statements and guest data in full before you go.']]]])
+@php($vyFaqLd = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => [['@type' => 'Question', 'name' => 'What counts as a unit?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A unit is anything you sell a night of — a hotel room, an apartment, a villa. You pay the price per unit of your plan, times the active units on your rack. A unit you pause is not counted.']], ['@type' => 'Question', 'name' => 'Is there a free trial?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes — '.(int) config('billing.trial_days', 14).' days with every feature, and no card.']], ['@type' => 'Question', 'name' => 'Do owners or guests pay anything?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. Owner portal access and the guest app are included in your plan. ' . (\App\Support\Marketing\MarketingPricing::whoPays())]], ['@type' => 'Question', 'name' => 'What happens in the off-season?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Pause the units you are not selling and they stop counting towards your bill until you turn them back on. Annual billing costs ten months for the year.']], ['@type' => 'Question', 'name' => 'Can we cancel?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Monthly plans cancel at the end of the month, with no exit fee. Before you go, you can export your guest records, reports, units and owner list, and your owners can export their own statements.']]]])
 <script type="application/ld+json">@json($vyFaqLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)</script>
 </x-marketing.shell>

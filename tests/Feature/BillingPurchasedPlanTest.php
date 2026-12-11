@@ -98,7 +98,8 @@ function ppTrialingOnPro(): array
     ]);
 
     Assert::assertSame('pro_monthly', $subscription->plan?->code, 'the fixture did not start on the trial tier');
-    Assert::assertSame(9900, (int) $subscription->terms_price_minor, 'the fixture did not capture Pro’s terms');
+    // VY-22 — Pro is per unit (€14 a unit, his 2026-12-10 ruling): the captured term is the RATE
+    Assert::assertSame(1400, (int) $subscription->terms_unit_rate_minor, 'the fixture did not capture Pro’s terms');
 
     return ['org' => $org, 'subscription' => $subscription];
 }
@@ -119,9 +120,9 @@ it('⚠️⚠️ records the plan the customer PAID FOR, resolved from the Strip
 
     // ⚠️ RE-CAPTURE FOLLOWS — CONFIRMED, NOT ASSUMED. `plan_id` goes in the same `update()` as the status, so
     //    the model's `updating` hook sees it dirty and re-freezes the terms in the SAME write. No window.
-    Assert::assertSame(4900, (int) $after->terms_price_minor,
+    Assert::assertSame(900, (int) $after->terms_unit_rate_minor,
         'plan_id moved but the captured terms did not — the customer would be billed the old plan’s price');
-    Assert::assertSame(Plan::PRICING_FLAT, $after->terms_pricing_type);
+    Assert::assertSame(Plan::PRICING_PER_UNIT, $after->terms_pricing_type);
 });
 
 it('⚠️ follows a PERIOD change too, because each interval is its own plan row', function () {
@@ -136,7 +137,7 @@ it('⚠️ follows a PERIOD change too, because each interval is its own plan ro
 
     expect($after?->plan?->code)->toBe('pro_yearly')
         // The rate is unambiguously a term, and it followed.
-        ->and((int) $after->terms_price_minor)->toBe(99000);
+        ->and((int) $after->terms_unit_rate_minor)->toBe(14000);
 });
 
 it('⚠️⚠️ REFUSES rather than guessing when the Price names no plan row — and never falls back to metadata', function () {

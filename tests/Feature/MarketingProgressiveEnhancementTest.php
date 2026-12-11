@@ -336,7 +336,9 @@ it('⚠️ /pricing names no annual discount figure, and does not negate one eit
 
     // ⚠️ The TRUE half stays: annual billing genuinely exists (the plans table carries a yearly interval).
     expect($page)->toContain('Annual');
-    expect($page)->toContain('Annual billing is the cheaper of the two cycles');
+    // ⚠️ VY-22 — his 2026-12-10 ruling SET the annual price: a year costs ten months. That is a fact now, said in his
+    //    words and in no percentage.
+    expect($page)->toContain('Annual billing costs ten months for the year');
 });
 
 // ⚠️ THE ESTIMATOR — the slider AND the sentence. No migration-duration model exists anywhere in app/, and
@@ -420,6 +422,7 @@ it('⚠️⚠️ quotes no saving of any kind for annual billing — derived or 
     Assert::assertDoesNotMatchRegularExpression('/<(s|del|strike)\b/', $visible,
         '/pricing strikes through a price — that asserts a saving without naming it');
 
-    // ⚠️ THE TRUE, UNQUANTIFIED LINE STAYS. It is the model for what may be said about annual billing.
-    Assert::assertStringContainsString('Annual billing is the cheaper of the two cycles', $html);
+    // ⚠️ THE TRUE LINE STAYS. Until his 2026-12-10 ruling it was unquantified ("the cheaper of the two cycles");
+    //    the ruling set the annual price at ten months (VY-22), so the page says that — and still no percentage.
+    Assert::assertStringContainsString('Annual billing costs ten months for the year', $html);
 });

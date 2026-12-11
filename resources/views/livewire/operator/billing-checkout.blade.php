@@ -1,5 +1,5 @@
 {{-- Operator Checkout (Phase 7b · SG2) — the chosen tier + period, company/VAT capture, and the price
-     summary (placeholder). The Subscribe action is the ACCOUNT-GATED Stripe seam — it takes no money, stores
+     summary (the ruled per-unit price). The Subscribe action is the ACCOUNT-GATED Stripe seam — it takes no money, stores
      no card, and does not activate. Live billing is honestly "coming soon". --}}
 <div>
     <x-operator.shell active="billing" :title="__('livewire/operator/billing-checkout.page_title')" :subtitle="__('livewire/operator/billing-checkout.plan_subtitle', ['plan' => $tier['name']])" :viewer="$viewer">
@@ -48,12 +48,20 @@
                 </form>
             </div>
 
-            {{-- RIGHT — the summary (placeholder price, reflects the chosen tier + period) --}}
+            {{-- RIGHT — the summary (the tier's price, reflects the chosen tier + period) --}}
             <div class="vy-card">
                 <div class="vy-card-head"><h3>{{ __('livewire/operator/billing-checkout.summary') }}</h3></div>
                 <div class="vy-report-line"><span>{{ __('livewire/operator/billing-checkout.plan') }}</span><span>{{ $tier['name'] }}</span></div>
                 <div class="vy-report-line"><span>{{ __('livewire/operator/billing-checkout.billing') }}</span><span>{{ $interval === 'yearly' ? __('livewire/operator/billing-checkout.interval_yearly') : __('livewire/operator/billing-checkout.interval_monthly') }}</span></div>
+                @if ($per_unit)
+                    {{-- VY-22 — the rate, the real unit count and their product: what the checkout sends Stripe --}}
+                    <div class="vy-report-line"><span>{{ __('livewire/operator/billing-checkout.price_per_unit') }}</span><span>{{ $unit_rate }} {{ $period_label }}</span></div>
+                    <div class="vy-report-line"><span>{{ __('livewire/operator/billing-checkout.units') }}</span><span>{{ $units }}</span></div>
+                @endif
                 <div class="vy-report-line vy-report-total"><span>{{ $price }}</span><span>{{ $period_label }}</span></div>
+                @if ($tax_note !== '')
+                    <p class="vy-line-sub" style="margin-top:6px">+ {{ $tax_note }}</p>
+                @endif
                 <p class="vy-bill-disclaimer" style="margin-top:12px">{{ $interval === 'yearly' ? __('livewire/operator/billing-checkout.disclaimer_yearly') : __('livewire/operator/billing-checkout.disclaimer_monthly') }}</p>
             </div>
         </div>

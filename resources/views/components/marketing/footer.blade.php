@@ -58,7 +58,7 @@
             {{-- The design's sixth entry — the home page's ROI/commission calculator anchor. The calculator
                  PARTIAL is deferred (D1 figures / Gate 2+), but the nav item is preserved as a pending link
                  rather than silently dropped. --}}
-            <x-marketing.nav-link key="home" fragment="#calculator">Commission calculator</x-marketing.nav-link>
+            <x-marketing.nav-link key="home" fragment="#calculator">Commission calculator · coming</x-marketing.nav-link>
         </div>
         <div class="vy-mk-footcol">
             <div class="vy-mk-footlabel">Company</div>

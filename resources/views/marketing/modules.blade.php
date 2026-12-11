@@ -39,8 +39,8 @@
         </div>
         <div data-incl="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
           <div style="padding: 24px 24px; border-radius: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13);">
-            <div style="font-family: var(--vy-display); font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px;">Nothing is a module you buy</div>
-            <div style="font-size: 14.5px; line-height: 1.64; color: rgba(255,247,240,.7);">The quote you get is the invoice you pay. Feature-gating a product this operational just moves the cost to the moment you need something.</div>
+            <div style="font-family: var(--vy-display); font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px;">Two things differ by plan</div>
+            <div style="font-size: 14.5px; line-height: 1.64; color: rgba(255,247,240,.7);">Pro adds the channel manager and an unlimited team; Essential includes up to five team members. Everything else is in both, priced per unit on your rack.</div>
           </div>
           <div style="padding: 24px 24px; border-radius: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13);">
             <div style="font-family: var(--vy-display); font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px;">They share one data model</div>
@@ -103,7 +103,7 @@
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Front desk</h2>
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Arrivals, departures and in-house on a live day timeline. Check guests in and out, take the outstanding balance, and see which rooms are still being cleaned.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>On-desk card and cash collection</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>On-desk cash and bank-transfer collection</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Early arrival and late checkout handling</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Guest-ready status from housekeeping</li>
           </ul>
@@ -143,7 +143,7 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-muted);">Operator</span>
           </div>
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Maintenance</h2>
-          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Work orders from open to resolved, with priority, category, due dates and WIP limits per column. Resolving one records the cost and where it lands.</p>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Work orders from open to resolved, with priority, category and due dates. Resolving one records the cost and where it lands.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Out-of-service blocks protect inventory</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Costs flow to the owner as an expense</li>
@@ -171,9 +171,9 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-muted);">Operator</span>
           </div>
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Reports &amp; insights</h2>
-          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Occupancy, ADR, RevPAR, revenue and booking-source mix over any range, with peak months highlighted and drill-downs into the underlying bookings.</p>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Occupancy, ADR, RevPAR, revenue and booking-source mix — this year, the year to date, the last six months or any single month.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Custom date ranges and presets</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Preset periods and any single month</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Owner statements with expenses</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>PDF and CSV export throughout</li>
           </ul>
@@ -202,7 +202,7 @@
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Your own branded site: browse properties, filter by dates and guests, see a villa in detail, and book with a date-range picker on live availability.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Per-night rate breakdown at checkout</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>House rules, deposits, card payment</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Booking terms and deposits</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Waitlist when the dates are gone</li>
           </ul>
         </article>
@@ -213,7 +213,7 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-muted);">Guest</span>
           </div>
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Stay portal &amp; check-in</h2>
-          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Guests manage their own trip: online check-in with ID verification, arrival time and transfers, house rules, documents, and a countdown to arrival.</p>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Guests manage their own trip: online check-in with ID upload, arrival time and transfers, house rules, documents, and a countdown to arrival.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Door code and wifi, released on time</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>QR check-in code and arrival info PDF</li>
@@ -227,10 +227,10 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-muted);">Guest</span>
           </div>
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Wallet, credits &amp; add-ons</h2>
-          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">A guest balance that survives the stay. Refunds, goodwill and referral rewards become credit, applied at checkout with an expiry they can see.</p>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">A guest balance that survives the stay. Refunds and goodwill become credit, applied at checkout with an expiry they can see.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Upsells at booking and mid-stay</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Referral landing page and rewards</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Credit that carries to the next trip</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Credit notes and receipts as PDF</li>
           </ul>
         </article>
@@ -271,9 +271,9 @@
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Statements &amp; payouts</h2>
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Monthly statements with a per-unit breakdown, remittance advice and the bookings behind them — plus payout history, schedule and preferences.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Processing, paid, on hold, failed states</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Method, currency and payout day</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Balance and withdrawals when paused</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Paid and on-hold states, with the reason</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Method, payout day, minimum and pause</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>A balance that shows what is held and why</li>
           </ul>
         </article>
 
@@ -286,7 +286,7 @@
           <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">VAT details, withholding, annual summaries and filing deadlines an owner can mark as filed — alongside the management agreement and its terms.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>VAT return CSV export</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Commission terms, renewal, e-sign</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Commission terms and amendments</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Expenses queued for approval</li>
           </ul>
         </article>
@@ -311,10 +311,10 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-muted);">Operator</span>
           </div>
           <h2 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: var(--vy-ink);">Channel manager</h2>
-          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Keep Booking.com, Airbnb and the rest in step with your live availability, with visible connection health and a reconnect flow when a token expires.</p>
+          <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Booking.com, Airbnb, Expedia and Vrbo through Channex: connect a property, choose its channels, and their bookings come in while your availability goes out. ⚠️ Built, and not connected yet.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Sync all now, with per-channel status</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Connect a new channel in a few steps</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Each channel on or off per property</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Overbooking conflicts flagged for a person</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Booking-source mix in reports</li>
           </ul>
         </article>
@@ -329,7 +329,7 @@
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px;">
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Operator audit trail on money actions</li>
             <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Currency, timezone and tax settings</li>
-            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Data export and account deletion</li>
+            <li style="font-size: 12.5px; color: var(--vy-muted); display: flex; gap: 8px;"><span style="color: var(--vy-accent);">·</span>Data export, and account deletion on request</li>
           </ul>
         </article>
       </div>

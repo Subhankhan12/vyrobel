@@ -24,7 +24,7 @@
       <div style="position: relative; max-width: 780px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 16px; animation: vyFadeUp .7s cubic-bezier(.22,.7,.3,1) both;">Switching</div>
         <h1 data-h1="" style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 54px; line-height: 1.07; letter-spacing: -.035em; color: var(--vy-ink); text-wrap: balance; animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .06s both;">Move your properties across without losing a booking</h1>
-        <p style="margin: 24px 0 0; max-width: 660px; font-size: 18px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .13s both;">Changing the system your whole operation runs on is a genuinely frightening thing to do mid-season. So we run Vyrobel alongside your current system until every reservation reconciles, and you decide the day the channels flip. Here is exactly what that looks like.</p>
+        <p style="margin: 24px 0 0; max-width: 660px; font-size: 18px; line-height: 1.62; color: var(--vy-muted); animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .13s both;">Changing the system your whole operation runs on is a genuinely frightening thing to do mid-season. So we run Vyrobel alongside your current system until every reservation reconciles, and you decide the day you switch. Here is exactly what that looks like.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; animation: vyFadeUp .8s cubic-bezier(.22,.7,.3,1) .2s both;">
           <x-marketing.nav-link key="contact" fragment="#demo" style="display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 14px 32px rgba(194,65,12,.34); transition: transform .22s ease, box-shadow .22s ease;">Talk through your migration</x-marketing.nav-link>
           <a href="#timeline" style="display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: rgba(255,252,248,.6); border: 1px solid rgba(255,255,255,.82); color: var(--vy-ink); font-size: 15px; font-weight: 500; text-decoration: none; transition: transform .22s ease, box-shadow .22s ease;">See the timeline</a>
@@ -74,7 +74,7 @@
 
     <section data-sec="" id="timeline" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 78px;">
       <h2 data-reveal="" style="margin: 0 0 8px; font-family: var(--vy-display); font-weight: 600; font-size: 34px; letter-spacing: -.03em; color: var(--vy-ink);">The cutover, week by week</h2>
-      <p data-reveal="" style="margin: 0 0 32px; max-width: 640px; font-size: 16px; line-height: 1.62; color: var(--vy-muted);">This is a 40-unit villa portfolio moving in shoulder season. A single small property is faster; 200 units across three buildings is slower, mostly because channel reconnections queue.</p>
+      <p data-reveal="" style="margin: 0 0 32px; max-width: 640px; font-size: 16px; line-height: 1.62; color: var(--vy-muted);">This is a 40-unit villa portfolio moving in shoulder season. A single small property is faster; 200 units across three buildings is slower, mostly because there are more bookings to enter and check.</p>
 
       <div style="display: flex; flex-direction: column; gap: 14px;">
 
@@ -97,8 +97,8 @@
           </div>
           <div>
             <h3 style="margin: 0 0 8px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: var(--vy-ink);">Rates, rules and the people who use it</h3>
-            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Rate plans, seasons and restrictions go in, then we price twenty sample stays in both systems and compare. In parallel your team gets accounts and an hour of training each, split by role: front desk, housekeeping, and whoever signs off owner statements. Owners get their portal invites but nothing is live yet.</p>
-            <div style="font-size: 13px; color: var(--vy-muted);">Your effort: one training session per role, and confirming the sample prices.</div>
+            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Rate plans, seasons and restrictions go in, then twenty sample stays are priced in both systems and compared. In parallel your team gets accounts, split by role: front desk, housekeeping, and whoever signs off owner statements. Owners get their portal invites but nothing is live yet.</p>
+            <div style="font-size: 13px; color: var(--vy-muted);">Your effort: time for each role to learn its screens, and confirming the sample prices.</div>
           </div>
         </div>
 
@@ -109,7 +109,7 @@
           </div>
           <div>
             <h3 style="margin: 0 0 8px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: var(--vy-ink);">Parallel running</h3>
-            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Both systems are open. Your old one still owns the channels and still takes the bookings; your team also works the day in Vyrobel — arrivals, cleaning, messages — and every new reservation is synced across. This is the week you find out whether it actually fits how you work, while nothing is at risk.</p>
+            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: var(--vy-muted);">Both systems are open. Your old one still owns the channels and still takes the bookings; your team also works the day in Vyrobel — arrivals, cleaning, messages — and every new reservation is entered in both. This is the week you find out whether it actually fits how you work, while nothing is at risk.</p>
             <div style="font-size: 13px; color: var(--vy-muted);">Your effort: real, and the point. Double entry for a week buys certainty.</div>
           </div>
         </div>
@@ -121,8 +121,8 @@
             <span style="font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: #fff; line-height: 1;">4</span>
           </div>
           <div style="position: relative;">
-            <h3 style="margin: 0 0 8px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: #fff;">Channel cutover, on a Tuesday morning</h3>
-            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.74);">Airbnb, Booking.com and your own storefront point at Vyrobel. We do it early on a low-arrival weekday with both teams watching, and your old system goes read-only rather than off, so you can check any figure against it for a month. If something looks wrong in the first hour, we point the channels back and try again next week.</p>
+            <h3 style="margin: 0 0 8px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: #fff;">Cutover, on a Tuesday morning</h3>
+            <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.74);">Your own storefront goes live in Vyrobel, early on a low-arrival weekday with both teams watching, and your old system goes read-only rather than off, so you can check any figure against it for a month. Channel connections through Channex are built and not switched on yet: until they are, Airbnb and Booking.com stay as they are, and their bookings are entered in Vyrobel. If something looks wrong in the first hour, you go back to the old system and try again next week.</p>
             <div style="font-size: 13px; color: rgba(255,247,240,.58);">Your effort: two hours, with someone senior in the room.</div>
           </div>
         </div>
@@ -136,7 +136,7 @@
 
         <div data-reveal="" style="padding: 26px 26px; border-radius: 18px; background: rgba(255,252,248,.55); border: 1px solid rgba(255,255,255,.75);">
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 16.5px; font-weight: 600; color: var(--vy-ink);">"I'll double-book something."</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">During parallel running the old system remains the single source of availability, and Vyrobel receives from it. Only one system is ever selling. At cutover, availability is recalculated from the reconciled reservation set before the channels reconnect.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">During parallel running the old system remains the single source of availability, and Vyrobel is not selling yet. Only one system is ever selling. At cutover, availability is recalculated from the reconciled reservation set before your storefront goes live. Until channel connections are switched on, a night a channel sells must be entered in Vyrobel, or your storefront can sell it again.</p>
         </div>
 
         <div data-reveal="" data-reveal-delay="60" style="padding: 26px 26px; border-radius: 18px; background: rgba(255,252,248,.55); border: 1px solid rgba(255,255,255,.75);">

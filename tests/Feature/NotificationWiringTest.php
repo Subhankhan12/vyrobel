@@ -143,6 +143,19 @@ it('notifies the owner and the operators when a payout is paid, isolation-scoped
     expect(notifsOfType($a['user'], PayoutSentNotification::class))->toBe(1);          // the owner
     expect(notifsOfType($operator, OwnerPayoutSentNotification::class))->toBe(1);      // the operators
     expect(notifsOfType($b['user'], PayoutSentNotification::class))->toBe(0);          // NOT the other owner
+
+    // ⚠️ VY-20 — this payout went by the MANUAL rail (the default): the management team paid from its own bank and recorded
+    //    it. The owner is told exactly that — never "on its way to your account", which says Vyrobel sent it.
+    expect($payout->fresh()->rail)->toBe('manual');
+    $row = $a['user']->fresh()->notifications()->where('type', PayoutSentNotification::class)->firstOrFail();
+    expect($row->data['title'])->toBe('Payout recorded')
+        ->and($row->data['context'])->toContain('recorded')->toContain('by bank transfer')->toContain('not through Vyrobel')
+        ->and($row->data['context'])->not->toContain('on its way');
+
+    // …and a payout Vyrobel REALLY sent (the Stripe rail) keeps its words
+    $payout->forceFill(['rail' => 'stripe_connect'])->save();
+    $stripe = (new PayoutSentNotification($payout))->data($a['user']);
+    expect($stripe['title'])->toBe('Payout sent')->and($stripe['context'])->toContain('is on its way to your account');
 });
 
 // ── owner_statement.finalized: BOTH the one owner AND the operators ────────────────────────────────

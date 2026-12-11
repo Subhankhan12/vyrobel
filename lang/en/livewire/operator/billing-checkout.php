@@ -22,7 +22,10 @@ return [
     'summary' => 'Summary',
     'plan' => 'Plan',
     'billing' => 'Billing',
-    // the placeholder-price note, keyed by the interval code
-    'disclaimer_monthly' => 'Placeholder price while we finalise pricing. Billed monthly once live billing is available.',
-    'disclaimer_yearly' => 'Placeholder price while we finalise pricing. Billed yearly once live billing is available.',
+    // a per-unit tier's summary lines: the price for one unit, and how many units are on the rack
+    'price_per_unit' => 'Price per unit',
+    'units' => 'Units',
+    // the billing note, keyed by the interval code
+    'disclaimer_monthly' => 'Billed monthly once live billing is available.',
+    'disclaimer_yearly' => 'Billed yearly once live billing is available.',
 ];

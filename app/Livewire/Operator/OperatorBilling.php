@@ -6,16 +6,16 @@ namespace App\Livewire\Operator;
 
 use App\Livewire\Operator\Concerns\FormatsOperatorData;
 use App\Models\Channel;
-use App\Models\Membership;
 use App\Models\Organization;
 use App\Models\Plan;
-use App\Models\PlanFeature;
 use App\Models\Subscription;
 use App\Models\Unit;
 use App\Services\BillingService;
 use App\Services\OperatorConnectService;
 use App\Support\Billing\SubscriptionPricing;
+use App\Support\Billing\TeamSeats;
 use App\Support\I18n\LocalDate;
+use App\Support\Marketing\MarketingPricing;
 use App\Support\Tenancy\TenantContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -84,8 +84,10 @@ class OperatorBilling extends Component
         $isCanceling = $readonlyFrom !== null;
 
         $currency = (string) config('billing.default_currency', 'EUR');
-        $pricing = SubscriptionPricing::current('monthly');
-        $yearlySaving = SubscriptionPricing::yearlySavingMinor();
+        // ⚠️ VY-22 — the org's OWN tier, so a Pro org's yearly saving is worked out at Pro's rate, not Essential's.
+        $tierCode = $current?->plan !== null ? MarketingPricing::tierKey((string) $current->plan->code) : null;
+        $pricing = SubscriptionPricing::current('monthly', $tierCode);
+        $yearlySaving = SubscriptionPricing::yearlySavingMinor($tierCode);
 
         // ⚠️ BILLING PASS 3 — the billing summary is now DERIVED FROM THE ORG'S PLAN SHAPE, reading pass 1's
         // engine ({@see Plan::chargeFor()}), never recomputed here. Before this, the page rendered a per-unit
@@ -161,14 +163,13 @@ class OperatorBilling extends Component
             ],
             'counts' => [
                 'units' => $pricing['units'],
-                'team' => Membership::query()->where('status', 'active')->count(),
-                // ⚠️ The plan's REAL team limit (wireframe-parity WAVE 2 · #10). The page printed
-                // "· unlimited" unconditionally, so an ESSENTIAL org — whose plan sets a limit of 5 — was
-                // told it had no limit at all. null genuinely means unlimited (Pro).
-                //
-                // ⚠️ DISPLAY ONLY. Nothing enforces this limit today, and whether it SHOULD be enforced is
-                // part of the founder's open billing decision — deliberately not built here.
-                'team_limit' => $this->teamLimit($current),
+                // ⚠️ VY-21 — the SAME count the limit is enforced on ({@see TeamSeats}): staff with a back-office role plus
+                //    open staff invites. It counted every active membership, owners included, so an org with three owners
+                //    read "3 of 5" before it had invited a single colleague.
+                'team' => TeamSeats::used(),
+                // ⚠️ The plan's REAL team limit (wireframe-parity WAVE 2 · #10); null genuinely means unlimited (Pro, the
+                //    trial). ENFORCED since 2026-12-10 (VY-21, his ruling) — the same reader the refusal uses.
+                'team_limit' => TeamSeats::limit(),
                 'channels' => Channel::query()->where('status', 'connected')->count(),
             ],
             'billingDetails' => [
@@ -193,25 +194,6 @@ class OperatorBilling extends Component
             'invoices' => $this->invoices($org, $currency),
             'tiers' => $this->tierCards($billing),
         ]);
-    }
-
-    /**
-     * The org's plan limit on team members — null when the plan genuinely sets none (Pro), and null when
-     * there is no plan to read. `plan_features` is authoritative (a platform admin edits it), matching
-     * {@see BillingService::catalog()}.
-     */
-    private function teamLimit(?Subscription $current): ?int
-    {
-        if ($current === null) {
-            return null;
-        }
-
-        $feature = PlanFeature::query()
-            ->where('plan_id', $current->plan_id)
-            ->where('key', 'team')
-            ->first();
-
-        return $feature?->limit;
     }
 
     /**
@@ -243,7 +225,7 @@ class OperatorBilling extends Component
     }
 
     /**
-     * @return list<array{code: string, name: string, blurb: string, monthly: string, yearly: string, yearly_monthly_equiv: string, features: list<array{label: string, on: bool, note: ?string}>}>
+     * @return list<array{code: string, name: string, blurb: string, per_unit: bool, monthly: string, yearly: string, yearly_monthly_equiv: string, features: list<array{label: string, on: bool, note: ?string}>}>
      */
     private function tierCards(BillingService $billing): array
     {
@@ -259,6 +241,9 @@ class OperatorBilling extends Component
                 'code' => $tier['code'],
                 'name' => $tier['name'],
                 'blurb' => $tier['blurb'],
+                // ⚠️ VY-22 — the card says what the plan charges: "/ unit / mo" on a per-unit tier, never a bare "/mo"
+                //    under a figure that is multiplied by the rack.
+                'per_unit' => $tier['per_unit'],
                 'monthly' => $this->money($tier['monthly_minor'], $currency),
                 'yearly' => $this->money($tier['yearly_minor'], $currency),
                 'yearly_monthly_equiv' => $this->money((int) round($tier['yearly_minor'] / 12), $currency),

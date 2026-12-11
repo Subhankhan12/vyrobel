@@ -149,6 +149,28 @@ class Organization extends Model
         return $planFeature === null ? true : (bool) $planFeature->enabled;
     }
 
+    /**
+     * VY-21 — the current plan's LIMIT on a feature (e.g. `team`: 5 on Essential), or null when there is none.
+     *
+     * ⚠️ Null — no limit — on a missing subscription (fails OPEN, like {@see planAllows()}) and DURING THE TRIAL: his ruling
+     *    keeps the free trial unlimited, whatever plan the trial row points at. Otherwise the plan's `plan_features` row,
+     *    which the platform admin edits; a plan with no row for the feature has no limit on it.
+     */
+    public function planLimit(string $feature): ?int
+    {
+        $subscription = $this->currentSubscription();
+        if ($subscription === null || $this->billingStatus()->onTrial()) {
+            return null;
+        }
+
+        $limit = PlanFeature::query()
+            ->where('plan_id', $subscription->plan_id)
+            ->where('key', $feature)
+            ->value('limit');
+
+        return $limit === null ? null : (int) $limit;
+    }
+
     public function apiKeys(): HasMany
     {
         return $this->hasMany(ApiKey::class);

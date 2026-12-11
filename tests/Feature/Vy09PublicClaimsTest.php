@@ -33,7 +33,7 @@ dataset('vy09 claims', [
     '9 · …an owner block on Airbnb and Booking.com (for villas)' => ['for-villas', ['in the same second', 'It comes off sale everywhere'], ['your storefront stops offering the dates at once']],
     '10 · "A cleaner … marks the unit out of service from the room" (home)' => ['home', ['A cleaner photographs it', 'out of service from the room'], []],
     '11 · "Vyrobel imports from a CSV" (switching)' => ['switching', ['imports from a CSV', 'We import a plain-text archive'], ['There is no file import yet']],
-    '11 · "we\'ll import your bookings" (pricing — the page and its FAQ data)' => ['pricing', ['import your bookings'], ['start with one property, no card']],
+    '11 · "we\'ll import your bookings" (pricing — the page and its FAQ data)' => ['pricing', ['import your bookings'], ['days with every feature, and no card']],
     '11 · …(how it works)' => ['how-it-works', ['import your bookings', 'Import your bookings', 'importing your units'], []],
     '12 · "That has happened twice" (switching)' => ['switching', ['That has happened twice', 'a rate mapping we'], []],
     '13 · "Vyrobel pulls new reviews going forward" (switching)' => ['switching', ['pulls new reviews'], ['it does not import reviews from a channel']],

@@ -600,6 +600,24 @@ it('⚠️ invites a date picker if and only if a date picker renders', function
         'the calendar renders no pickable date');
 });
 
+it('⚠️⚠️ D-SITE-SMALL: with NO demo property (production) nothing on the page invites a picker — the head, the hero and the banner', function () {
+    // ⚠️ THE BICONDITIONAL ABOVE ONLY EVER RAN WITH THE DEMO SEEDED. Production is never seeded, so live the hero and the
+    //    head said "Pick your dates on our real demo property" while the section below said it was not there (seen
+    //    2026-12-11 on vyrobel.com). Hiding the seeded property here is the production state; the test above is the control.
+    app(TenantContext::class)->runAsSuperAdmin(fn () => Property::query()
+        ->where('slug', TryBookingSandbox::DEMO_SLUG)->update(['slug' => 'seaside-hidden-'.bin2hex(random_bytes(4))]));
+    expect(TryBookingSandbox::fromRequest())->toBeNull();   // the state this test is about, or it proves nothing
+
+    $html = html_entity_decode(tbPage(), ENT_QUOTES | ENT_HTML5);
+
+    Assert::assertStringNotContainsString('Pick your dates', $html, 'the head or hero invites a picker that does not render');
+    Assert::assertStringNotContainsString('Pick any dates', $html, 'the banner invites a picker that does not render');
+    Assert::assertStringNotContainsString('It shows the real', $html, 'the banner promises a demo property that is not there');
+    Assert::assertStringNotContainsString('data-sandbox-calendar', $html);
+    Assert::assertStringContainsString('The demo property is not set up on this site', $html);
+    Assert::assertStringContainsString('This is a preview, not a booking.', $html);
+});
+
 it('⚠️ can actually be picked with — two clicks produce a priced stay', function () {
     // ⚠️ THIS TEST EXISTS BECAUSE THE PICKER ONCE RENDERED PERFECTLY AND COULD NOT BE USED. Every cell was
     // a real link to a real date, so "the calendar renders a pickable date" passed — but with a check-in

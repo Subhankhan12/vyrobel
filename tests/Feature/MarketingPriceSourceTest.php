@@ -262,9 +262,10 @@ it('PROVES the price guard reads real, non-empty sources', function () {
 
     // ⚠️ And the allow-list must not be so wide it accepts anything — a real page price is in it, an
     // invented one is not.
+    // VY-22 — both tiers are per unit (his 2026-12-10 ruling), so the figure a page may show is the RATE.
     $allowed = collect(Plan::query()->get())
-        ->map(fn (Plan $p): string => number_format(((int) $p->price_minor) / 100, 2))->unique()->all();
-    expect($allowed)->toContain('49.00')->and($allowed)->not->toContain('79.00');
+        ->map(fn (Plan $p): string => number_format(((int) ($p->isPerUnit() ? $p->unit_rate_minor : $p->price_minor)) / 100, 2))->unique()->all();
+    expect($allowed)->toContain('9.00')->and($allowed)->toContain('14.00')->and($allowed)->not->toContain('79.00');
 });
 
 it('⚠️⚠️ offers no currency the billing engine cannot charge — and no dead control implying one', function () {

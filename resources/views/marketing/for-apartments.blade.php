@@ -75,11 +75,11 @@
         <div data-reveal="" data-reveal-delay="70" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"></path><path d="M8 7V4h8v3M3 12h18"></path></svg></span>
           <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">One live list for the cleaning round</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">Today's turnarounds on the cleaner's phone, ordered by who's arriving first, updating as bookings change. Proof photos attach to the flat, and the flat goes guest-ready the moment it's inspected.</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">Today's turnarounds on the cleaner's phone, with the flats that have a guest arriving today at the top, updating as bookings change. Proof photos attach to the flat, and the flat goes guest-ready the moment it's inspected.</p>
         </div>
         <div data-reveal="" data-reveal-delay="140" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path></svg></span>
-          <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">Every channel in one inbox</h3>
+          <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">One inbox, beside the booking</h3>
           <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">Guest conversations in a single thread list, with the reservation beside each one and a filter for guests arriving today. ⚠️ Airbnb and Booking.com inboxes are not connected yet.</p>
         </div>
         <div data-reveal="" data-reveal-delay="210" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
@@ -95,28 +95,28 @@
       <div data-reveal="" style="max-width: 640px; margin-bottom: 32px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">Arrival, unattended</div>
         <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 32px; line-height: 1.14; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Nobody meets the guest, so the timing has to be right</h2>
-        <p style="margin: 15px 0 0; font-size: 16px; line-height: 1.64; color: var(--vy-muted);">A hotel can recover from a bad arrival at the desk. An apartment cannot, because there is no desk. Five things happen on a schedule, and none of them need you.</p>
+        <p style="margin: 15px 0 0; font-size: 16px; line-height: 1.64; color: var(--vy-muted);">A hotel can recover from a bad arrival at the desk. An apartment cannot, because there is no desk. Four things happen on a schedule without you. The fifth is yours.</p>
       </div>
 
       <div style="position: relative; padding-left: 30px;">
         <div style="position: absolute; left: 9px; top: 12px; bottom: 12px; width: 2px; border-radius: 999px; background: linear-gradient(180deg, rgba(217,102,46,.5), rgba(217,102,46,.14));"></div>
         <div data-reveal="" data-unstep="" style="position: relative; padding: 0 0 26px 26px;">
           <span style="position: absolute; left: -30px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,252,248,.9); border: 2px solid rgba(217,102,46,.32); box-shadow: 0 4px 12px rgba(150,90,50,.18);"></span>
-          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">T−7 days</div>
-          <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink); margin-bottom: 7px; line-height: 1.28;">The invitation goes out</div>
-          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Registration, ID and house rules, on their own phone from wherever they are. One reminder if it is not done.</p>
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">With the booking</div>
+          <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink); margin-bottom: 7px; line-height: 1.28;">The check-in link arrives</div>
+          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Registration and ID, on their own phone from wherever they are. The link comes in the booking confirmation.</p>
         </div>
         <div data-reveal="" data-reveal-delay="60" data-unstep="" style="position: relative; padding: 0 0 26px 26px;">
           <span style="position: absolute; left: -30px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); border: 2px solid rgba(194,65,12,.4); box-shadow: 0 4px 12px rgba(150,90,50,.18);"></span>
-          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">T−1 day, 16:00</div>
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">Two days before</div>
           <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink); margin-bottom: 7px; line-height: 1.28;">The door code releases</div>
-          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Only once check-in is complete and the balance is settled. A code released at booking is a code that exists on a stranger’s phone for three months.</p>
+          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Two days before arrival unless you choose another number, and only once the balance is settled — you can require online check-in too. A code released at booking is a code that exists on a stranger’s phone for three months.</p>
         </div>
         <div data-reveal="" data-reveal-delay="120" data-unstep="" style="position: relative; padding: 0 0 26px 26px;">
           <span style="position: absolute; left: -30px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,252,248,.9); border: 2px solid rgba(217,102,46,.32); box-shadow: 0 4px 12px rgba(150,90,50,.18);"></span>
-          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">T−1 day, 16:01</div>
+          <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 6px; font-variant-numeric: tabular-nums;">The same morning</div>
           <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink); margin-bottom: 7px; line-height: 1.28;">Everything else arrives with it</div>
-          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Wifi, the bin day, which buzzer, where to park, and a number that reaches a person. All in one message they can find again.</p>
+          <p style="margin: 0; max-width: 620px; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Wifi, the bin day, which buzzer, where to park, and a number that reaches a person. All in one email they can find again, with the code.</p>
         </div>
         <div data-reveal="" data-reveal-delay="180" data-unstep="" style="position: relative; padding: 0 0 26px 26px;">
           <span style="position: absolute; left: -30px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,252,248,.9); border: 2px solid rgba(217,102,46,.32); box-shadow: 0 4px 12px rgba(150,90,50,.18);"></span>
@@ -144,26 +144,6 @@
       </div>
     </section>
 
-    <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 84px;">
-      <div data-reveal="scale" style="position: relative; overflow: hidden; border-radius: 30px; background: linear-gradient(160deg, var(--vy-dark), #251C17); box-shadow: 0 30px 80px rgba(60,35,20,.36); padding: 56px 48px;">
-        <div data-orb="" style="position: absolute; top: -120px; right: 16%; width: 380px; height: 380px; border-radius: 50%; background: var(--vy-accent-3); filter: blur(70px); opacity: .38; animation: vyDrift 23s ease-in-out infinite;"></div>
-        <div style="position: relative;">
-          <div data-nums="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px;">
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-          </div>
-          
-          <div style="margin-top: 18px; font-size: 13.5px; color: rgba(255,247,240,.6);">Bram Hoekstra · Owner-operator, 18 apartments · Rotterdam</div>
-        </div>
-      </div>
-    </section>
 
     <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 90px;">
       <div data-two="" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;">

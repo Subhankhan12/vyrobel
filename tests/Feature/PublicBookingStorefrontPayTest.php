@@ -191,6 +191,32 @@ it('leaves the storefront folio unpaid when the hosted charge fails', function (
     expect(Payment::query()->where('gateway_ref', $intentId)->value('status'))->toBe('failed');
 });
 
+// ── D-STOREFRONT-STRIPE-500 (2026-12-11) — Stripe refusing to open the card page is a page the guest can read, not a 500 ──
+it('⚠️ answers a refused card page with the booking and its balance due — never a server error, never a payment', function () {
+    $s = publicPropertyScenario(units: 1);
+    cleaningFee($s);
+    config(['services.payments.gateway' => 'stripe']);
+    onboardedForCards($s);
+    app(StripeClientInterface::class)->refuseCheckout = true;   // Stripe down, or refusing the account
+
+    $response = test()->post("/book/{$s['property']->slug}/checkout", storefrontBody($s));
+
+    // it was a 500 — now the confirmation, told why there was no card page
+    $response->assertRedirect();
+    $location = (string) $response->headers->get('Location');
+    expect($location)->toContain('/reservation/')->toEndWith('?card=failed')->not->toContain('checkout.stripe.test');
+
+    // nothing charged, and no pending payment left behind for an expiry to act on
+    expect(Payment::query()->count())->toBe(0)
+        ->and(storefrontFolioBalance($s))->toBe(28500);
+
+    // the guest reads what happened, in words
+    test()->get($location)->assertOk()
+        ->assertSee(__('php/http/controllers/booking_engine_controller.card_not_started'))
+        ->assertSee(__('php/http/controllers/booking_engine_controller.card_not_started_note'))
+        ->assertDontSee(__('php/http/controllers/booking_engine_controller.pay_on_arrival'));
+});
+
 // ── D3 — a signed-in guest's REAL wallet credit reduces the booking total (capped, reconciling #17) ──
 it('applies a signed-in guest\'s real wallet credit to the checkout, reconciling', function () {
     $s = publicPropertyScenario(units: 1);

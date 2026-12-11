@@ -129,11 +129,11 @@
              otherwise a visitor reading the yearly price sees "per month" underneath it. Both variants
              ship; the script collapses one, exactly as the prices do.
              ⚠️ The word "indicative" inside this note is the page's ONLY machine-driven signal that the
-             figures are provisional: `priceNote()` adds it when `isPlaceholder()` is true. --}}
-        @if (\App\Support\Marketing\MarketingPricing::isPlaceholder())
-            @foreach (['monthly', 'yearly'] as $cmpNoteCycle)
-                <span data-cycleprice="{{ $cmpNoteCycle }}" style="display: block; margin-top: 6px;">{{ \App\Support\Marketing\MarketingPricing::priceNote($cmpNoteCycle) }}</span>
-            @endforeach
-        @endif
+             figures are provisional: `priceNote()` adds it when `isPlaceholder()` is true.
+             ⚠️ VY-22 — shown whether or not the prices are placeholders: a per-unit price is exclusive of VAT, and
+             a ruled price needs that sentence more than an indicative one did. --}}
+        @foreach (['monthly', 'yearly'] as $cmpNoteCycle)
+            <span data-cycleprice="{{ $cmpNoteCycle }}" style="display: block; margin-top: 6px;">{{ \App\Support\Marketing\MarketingPricing::priceNote($cmpNoteCycle) }}</span>
+        @endforeach
     </p>
 </section>

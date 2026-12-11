@@ -193,6 +193,33 @@ it('does not acknowledge a booking that could not be imported, and the page can 
         ->and(AuditEvent::query()->where('action', 'channel.booking_import_retried')->count())->toBe(1);
 });
 
+it('⚠️ D-CHANNEX-TEST-GAPS: "Try again" refuses anything but a dead-lettered booking import — and queues nothing for it', function () {
+    ['scenario' => $s, 'channel' => $channel] = channelScenario();
+    $event = WebhookEvent::query()->create([
+        'organization_id' => $s['org']->id, 'channel_id' => $channel->id, 'source' => 'channex', 'received_at' => now(), 'payload' => [],
+        'external_event_id' => 'revision:rev-'.Str::random(12), 'event_type' => 'booking', 'status' => WebhookEvent::STATUS_FAILED,
+    ]);
+    $job = fn (string $status, string $type = 'booking_import'): SyncJob => SyncJob::query()->create([
+        'organization_id' => $s['org']->id, 'channel_id' => $channel->id, 'direction' => 'inbound', 'type' => $type,
+        'idempotency_key' => 'gap-'.Str::random(16), 'status' => $status, 'payload_summary' => ['webhook_event_id' => $event->id],
+    ]);
+    $before = SyncJob::query()->count();
+
+    // still running, waiting, failed-but-retrying, or done: the queue owns it, a person may not start a second one
+    foreach (['pending', 'processing', 'failed', 'succeeded'] as $status) {
+        expect(app(ChannexInbound::class)->retry($job($status)))->toBeFalse();
+    }
+    // dead, but not a booking import
+    expect(app(ChannexInbound::class)->retry($job('dead_letter', 'ari_push')))->toBeFalse();
+
+    expect(SyncJob::query()->count())->toBe($before + 5)   // only the five rows this test made — no retry was queued
+        ->and($event->fresh()->status)->toBe(WebhookEvent::STATUS_FAILED)
+        ->and(AuditEvent::query()->where('action', 'channel.booking_import_retried')->count())->toBe(0);
+
+    // CONTROL: the same event behind a dead-lettered booking import IS retried
+    expect(app(ChannexInbound::class)->retry($job('dead_letter')))->toBeTrue();
+});
+
 it('applies only a revision of its own property, and acknowledges nothing else', function () {
     ['scenario' => $s, 'channel' => $channel] = channelScenario();
     ChannelMapping::factory()->roomType($s['roomType'])->create(['channel_id' => $channel->id, 'external_id' => 'chx-rt-1']);
@@ -223,6 +250,31 @@ it('pulls the revisions a webhook missed, once each', function () {
 
     expect(Reservation::query()->where('ota_reservation_id', $booking['ota_reservation_id'])->count())->toBe(1)
         ->and(WebhookEvent::query()->where('external_event_id', 'revision:'.$revisionId)->count())->toBe(1);
+});
+
+it('⚠️ D-CHANNEX-TEST-GAPS: channex:pull skips a channel that is not connected — it fetches and queues nothing for it', function () {
+    config(['queue.default' => 'database']);
+    chxSetUp();
+    ['scenario' => $s, 'channel' => $channel] = channelScenario();
+    ChannelMapping::factory()->roomType($s['roomType'])->create(['channel_id' => $channel->id, 'external_id' => 'chx-rt-1']);
+    ChannelMapping::factory()->ratePlan($s['ratePlan'])->create(['channel_id' => $channel->id, 'external_id' => 'chx-rp-1']);
+    $revisionId = 'rev-'.Str::random(12);
+    fakeChannex()->revisions[$revisionId] = channexRevisionFromBooking($revisionId, channexBookingPayload()['booking'], 'new', 'chx-prop-1');
+
+    foreach (['disconnected', 'error', 'disabled'] as $status) {
+        $channel->forceFill(['status' => $status])->save();
+
+        expect(Artisan::call('channex:pull'))->toBe(0);
+        drainSync();
+        expect(WebhookEvent::query()->where('external_event_id', 'revision:'.$revisionId)->count())->toBe(0)
+            ->and(Reservation::query()->where('source', 'ota')->count())->toBe(0)
+            ->and(fakeChannex()->acknowledged)->toBe([]);
+    }
+
+    // CONTROL: connected again, the same revision is pulled — so the skip above was the status, not an empty fake
+    $channel->forceFill(['status' => 'connected'])->save();
+    Artisan::call('channex:pull');
+    expect(WebhookEvent::query()->where('external_event_id', 'revision:'.$revisionId)->count())->toBe(1);
 });
 
 // ── the page ────────────────────────────────────────────────────────────────────────────────────────────────────────────────

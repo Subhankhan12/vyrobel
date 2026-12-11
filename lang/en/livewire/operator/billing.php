@@ -38,7 +38,7 @@ return [
     'next_invoice' => 'Next invoice <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Switch to yearly · save :amount',
     'change_plan_link' => 'Change plan',
-    'test_mode_note' => 'Test mode — no card is charged until live billing is enabled. The figure is your real unit count at placeholder pricing.',
+    'test_mode_note' => 'Test mode — no card is charged until live billing is enabled. The figure is your real unit count at your plan’s price.',
     // invoices
     'invoices' => 'Invoices',
     'invoices_note' => 'Paid invoices & PDFs appear here once live billing is enabled — nothing is charged in test mode, so no invoice is invented.',
@@ -88,6 +88,6 @@ return [
     'past_due_grace_line' => 'Your last payment failed. Stripe will try the card again; you keep full access until :date, then the workspace becomes read-only until the invoice is paid.',
     'past_due_read_only_line' => 'Your last payment failed and the 7-day grace is over: the workspace is read-only until the invoice is paid.',
     'pay_open_invoice' => 'Pay the open invoice',
-    'disclaimer' => 'Prices are placeholders while we finalise pricing. Subscriptions are billed securely through Stripe — your card details never touch Vyrobel, and no charge is taken in test mode.',
+    'disclaimer' => 'Prices are per unit on your rack, before tax. Subscriptions are billed securely through Stripe — your card details never touch Vyrobel, and no charge is taken in test mode.',
     'dev_expire_trial' => 'Test only · expire trial',
 ];

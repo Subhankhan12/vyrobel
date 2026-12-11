@@ -119,8 +119,12 @@ it('⚠️ D7 — the sweep found a FOURTH number: / and /modules cannot disagre
     $words = [16 => 'Sixteen', 17 => 'Seventeen', 18 => 'Eighteen', 19 => 'Nineteen', 20 => 'Twenty'];
 
     expect($words)->toHaveKey($cards);
-    expect(mkPage('home'))->toContain($words[$cards].' modules, and every one is in every plan');
-    expect(mkPage('home'))->not->toContain('Sixteen modules, and every one');
+    // ⚠️ 2026-12-11: "and every one is in every plan" was false — the channel manager is Pro-only (and /modules says
+    //    "Seventeen of the eighteen are in every plan"). Both numbers are pinned to the cards now.
+    expect($words)->toHaveKey($cards - 1);
+    expect(mkPage('home'))->toContain($words[$cards].' modules, and '.strtolower($words[$cards - 1]).' are in every plan');
+    expect(mkPage('modules'))->toContain($words[$cards - 1].' of the '.strtolower($words[$cards]).' are in every plan');
+    expect(mkPage('home'))->not->toContain('every one is in every plan');
 });
 
 // ── ⚠️⚠️ THE CONVERTER'S OWN DEFECT — a needle that cut a sentence in half ────────────────────────

@@ -5,9 +5,8 @@ declare(strict_types=1);
 /*
  * Vyrobel subscription billing (Phase 7b) — the SaaS revenue model: Vyrobel bills the OPERATOR.
  *
- * ⚠️ EVERYTHING BELOW IS A CONFIGURABLE PLACEHOLDER. The trial length, tier names, prices and feature splits
- * are NOT final commercial pricing — they are sensible defaults Subhan sets before launch. Nothing here is
- * fabricated market pricing presented as real. `BillingPlanSeeder` materialises these into the real `plans`
+ * ⚠️ THE PRICES ARE RULED (2026-12-10): per unit, Essential €9 and Pro €14 a month, a year = 10 months. The trial
+ * length, tier names and feature splits are still defaults he may change. `BillingPlanSeeder` materialises these into the real `plans`
  * + `plan_features` tables (one plan row per tier × interval).
  *
  * ⚠️ THE LIVE CHARGE IS ACCOUNT-GATED. Taking real money needs live Stripe Billing (Subhan's to obtain), so
@@ -26,9 +25,8 @@ return [
     'default_currency' => 'EUR',
 
     // Per-unit subscription pricing (Operator Billing exact-match #85) — the subscription is billed PER
-    // active unit on the rack. ⚠️ PLACEHOLDER, like the tier prices: Subhan sets the real per-unit price +
-    // VAT rate before go-live. The Billing page computes the real figure from the org's REAL active-unit
-    // count × this price × (1 + VAT), reconciling (#17) — no real charge is taken until the live-Stripe flip.
+    // active unit on the rack: the org's REAL active-unit count × its tier's rate, tax added by Stripe Tax at
+    // checkout. No real charge is taken until the live-Stripe flip.
     /*
      * ⚠️ HOW VAT REACHES STRIPE ON A PER-UNIT PLAN — UNSET ON PURPOSE (BILLING PASS 2).
      *
@@ -50,8 +48,10 @@ return [
     // VAT-inclusive and unaffected. Overridable per environment, but this is the shipped decision, not a guess.
     'stripe_tax_behavior' => env('STRIPE_TAX_BEHAVIOR', 'exclusive'),
 
-    'per_unit_minor' => 900,   // €9.00 / active unit / month — PLACEHOLDER
-    'vat_pct' => 23,           // the operator's subscription VAT rate (23%) — PLACEHOLDER
+    // ⚠️ RULED 2026-12-10 (his answer, docs/memory/briefs/PRICE-AND-TEAM-LIMIT-2026-12-10.md): both tiers are PER UNIT —
+    //    Essential €9 and Pro €14 per unit per month, a year costs 10 months (€90 / €140 per unit). The rates live on each
+    //    tier below (`unit_rates_minor`) and on the `plans` rows; there is no single per-unit price for the whole catalogue.
+    'prices_ruled' => true,
 
     /*
      * The tiers. `features` are keyed capabilities: `enabled` (boolean gate) and/or `limit` (int, null =
@@ -62,7 +62,9 @@ return [
         'essential' => [
             'name' => 'Essential',
             'blurb' => 'For a single property finding its feet.',
-            'prices_minor' => ['monthly' => 4900, 'yearly' => 49000],   // €49/mo · €490/yr — PLACEHOLDER
+            // ⚠️ PER UNIT (ruled 2026-12-10): €9 per unit a month · €90 per unit a year (10 months)
+            'pricing_type' => 'per_unit',
+            'unit_rates_minor' => ['monthly' => 900, 'yearly' => 9000],
             // The Stripe Price ids (test-mode → live). Subhan sets these from the Stripe dashboard per
             // tier×interval; null defaults to a fake placeholder so the app flows end-to-end on the fake client.
             'stripe_prices' => ['monthly' => env('STRIPE_PRICE_ESSENTIAL_MONTHLY'), 'yearly' => env('STRIPE_PRICE_ESSENTIAL_YEARLY')],
@@ -77,7 +79,9 @@ return [
         'pro' => [
             'name' => 'Pro',
             'blurb' => 'For a growing portfolio across properties.',
-            'prices_minor' => ['monthly' => 9900, 'yearly' => 99000],   // €99/mo · €990/yr — PLACEHOLDER
+            // ⚠️ PER UNIT (ruled 2026-12-10): €14 per unit a month · €140 per unit a year (10 months)
+            'pricing_type' => 'per_unit',
+            'unit_rates_minor' => ['monthly' => 1400, 'yearly' => 14000],
             'stripe_prices' => ['monthly' => env('STRIPE_PRICE_PRO_MONTHLY'), 'yearly' => env('STRIPE_PRICE_PRO_YEARLY')],
             'stripe_prices_live' => ['monthly' => env('STRIPE_LIVE_PRICE_PRO_MONTHLY'), 'yearly' => env('STRIPE_LIVE_PRICE_PRO_YEARLY')],
             'features' => [

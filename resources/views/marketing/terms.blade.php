@@ -2,7 +2,8 @@
 
      ⚠️ SAME PROVENANCE, SAME DISCIPLINE. Drafted from `docs/legal/TERMS-STRUCTURE.md`, which rated the
      design's own draft section by section and found FOUR clauses factually wrong against the code:
-       · billing described as per-unit and prorated — it is neither;
+       · billing described as per-unit and prorated — it was neither then (2026-09-23). ⚠️ It IS both since
+         2026-12-11 (VY-22, his ruling of 2026-12-10): section 3 now says so;
        · a data-processing agreement described as accompanying the terms — it does not exist;
        · published incidents and planned-maintenance notice — there is no status page and no incident process;
        · an export right on termination — export is real, but there is NO deletion path at all.
@@ -27,7 +28,7 @@
 
       <div style="margin-top:28px;padding:18px 20px;border:1px solid rgba(178,106,8,.35);background:rgba(255,248,235,.75);border-radius:12px;">
         <p style="margin:0;font-size:14.5px;line-height:1.6;"><strong>Draft — pending legal review.</strong> This page has not been reviewed by a lawyer and is not legal advice. Several commercial terms are still to be settled; they are listed at the foot of this page rather than guessed at.</p>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated {{ now()->format('j F Y') }}.</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated 11 December 2026.</p>
       </div>
     </section>
 
@@ -42,7 +43,8 @@
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">3 · Subscription and billing</h2>
       <p style="color:var(--vy-muted);">Vyrobel is offered on a subscription, beginning with a free trial that starts when your workspace is created. When the trial ends, continued access to the back office requires an active subscription.</p>
-      <p style="color:var(--vy-muted);">Plans are <strong>flat-rate</strong> — they are not billed per unit, and there is no mid-cycle proration. <em>Pending:</em> published prices, billing periods and the treatment of a failed payment are still to be set.</p>
+      <p style="color:var(--vy-muted);">Plans are priced <strong>per active unit</strong> on your rack, at the price shown on the <a href="/pricing" style="color:var(--vy-accent-text);">pricing page</a>, before tax, billed monthly or yearly (a year costs ten months). A unit you pause is not counted. When the number of active units changes during a period, the difference is charged or credited straight away, prorated by Stripe.</p>
+      <p style="color:var(--vy-muted);">A price change applies to new subscriptions only: a subscription keeps the price it was taken out at. If a payment fails, you have 7 days to put it right; after that the back office becomes read-only until the subscription is paid.</p>
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">4 · Acceptable use</h2>
       <p style="color:var(--vy-muted);">Do not attempt to reach another customer's data, probe or disrupt the service, or use it unlawfully. Separation between workspaces is enforced structurally in the software, not merely by policy; attempting to cross it is a breach of these terms as well as a technical failure.</p>
@@ -53,7 +55,7 @@
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">6 · Availability and support</h2>
       <p style="color:var(--vy-muted);">We aim to keep Vyrobel available and to fix faults promptly. <strong>We do not offer a service-level agreement, a published uptime commitment, a status page or an incident-notification process</strong> — none of those exist today, and committing to them here would be a promise nobody operates.</p>
-      <p style="color:var(--vy-muted);">Support is by email at <a href="mailto:sales@vyrobel.com" style="color:var(--vy-accent-text);">sales@vyrobel.com</a>.</p>
+      <p style="color:var(--vy-muted);">Support is by email at <a href="mailto:contact@vyrobel.com" style="color:var(--vy-accent-text);">contact@vyrobel.com</a>.</p>
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">7 · Payments and third-party services</h2>
       <p style="color:var(--vy-muted);">Card payments are processed by Stripe under Stripe's own terms. We never receive or store a card number. Where you connect an external service to Vyrobel, that service's terms govern it and we are not responsible for what it does with data you direct to it.</p>
@@ -69,7 +71,7 @@
       <div style="margin-top:52px;padding:20px 22px;border:1px solid rgba(178,106,8,.35);background:rgba(255,248,235,.75);border-radius:12px;">
         <h2 style="font-family:var(--vy-display);font-size:19px;margin:0 0 10px;">Commercial terms still to be settled</h2>
         <p style="margin:0 0 10px;font-size:14.5px;color:var(--vy-muted);">These are business decisions, not oversights, and they are listed rather than invented:</p>
-        <p style="margin:0;font-size:14.5px;color:var(--vy-muted);">Limitation of liability · uptime commitment · governing law and jurisdiction · notice period for changes · price-change terms · what happens to data after termination, and when · treatment of a failed payment · indemnities · how sub-processor changes are notified · whether account closure becomes true deletion.</p>
+        <p style="margin:0;font-size:14.5px;color:var(--vy-muted);">Limitation of liability · uptime commitment · governing law and jurisdiction · notice period for changes · what happens to data after termination, and when · indemnities · how sub-processor changes are notified · whether account closure becomes true deletion.</p>
       </div>
 
     </section>

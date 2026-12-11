@@ -11,10 +11,10 @@ use Illuminate\Database\Seeder;
 use RuntimeException;
 
 /**
- * Materialises the placeholder tiers in config/billing.php into the real `plans` + `plan_features` tables —
+ * Materialises the tiers in config/billing.php into the real `plans` + `plan_features` tables —
  * one Plan row per tier × interval (e.g. `essential_monthly`, `pro_yearly`), each with its tier's features.
  * Idempotent (keyed on `plans.code`), so re-seeding just syncs. Plans are a GLOBAL platform catalog (not
- * tenant-scoped). Prices/features are placeholders (see the config header) — nothing is fabricated as final.
+ * tenant-scoped). The prices are ruled (per unit, 2026-12-10); the features are defaults (see the config header).
  */
 class BillingPlanSeeder extends Seeder
 {
@@ -22,7 +22,7 @@ class BillingPlanSeeder extends Seeder
     {
         $currency = (string) config('billing.default_currency', 'EUR');
 
-        /** @var array<string, array{name: string, prices_minor: array<string,int>, stripe_prices?: array<string, ?string>, stripe_prices_live?: array<string, ?string>, features: array<string, array{label: string, enabled?: bool, limit?: ?int}>}> $tiers */
+        /** @var array<string, array{name: string, pricing_type?: string, prices_minor?: array<string,int>, unit_rates_minor?: array<string,int>, stripe_prices?: array<string, ?string>, stripe_prices_live?: array<string, ?string>, features: array<string, array{label: string, enabled?: bool, limit?: ?int}>}> $tiers */
         $tiers = config('billing.tiers', []);
 
         foreach ($tiers as $tierCode => $tier) {
@@ -48,15 +48,18 @@ class BillingPlanSeeder extends Seeder
                     $stripePriceId = StripePriceWiring::FAKE_PREFIX.$tierCode.'_'.$interval;
                 }
 
+                // ⚠️ THE SHAPE IS THE TIER'S OWN STATED FACT (ruled 2026-12-10: both tiers per unit). Each shape writes only
+                //    its OWN basis and zeroes/nulls the other — the same mapping as Admin\PlanController::columnsFrom(), so a
+                //    seeded plan and a panel-saved plan cannot disagree about which number is charged.
+                $perUnit = ($tier['pricing_type'] ?? Plan::PRICING_FLAT) === Plan::PRICING_PER_UNIT;
+
                 $plan = Plan::query()->updateOrCreate(
                     ['code' => $tierCode.'_'.$interval],
                     [
                         'name' => $tier['name'],
-                        'price_minor' => (int) ($tier['prices_minor'][$interval] ?? 0),
-                        // ⚠️ The config tiers are FLAT and stay flat — this pass changes no existing charge.
-                        // An explicit type beats relying on the column default: the shape is now a stated fact
-                        // about each plan rather than something inferred from silence.
-                        'pricing_type' => Plan::PRICING_FLAT,
+                        'price_minor' => $perUnit ? 0 : (int) ($tier['prices_minor'][$interval] ?? 0),
+                        'pricing_type' => $perUnit ? Plan::PRICING_PER_UNIT : Plan::PRICING_FLAT,
+                        'unit_rate_minor' => $perUnit ? (int) ($tier['unit_rates_minor'][$interval] ?? 0) : null,
                         'currency' => $currency,
                         'stripe_price_id' => $stripePriceId,
                         // Release 2 · A2: the live account's Price, when configured — never a placeholder (a live checkout must fail loudly)

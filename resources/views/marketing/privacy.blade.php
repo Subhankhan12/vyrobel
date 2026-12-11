@@ -37,7 +37,7 @@
 
       <div style="margin-top:28px;padding:18px 20px;border:1px solid rgba(178,106,8,.35);background:rgba(255,248,235,.75);border-radius:12px;">
         <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--vy-ink);"><strong>Draft — pending legal review.</strong> This page is written from an audited inventory of what the software actually does. It has <strong>not</strong> been reviewed by a lawyer and is not legal advice. Three things are still outstanding and are named at the bottom of this page rather than glossed over.</p>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated 7 December 2026.</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--vy-muted);">Last updated 11 December 2026.</p>
       </div>
     </section>
 
@@ -132,7 +132,7 @@
       </div>
 
       <h2 style="font-family:var(--vy-display);font-size:24px;margin:44px 0 12px;letter-spacing:-.02em;">8 · Contact</h2>
-      <p style="color:var(--vy-muted);">Write to <a href="mailto:sales@vyrobel.com" style="color:var(--vy-accent-text);">sales@vyrobel.com</a> for any privacy question or to exercise a right. A dedicated privacy address will be published here once counsel has settled the process.</p>
+      <p style="color:var(--vy-muted);">Write to <a href="mailto:contact@vyrobel.com" style="color:var(--vy-accent-text);">contact@vyrobel.com</a> for any privacy question or to exercise a right. A dedicated privacy address will be published here once counsel has settled the process.</p>
 
       <div style="margin-top:52px;padding:20px 22px;border:1px solid rgba(178,106,8,.35);background:rgba(255,248,235,.75);border-radius:12px;">
         <h2 style="font-family:var(--vy-display);font-size:19px;margin:0 0 10px;">What is still outstanding</h2>

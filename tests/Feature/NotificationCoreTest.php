@@ -66,7 +66,9 @@ it('dispatches an owner notification on a paid payout, to that owner', function 
 
     $this->actingAs($a['user'])->get('/owner/notifications')
         ->assertOk()
-        ->assertSee('Payout sent')
+        // VY-20 (2026-12-11): a payout on the MANUAL rail (the default) is one the team RECORDED as paid by bank transfer
+        ->assertSee('Payout recorded')
+        ->assertDontSee('Payout sent')
         ->assertSee('€170.00');   // integer money — the payout amount
 });
 

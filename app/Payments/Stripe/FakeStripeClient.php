@@ -41,6 +41,9 @@ class FakeStripeClient implements StripeClientInterface
     /** @var bool when true, cancelPaymentIntent() leaves the intent as it was (the processor refuses) — tests only. */
     public bool $refuseCancel = false;
 
+    /** @var bool when true, createPaymentCheckout() throws as an unreachable or refusing Stripe would — tests only (D-STOREFRONT-STRIPE-500). */
+    public bool $refuseCheckout = false;
+
     /**
      * Force the status of the NEXT createPaymentIntent (then auto-clears). Use 'requires_action'
      * to simulate an SCA/3DS challenge.
@@ -243,6 +246,9 @@ class FakeStripeClient implements StripeClientInterface
 
     public function createPaymentCheckout(int $amountMinor, string $currency, string $description, string $successUrl, string $cancelUrl, array $metadata = [], ?string $idempotencyKey = null, ?string $connectedAccountId = null, ?int $expiresAt = null): StripeCheckoutSession
     {
+        if ($this->refuseCheckout) {
+            throw new RuntimeException('Stripe refused to open a checkout page (fake).');
+        }
         $this->checkoutAccounts[] = $connectedAccountId;
         // A repeated Idempotency-Key returns the ORIGINAL session (+ its PaymentIntent) — never a second charge.
         if ($idempotencyKey !== null && isset($this->idempotency[$idempotencyKey])) {

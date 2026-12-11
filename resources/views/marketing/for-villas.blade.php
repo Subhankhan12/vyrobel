@@ -75,12 +75,12 @@
         <div data-reveal="" data-reveal-delay="70" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg></span>
           <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">Owners block their own dates</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">They open their calendar, drag the week they want — one-off or recurring — and the villa stops selling those nights everywhere. No text message, no double booking.</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">They open their calendar, drag the week they want — one-off or recurring — and your storefront stops selling those nights at once. No text message, no double booking.</p>
         </div>
         <div data-reveal="" data-reveal-delay="140" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
-          <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">Expenses approved before they land</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">A repair over the threshold you set goes to the owner with the work order attached. They approve it, and only then does it reach the statement.</p>
+          <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">Expenses approved before they are charged</h3>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">An expense you add goes to the owner first. They approve it or query it, and only an approved expense reaches the statement. A repair cost from a work order is charged when the work is done.</p>
         </div>
         <div data-reveal="" data-reveal-delay="210" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M8 13h8"></path></svg></span>
@@ -101,7 +101,7 @@
       <div data-reveal="" style="padding: 30px 32px; border-radius: 24px; background: rgba(255,252,248,.6); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 16px 44px rgba(150,90,50,.15);">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 18px;">
           <span style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink);">Villa Coralis · 2026</span>
-          <span style="font-size: 12px; color: var(--vy-muted);">Owner blocks stop the villa selling on every channel</span>
+          <span style="font-size: 12px; color: var(--vy-muted);">Owner blocks stop the villa selling on your storefront</span>
         </div>
 
         <div data-yeargrid="" style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-bottom: 18px;">
@@ -179,37 +179,17 @@
       </div>
     </section>
 
-    <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 84px;">
-      <div data-reveal="scale" style="position: relative; overflow: hidden; border-radius: 30px; background: linear-gradient(160deg, var(--vy-dark), #251C17); box-shadow: 0 30px 80px rgba(60,35,20,.36); padding: 56px 48px;">
-        <div data-orb="" style="position: absolute; top: -120px; left: 14%; width: 380px; height: 380px; border-radius: 50%; background: var(--vy-accent-3); filter: blur(70px); opacity: .38; animation: vyDrift 23s ease-in-out infinite;"></div>
-        <div style="position: relative;">
-          <div data-nums="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px;">
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-          </div>
-          
-          <div style="margin-top: 18px; font-size: 13.5px; color: rgba(255,247,240,.6);">Chara Melis · Ops director, 42 units · Cyclades</div>
-        </div>
-      </div>
-    </section>
 
     <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 90px;">
       <div data-two="" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;">
         <div data-reveal="left">
           <h2 style="margin: 0 0 14px; font-family: var(--vy-display); font-weight: 600; font-size: 30px; line-height: 1.16; letter-spacing: -.03em; color: var(--vy-ink);">And the operational side</h2>
-          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Changeover cleaning scheduled off the booking calendar. Pool and garden work as recurring jobs. Guest check-in with ID capture before they land. Arrival info — gate code, wifi, the trick with the shutters — released the morning they arrive.</p>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Changeover cleaning scheduled off the booking calendar. Pool and garden repairs as maintenance tickets. Guest check-in with ID capture before they land. Arrival info — gate code, wifi, the trick with the shutters — released a set number of days before they arrive.</p>
           <x-marketing.nav-link key="features" style="display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--vy-accent-text); text-decoration: none;">See every feature <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></x-marketing.nav-link>
         </div>
         <div data-reveal="right" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 22px; padding: 32px 30px;">
           <h3 style="margin: 0 0 12px; font-family: var(--vy-display); font-size: 19px; font-weight: 600; color: var(--vy-ink);">Winning the owner pitch</h3>
-          <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.66; color: var(--vy-muted);">Managers tell us the owner portal closes new houses. Being able to show a prospective owner exactly what they'd see, every month, is the whole pitch.</p>
+          <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.66; color: var(--vy-muted);">The owner portal can help you win new houses: being able to show a prospective owner exactly what they'd see, every month, is the whole pitch.</p>
           <x-marketing.nav-link key="contact" fragment="#demo" style="display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 12px 28px rgba(194,65,12,.3); transition: transform .2s ease;">See the owner portal</x-marketing.nav-link>
         </div>
       </div>

@@ -24,7 +24,7 @@ it('keeps the date of the retention wording when a visitor reads it later', func
     try {
         Carbon::setTestNow('2031-05-06 12:00:00');
 
-        expect(mkPage('privacy'))->toContain('Last updated 7 December 2026.');
+        expect(mkPage('privacy'))->toContain('Last updated 11 December 2026.');
     } finally {
         Carbon::setTestNow($clock);
     }

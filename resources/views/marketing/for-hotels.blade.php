@@ -80,12 +80,12 @@
         <div data-reveal="" data-reveal-delay="140" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
           <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">A booking engine on your own site</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">Room types, rate plans, weekend uplift and deposits — on a storefront in your brand, taking cards, feeding the same calendar the desk works from.</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">Room types, rate plans, weekend uplift and deposits — on a storefront in your brand, feeding the same calendar the desk works from. Card payments are built, and not switched on yet.</p>
         </div>
         <div data-reveal="" data-reveal-delay="210" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px 28px; transition: transform .3s ease, box-shadow .3s ease;">
           <span style="display: inline-flex; width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(194,65,12,.26);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"></path></svg></span>
           <h3 style="margin: 0 0 10px; font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff;">Occupancy, ADR and RevPAR on tap</h3>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">By room type, by channel, over any range you choose, with peak months flagged and a PDF your board or your bank will accept without reformatting.</p>
+          <p style="margin: 0; font-size: 14.5px; line-height: 1.66; color: rgba(255,247,240,.72);">By property and by channel — this year, the year to date, the last six months or any single month — with a PDF and a CSV ready to hand over.</p>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@
             <div style="height: 100%; width: 66%; border-radius: 999px; background: linear-gradient(90deg,var(--vy-accent-3),var(--vy-accent));"></div>
           </div>
           <div style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink); margin-bottom: 9px; line-height: 1.32;">Departures, then the turn</div>
-          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">Nine checkouts drop onto the housekeeping board as they are recorded. The board orders itself by who arrives first, so the busiest rooms are cleaned first without anyone deciding.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">Nine checkouts drop onto the housekeeping board as they are recorded. Rooms with a guest arriving today go to the top of the board, so they are cleaned first without anyone deciding.</p>
         </div>
         <div data-reveal="" data-reveal-delay="140" style="display: flex; flex-direction: column; padding: 26px 26px; border-radius: 20px; background: rgba(255,252,248,.6); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); box-shadow: 0 14px 38px rgba(150,90,50,.13);">
           <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
@@ -130,7 +130,7 @@
             <div style="height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg,var(--vy-accent-3),var(--vy-accent));"></div>
           </div>
           <div style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink); margin-bottom: 9px; line-height: 1.32;">Fourteen arrivals, no queue</div>
-          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">Eleven completed check-in from home. Reception hands over keys to rooms it already knew were ready, because guest-ready reached the desk the second housekeeping marked it.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.66; color: var(--vy-muted);">Eleven completed check-in from home. Reception hands over keys to rooms it already knew were ready, because guest-ready reached the desk as soon as housekeeping marked it, without a phone call.</p>
         </div>
       </div>
 
@@ -140,32 +140,12 @@
       </div>
     </section>
 
-    <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 84px;">
-      <div data-reveal="scale" style="position: relative; overflow: hidden; border-radius: 30px; background: linear-gradient(160deg, var(--vy-dark), #251C17); box-shadow: 0 30px 80px rgba(60,35,20,.36); padding: 56px 48px;">
-        <div data-orb="" style="position: absolute; top: -120px; right: 12%; width: 380px; height: 380px; border-radius: 50%; background: var(--vy-accent-3); filter: blur(70px); opacity: .38; animation: vyDrift 23s ease-in-out infinite;"></div>
-        <div style="position: relative;">
-          <div data-nums="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px;">
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-            <div>
-              
-            </div>
-          </div>
-          
-          <div style="margin-top: 18px; font-size: 13.5px; color: rgba(255,247,240,.6);">Petar Novak · Front desk manager, 96 keys · Lisbon</div>
-        </div>
-      </div>
-    </section>
 
     <section data-sec="" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 90px;">
       <div data-two="" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;">
         <div data-reveal="left">
           <h2 style="margin: 0 0 14px; font-family: var(--vy-display); font-weight: 600; font-size: 30px; line-height: 1.16; letter-spacing: -.03em; color: var(--vy-ink);">Also here when you need it</h2>
-          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Group bookings for a wedding block. Walk-ins at midnight. A guest inbox that covers every channel. Shift scheduling for the whole team. Owner statements, if some of your keys belong to someone else.</p>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Group bookings for a wedding block. Walk-ins at midnight. A guest inbox beside every booking. Shift scheduling for the whole team. Owner statements, if some of your keys belong to someone else.</p>
           <x-marketing.nav-link key="features" style="display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--vy-accent-text); text-decoration: none;">See every feature <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></x-marketing.nav-link>
         </div>
         <div data-reveal="right" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 22px; padding: 32px 30px;">

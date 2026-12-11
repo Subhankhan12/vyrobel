@@ -93,10 +93,14 @@ final class MarketingPricing
         //    EXIST on this model and removed the soft-delete filter as its only real effect. A plan an
         //    admin had deleted stayed advertised here, with a price and a Stripe id behind it, while
         //    `BillingService` (which uses `Plan::query()`) could no longer find it.
+        // ⚠️ VY-22 — `unit_rate_minor` breaks the tie. A per-unit plan's `price_minor` is 0 by construction, so with both
+        //    tiers per unit `price_minor` alone left their order to the database — Pro could print before Essential.
         $plans = Plan::query()
             ->where('interval', $interval)
             ->where('is_active', true)
             ->orderBy('price_minor')
+            ->orderBy('unit_rate_minor')
+            ->orderBy('code')
             ->get();
 
         if ($plans->isEmpty()) {
@@ -464,15 +468,17 @@ final class MarketingPricing
         };
     }
 
-    /** Are the published prices still the config's flagged PLACEHOLDERS? */
+    /**
+     * Are the published prices still PLACEHOLDERS?
+     *
+     * ⚠️ RULED 2026-12-10 (VY-22): his answer set the prices — per unit, Essential €9 and Pro €14 — so the config says
+     *    `prices_ruled` and the pages stop calling them indicative. This used to compare the config's flat prices with
+     *    the live rows ("identical ⇒ nobody has set real prices"), which a RULED catalogue makes meaningless: the
+     *    shipped config IS the ruling now.
+     */
     public static function isPlaceholder(): bool
     {
-        $config = (array) config('billing.tiers', []);
-        $configured = collect($config)->pluck('prices_minor.monthly')->filter()->sort()->values()->all();
-        $live = collect(self::tiers('monthly'))->pluck('amount_minor')->sort()->values()->all();
-
-        // Identical to the shipped placeholder catalogue ⇒ nobody has set real prices yet.
-        return $configured === $live;
+        return ! (bool) config('billing.prices_ruled', false);
     }
 
     /**
@@ -482,15 +488,17 @@ final class MarketingPricing
     {
         $out = [];
         foreach ((array) config('billing.tiers', []) as $code => $tier) {
-            $minor = (int) ($tier['prices_minor'][$interval] ?? 0);
+            // ⚠️ The tier's OWN shape (VY-22): a per-unit tier's figure is its rate, never a flat price it does not have.
+            $perUnit = ($tier['pricing_type'] ?? self::SHAPE_FLAT) === self::SHAPE_PER_UNIT;
+            $minor = $perUnit ? (int) ($tier['unit_rates_minor'][$interval] ?? 0) : (int) ($tier['prices_minor'][$interval] ?? 0);
             $out[] = [
                 'code' => (string) $code,
                 'name' => (string) ($tier['name'] ?? $code),
-                'shape' => self::SHAPE_FLAT,
+                'shape' => $perUnit ? self::SHAPE_PER_UNIT : self::SHAPE_FLAT,
                 'amount_minor' => $minor,
                 'formatted' => MoneyFormatter::display($minor, (string) config('billing.default_currency', 'EUR')),
                 'interval' => $interval,
-                'unit_rate_minor' => null,
+                'unit_rate_minor' => $perUnit ? $minor : null,
             ];
         }
 

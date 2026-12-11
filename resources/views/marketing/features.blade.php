@@ -78,7 +78,7 @@
                 </div>
                 <div style="padding: 13px 14px; border-radius: 12px; background: rgba(232,112,58,.14); border: 1px solid rgba(232,112,58,.24);">
                   <div style="font-size: 12.5px; font-weight: 600; color: #F0894E; margin-bottom: 4px;">Apt 118 — out of service</div>
-                  <div style="font-size: 11.5px; line-height: 1.55; color: rgba(255,247,240,.72);">Cracked shower screen, raised from the room with a photo. Off sale on every channel since 09:07.</div>
+                  <div style="font-size: 11.5px; line-height: 1.55; color: rgba(255,247,240,.72);">Cracked shower screen, raised from the room with a photo. Off sale on your storefront since 09:07.</div>
                 </div>
                 <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11.5px; color: #B9ABA0;">Rooms with a guest waiting pin to the top on their own.</div>
               </div>
@@ -111,19 +111,19 @@
             </div>
             <div data-fcard="4" style="position: absolute; inset: 0; opacity: 0; transform: translateY(14px) scale(.985); transition: opacity .5s cubic-bezier(.22,.7,.3,1), transform .55s cubic-bezier(.22,.7,.3,1); pointer-events: none;">
               <div style="height: 100%; box-sizing: border-box; overflow: hidden; padding: 24px 24px; display: flex; flex-direction: column; background: rgba(255,252,248,.66); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid rgba(255,255,255,.8); border-radius: 24px; box-shadow: 0 24px 64px rgba(150,90,50,.2), inset 0 1px 0 rgba(255,255,255,.7);">
-                <div style="font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vy-muted); margin-bottom: 16px;">Guest · two days before arrival</div>                <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(150,90,50,.09);">
+                <div style="font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vy-muted); margin-bottom: 16px;">Guest · three days before arrival</div>                <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(150,90,50,.09);">
                   <span style="width: 20px; height: 20px; border-radius: 7px; background: rgba(217,102,46,.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
                   <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">Registration</span>
                   <span style="font-size: 11.5px; color: var(--vy-muted);">Complete</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(150,90,50,.09);">
                   <span style="width: 20px; height: 20px; border-radius: 7px; background: rgba(217,102,46,.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
-                  <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">ID verified</span>
+                  <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">ID uploaded</span>
                   <span style="font-size: 11.5px; color: var(--vy-muted);">Sofia L.</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(150,90,50,.09);">
                   <span style="width: 20px; height: 20px; border-radius: 7px; background: rgba(217,102,46,.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
-                  <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">House rules</span>
+                  <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">Booking terms</span>
                   <span style="font-size: 11.5px; color: var(--vy-muted);">Accepted 14:02</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0;">
@@ -131,7 +131,7 @@
                   <span style="flex: 1; font-size: 13px; font-weight: 500; color: var(--vy-ink);">Balance</span>
                   <span style="font-size: 11.5px; color: var(--vy-muted);">Settled</span>
                 </div>                <div style="margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: linear-gradient(140deg, rgba(232,112,58,.16), rgba(194,65,12,.1)); border: 1px solid rgba(217,102,46,.22);">
-                  <div style="font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 5px;">Releases tomorrow, 16:00</div>
+                  <div style="font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 5px;">Releases tomorrow</div>
                   <div style="font-family: var(--vy-display); font-size: 21px; font-weight: 600; color: var(--vy-accent-text); letter-spacing: .1em;">4 8 2 1</div>
                 </div>
                 <div style="margin-top: auto; padding-top: 14px; font-size: 11.5px; color: var(--vy-muted);">A door code released on booking is a code that exists for months.</div>
@@ -256,7 +256,7 @@
         <article data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M8 13h8"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Commission-free booking engine</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">A branded storefront with your photos, your policies and your prices. Real availability, real card payments, and no percentage skimmed off the top.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">A branded storefront with your photos, your policies and your prices. Real availability, card payments through Stripe once they are switched on, and no percentage skimmed off the top.</p>
         </article>
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
@@ -281,7 +281,7 @@
         <article data-reveal="" data-reveal-delay="120" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V5a3 3 0 0 1 6 0v2M6 7h12l-1 13H7z"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Channels alongside direct</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Keep your OTA listings in sync while you grow the direct share. Connection health, last-sync state and reconnect flows built in.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Booking.com, Airbnb, Expedia and Vrbo through Channex, on the Pro plan — built, and not connected yet. Your direct storefront works without them.</p>
         </article>
       </div>
     </section>
@@ -315,7 +315,7 @@
         <article data-reveal="" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.13); border-radius: 20px; padding: 26px 24px; box-shadow: 0 14px 40px rgba(0,0,0,.24); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(232,112,58,.2); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4z"></path><path d="M4 10h16M9 5v15"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: #fff;">Out-of-service protection</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,247,240,.72);">A ticket that takes a unit out of service stops it selling everywhere — and flags any booking already on it that needs moving by hand.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,247,240,.72);">A ticket that takes a unit out of service stops it selling on your storefront — and flags any booking already on it that needs moving by hand.</p>
         </article>
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,255,255,.055); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.13); border-radius: 20px; padding: 26px 24px; box-shadow: 0 14px 40px rgba(0,0,0,.24); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(232,112,58,.2); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 19a6 6 0 0 1 12 0M16 6a3 3 0 0 1 0 6"></path></svg></span>
@@ -346,7 +346,7 @@
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h6"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Occupancy, ADR, RevPAR</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">The metrics your investors ask for, by property, unit and channel, over any custom date range — not just the months someone pre-built.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">The metrics your investors ask for, by property, unit and channel — this year, the year to date, the last six months or any single month.</p>
         </article>
         <article data-reveal="" data-reveal-delay="120" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"></path></svg></span>
@@ -381,7 +381,7 @@
         </article>
         <article data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"></rect><path d="M2 11h20"></path></svg></span>
-          <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Wallet, credits &amp; referrals</h3>
+          <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Wallet &amp; credits</h3>
           <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Refunds and goodwill become credit that applies at checkout, gives guests a reason to come back, and stays fully traceable.</p>
         </article>
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
@@ -411,13 +411,13 @@
         </article>
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><circle cx="12" cy="12" r="3"></circle></svg></span>
-          <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Payout runs, holds and retries</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Scheduled payouts with a visible state: processing, paid, on hold, or failed with the reason. Owners set their method, currency and payout day.</p>
+          <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Payout runs and holds</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Every payout with a visible state — paid, or on hold with the reason. Today your team pays owners by bank transfer and records it; automatic payouts through Stripe are built, and not switched on yet.</p>
         </article>
         <article data-reveal="" data-reveal-delay="120" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Expense &amp; rate approvals</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Maintenance costs and proposed rate changes queue for the owner. They approve, decline or ask — and the statement reflects the answer.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Expenses you add and rate changes you propose queue for the owner. They approve, decline or ask — and the statement reflects the answer. A repair cost from a work order is charged when the work is done.</p>
         </article>
         <article data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M3 10h18"></path></svg></span>
@@ -427,12 +427,12 @@
         <article data-reveal="" data-reveal-delay="60" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4z"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Tax centre &amp; agreements</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">VAT details, withholding, annual summaries and filing deadlines, plus the management agreement with its commission terms and e-signature.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">VAT details, withholding, annual summaries and filing deadlines, plus the management agreement with its commission terms.</p>
         </article>
         <article data-reveal="" data-reveal-delay="120" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 20px; padding: 26px 24px; box-shadow: 0 12px 34px rgba(150,90,50,.13); transition: transform .3s cubic-bezier(.22,.7,.3,1), box-shadow .3s ease;">
           <span style="display: inline-flex; width: 38px; height: 38px; border-radius: 12px; background: rgba(217,102,46,.13); align-items: center; justify-content: center; margin-bottom: 16px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 19a6 6 0 0 1 12 0"></path><path d="M16 6a3 3 0 0 1 0 6"></path></svg></span>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Co-owners &amp; accountants</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Invite a co-owner, a property manager or an accountant with scoped access — they see the portfolio you allow, nothing else.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--vy-muted);">Invite a co-owner, an accountant or a view-only member with scoped access — they see the portfolio you allow, nothing else.</p>
         </article>
       </div>
     </section>

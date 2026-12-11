@@ -1,4 +1,4 @@
-{{-- The tier catalog (Essential / Pro) — REAL plan rows + config feature splits, PLACEHOLDER prices.
+{{-- The tier catalog (Essential / Pro) — REAL plan rows + config feature splits, the ruled per-unit prices.
      Shared by the paywall (lapsed / no plan) and the active-plan "Change plan" section. Each "Continue"
      links to the certified Checkout (the account-gated Stripe seam — no charge until go-live).
      RAW-BLADE RULE: every `@` follows a space, newline or tag. --}}
@@ -8,8 +8,14 @@
             @if ($tier['code'] === 'pro')<span class="vy-bill-tag">{{ __('livewire/operator/partials/billing-tiers.most_popular') }}</span>@endif
             <h3 class="vy-bill-name">{{ $tier['name'] }}</h3>
             <p class="vy-bill-blurb">{{ $tier['blurb'] }}</p>
-            <div class="vy-bill-price">{{ $tier['monthly'] }}<span class="vy-bill-per">{{ __('livewire/operator/partials/billing-tiers.per_month') }}</span></div>
-            <div class="vy-bill-yearly">{{ __('livewire/operator/partials/billing-tiers.or_yearly', ['yearly' => $tier['yearly'], 'monthly_equiv' => $tier['yearly_monthly_equiv']]) }}</div>
+            {{-- VY-22 — a per-unit tier says "per unit": its figure is multiplied by the units on the rack --}}
+            @if ($tier['per_unit'])
+                <div class="vy-bill-price">{{ $tier['monthly'] }}<span class="vy-bill-per">{{ __('livewire/operator/partials/billing-tiers.per_unit_month') }}</span></div>
+                <div class="vy-bill-yearly">{{ __('livewire/operator/partials/billing-tiers.or_yearly_per_unit', ['yearly' => $tier['yearly'], 'monthly_equiv' => $tier['yearly_monthly_equiv']]) }}</div>
+            @else
+                <div class="vy-bill-price">{{ $tier['monthly'] }}<span class="vy-bill-per">{{ __('livewire/operator/partials/billing-tiers.per_month') }}</span></div>
+                <div class="vy-bill-yearly">{{ __('livewire/operator/partials/billing-tiers.or_yearly', ['yearly' => $tier['yearly'], 'monthly_equiv' => $tier['yearly_monthly_equiv']]) }}</div>
+            @endif
             <ul class="vy-bill-feats">
                 @foreach ($tier['features'] as $f)
                     <li class="@if (! $f['on']) is-off @endif">

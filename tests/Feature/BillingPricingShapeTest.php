@@ -10,6 +10,7 @@ use App\Payments\Stripe\StripeClientInterface;
 use App\Services\BillingService;
 use App\Support\Billing\BillableUnits;
 use App\Support\Billing\SubscriptionPricing;
+use Database\Seeders\BillingPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 
@@ -134,8 +135,10 @@ it('⚠️ the DISPLAY figure and the CHARGE quantity come from the same source'
 
     // SubscriptionPricing is what the Billing page shows; Plan::quantityFor is what Stripe is sent. If these
     // two ever diverge, one of them is lying to the customer — which is the whole reason BillableUnits exists.
-    expect(SubscriptionPricing::current('monthly')['units'])->toBe($plan->quantityFor())
-        ->and(SubscriptionPricing::current('monthly')['gross_minor'])->toBe($plan->chargeFor()['gross_minor']);
+    // ⚠️ VY-22 — the pricing reads the TIER's own row now (Essential €9, Pro €14 differ), so it is asked about this plan's tier.
+    expect(SubscriptionPricing::current('monthly', 'metered')['units'])->toBe($plan->quantityFor())
+        ->and(SubscriptionPricing::current('monthly', 'metered')['gross_minor'])->toBe($plan->chargeFor()['gross_minor'])
+        ->and(SubscriptionPricing::current('monthly', 'metered')['per_unit_minor'])->toBe(900);
 });
 
 it('⚠️ checkout sends the right quantity + proration per shape (against the FAKE client, no live charge)', function () {
@@ -211,12 +214,15 @@ it('a FLAT subscription is never re-quantified — its price does not move with 
         ->and($fake->quantityUpdates)->toBe([]);
 });
 
-it('leaves the four seeded tier plans FLAT — this pass changes no existing charge', function () {
-    app(BillingService::class)->ensurePlans();
+it('⚠️ VY-22 — seeds the four tier plans PER UNIT at his ruled rates: €9 / €14 a unit a month, a year = ten months', function () {
+    // His ruling of 2026-12-10 (docs/memory/briefs/PRICE-AND-TEAM-LIMIT-2026-12-10.md). Until then this test pinned the
+    // four plans FLAT ("this pass changes no existing charge"); the ruling is the change.
+    app(BillingPlanSeeder::class)->run();
 
-    foreach (['essential_monthly', 'essential_yearly', 'pro_monthly', 'pro_yearly'] as $code) {
+    foreach (['essential_monthly' => 900, 'essential_yearly' => 9000, 'pro_monthly' => 1400, 'pro_yearly' => 14000] as $code => $rate) {
         $plan = Plan::query()->where('code', $code)->firstOrFail();
-        expect($plan->pricing_type)->toBe(Plan::PRICING_FLAT)
-            ->and($plan->quantityFor())->toBe(1);
+        expect($plan->pricing_type)->toBe(Plan::PRICING_PER_UNIT)
+            ->and($plan->unit_rate_minor)->toBe($rate)
+            ->and($plan->price_minor)->toBe(0);   // a per-unit plan carries no flat price (the admin panel's mapping)
     }
 });

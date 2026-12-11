@@ -114,8 +114,23 @@ class Subscription extends Model
             //    terms surviving under a new `plan_id`: a confident wrong number, the worst shape available.
             if ($subscription->isDirty('plan_id')) {
                 $subscription->fillCapturedTerms(mustCapture: true);
+            } elseif (self::becomesPaid($subscription)) {
+                // ⚠️ VY-22 — THE FIRST STRIPE SUBSCRIPTION IS WHEN TERMS ARE AGREED. A trial captured its plan's terms the day
+                //    the organisation was created, and nobody paid anything for them; buying the SAME plan leaves `plan_id`
+                //    unchanged, so the old capture used to survive — the app billing flat €99 while Stripe charged per unit.
+                //    Quiet on a plan that no longer resolves: `plan_id` is unchanged, so the capture is not a wrong one.
+                $subscription->fillCapturedTerms();
             }
         });
+    }
+
+    /** Is this save the moment the subscription gets its FIRST Stripe subscription id — the first payment's agreement? */
+    private static function becomesPaid(self $subscription): bool
+    {
+        $before = $subscription->getOriginal('stripe_subscription_id');
+        $after = $subscription->stripe_subscription_id;
+
+        return (! is_string($before) || $before === '') && is_string($after) && $after !== '';
     }
 
     /**

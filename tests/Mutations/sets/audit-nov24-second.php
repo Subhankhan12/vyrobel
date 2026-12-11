@@ -434,8 +434,8 @@ $set = [
         'id' => 'VY09-M3',
         'name' => 'the pricing page\'s FAQ data promises an import again',
         'file' => 'resources/views/marketing/pricing.blade.php',
-        'old' => "'text' => 'Yes — start with one property, no card.'",
-        'new' => "'text' => 'Yes — start with one property, no card. We will import your bookings during the trial.'",
+        'old' => "' days with every feature, and no card.']",
+        'new' => "' days with every feature, and no card. We will import your bookings during the trial.']",
         'tests' => [['file' => $vy09, 'filter' => 'import your bookings']],
     ],
 ];

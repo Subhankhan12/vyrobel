@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Statement ready',
     'statement_ready_description' => 'Your monthly statement is finalized',
     'payout_sent_label' => 'Payout sent',
-    'payout_sent_description' => 'The day money leaves for your account',
+    'payout_sent_description' => 'When a payout to you is sent, or recorded as paid by bank transfer',
     'performance_digest_label' => 'Performance digest',
     'performance_digest_description' => 'Occupancy & earnings vs last month',
     'terms_changed_label' => 'Terms changed',

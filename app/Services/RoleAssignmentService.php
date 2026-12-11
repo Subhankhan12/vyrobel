@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Exceptions\Authorization\RoleAssignmentException;
+use App\Exceptions\Billing\TeamLimitReached;
 use App\Http\Middleware\EnsureBackOfficeAccess;
 use App\Models\Membership;
 use App\Models\User;
 use App\Support\Authorization\RolePermissions;
+use App\Support\Billing\TeamSeats;
 use App\Support\Events\AuditEventRecorder;
 use App\Support\I18n\LocalText;
 use App\Support\Retention\RetentionPolicy;
@@ -170,9 +172,30 @@ class RoleAssignmentService
         $this->withTeam(function () use ($actor, $target, $roleName): void {
             $this->assertManageable($actor, $target, $roleName);
             $before = $this->currentRoleNames($target);
+            $this->assertTeamSeatFor($target, $before);
             $target->assignRole($roleName);
             $this->recordRoleChange('user.role_assigned', $actor, $target, $roleName, $before);
         });
+    }
+
+    /**
+     * ⚠️ VY-21 — a FIRST back-office role makes a member staff, and that takes a team seat; a second role for someone who is
+     *    already staff does not. Refused when the plan has no seat left, as a role refusal (the controller shows it). The
+     *    target's own open invite is not counted — the role is what that invite was holding a seat for.
+     *
+     * @param  list<string>  $currentRoles
+     */
+    private function assertTeamSeatFor(User $target, array $currentRoles): void
+    {
+        if (array_intersect($currentRoles, $this->backOfficeRoles()) !== []) {
+            return;
+        }
+
+        try {
+            TeamSeats::assertRoomForOneMore((string) $target->email);
+        } catch (TeamLimitReached $e) {
+            throw new RoleAssignmentException($e->getMessage(), 0, $e);
+        }
     }
 
     /** Remove a catalog back-office role from a target user, enforcing the same bounds. Audited. */

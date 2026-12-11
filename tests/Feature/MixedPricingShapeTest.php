@@ -23,6 +23,20 @@ use Illuminate\Support\Str;
  */
 uses(DatabaseTransactions::class);
 
+/**
+ * The four shipped plans, put back to the FLAT prices they had before his 2026-12-10 ruling (VY-22: both tiers per
+ * unit) — inside this test's rolled-back transaction only. These probes need a FLAT catalogue to mix one per-unit
+ * plan into; the shipped catalogue is all per-unit now, which is the "one shape" case they exist to go beyond.
+ */
+function mxFlatCatalogue(): void
+{
+    app(BillingService::class)->ensurePlans();
+
+    foreach (['essential_monthly' => 4900, 'essential_yearly' => 49000, 'pro_monthly' => 9900, 'pro_yearly' => 99000] as $code => $price) {
+        Plan::query()->where('code', $code)->update(['pricing_type' => Plan::PRICING_FLAT, 'price_minor' => $price, 'unit_rate_minor' => null]);
+    }
+}
+
 /** A per-unit plan in its own tier, active and sellable. */
 function mxPerUnit(string $interval = 'monthly'): Plan
 {
@@ -43,7 +57,7 @@ function mxCards(): array
 // ══ THE DEFECT — a mixed catalogue ══════════════════════════════════════════════════════════════════
 
 it('⚠️⚠️ MIXED CATALOGUE — each card carries ITS OWN suffix, not the catalogue\'s', function () {
-    app(BillingService::class)->ensurePlans();      // four FLAT plans
+    mxFlatCatalogue();      // four FLAT plans
     $perUnit = mxPerUnit('monthly');                // …plus one PER-UNIT
 
     $cards = collect(mxCards());
@@ -59,7 +73,7 @@ it('⚠️⚠️ MIXED CATALOGUE — each card carries ITS OWN suffix, not the c
 });
 
 it('⚠️⚠️ MIXED CATALOGUE — each card\'s SUBTITLE follows its own shape too', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $perUnit = mxPerUnit('monthly');
 
     $rows = collect(MarketingPricing::tiersForDisplay('monthly'));
@@ -71,7 +85,7 @@ it('⚠️⚠️ MIXED CATALOGUE — each card\'s SUBTITLE follows its own shape
 });
 
 it('⚠️⚠️ the rendered /pricing page shows both suffixes, each on its own card', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $perUnit = mxPerUnit('monthly');
 
     $html = $this->get('/pricing')->assertOk()->getContent();
@@ -86,7 +100,7 @@ it('⚠️ the COMPARISON table can be honest with mixed shapes — each column 
     // ⚠️ Its columns sit under shared row labels, which is the harder half. The FEATURE rows are shape-
     //    agnostic (a feature is a feature); only the price header asserts a model, and that header renders
     //    each column's own `suffix` — so the table needs no refusal, it needed the same per-plan read.
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $perUnit = mxPerUnit('monthly');
 
     $suffixes = collect(mxCards())
@@ -99,7 +113,7 @@ it('⚠️ the COMPARISON table can be honest with mixed shapes — each column 
 // ══ THE PAGE-LEVEL prose — a third state, because two would both be false ═══════════════════════════
 
 it('⚠️⚠️ page-level prose reports MIXED rather than asserting one model for everything', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     mxPerUnit('monthly');
 
     expect(MarketingPricing::shape('monthly'))->toBe(MarketingPricing::SHAPE_MIXED);
@@ -114,7 +128,7 @@ it('⚠️⚠️ page-level prose reports MIXED rather than asserting one model 
 });
 
 it('⚠️ NO FABRICATED EQUIVALENCE — nothing multiplies a unit rate by a unit count', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $perUnit = mxPerUnit('monthly');
 
     $html = $this->get('/pricing')->assertOk()->getContent();
@@ -135,7 +149,7 @@ it('⚠️ NO FABRICATED EQUIVALENCE — nothing multiplies a unit rate by a uni
 // ══ THE NEGATIVE HALF — the state that actually ships ═══════════════════════════════════════════════
 
 it('⚠️⚠️ AN ALL-FLAT CATALOGUE READS EXACTLY AS IT DOES TODAY', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
 
     expect(MarketingPricing::shape('monthly'))->toBe(MarketingPricing::SHAPE_FLAT)
         ->and(MarketingPricing::headline('monthly'))->toBe('One price per property account. The direct channel pays for it.')
@@ -161,7 +175,7 @@ it('⚠️ an ALL-PER-UNIT catalogue still says "unit" everywhere — the other 
 // ══ The cycle switcher must still work with a mixed catalogue ═══════════════════════════════════════
 
 it('⚠️ both cycles still render on every card, and a per-unit plan present in ONE interval pairs honestly', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $monthlyOnly = mxPerUnit('monthly');   // deliberately no yearly row
 
     $card = collect(mxCards())->first(fn (array $c): bool => $c['code'] === $monthlyOnly->code);
@@ -176,7 +190,7 @@ it('⚠️ both cycles still render on every card, and a per-unit plan present i
 });
 
 it('⚠️ both prices ship in the HTML so the scripts-off state stays readable', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     mxPerUnit('monthly');
 
     $html = $this->get('/pricing')->assertOk()->getContent();
@@ -188,7 +202,7 @@ it('⚠️ both prices ship in the HTML so the scripts-off state stays readable'
 // ══ Billing and marketing read DIFFERENT sources, deliberately ══════════════════════════════════════
 
 it('⚠️ marketing reads the LIVE catalogue while billing reads the FROZEN snapshot — both correct', function () {
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     $plan = Plan::query()->where('code', 'pro_monthly')->firstOrFail();
 
     // Marketing asks the live row …
@@ -205,7 +219,7 @@ it('⚠️⚠️ the HOME page cards each carry their OWN suffix too — not onl
     //    catalogue-wide `suffix()` came back GREEN: every assertion above reads `/pricing`, and the home
     //    page renders its own two cards from `tiers()[0]` and `tiers()[1]` with a separate call. A second
     //    surface reading the same wrong way is exactly how the first one survived.
-    app(BillingService::class)->ensurePlans();
+    mxFlatCatalogue();
     mxPerUnit('monthly');
 
     // Ordered by `price_minor`, a per-unit plan (price_minor 0) sorts first, so the two home cards

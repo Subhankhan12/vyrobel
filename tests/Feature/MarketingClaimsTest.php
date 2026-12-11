@@ -262,9 +262,12 @@ it('⚠️ shows on /pricing exactly what the billing engine charges', function 
     Assert::assertGreaterThan(0, $plans->count(), 'no plans — this assertion would be vacuous');
 
     foreach ($plans as $plan) {
-        $charged = $plan->chargeFor();
+        // ⚠️ VY-22 — the plans are PER UNIT now (his 2026-12-10 ruling). What the engine charges per unit is the
+        //    plan's own rate (`PlanTerms::charge()` multiplies exactly this by the org's units), and a marketing page
+        //    has no org to count — so the RATE is the figure it must show. A flat plan still shows its charge.
+        $charged = $plan->isPerUnit() ? ['net_minor' => (int) $plan->unit_rate_minor] : $plan->chargeFor();
 
-        // ⚠️ Compared against chargeFor(), the method that actually bills — not against the config the
+        // ⚠️ Compared against the plan row the engine bills from — not against the config the
         // page could have been wired to independently (§N.18.1: the check must not run through the thing
         // it checks). If these ever diverge, the page is advertising a price nobody is charged.
         Assert::assertStringContainsString(number_format($charged['net_minor'] / 100, 2), $html,
@@ -273,12 +276,12 @@ it('⚠️ shows on /pricing exactly what the billing engine charges', function 
             "/pricing does not name the real tier [{$plan->name}]");
     }
 
-    // The suffix follows the real shape — flat today, so no page may claim "per unit".
-    // ⚠️ `suffix()` now REQUIRES the shape it is describing, because reading it catalogue-wide let ONE
-    //    per-unit plan relabel every flat card. The assertion is unchanged in meaning: with an all-flat
-    //    catalogue the shape is flat and the suffix is "/ mo".
-    Assert::assertSame('/ mo', MarketingPricing::suffix(MarketingPricing::shape()));
-    Assert::assertStringNotContainsString('/ unit / mo', $html, '/pricing claims a per-unit model the engine does not run');
+    // The suffix follows the real shape — PER UNIT since his 2026-12-10 ruling (VY-22), so the page must say "per unit".
+    // ⚠️ `suffix()` REQUIRES the shape it is describing, because reading it catalogue-wide let ONE
+    //    per-unit plan relabel every flat card.
+    Assert::assertSame('/ unit / mo', MarketingPricing::suffix(MarketingPricing::shape()));
+    Assert::assertStringContainsString('/ unit / mo', $html, '/pricing does not say the per-unit model the engine runs');
+    Assert::assertStringNotContainsString('one price per property account', strtolower($html), '/pricing still claims a flat account price');
 
     // …and the two prices the design hard-coded must be gone from BOTH pages that carried them.
     foreach (['pricing', 'home'] as $view) {

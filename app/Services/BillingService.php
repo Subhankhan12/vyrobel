@@ -214,7 +214,7 @@ final class BillingService
      * The tier catalog for the Paywall/Checkout — REAL plan rows + the config feature splits. Prices are the
      * PLACEHOLDER minor-unit values from config/billing.php (Subhan sets the real ones); no charge is implied.
      *
-     * @return list<array{code: string, name: string, blurb: string, currency: string, monthly_minor: int, yearly_minor: int, features: list<array{key: string, label: string, enabled: bool, limit: ?int}>}>
+     * @return list<array{code: string, name: string, blurb: string, currency: string, per_unit: bool, monthly_minor: int, yearly_minor: int, features: list<array{key: string, label: string, enabled: bool, limit: ?int}>}>
      */
     public function catalog(): array
     {
@@ -257,13 +257,18 @@ final class BillingService
                 ];
             }
 
+            // ⚠️ VY-22 — a PER-UNIT plan's figure is its rate (its `price_minor` is 0 by construction), and the card
+            //    must say "per unit". Reading `price_minor` regardless showed €0.00 for both per-unit tiers.
+            $perUnit = $monthly->isPerUnit();
+
             $out[] = [
                 'code' => $code,
                 'name' => (string) $tier['name'],
                 'blurb' => self::words('blurb_'.$code, (string) $tier['blurb']),
                 'currency' => $monthly->currency,
-                'monthly_minor' => $monthly->price_minor,
-                'yearly_minor' => $yearly->price_minor,
+                'per_unit' => $perUnit,
+                'monthly_minor' => $perUnit ? (int) ($monthly->unit_rate_minor ?? 0) : (int) $monthly->price_minor,
+                'yearly_minor' => $yearly->isPerUnit() ? (int) ($yearly->unit_rate_minor ?? 0) : (int) $yearly->price_minor,
                 'features' => $features,
             ];
         }

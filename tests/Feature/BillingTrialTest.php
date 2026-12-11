@@ -84,15 +84,16 @@ it('computes access state: active is full, canceled is lapsed, no-subscription f
 });
 
 // ── 4. THE PLAN CATALOG — placeholder tiers materialise; `channels` is a REAL Pro-only tier gate ─────
-it('materialises the placeholder plan catalog with a real Essential/Pro feature difference', function () {
+it('materialises the plan catalog with a real Essential/Pro feature difference', function () {
     app(BillingService::class)->ensurePlans();
 
     $essential = Plan::query()->where('code', 'essential_monthly')->firstOrFail();
     $pro = Plan::query()->where('code', 'pro_monthly')->firstOrFail();
 
-    // Placeholder prices from config/billing.php (integer minor units), real Plan rows.
-    expect($essential->price_minor)->toBe(4900)
-        ->and($pro->price_minor)->toBe(9900)
+    // His ruled prices (2026-12-10, VY-22) from config/billing.php — PER UNIT, integer minor units, real Plan rows.
+    expect($essential->isPerUnit())->toBeTrue()
+        ->and($essential->unit_rate_minor)->toBe(900)
+        ->and($pro->unit_rate_minor)->toBe(1400)
         ->and(Plan::query()->whereIn('code', ['essential_yearly', 'pro_yearly'])->count())->toBe(2);
 
     // The real tier difference used by the SG3 feature-gate: `channels` is Pro-only.

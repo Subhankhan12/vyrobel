@@ -51,18 +51,6 @@
               Vyrobel is the all-in-one property management platform that runs your front desk, housekeeping and maintenance from one place — and gives you a branded direct booking engine so the reservation, and the margin, stays yours.
             </p>
 
-            <div data-heroroi="" style="margin-top: 30px; padding: 20px 22px; border-radius: 18px; background: rgba(255,252,248,.55); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); box-shadow: 0 12px 32px rgba(150,90,50,.13); max-width: 520px;">
-              <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 14px;">
-                <label for="vy-hero-units" style="font-size: 12.5px; font-weight: 500; color: var(--vy-muted);">If you manage <strong data-hu="" style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink); font-variant-numeric: tabular-nums;">24</strong> units…</label>
-                <span style="text-align: right;">
-                  <span data-hk="" style="display: block; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">€31,000</span>
-                  <span style="display: block; font-size: 11px; color: var(--vy-muted); margin-top: 3px;">commission kept a year</span>
-                </span>
-              </div>
-              <input id="vy-hero-units" type="range" min="4" max="200" step="1" value="24" aria-label="Units you manage" style="width: 100%; accent-color: var(--vy-accent); cursor: pointer;">
-              <div style="display: flex; justify-content: space-between; font-size: 10.5px; color: var(--vy-muted); margin-top: 5px;"><span>4</span><span>200 units</span></div>
-              <a href="#calculator" style="display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 500; text-decoration: none;">Refine with your own rate and occupancy →</a>
-            </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
               <a href="{{ route('signup') }}" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: linear-gradient(140deg, var(--vy-accent-3), var(--vy-accent)); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 14px 32px rgba(194,65,12,.34); transition: transform .22s ease, box-shadow .22s ease;">
@@ -79,14 +67,6 @@
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; font-size: 13px; color: var(--vy-muted);">
               <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>No card required</span>
               <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Live in a day</span>
-            </div>
-
-            <div style="display: inline-flex; align-items: center; gap: 11px; margin-top: 24px; padding: 11px 16px 11px 13px; border-radius: 14px; background: rgba(255,252,248,.5); border: 1px solid rgba(255,255,255,.75);">
-              <span style="position: relative; display: inline-flex; width: 9px; height: 9px;">
-                <span style="position: absolute; inset: 0; border-radius: 50%; background: var(--vy-accent-3); opacity: .45; animation: vyPing 2.2s ease-out infinite;"></span>
-                <span style="position: relative; width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text));"></span>
-              </span>
-              <span style="font-size: 12.5px; color: var(--vy-muted);">Commission that stayed with operators since you opened this page <strong data-livecommission="" style="font-family: var(--vy-display); font-weight: 600; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; margin-left: 3px;">€0.00</strong></span>
             </div>
           </div>
 
@@ -107,18 +87,6 @@
               Your manager runs Vyrobel; you get a portal of your own. Live occupancy and earnings, statements that build themselves, expenses you approve before they land, and the payout on its way — without asking anyone for a report.
             </p>
 
-            <div data-heroroi="" style="margin-top: 30px; padding: 20px 22px; border-radius: 18px; background: rgba(255,252,248,.55); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); box-shadow: 0 12px 32px rgba(150,90,50,.13); max-width: 520px;">
-              <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 14px;">
-                <label for="vy-hero-units" style="font-size: 12.5px; font-weight: 500; color: var(--vy-muted);">If you manage <strong data-hu="" style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink); font-variant-numeric: tabular-nums;">24</strong> units…</label>
-                <span style="text-align: right;">
-                  <span data-hk="" style="display: block; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">€31,000</span>
-                  <span style="display: block; font-size: 11px; color: var(--vy-muted); margin-top: 3px;">commission kept a year</span>
-                </span>
-              </div>
-              <input id="vy-hero-units" type="range" min="4" max="200" step="1" value="24" aria-label="Units you manage" style="width: 100%; accent-color: var(--vy-accent); cursor: pointer;">
-              <div style="display: flex; justify-content: space-between; font-size: 10.5px; color: var(--vy-muted); margin-top: 5px;"><span>4</span><span>200 units</span></div>
-              <a href="#calculator" style="display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 500; text-decoration: none;">Refine with your own rate and occupancy →</a>
-            </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
               <x-marketing.nav-link key="product" fragment="#owners" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: linear-gradient(140deg, var(--vy-accent-3), var(--vy-accent)); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 14px 32px rgba(194,65,12,.34); transition: transform .22s ease, box-shadow .22s ease;">
@@ -133,7 +101,7 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; font-size: 13px; color: var(--vy-muted);">
-              <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Statements every month, automatically</span>
+              <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Statements every month, on the day you pick</span>
               <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>You approve the costs</span>
               <span style="display: inline-flex; align-items: center; gap: 7px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Your own dates, blocked in a click</span>
             </div>
@@ -156,18 +124,6 @@
               One link holds the whole stay. Book at the property's own rate, finish check-in before you travel, add a late checkout when plans change, and find the door code and wifi waiting the moment they're released.
             </p>
 
-            <div data-heroroi="" style="margin-top: 30px; padding: 20px 22px; border-radius: 18px; background: rgba(255,252,248,.55); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); box-shadow: 0 12px 32px rgba(150,90,50,.13); max-width: 520px;">
-              <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 14px;">
-                <label for="vy-hero-units" style="font-size: 12.5px; font-weight: 500; color: var(--vy-muted);">If you manage <strong data-hu="" style="font-family: var(--vy-display); font-size: 15px; font-weight: 600; color: var(--vy-ink); font-variant-numeric: tabular-nums;">24</strong> units…</label>
-                <span style="text-align: right;">
-                  <span data-hk="" style="display: block; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">€31,000</span>
-                  <span style="display: block; font-size: 11px; color: var(--vy-muted); margin-top: 3px;">commission kept a year</span>
-                </span>
-              </div>
-              <input id="vy-hero-units" type="range" min="4" max="200" step="1" value="24" aria-label="Units you manage" style="width: 100%; accent-color: var(--vy-accent); cursor: pointer;">
-              <div style="display: flex; justify-content: space-between; font-size: 10.5px; color: var(--vy-muted); margin-top: 5px;"><span>4</span><span>200 units</span></div>
-              <a href="#calculator" style="display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 500; text-decoration: none;">Refine with your own rate and occupancy →</a>
-            </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
               <x-marketing.nav-link key="try-booking" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: linear-gradient(140deg, var(--vy-accent-3), var(--vy-accent)); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 14px 32px rgba(194,65,12,.34); transition: transform .22s ease, box-shadow .22s ease;">
@@ -305,9 +261,9 @@
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 8px; padding: 7px 0;">
-                      <span style="width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; font-family: var(--vy-display); font-size: 8.5px; font-weight: 600; color: #fff; flex-shrink: 0;">NF</span>
+                      <span style="width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; font-family: var(--vy-display); font-size: 8.5px; font-weight: 600; color: #fff; flex-shrink: 0;">LM</span>
                       <div style="flex: 1; min-width: 0;">
-                        <div style="font-size: 10.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Nadia Farouk</div>
+                        <div style="font-size: 10.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Lena M.</div>
                         <div style="font-size: 9px; color: var(--vy-muted);">Apt 102 · 6 nights</div>
                       </div>
                       <span style="font-size: 9.5px; color: var(--vy-muted); font-variant-numeric: tabular-nums; flex-shrink: 0;">17:15</span>
@@ -460,7 +416,7 @@
       <div data-reveal="" style="position: relative; max-width: 640px; margin-bottom: 40px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">Do the maths</div>
         <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">What is the OTA commission actually costing you?</h2>
-        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">Move the sliders to your portfolio. The number on the right is what stays in the business when direct bookings become the default rather than the exception.</p>
+        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">Every night a guest books direct instead of through a booking site, the commission stays in your business. Ask us, and we will work out your number from your own rates.</p>
       </div>
       <div data-reveal="" style="position: relative;">
         <x-marketing.roi-placeholder />
@@ -522,7 +478,7 @@
             <div style="font-size: 10.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: #8F2F09; margin-bottom: 10px;">Books &amp; stays</div>
             <div style="font-family: var(--vy-display); font-size: 21px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-ink); margin-bottom: 16px;">The guest</div>
             <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px;">
-              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Books direct on your storefront, or arrives from a channel</li>
+              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Books direct on your storefront</li>
               <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Checks in online, ID captured, door code released</li>
               <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Asks for a late checkout in one thread</li>
             </ul>
@@ -541,8 +497,8 @@
             <div style="font-family: var(--vy-display); font-size: 21px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-ink); margin-bottom: 16px;">Your team</div>
             <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px;">
               <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Arrivals board already knows who is coming</li>
-              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Housekeeping board orders itself by who arrives first</li>
-              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>A broken unit stops selling on every channel</li>
+              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>Rooms with a guest arriving today go to the top of the cleaning board</li>
+              <li style="display: flex; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--vy-muted);"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--vy-accent); flex-shrink: 0; margin-top: 6px;"></span>A broken unit stops selling on your storefront</li>
             </ul>
           </div>
           <div data-flowarrow="" style="flex-shrink: 0; width: 118px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 52px;">
@@ -608,7 +564,7 @@
               <span style="font-family: var(--vy-display); font-size: 40px; font-weight: 600; letter-spacing: -.03em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">07:00</span>
               <h3 style="margin: 0; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-ink); line-height: 1.2; text-wrap: balance;">Housekeeping opens the board</h3>
             </div>
-            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Fourteen rooms to turn. The board is already ordered by who arrives first, and the two with guests waiting are pinned to the top.</p>
+            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Fourteen rooms to turn. The two with a guest arriving today are already at the top of the board.</p>
           </div>
           <div data-hourpanel="1" role="tabpanel" tabindex="0" >
             <div style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(217,102,46,.13); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 18px;">Front desk</div>
@@ -640,7 +596,7 @@
               <span style="font-family: var(--vy-display); font-size: 40px; font-weight: 600; letter-spacing: -.03em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">15:00</span>
               <h3 style="margin: 0; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-ink); line-height: 1.2; text-wrap: balance;">Arrivals begin</h3>
             </div>
-            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Eleven of today’s fourteen guests completed check-in from their sofa. Their door codes released at four this morning; the desk hands over keys it already knew were ready.</p>
+            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Eleven of today’s fourteen guests completed check-in from their sofa. Their door codes went out with their arrival info two days before they came; the desk hands over keys it already knew were ready.</p>
           </div>
           <div data-hourpanel="5" role="tabpanel" tabindex="0" >
             <div style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(217,102,46,.13); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 18px;">Messages</div>
@@ -648,7 +604,7 @@
               <span style="font-family: var(--vy-display); font-size: 40px; font-weight: 600; letter-spacing: -.03em; color: var(--vy-accent-text); font-variant-numeric: tabular-nums; line-height: 1;">17:00</span>
               <h3 style="margin: 0; font-family: var(--vy-display); font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--vy-ink); line-height: 1.2; text-wrap: balance;">A guest asks about a late checkout</h3>
             </div>
-            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">It lands in one thread with the booking beside it, whichever channel it came from. Accepting it adds the charge to the folio.</p>
+            <p style="margin: 0; max-width: 640px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">It lands in one thread with the booking beside it. Accepting it adds the charge to the folio.</p>
           </div>
           <div data-hourpanel="6" role="tabpanel" tabindex="0" >
             <div style="display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: rgba(217,102,46,.13); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 18px;">Reservations</div>
@@ -694,7 +650,7 @@
           <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">The properties</div>
           <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Software is the quiet part. This is what your guests came for.</h2>
         </div>
-        <x-marketing.nav-link key="case-studies" style="display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--vy-accent-text); text-decoration: none; padding-bottom: 6px;">Read the operators' stories <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></x-marketing.nav-link>
+        <x-marketing.nav-link key="case-studies" style="display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--vy-accent-text); text-decoration: none; padding-bottom: 6px;">Read the example scenarios <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></x-marketing.nav-link>
       </div>
 
       <div data-gallery="" style="position: relative; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px;">
@@ -738,8 +694,6 @@
           </div>
         </div>
       </div>
-
-      <div data-reveal="" style="margin-top: 16px; font-size: 12.5px; color: var(--vy-muted);">Drag your own photography onto any frame — it stays put across reloads.</div>
     </section>
 
     <!-- ═══ FEATURE HIGHLIGHTS ═══ -->
@@ -802,7 +756,7 @@
                 <span style="min-width: 0;"><span style="display: block; font-size: 13.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">James Okonkwo</span><span style="display: block; font-size: 11.5px; color: var(--vy-faint); margin-top: 2px;">Villa Dunes · 15:30</span></span>
                 <span style="flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: linear-gradient(140deg, rgba(232,112,58,.22), rgba(194,65,12,.16)); color: var(--vy-accent-text);">VIP</span>
               </div>              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(150,90,50,.09);">
-                <span style="min-width: 0;"><span style="display: block; font-size: 13.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Nadia Farouk</span><span style="display: block; font-size: 11.5px; color: var(--vy-faint); margin-top: 2px;">Apt 102 · 6 nights</span></span>
+                <span style="min-width: 0;"><span style="display: block; font-size: 13.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Lena M.</span><span style="display: block; font-size: 11.5px; color: var(--vy-faint); margin-top: 2px;">Apt 102 · 6 nights</span></span>
                 <span style="flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(120,70,40,.09); color: var(--vy-faint);">Due 17:15</span>
               </div>              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0;">
                 <span style="min-width: 0;"><span style="display: block; font-size: 13.5px; font-weight: 500; color: var(--vy-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Tomas Berg</span><span style="display: block; font-size: 11.5px; color: var(--vy-faint); margin-top: 2px;">Apt 210 · room not ready</span></span>
@@ -841,7 +795,7 @@
               </div>
               <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(150,90,50,.11); display: flex; align-items: center; gap: 10px;">
                 <span style="width: 26px; height: 26px; border-radius: 8px; background: rgba(217,102,46,.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v18M3 12h18"></path></svg></span>
-                <span style="font-size: 12px; line-height: 1.5; color: var(--vy-muted);"><strong style="font-weight: 600; color: var(--vy-ink);">Apt 118 — cracked shower screen.</strong> Out of service, off sale on every channel.</span>
+                <span style="font-size: 12px; line-height: 1.5; color: var(--vy-muted);"><strong style="font-weight: 600; color: var(--vy-ink);">Apt 118 — cracked shower screen.</strong> Out of service, off sale on your storefront.</span>
               </div>
             </div>
           </div>
@@ -891,7 +845,7 @@
             <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text);">Direct bookings</span>
           </div>
           <h2 style="margin: 0 0 16px; font-family: var(--vy-display); font-weight: 600; font-size: 34px; line-height: 1.16; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">The commission-free booking engine that comes with the PMS</h2>
-          <p style="margin: 0; max-width: 480px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Publish a branded storefront in your own voice, take real availability and real payments, and let the reservation land in the same system your front desk already works in. No separate direct-booking vendor, no sync delay, no commission.</p>
+          <p style="margin: 0; max-width: 480px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">Publish a branded storefront in your own voice, take bookings against real availability, and let the reservation land in the same system your front desk already works in. No separate direct-booking vendor, no sync delay, no commission.</p>
         </div>
 
         <div data-morphstep="2" style="display: flex; flex-direction: column; justify-content: center; min-height: 64vh; padding: 32px 0;">
@@ -909,7 +863,7 @@
             <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text);">Housekeeping &amp; maintenance</span>
           </div>
           <h2 style="margin: 0 0 16px; font-family: var(--vy-display); font-weight: 600; font-size: 34px; line-height: 1.16; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Operations that keep up with a turnover day</h2>
-          <p style="margin: 0; max-width: 480px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">A live board your team works from their phones, workload balanced automatically, and a maintenance ticket that takes a unit off sale everywhere the moment it is raised — with its cost landing on the owner statement when it resolves.</p>
+          <p style="margin: 0; max-width: 480px; font-size: 16.5px; line-height: 1.68; color: var(--vy-muted);">A live board your team works from their phones, the work shared out evenly in one click, and a maintenance ticket that can take a unit off sale on your storefront the moment it is raised — with its cost landing on the owner statement when it resolves.</p>
         </div>
 
         <div data-morphstep="4" style="display: flex; flex-direction: column; justify-content: center; min-height: 64vh; padding: 32px 0;">
@@ -931,7 +885,7 @@
       <div data-reveal="" style="position: relative; text-align: center; max-width: 620px; margin: 0 auto 52px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">How it works</div>
         <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Live on Vyrobel in four steps</h2>
-        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">No six-month implementation. Most operators are taking direct bookings the same week they start.</p>
+        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">No six-month implementation: four steps you can do yourself.</p>
       </div>
 
       <div data-steps="" style="position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;">
@@ -943,7 +897,7 @@
         <div data-reveal="" data-reveal-delay="80" style="position: relative; background: rgba(255,252,248,.6); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); border-radius: 20px; padding: 26px 22px; box-shadow: 0 14px 40px rgba(150,90,50,.14); transition: transform .3s ease, box-shadow .3s ease;">
           <div style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-family: var(--vy-display); font-size: 15px; font-weight: 600; box-shadow: 0 8px 20px rgba(194,65,12,.28); margin-bottom: 18px;">2</div>
           <h3 style="margin: 0 0 9px; font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">Open your direct channel</h3>
-          <p style="margin: 0; font-size: 14px; line-height: 1.62; color: var(--vy-muted);">Publish the branded storefront, connect payments, and keep your OTA listings in sync alongside it.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.62; color: var(--vy-muted);">Publish the branded storefront and take direct bookings from it. Card payments and channel connections are built, and not switched on yet.</p>
         </div>
         <div data-reveal="" data-reveal-delay="160" style="position: relative; background: rgba(255,252,248,.6); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); border-radius: 20px; padding: 26px 22px; box-shadow: 0 14px 40px rgba(150,90,50,.14); transition: transform .3s ease, box-shadow .3s ease;">
           <div style="display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-family: var(--vy-display); font-size: 15px; font-weight: 600; box-shadow: 0 8px 20px rgba(194,65,12,.28); margin-bottom: 18px;">3</div>
@@ -967,8 +921,8 @@
       <x-marketing.nav-link key="modules" data-reveal="" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: 36px 38px; border-radius: 24px; background: rgba(255,252,248,.6); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 16px 44px rgba(150,90,50,.15); text-decoration: none; color: inherit; transition: transform .26s cubic-bezier(.22,.7,.3,1), box-shadow .26s ease;">
         <div style="max-width: 640px;">
           <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">Modules</div>
-          <h2 style="margin: 0 0 12px; font-family: var(--vy-display); font-weight: 600; font-size: 34px; line-height: 1.14; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Eighteen modules, and every one is in every plan</h2>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.66; color: var(--vy-muted);">Reservations, front desk, calendar, housekeeping, maintenance, rates, reports, the owner portal, the guest storefront and the rest. Plans differ by portfolio size and support, not by which parts you are allowed to use.</p>
+          <h2 style="margin: 0 0 12px; font-family: var(--vy-display); font-weight: 600; font-size: 34px; line-height: 1.14; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">Eighteen modules, and seventeen are in every plan</h2>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.66; color: var(--vy-muted);">Reservations, front desk, calendar, housekeeping, maintenance, rates, reports, the owner portal, the guest storefront and the rest. The channel manager is part of Pro, and Essential includes up to five team members.</p>
         </div>
         <span style="display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: rgba(255,255,255,.66); border: 1px solid rgba(255,255,255,.85); font-size: 14.5px; font-weight: 500; color: var(--vy-ink); flex-shrink: 0;">Browse the catalogue
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -984,20 +938,20 @@
       <div data-reveal="" style="text-align: center; max-width: 600px; margin: 0 auto 44px;">
         <div style="font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 14px;">Pricing</div>
         <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 42px; line-height: 1.12; letter-spacing: -.03em; color: var(--vy-ink); text-wrap: balance;">{{ \App\Support\Marketing\MarketingPricing::headline() }}</h2>
-        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">Every plan includes the direct booking engine, the owner portal and the guest app. Illustrative pricing — talk to us for your portfolio.</p>
+        <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.62; color: var(--vy-muted);">Every plan includes the direct booking engine, the owner portal and the guest app. Prices are per unit on your rack, before tax.</p>
       </div>
 
       <div data-plans="" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;">
         <div data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border: 1px solid rgba(255,255,255,.78); border-radius: 22px; padding: 30px 28px; box-shadow: 0 14px 40px rgba(150,90,50,.14); display: flex; flex-direction: column;">
           <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">{{ \App\Support\Marketing\MarketingPricing::tiers()[0]['name'] ?? '' }}</div>
-          <div style="font-size: 13.5px; color: var(--vy-muted); margin-top: 5px;">One property account</div>
+          <div style="font-size: 13.5px; color: var(--vy-muted); margin-top: 5px;">Up to five team members</div>
           <div style="margin: 22px 0 6px; display: flex; align-items: baseline; gap: 5px;"><span data-price data-plan="home-tier-0" style="font-family: var(--vy-display); font-size: 40px; font-weight: 600; color: var(--vy-ink); letter-spacing: -.03em;">{{ \App\Support\Marketing\MarketingPricing::tiers()[0]['formatted'] ?? '' }}</span><span style="font-size: 13.5px; color: var(--vy-muted);">{{ \App\Support\Marketing\MarketingPricing::suffix((string) (\App\Support\Marketing\MarketingPricing::tiers()[0]['shape'] ?? 'flat')) }}</span></div>
-          <p style="margin: 12px 0 22px; font-size: 14px; line-height: 1.62; color: var(--vy-muted);">Direct bookings, front desk, calendar and housekeeping — one price, any number of units.</p>
+          <p style="margin: 12px 0 22px; font-size: 14px; line-height: 1.62; color: var(--vy-muted);">Direct bookings, front desk, calendar, housekeeping and the owner portal, for a team of up to five.</p>
           <x-marketing.nav-link key="pricing" style="margin-top: auto; text-align: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.85); color: var(--vy-ink); font-size: 14px; font-weight: 500; text-decoration: none; transition: transform .2s ease;">See what's included</x-marketing.nav-link>
         </div>
 
         <div data-reveal="" data-reveal-delay="90" style="position: relative; background: rgba(255,252,248,.72); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1.5px solid rgba(217,102,46,.42); border-radius: 22px; padding: 30px 28px; box-shadow: 0 22px 56px rgba(194,65,12,.22); display: flex; flex-direction: column;">
-          <span style="position: absolute; top: -12px; left: 28px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; box-shadow: 0 8px 20px rgba(194,65,12,.34);">Most popular</span>
+          <span style="position: absolute; top: -12px; left: 28px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; box-shadow: 0 8px 20px rgba(194,65,12,.34);">Everything included</span>
           <div style="font-family: var(--vy-display); font-size: 17px; font-weight: 600; color: var(--vy-ink);">{{ \App\Support\Marketing\MarketingPricing::tiers()[1]['name'] ?? '' }}</div>
           <div style="font-size: 13.5px; color: var(--vy-muted); margin-top: 5px;">Adds the channel manager</div>
           <div style="margin: 22px 0 6px; display: flex; align-items: baseline; gap: 5px;"><span data-price data-plan="home-tier-1" style="font-family: var(--vy-display); font-size: 40px; font-weight: 600; color: var(--vy-accent-text); letter-spacing: -.03em;">{{ \App\Support\Marketing\MarketingPricing::tiers()[1]['formatted'] ?? '' }}</span><span style="font-size: 13.5px; color: var(--vy-muted);">{{ \App\Support\Marketing\MarketingPricing::suffix((string) (\App\Support\Marketing\MarketingPricing::tiers()[1]['shape'] ?? 'flat')) }}</span></div>
@@ -1026,7 +980,7 @@
         <div data-orb="" style="position: absolute; bottom: -140px; right: 8%; width: 360px; height: 360px; border-radius: 50%; background: var(--vy-accent-2); filter: blur(70px); opacity: .34; animation: vyDrift 25s ease-in-out infinite reverse; z-index: 1;"></div>
         <div style="position: relative; z-index: 2;">
           <h2 style="margin: 0; font-family: var(--vy-display); font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: -.035em; color: #fff; text-wrap: balance;">Ready to take back your bookings?</h2>
-          <p style="margin: 20px auto 0; max-width: 560px; font-size: 17px; line-height: 1.62; color: rgba(255,247,240,.74);">Start free with one property, or let us walk you through the whole platform on a 30-minute call. Either way, you'll see your first direct booking this week.</p>
+          <p style="margin: 20px auto 0; max-width: 560px; font-size: 17px; line-height: 1.62; color: rgba(255,247,240,.74);">Start free with one property, or let us walk you through the whole platform on a 30-minute call.</p>
           <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px;">
             <a href="{{ route('signup') }}" style="display: inline-flex; align-items: center; gap: 9px; padding: 15px 28px; border-radius: 14px; background: linear-gradient(140deg,var(--vy-accent),var(--vy-accent-text)); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 16px 36px rgba(194,65,12,.44); transition: transform .22s ease, box-shadow .22s ease;">Start free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
             <x-marketing.nav-link key="contact" fragment="#demo" style="display: inline-flex; align-items: center; gap: 9px; padding: 15px 26px; border-radius: 14px; background: rgba(255,247,240,.12); border: 1px solid rgba(255,247,240,.24); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform .22s ease, background .22s ease;">Book a demo</x-marketing.nav-link>

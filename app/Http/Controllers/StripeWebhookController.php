@@ -157,6 +157,14 @@ class StripeWebhookController extends Controller
             );
         }
 
+        // ⚠️ D-WEBHOOK-UNKNOWN-TYPE-REASON (2026-12-11) — ONLY A PAYMENT'S OWN EVENTS GO DOWN THE PAYMENT PATH. Any other type whose
+        //    object carries an id used to be taken for a payment (`paymentIntentId()` falls back to the object's own id) and was
+        //    recorded "a payment this deployment has no record of — its organisation may have been deleted": a false reason that
+        //    sends whoever reads the record looking for a deleted organisation. `charge.*` stays: its object names its intent.
+        if (! str_starts_with($event->type, 'payment_intent.') && ! str_starts_with($event->type, 'charge.')) {
+            return $this->unresolved($event, $tenant, 'an event type this deployment does not act on');
+        }
+
         // ── PAYMENT-INTENT events → resolve the org from the local Payment ─────────────────────────────
         $paymentIntentId = $event->paymentIntentId();
         if ($paymentIntentId === null) {

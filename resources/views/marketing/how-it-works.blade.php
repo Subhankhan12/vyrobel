@@ -86,16 +86,16 @@
             </div>
             <div style="display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 13px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.15);">
               <span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(150,90,50,.1); display: flex; align-items: center; justify-content: center; font-family: var(--vy-display); font-size: 12px; font-weight: 600; color: rgba(255,247,240,.72);">B</span>
-              <div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 500; color: #fff;">Booking.com</div><div style="font-size: 11px; color: rgba(255,247,240,.52);">Synced 2 min ago</div></div>
-              <span style="padding: 4px 10px; border-radius: 8px; background: rgba(150,90,50,.1); color: rgba(255,247,240,.72); font-size: 11px; font-weight: 600;">Connected</span>
+              <div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 500; color: #fff;">Booking.com</div><div style="font-size: 11px; color: rgba(255,247,240,.52);">Through Channex · Pro plan</div></div>
+              <span style="padding: 4px 10px; border-radius: 8px; background: rgba(150,90,50,.1); color: rgba(255,247,240,.72); font-size: 11px; font-weight: 600;">Not connected yet</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 13px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.15);">
               <span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(150,90,50,.1); display: flex; align-items: center; justify-content: center; font-family: var(--vy-display); font-size: 12px; font-weight: 600; color: rgba(255,247,240,.72);">A</span>
-              <div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 500; color: #fff;">Airbnb</div><div style="font-size: 11px; color: rgba(255,247,240,.52);">Synced 2 min ago</div></div>
-              <span style="padding: 4px 10px; border-radius: 8px; background: rgba(150,90,50,.1); color: rgba(255,247,240,.72); font-size: 11px; font-weight: 600;">Connected</span>
+              <div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 500; color: #fff;">Airbnb</div><div style="font-size: 11px; color: rgba(255,247,240,.52);">Through Channex · Pro plan</div></div>
+              <span style="padding: 4px 10px; border-radius: 8px; background: rgba(150,90,50,.1); color: rgba(255,247,240,.72); font-size: 11px; font-weight: 600;">Not connected yet</span>
             </div>
           </div>
-          <div style="margin-top: 14px; padding: 12px 14px; border-radius: 13px; background: linear-gradient(140deg, rgba(232,112,58,.16), rgba(194,65,12,.1)); border: 1px solid rgba(217,102,46,.22); font-size: 12.5px; color: rgba(255,247,240,.72);">One availability pool. A direct booking closes the same night everywhere.</div>
+          <div style="margin-top: 14px; padding: 12px 14px; border-radius: 13px; background: linear-gradient(140deg, rgba(232,112,58,.16), rgba(194,65,12,.1)); border: 1px solid rgba(217,102,46,.22); font-size: 12.5px; color: rgba(255,247,240,.72);">One availability pool. A direct booking closes its nights on your storefront at once; pushing that to Booking.com and Airbnb is built, and not live yet.</div>
         </div>
         <div data-reveal="right">
           <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px;">
@@ -103,11 +103,11 @@
             <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,247,240,.55);">Day two · about an hour</span>
           </div>
           <h2 style="margin: 0 0 14px; font-family: var(--vy-display); font-weight: 600; font-size: 32px; line-height: 1.16; letter-spacing: -.03em; color: #fff;">Open your direct channel</h2>
-          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: rgba(255,247,240,.72);">Publish the branded storefront, connect Stripe for card payments, and link your existing OTA listings so everything draws on the same availability. You don't have to leave the OTAs — you just stop depending on them.</p>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: rgba(255,247,240,.72);">Publish the branded storefront and start taking direct bookings. Card payments through Stripe and channel connections through Channex are built, and not switched on yet: until they are, the balance is settled at the property and your OTA listings run as they do today. You don't have to leave the OTAs — you just stop depending on them.</p>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,247,240,.72);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Your domain, your brand, your policies</div>
-            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,247,240,.72);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Card payments, deposits and refunds handled</div>
-            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,247,240,.72);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Channel sync keeps the OTAs honest</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,247,240,.72);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Deposits, payments and refunds on the folio</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,247,240,.72);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent-3)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Channel connections built, not live yet</div>
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@
             <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vy-muted);">Week one · with your team</span>
           </div>
           <h2 style="margin: 0 0 14px; font-family: var(--vy-display); font-weight: 600; font-size: 32px; line-height: 1.16; letter-spacing: -.03em; color: var(--vy-ink);">Bring the team onto the boards</h2>
-          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Invite your front desk, housekeepers and maintenance staff, each with a role that shows them only what they need. Most teams need one shift to stop asking where the list is — the boards look like the work they already do.</p>
+          <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: var(--vy-muted);">Invite your front desk, housekeepers and maintenance staff, each with a role that shows them only what they need. The boards look like the work they already do.</p>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; gap: 11px; font-size: 14.5px; color: var(--vy-muted);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Housekeeping board works on a phone</div>
             <div style="display: flex; gap: 11px; font-size: 14.5px; color: var(--vy-muted);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px;"><path d="M20 6L9 17l-5-5"></path></svg>Roles keep the money screens off the floor</div>
@@ -134,18 +134,18 @@
           <div style="font-family: var(--vy-display); font-size: 14.5px; font-weight: 600; color: var(--vy-ink); margin-bottom: 16px;">Team &amp; roles</div>
           <div style="display: flex; flex-direction: column; gap: 9px;">
             <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.82);">
-              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">PN</span>
-              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Petar Novak</span>
+              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">FD</span>
+              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Your front desk</span>
               <span style="font-size: 11.5px; color: var(--vy-muted);">Front desk</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.82);">
-              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">IS</span>
-              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Ines Santos</span>
+              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">HK</span>
+              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Your housekeepers</span>
               <span style="font-size: 11.5px; color: var(--vy-muted);">Housekeeping</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.82);">
-              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">AK</span>
-              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Andreas Kell</span>
+              <span style="width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(140deg,var(--vy-peach),var(--vy-accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--vy-display); font-size: 12px; font-weight: 600;">MT</span>
+              <span style="flex: 1; font-size: 13.5px; color: var(--vy-ink);">Your maintenance team</span>
               <span style="font-size: 11.5px; color: var(--vy-muted);">Maintenance</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: linear-gradient(140deg, rgba(232,112,58,.16), rgba(194,65,12,.1)); border: 1px solid rgba(217,102,46,.24);">
@@ -164,7 +164,7 @@
         <div data-stepart="" data-reveal="left" style="background: linear-gradient(160deg, var(--vy-dark), #251C17); border-radius: 22px; box-shadow: 0 24px 60px rgba(60,35,20,.34); padding: 26px; position: relative; overflow: hidden;">
           <div style="position: absolute; top: -60px; right: -40px; width: 200px; height: 200px; border-radius: 50%; background: var(--vy-accent-3); filter: blur(60px); opacity: .38;"></div>
           <div style="position: relative;">
-            <div style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,247,240,.55); margin-bottom: 14px;">First month on Vyrobel</div>
+            <div style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,247,240,.55); margin-bottom: 14px;">An example first month · illustrative figures</div>
             <div style="display: flex; flex-direction: column; gap: 14px;">
               <div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 13.5px; color: rgba(255,247,240,.72);">Direct bookings taken</span><span style="font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums;">31</span></div>
               <div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 13.5px; color: rgba(255,247,240,.72);">Commission not paid</span><span style="font-family: var(--vy-display); font-size: 18px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums;">€3,940</span></div>
@@ -198,7 +198,7 @@
             <div style="font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--vy-accent-text); margin-bottom: 12px;">We do</div>
             <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px;">
               <li style="font-size: 14px; line-height: 1.55; color: var(--vy-muted);">Walk you through adding your units and bookings</li>
-              <li style="font-size: 14px; line-height: 1.55; color: var(--vy-muted);">Set up channels and payments with you</li>
+              <li style="font-size: 14px; line-height: 1.55; color: var(--vy-muted);">Set up payments and channels with you, once they are switched on</li>
               <li style="font-size: 14px; line-height: 1.55; color: var(--vy-muted);">Train your team on their screens</li>
               <li style="font-size: 14px; line-height: 1.55; color: var(--vy-muted);">Stay on hand through your first month-end</li>
             </ul>
@@ -233,7 +233,7 @@
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Do we have to leave Booking.com and Airbnb?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">No. Most operators keep them running and use Vyrobel to grow the direct share alongside. The OTAs stay a distribution channel rather than the whole business — and one availability pool means no double-booking between them.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">No. Keep them running and grow the direct share alongside, so the OTAs become a distribution channel rather than the whole business. Until channel connections are switched on, Vyrobel does not talk to them: enter their bookings in Vyrobel, or a direct booking can take a night a channel already sold.</p>
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">What happens to bookings we already have?</summary>
@@ -241,7 +241,7 @@
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Can we start with one property?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Yes, and most do. Run a single property for a month, see how the direct share and the operations boards behave, then bring the rest of the portfolio across.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">Yes. Run a single property for a month, see how the direct share and the operations boards behave, then bring the rest of the portfolio across.</p>
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Do our owners have to learn a new tool?</summary>
@@ -249,7 +249,7 @@
         </details>
         <details data-reveal="" style="background: rgba(255,252,248,.58); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid rgba(255,255,255,.76); border-radius: 16px; padding: 20px 24px;">
           <summary style="font-family: var(--vy-display); font-size: 16px; font-weight: 500; color: var(--vy-ink); cursor: pointer; list-style: none;">Where does our data live?</summary>
-          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">In the EU, under GDPR, with data minimisation and guest anonymisation built into the platform. You can export everything at any time, and closing an account means the data goes with you.</p>
+          <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.68; color: var(--vy-muted);">On shared hosting provided by Hostinger, with no data-residency commitment yet, and with data minimisation and guest anonymisation built into the platform. Each screen that owns data exports it — guests, reports, units, owners — and the security page says plainly what is and is not in place.</p>
         </details>
       </div>
     </section>

@@ -12,6 +12,7 @@ use App\Models\Owner;
 use App\Models\OwnerInvite;
 use App\Models\Unit;
 use App\Models\User;
+use App\Support\Billing\TeamSeats;
 use App\Support\Events\AuditEventRecorder;
 use App\Support\I18n\Locales;
 use App\Support\Mail\MailSafetyGuard;
@@ -103,6 +104,10 @@ class OwnerInviteService
             // Fail EARLY + CLEAN (before any writes): the staff role must map to the catalog AND be
             // provisioned for this org — so the operator gets a graceful error, not the invitee a 500.
             $this->resolveStaffRole($role, $orgId);
+
+            // ⚠️ VY-21 — a staff invite takes a team seat, so it is refused (TeamLimitReached, before any write) when the plan
+            //    has none left. The address's OWN open invite is not counted: a resend refreshes a seat, it does not add one.
+            TeamSeats::assertRoomForOneMore($email);
         }
 
         $existing = User::query()->where('email', $email)->first();

@@ -111,7 +111,7 @@ it('⚠️⚠️ applies CURRENT truth when two DISTINCT events arrive BACKWARDS
         ->and($after->status)->toBe('active')
         ->and($after->current_period_end?->timestamp)->toBe($newEnd)
         // ⚠️ AND THE TERMS FOLLOWED THE PLAN, not the stale event — the re-capture rides the same write.
-        ->and((int) $after->terms_price_minor)->toBe(49000);
+        ->and((int) $after->terms_unit_rate_minor)->toBe(9000);   // VY-22: Essential yearly = €90 a unit
 });
 
 it('⚠️⚠️ is unaffected by a TIE — two events in the SAME second, which no timestamp could order', function () {

@@ -16,7 +16,8 @@ into the production environment.**
 
 ⚠️ **How VAT reaches Stripe on a PER-UNIT plan: `tax_behavior: exclusive` + `automatic_tax`.** The €9 unit Price
 is PRE-TAX; Stripe computes the customer's own tax at checkout, including **€0 for an EU business under reverse
-charge**. Flat tiers are unchanged — VAT-inclusive, €49/€99 final.
+charge**. (Since 2026-12-10 every plan is per-unit, so this is the only shape in use; the flat tiers' VAT-inclusive
+€49/€99 are gone.)
 
 Pass 2b wired it: `automatic_tax` is enabled for the exclusive shape, the session collects a billing address and
 a tax ID, and the pass-2 refusal is lifted because the correct path now exists (unset `STRIPE_TAX_BEHAVIOR` and
@@ -66,18 +67,21 @@ half is already in place either way.
 Create each in **Stripe → Product catalogue → Add product → recurring price**, then paste the resulting
 `price_…` id into the matching environment variable.
 
-| plan | env key | currency | amount | interval | billing scheme | tax behaviour |
-|---|---|---|---|---|---|---|
-| Essential monthly | `STRIPE_PRICE_ESSENTIAL_MONTHLY` | EUR | **€49.00** (`4900`) | monthly | licensed (fixed) | **inclusive** |
-| Essential yearly | `STRIPE_PRICE_ESSENTIAL_YEARLY` | EUR | **€490.00** (`49000`) | yearly | licensed (fixed) | **inclusive** |
-| Pro monthly | `STRIPE_PRICE_PRO_MONTHLY` | EUR | **€99.00** (`9900`) | monthly | licensed (fixed) | **inclusive** |
-| Pro yearly | `STRIPE_PRICE_PRO_YEARLY` | EUR | **€990.00** (`99000`) | yearly | licensed (fixed) | **inclusive** |
-| *(per-unit, if you create one)* | *(its own key)* | EUR | **€9.00** (`900`) | monthly | **per-unit** | ⚠️ **exclusive** |
+> ⬅ **RULED 2026-12-10 (his answer, `docs/memory/briefs/PRICE-AND-TEAM-LIMIT-2026-12-10.md`): BOTH plans are PER UNIT —
+> Essential €9 and Pro €14 per unit a month; a year costs ten months.** The migration
+> `2026_12_11_000000_price_plans_per_unit` turns the four `plans` rows per-unit; `stripe:setup` makes the Prices below from
+> those rows. The flat €49 / €99 table that stood here (configured placeholders) is gone.
 
-⚠️ **The amounts above are the CONFIGURED PLACEHOLDERS** from `config/billing.php`, which that file labels as
-placeholders you set. If the real commercial prices differ, change the config **and** the Stripe Prices together
-— the app's displayed figure comes from the config/plan row, so a mismatch would show a customer one number and
-charge another.
+| plan | env key | currency | amount per unit | interval | billing scheme | tax behaviour |
+|---|---|---|---|---|---|---|
+| Essential monthly | `STRIPE_PRICE_ESSENTIAL_MONTHLY` | EUR | **€9.00** (`900`) | monthly | **per-unit** | **exclusive** |
+| Essential yearly | `STRIPE_PRICE_ESSENTIAL_YEARLY` | EUR | **€90.00** (`9000`) | yearly | **per-unit** | **exclusive** |
+| Pro monthly | `STRIPE_PRICE_PRO_MONTHLY` | EUR | **€14.00** (`1400`) | monthly | **per-unit** | **exclusive** |
+| Pro yearly | `STRIPE_PRICE_PRO_YEARLY` | EUR | **€140.00** (`14000`) | yearly | **per-unit** | **exclusive** |
+
+The quantity Stripe receives is the organisation's active units (`BillableUnits::count()`); a paused unit is not counted,
+and a change in the count is prorated (`BillingService::syncSubscriptionQuantity`). The figures come from the `plans` rows —
+change a price there **and** in Stripe together, or a customer is shown one number and charged another.
 
 ⚠️ **`billing_scheme` must match the plan's shape.** A flat plan on a per-unit Price (or the reverse) charges the
 wrong amount. The app sends `quantity = 1` for flat and the real unit count for per-unit.

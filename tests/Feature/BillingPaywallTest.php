@@ -42,9 +42,11 @@ it('shows the real tiers, placeholder prices, and the honest trial status', func
 
     $res->assertOk()
         ->assertSee('Essential')->assertSee('Pro')
-        ->assertSee('€49.00')->assertSee('€99.00')            // placeholder monthly prices (config)
+        ->assertSee('€9.00')->assertSee('€14.00')             // VY-22: his ruled per-unit monthly prices (config)
+        ->assertSee('/unit/mo')                                // …said to be per unit, never a bare "/mo"
         ->assertSee('left in your free trial')                // real, derived from trial_ends_at
-        ->assertSee('placeholders')                            // honest placeholder-pricing note
+        ->assertSee('per unit on your rack')                   // the prices are ruled now — no "placeholders" note
+        ->assertDontSee('Prices are placeholders')            // (the bare word is in a shared script's comment)
         ->assertSee('billed securely through Stripe');         // Phase 8 — billing is Stripe-wired (SAQ A)
 
     assertNoRawBlade($res);
@@ -59,7 +61,8 @@ it('renders checkout with the period-toggled placeholder summary and a company/V
     $this->actingAs($founder)->get('/app/billing/checkout?plan=pro&interval=yearly')
         ->assertOk()
         ->assertSee('Pro')->assertSee('Yearly')
-        ->assertSee('€990.00')                                 // pro yearly placeholder (config)
+        ->assertSee('€140.00')                                 // VY-22: Pro yearly = €140 a unit (ten months)
+        ->assertSee('Price per unit')                          // …shown as a rate × the real units, not a flat figure
         ->assertSee('Company name')->assertSee('VAT / tax ID')
         ->assertSee('secure checkout')                         // Stripe-hosted — the card is entered there
         ->assertDontSee('Card number');                        // 🪤 NO card field on our page / no raw PAN (SAQ A)
