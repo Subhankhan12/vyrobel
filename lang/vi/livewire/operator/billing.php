@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Hóa đơn tiếp theo <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Chuyển sang thanh toán hằng năm · tiết kiệm :amount',
     'change_plan_link' => 'Đổi gói',
-    'test_mode_note' => 'Chế độ kiểm thử — không trừ tiền thẻ nào cho đến khi tính phí thực được bật. Con số này là số phòng thực tế của bạn theo giá tạm.',
+    'test_mode_note' => 'Chế độ kiểm thử — không trừ tiền thẻ nào cho đến khi tính phí thực được bật. Con số này là số phòng thực tế của bạn theo giá của gói bạn dùng.',
     'invoices' => 'Hóa đơn',
     'invoices_note' => 'Hóa đơn đã thanh toán & PDF sẽ hiện ở đây khi tính phí thực được bật — chế độ kiểm thử không thu tiền, nên không có hóa đơn nào được tạo ra.',
     'paying_for' => 'Những gì bạn đang trả phí',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Lần thanh toán gần nhất của bạn không thành công. Stripe sẽ thử trừ tiền thẻ lại; bạn vẫn có toàn quyền truy cập đến :date, sau đó tổ chức sẽ chuyển sang chế độ chỉ đọc cho đến khi hóa đơn được thanh toán.',
     'past_due_read_only_line' => 'Lần thanh toán gần nhất của bạn không thành công và thời gian ân hạn 7 ngày đã kết thúc: tổ chức ở chế độ chỉ đọc cho đến khi hóa đơn được thanh toán.',
     'pay_open_invoice' => 'Thanh toán hóa đơn còn mở',
-    'disclaimer' => 'Giá hiện là giá tạm trong khi chúng tôi hoàn thiện bảng giá. Gói đăng ký được thanh toán an toàn qua Stripe — thông tin thẻ của bạn không bao giờ đi qua Vyrobel, và chế độ kiểm thử không thu tiền.',
+    'disclaimer' => 'Giá tính theo mỗi phòng bạn có, chưa gồm thuế. Gói đăng ký được thanh toán an toàn qua Stripe — thông tin thẻ của bạn không bao giờ đi qua Vyrobel, và chế độ kiểm thử không thu tiền.',
     'dev_expire_trial' => 'Chỉ để kiểm thử · kết thúc dùng thử',
 ];

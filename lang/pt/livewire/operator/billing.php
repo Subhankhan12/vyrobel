@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Próxima fatura: <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Mudar para anual · poupe :amount',
     'change_plan_link' => 'Mudar de plano',
-    'test_mode_note' => 'Modo de teste — nenhum cartão é cobrado até a faturação real estar ativa. O valor corresponde ao seu número real de unidades com preços provisórios.',
+    'test_mode_note' => 'Modo de teste — nenhum cartão é cobrado até a faturação real estar ativa. O valor corresponde ao seu número real de unidades ao preço do seu plano.',
     'invoices' => 'Faturas',
     'invoices_note' => 'As faturas pagas e os PDF aparecem aqui quando a faturação real estiver ativa — nada é cobrado em modo de teste, por isso não é inventada nenhuma fatura.',
     'paying_for' => 'O que está a pagar',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'O seu último pagamento falhou. A Stripe vai tentar cobrar novamente o cartão; mantém o acesso total até :date e depois a organização passa a modo só de leitura até a fatura ser paga.',
     'past_due_read_only_line' => 'O seu último pagamento falhou e o período de tolerância de 7 dias terminou: a organização está em modo só de leitura até a fatura ser paga.',
     'pay_open_invoice' => 'Pagar a fatura em aberto',
-    'disclaimer' => 'Os preços são provisórios enquanto definimos os preços finais. As subscrições são faturadas de forma segura através da Stripe — os dados do seu cartão nunca passam pela Vyrobel e nada é cobrado em modo de teste.',
+    'disclaimer' => 'Os preços são por unidade do seu alojamento, sem impostos. As subscrições são faturadas de forma segura através da Stripe — os dados do seu cartão nunca passam pela Vyrobel e nada é cobrado em modo de teste.',
     'dev_expire_trial' => 'Só testes · terminar período de teste',
 ];

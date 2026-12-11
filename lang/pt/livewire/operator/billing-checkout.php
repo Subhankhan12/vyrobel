@@ -20,6 +20,8 @@ return [
     'summary' => 'Resumo',
     'plan' => 'Plano',
     'billing' => 'Faturação',
-    'disclaimer_monthly' => 'Preço provisório enquanto definimos os preços finais. Faturado mensalmente quando a faturação real estiver disponível.',
-    'disclaimer_yearly' => 'Preço provisório enquanto definimos os preços finais. Faturado anualmente quando a faturação real estiver disponível.',
+    'price_per_unit' => 'Preço por unidade',
+    'units' => 'Unidades',
+    'disclaimer_monthly' => 'Faturado mensalmente quando a faturação real estiver disponível.',
+    'disclaimer_yearly' => 'Faturado anualmente quando a faturação real estiver disponível.',
 ];

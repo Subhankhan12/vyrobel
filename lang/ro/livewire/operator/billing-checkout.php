@@ -20,6 +20,8 @@ return [
     'summary' => 'Rezumat',
     'plan' => 'Plan',
     'billing' => 'Facturare',
-    'disclaimer_monthly' => 'Preț provizoriu până la stabilirea prețurilor finale. Facturare lunară după activarea facturării efective.',
-    'disclaimer_yearly' => 'Preț provizoriu până la stabilirea prețurilor finale. Facturare anuală după activarea facturării efective.',
+    'price_per_unit' => 'Preț pe unitate',
+    'units' => 'Unități',
+    'disclaimer_monthly' => 'Facturare lunară după activarea facturării efective.',
+    'disclaimer_yearly' => 'Facturare anuală după activarea facturării efective.',
 ];

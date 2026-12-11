@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Sonraki fatura <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Yıllığa geç · :amount tasarruf et',
     'change_plan_link' => 'Paketi değiştir',
-    'test_mode_note' => 'Test modu — canlı faturalandırma etkinleştirilene kadar karttan ücret alınmaz. Gösterilen tutar, gerçek birim sayınızın geçici fiyatlandırmayla hesaplanmış halidir.',
+    'test_mode_note' => 'Test modu — canlı faturalandırma etkinleştirilene kadar karttan ücret alınmaz. Gösterilen tutar, gerçek birim sayınızın paketinizin fiyatıyla hesaplanmış halidir.',
     'invoices' => 'Faturalar',
     'invoices_note' => 'Ödenen faturalar ve PDF dosyaları canlı faturalandırma etkinleştirildiğinde burada görünür — test modunda hiçbir ücret alınmadığı için fatura uydurulmaz.',
     'paying_for' => 'Ödediğiniz hizmetler',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Son ödemeniz başarısız oldu. Stripe kartı yeniden deneyecek; :date tarihine kadar tam erişiminiz sürer, ardından kuruluş fatura ödenene kadar salt okunur olur.',
     'past_due_read_only_line' => 'Son ödemeniz başarısız oldu ve 7 günlük ek süre doldu: kuruluş, fatura ödenene kadar salt okunur.',
     'pay_open_invoice' => 'Açık faturayı öde',
-    'disclaimer' => 'Fiyatlandırma kesinleşene kadar fiyatlar geçicidir. Abonelikler Stripe üzerinden güvenle faturalandırılır — kart bilgileriniz hiçbir zaman Vyrobel sistemlerine ulaşmaz ve test modunda ücret alınmaz.',
+    'disclaimer' => 'Fiyatlar tesisinizdeki birim başınadır ve vergiler hariçtir. Abonelikler Stripe üzerinden güvenle faturalandırılır — kart bilgileriniz hiçbir zaman Vyrobel sistemlerine ulaşmaz ve test modunda ücret alınmaz.',
     'dev_expire_trial' => 'Yalnızca test · deneme süresini bitir',
 ];

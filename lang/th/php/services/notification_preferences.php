@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'ใบแจ้งยอดพร้อมแล้ว',
     'statement_ready_description' => 'ปิดงวดใบแจ้งยอดรายเดือนของคุณแล้ว',
     'payout_sent_label' => 'ส่งการจ่ายเงินแล้ว',
-    'payout_sent_description' => 'วันที่เงินโอนออกไปยังบัญชีของคุณ',
+    'payout_sent_description' => 'เมื่อมีการส่งเงินให้คุณ หรือบันทึกว่าจ่ายแล้วด้วยการโอนเงินผ่านธนาคาร',
     'performance_digest_label' => 'สรุปผลการดำเนินงาน',
     'performance_digest_description' => 'อัตราการเข้าพักและรายได้เทียบกับเดือนที่แล้ว',
     'terms_changed_label' => 'เงื่อนไขเปลี่ยนแปลง',

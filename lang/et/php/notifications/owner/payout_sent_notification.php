@@ -5,4 +5,6 @@
 return [
     'title' => 'Väljamakse saadetud',
     'context' => ':amount on teel teie kontole',
+    'title_manual' => 'Väljamakse registreeritud',
+    'context_manual' => 'Teie haldusmeeskond märkis :amount teile pangaülekandega makstuks. Raha tuleb meeskonna pangast, mitte Vyrobeli kaudu.',
 ];

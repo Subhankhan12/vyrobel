@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Prossima fattura: <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Passa alla fatturazione annuale · risparmio: :amount',
     'change_plan_link' => 'Cambia piano',
-    'test_mode_note' => 'Modalità di test — nessuna carta viene addebitata finché non è attiva la fatturazione effettiva. L’importo si basa sul numero reale di unità a prezzi provvisori.',
+    'test_mode_note' => 'Modalità di test — nessuna carta viene addebitata finché non è attiva la fatturazione effettiva. L’importo si basa sul numero reale di unità al prezzo del Suo piano.',
     'invoices' => 'Fatture',
     'invoices_note' => 'Le fatture pagate e i PDF compariranno qui quando sarà attiva la fatturazione effettiva — in modalità di test non viene addebitato nulla, quindi nessuna fattura viene inventata.',
     'paying_for' => 'Cosa sta pagando',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'L’ultimo pagamento non è riuscito. Stripe riproverà ad addebitare la carta; l’accesso completo resta fino alla data :date, poi l’organizzazione passa in sola lettura fino al pagamento della fattura.',
     'past_due_read_only_line' => 'L’ultimo pagamento non è riuscito e il periodo di tolleranza di 7 giorni è terminato: l’organizzazione è in sola lettura fino al pagamento della fattura.',
     'pay_open_invoice' => 'Paga la fattura in sospeso',
-    'disclaimer' => 'I prezzi sono provvisori, in attesa della definizione dei prezzi. Gli abbonamenti vengono addebitati in modo sicuro tramite Stripe — i dati della carta non passano mai da Vyrobel e in modalità di test non viene effettuato alcun addebito.',
+    'disclaimer' => 'I prezzi sono per unità della Sua struttura, tasse escluse. Gli abbonamenti vengono addebitati in modo sicuro tramite Stripe — i dati della carta non passano mai da Vyrobel e in modalità di test non viene effettuato alcun addebito.',
     'dev_expire_trial' => 'Solo test · fai scadere la prova',
 ];

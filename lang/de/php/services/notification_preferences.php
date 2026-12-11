@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Abrechnung fertig',
     'statement_ready_description' => 'Ihre monatliche Abrechnung wird abgeschlossen',
     'payout_sent_label' => 'Auszahlung gesendet',
-    'payout_sent_description' => 'Der Tag, an dem das Geld auf Ihr Konto überwiesen wird',
+    'payout_sent_description' => 'Wenn eine Auszahlung an Sie gesendet oder als per Banküberweisung bezahlt erfasst wird',
     'performance_digest_label' => 'Leistungsübersicht',
     'performance_digest_description' => 'Auslastung & Einnahmen im Vergleich zum Vormonat',
     'terms_changed_label' => 'Bedingungen geändert',

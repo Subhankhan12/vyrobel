@@ -20,6 +20,8 @@ return [
     'summary' => 'Overzicht',
     'plan' => 'Pakket',
     'billing' => 'Facturatie',
-    'disclaimer_monthly' => 'Voorlopige prijs zolang we de prijzen nog vaststellen. Maandelijks gefactureerd zodra live facturatie beschikbaar is.',
-    'disclaimer_yearly' => 'Voorlopige prijs zolang we de prijzen nog vaststellen. Jaarlijks gefactureerd zodra live facturatie beschikbaar is.',
+    'price_per_unit' => 'Prijs per eenheid',
+    'units' => 'Eenheden',
+    'disclaimer_monthly' => 'Maandelijks gefactureerd zodra live facturatie beschikbaar is.',
+    'disclaimer_yearly' => 'Jaarlijks gefactureerd zodra live facturatie beschikbaar is.',
 ];

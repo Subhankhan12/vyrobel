@@ -47,4 +47,6 @@ return [
     'released_note' => 'Il pagamento con carta non è stato completato in tempo, quindi questa prenotazione è stata liberata. Per soggiornare qui, prenota di nuovo.',
     'payment_not_completed' => 'Pagamento non completato',
     'payment_not_completed_note' => 'Il tuo pagamento con carta non è stato completato, quindi questa prenotazione non è confermata. Se non viene pagata, sarà liberata a breve. Per soggiornare qui, puoi prenotare di nuovo.',
+    'card_not_started' => 'Il pagamento con carta non è partito',
+    'card_not_started_note' => 'Non siamo riusciti ad aprire la pagina di pagamento con carta, quindi non è stato addebitato nulla. La tua prenotazione è fatta con il saldo da pagare — contatta la struttura per saldarlo.',
 ];

@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Bảng đối soát đã sẵn sàng',
     'statement_ready_description' => 'Bảng đối soát hằng tháng của bạn đã được chốt',
     'payout_sent_label' => 'Đã gửi khoản chi trả',
-    'payout_sent_description' => 'Ngày tiền được chuyển đến tài khoản của bạn',
+    'payout_sent_description' => 'Khi khoản chi trả được gửi cho bạn, hoặc được ghi nhận là đã trả bằng chuyển khoản ngân hàng',
     'performance_digest_label' => 'Bản tóm tắt hiệu suất',
     'performance_digest_description' => 'Công suất & thu nhập so với tháng trước',
     'terms_changed_label' => 'Điều khoản đã thay đổi',

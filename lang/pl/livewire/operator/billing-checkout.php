@@ -20,6 +20,8 @@ return [
     'summary' => 'Podsumowanie',
     'plan' => 'Plan',
     'billing' => 'Rozliczanie',
-    'disclaimer_monthly' => 'Cena tymczasowa do czasu ustalenia cennika. Opłata miesięczna, gdy rozliczenia na żywo będą dostępne.',
-    'disclaimer_yearly' => 'Cena tymczasowa do czasu ustalenia cennika. Opłata roczna, gdy rozliczenia na żywo będą dostępne.',
+    'price_per_unit' => 'Cena za jednostkę',
+    'units' => 'Jednostki',
+    'disclaimer_monthly' => 'Opłata miesięczna, gdy rozliczenia na żywo będą dostępne.',
+    'disclaimer_yearly' => 'Opłata roczna, gdy rozliczenia na żywo będą dostępne.',
 ];

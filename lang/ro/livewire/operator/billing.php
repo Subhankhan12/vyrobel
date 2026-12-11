@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Următoarea factură: <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Trecere la facturare anuală · economie de :amount',
     'change_plan_link' => 'Schimbare plan',
-    'test_mode_note' => 'Mod de testare — niciun card nu este debitat până la activarea facturării efective. Suma reflectă numărul real de unități la prețurile provizorii.',
+    'test_mode_note' => 'Mod de testare — niciun card nu este debitat până la activarea facturării efective. Suma reflectă numărul real de unități la prețul planului dumneavoastră.',
     'invoices' => 'Facturi',
     'invoices_note' => 'Facturile plătite și PDF-urile apar aici după activarea facturării efective — în modul de testare nu se debitează nimic, deci nu se inventează nicio factură.',
     'paying_for' => 'Ce plătiți',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Ultima plată a eșuat. Stripe va încerca din nou să debiteze cardul; păstrați accesul complet până la :date, apoi organizația trece în modul doar în citire până când factura este plătită.',
     'past_due_read_only_line' => 'Ultima plată a eșuat, iar perioada de grație de 7 zile s-a încheiat: organizația este doar în citire până când factura este plătită.',
     'pay_open_invoice' => 'Plată factură restantă',
-    'disclaimer' => 'Prețurile sunt provizorii până la stabilirea prețurilor finale. Abonamentele sunt facturate securizat prin Stripe — datele cardului nu ajung niciodată la Vyrobel, iar în modul de testare nu se debitează nimic.',
+    'disclaimer' => 'Prețurile sunt pe unitate din proprietatea dumneavoastră, fără taxe. Abonamentele sunt facturate securizat prin Stripe — datele cardului nu ajung niciodată la Vyrobel, iar în modul de testare nu se debitează nimic.',
     'dev_expire_trial' => 'Doar test · expirare perioadă de încercare',
 ];

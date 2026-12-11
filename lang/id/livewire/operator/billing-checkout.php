@@ -20,6 +20,8 @@ return [
     'summary' => 'Ringkasan',
     'plan' => 'Paket',
     'billing' => 'Penagihan',
-    'disclaimer_monthly' => 'Harga sementara selama kami menetapkan harga final. Ditagih bulanan setelah penagihan live tersedia.',
-    'disclaimer_yearly' => 'Harga sementara selama kami menetapkan harga final. Ditagih tahunan setelah penagihan live tersedia.',
+    'price_per_unit' => 'Harga per unit',
+    'units' => 'Unit',
+    'disclaimer_monthly' => 'Ditagih bulanan setelah penagihan live tersedia.',
+    'disclaimer_yearly' => 'Ditagih tahunan setelah penagihan live tersedia.',
 ];

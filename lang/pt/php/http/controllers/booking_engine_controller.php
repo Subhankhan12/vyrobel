@@ -47,4 +47,6 @@ return [
     'released_note' => 'O pagamento com cartão não foi concluído a tempo, por isso esta reserva foi libertada. Para ficar aqui, reserve novamente.',
     'payment_not_completed' => 'Pagamento não concluído',
     'payment_not_completed_note' => 'O seu pagamento com cartão não foi concluído, por isso esta reserva não está confirmada. Se não for paga, será libertada em breve. Para ficar aqui, pode reservar novamente.',
+    'card_not_started' => 'O pagamento com cartão não começou',
+    'card_not_started_note' => 'Não foi possível abrir a página de pagamento com cartão, por isso nada foi cobrado. A sua reserva está feita com o saldo em dívida — contacte o alojamento para o pagar.',
 ];

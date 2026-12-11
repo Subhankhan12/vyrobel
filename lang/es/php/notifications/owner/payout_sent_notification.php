@@ -5,4 +5,6 @@
 return [
     'title' => 'Liquidación enviada',
     'context' => 'Importe en camino a su cuenta: :amount',
+    'title_manual' => 'Liquidación registrada',
+    'context_manual' => 'Su equipo de gestión ha registrado :amount como pagado a usted por transferencia bancaria. El pago procede del banco del equipo y no pasa por Vyrobel.',
 ];

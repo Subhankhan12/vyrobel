@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Hesap özeti hazır',
     'statement_ready_description' => 'Aylık hesap özetiniz kesinleştiğinde',
     'payout_sent_label' => 'Hakediş gönderildi',
-    'payout_sent_description' => 'Paranın hesabınıza gönderildiği gün',
+    'payout_sent_description' => 'Size bir hakediş gönderildiğinde ya da banka havalesiyle ödenmiş olarak kaydedildiğinde',
     'performance_digest_label' => 'Performans özeti',
     'performance_digest_description' => 'Geçen aya göre doluluk ve kazançlar',
     'terms_changed_label' => 'Koşullar değişti',

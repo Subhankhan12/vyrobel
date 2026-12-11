@@ -20,6 +20,8 @@ return [
     'summary' => 'Récapitulatif',
     'plan' => 'Formule',
     'billing' => 'Facturation',
-    'disclaimer_monthly' => 'Prix provisoire, le temps de finaliser nos tarifs. Facturation mensuelle dès que la facturation réelle sera disponible.',
-    'disclaimer_yearly' => 'Prix provisoire, le temps de finaliser nos tarifs. Facturation annuelle dès que la facturation réelle sera disponible.',
+    'price_per_unit' => 'Prix par unité',
+    'units' => 'Unités',
+    'disclaimer_monthly' => 'Facturation mensuelle dès que la facturation réelle sera disponible.',
+    'disclaimer_yearly' => 'Facturation annuelle dès que la facturation réelle sera disponible.',
 ];

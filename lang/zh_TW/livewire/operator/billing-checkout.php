@@ -20,6 +20,8 @@ return [
     'summary' => '摘要',
     'plan' => '方案',
     'billing' => '計費',
-    'disclaimer_monthly' => '價格為暫定，正式定價仍在確定中。正式計費啟用後將按月計費。',
-    'disclaimer_yearly' => '價格為暫定，正式定價仍在確定中。正式計費啟用後將按年計費。',
+    'price_per_unit' => '每間房價格',
+    'units' => '房間數',
+    'disclaimer_monthly' => '正式計費啟用後將按月計費。',
+    'disclaimer_yearly' => '正式計費啟用後將按年計費。',
 ];

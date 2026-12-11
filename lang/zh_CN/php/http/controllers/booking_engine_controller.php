@@ -47,4 +47,6 @@ return [
     'released_note' => '银行卡付款未能按时完成，因此此预订已被释放。如需入住，请重新预订。',
     'payment_not_completed' => '付款未完成',
     'payment_not_completed_note' => '您的银行卡付款未完成，因此此预订尚未确认。若未付款，将很快被释放。如需入住，您可以重新预订。',
+    'card_not_started' => '银行卡付款未能开始',
+    'card_not_started_note' => '我们无法打开银行卡付款页面，因此未扣任何款项。您的预订已完成，尚有余额待付——请联系住宿方付款。',
 ];

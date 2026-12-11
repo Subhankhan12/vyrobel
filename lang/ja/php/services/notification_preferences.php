@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => '収支報告書の準備完了',
     'statement_ready_description' => '月次の収支報告書が確定したとき',
     'payout_sent_label' => '送金完了',
-    'payout_sent_description' => '口座への送金が行われた日',
+    'payout_sent_description' => '支払いが送金されたとき、または銀行振込で支払い済みとして記録されたとき',
     'performance_digest_label' => '実績ダイジェスト',
     'performance_digest_description' => '稼働率と収益の前月比',
     'terms_changed_label' => '契約条件の変更',

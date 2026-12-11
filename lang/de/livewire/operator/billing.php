@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Nächste Rechnung <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Auf jährliche Abrechnung wechseln · :amount sparen',
     'change_plan_link' => 'Tarif ändern',
-    'test_mode_note' => 'Testmodus — es wird keine Karte belastet, bis die Live-Abrechnung aktiviert ist. Der Betrag beruht auf Ihrer tatsächlichen Anzahl an Einheiten zu vorläufigen Preisen.',
+    'test_mode_note' => 'Testmodus — es wird keine Karte belastet, bis die Live-Abrechnung aktiviert ist. Der Betrag beruht auf Ihrer tatsächlichen Anzahl an Einheiten zum Preis Ihres Tarifs.',
     'invoices' => 'Rechnungen',
     'invoices_note' => 'Bezahlte Rechnungen & PDFs erscheinen hier, sobald die Live-Abrechnung aktiviert ist — im Testmodus wird nichts berechnet, daher wird keine Rechnung erfunden.',
     'paying_for' => 'Wofür Sie zahlen',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Ihre letzte Zahlung ist fehlgeschlagen. Stripe versucht erneut, die Karte zu belasten; Sie behalten vollen Zugriff bis :date, danach hat die Organisation nur noch Lesezugriff, bis die Rechnung bezahlt ist.',
     'past_due_read_only_line' => 'Ihre letzte Zahlung ist fehlgeschlagen und die 7-tägige Nachfrist ist abgelaufen: Die Organisation hat nur noch Lesezugriff, bis die Rechnung bezahlt ist.',
     'pay_open_invoice' => 'Offene Rechnung bezahlen',
-    'disclaimer' => 'Die Preise sind vorläufig, solange wir sie festlegen. Abonnements werden sicher über Stripe abgerechnet — Ihre Kartendaten gelangen nie zu Vyrobel, und im Testmodus wird nichts belastet.',
+    'disclaimer' => 'Die Preise gelten pro Einheit in Ihrem Bestand, zzgl. Steuern. Abonnements werden sicher über Stripe abgerechnet — Ihre Kartendaten gelangen nie zu Vyrobel, und im Testmodus wird nichts belastet.',
     'dev_expire_trial' => 'Nur Test · Testphase beenden',
 ];

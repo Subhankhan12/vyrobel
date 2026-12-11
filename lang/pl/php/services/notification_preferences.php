@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Rozliczenie gotowe',
     'statement_ready_description' => 'Rozliczenie miesięczne zostaje zamknięte',
     'payout_sent_label' => 'Wysłano wypłatę',
-    'payout_sent_description' => 'W dniu wysłania pieniędzy na Państwa konto',
+    'payout_sent_description' => 'Gdy wypłata zostanie do Państwa wysłana lub zarejestrowana jako opłacona przelewem bankowym',
     'performance_digest_label' => 'Podsumowanie wyników',
     'performance_digest_description' => 'Obłożenie i dochód w porównaniu z poprzednim miesiącem',
     'terms_changed_label' => 'Zmiana warunków',

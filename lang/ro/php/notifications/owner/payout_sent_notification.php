@@ -5,4 +5,6 @@
 return [
     'title' => 'Virament trimis',
     'context' => ':amount este pe drum spre contul dumneavoastră',
+    'title_manual' => 'Virament înregistrat',
+    'context_manual' => 'Echipa de administrare a înregistrat :amount ca plătit către dumneavoastră prin transfer bancar. Banii vin din banca echipei, nu prin Vyrobel.',
 ];

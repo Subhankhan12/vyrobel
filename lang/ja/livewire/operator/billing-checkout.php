@@ -20,6 +20,8 @@ return [
     'summary' => '注文内容',
     'plan' => 'プラン',
     'billing' => '請求',
-    'disclaimer_monthly' => '料金確定までの仮の価格です。本番の請求が利用可能になると、毎月請求されます。',
-    'disclaimer_yearly' => '料金確定までの仮の価格です。本番の請求が利用可能になると、毎年請求されます。',
+    'price_per_unit' => '1室あたりの料金',
+    'units' => '客室数',
+    'disclaimer_monthly' => '本番の請求が利用可能になると、毎月請求されます。',
+    'disclaimer_yearly' => '本番の請求が利用可能になると、毎年請求されます。',
 ];

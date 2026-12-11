@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Η εκκαθάριση είναι έτοιμη',
     'statement_ready_description' => 'Οριστικοποιείται η μηνιαία εκκαθάρισή σας',
     'payout_sent_label' => 'Η εκταμίευση στάλθηκε',
-    'payout_sent_description' => 'Την ημέρα που αποστέλλονται τα χρήματα στον τραπεζικό λογαριασμό σας',
+    'payout_sent_description' => 'Όταν σας αποστέλλεται εκταμίευση ή καταγράφεται ως καταβληθείσα με τραπεζική μεταφορά',
     'performance_digest_label' => 'Σύνοψη απόδοσης',
     'performance_digest_description' => 'Πληρότητα και εισόδημα σε σύγκριση με τον προηγούμενο μήνα',
     'terms_changed_label' => 'Αλλαγή όρων',

@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Обрачун је спреман',
     'statement_ready_description' => 'Ваш месечни обрачун је закључен',
     'payout_sent_label' => 'Исплата је послата',
-    'payout_sent_description' => 'Дан када новац креће на ваш рачун',
+    'payout_sent_description' => 'Када вам је исплата послата или евидентирана као плаћена банковним трансфером',
     'performance_digest_label' => 'Преглед учинка',
     'performance_digest_description' => 'Попуњеност и приход у односу на претходни месец',
     'terms_changed_label' => 'Измена услова',

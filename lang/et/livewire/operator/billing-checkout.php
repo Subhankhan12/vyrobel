@@ -20,6 +20,8 @@ return [
     'summary' => 'Kokkuvõte',
     'plan' => 'Plaan',
     'billing' => 'Arveldus',
-    'disclaimer_monthly' => 'Ajutine hind, kuni me hinnastuse lõplikult paika paneme. Arveldatakse igakuiselt, kui reaalrežiimis arveldus on saadaval.',
-    'disclaimer_yearly' => 'Ajutine hind, kuni me hinnastuse lõplikult paika paneme. Arveldatakse kord aastas, kui reaalrežiimis arveldus on saadaval.',
+    'price_per_unit' => 'Hind üksuse kohta',
+    'units' => 'Üksused',
+    'disclaimer_monthly' => 'Arveldatakse igakuiselt, kui reaalrežiimis arveldus on saadaval.',
+    'disclaimer_yearly' => 'Arveldatakse kord aastas, kui reaalrežiimis arveldus on saadaval.',
 ];

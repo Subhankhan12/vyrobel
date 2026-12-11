@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => '结算单已就绪',
     'statement_ready_description' => '您的月度结算单已定稿',
     'payout_sent_label' => '打款已发出',
-    'payout_sent_description' => '款项转出至您账户的当天',
+    'payout_sent_description' => '向您发出打款，或记录为已通过银行转账支付时',
     'performance_digest_label' => '业绩摘要',
     'performance_digest_description' => '入住率和收入与上月对比',
     'terms_changed_label' => '条款变更',

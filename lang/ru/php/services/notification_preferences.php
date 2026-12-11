@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Выписка готова',
     'statement_ready_description' => 'Ваша ежемесячная выписка закрыта',
     'payout_sent_label' => 'Выплата отправлена',
-    'payout_sent_description' => 'В день, когда деньги отправлены на ваш счёт',
+    'payout_sent_description' => 'Когда вам отправлена выплата или она отмечена как оплаченная банковским переводом',
     'performance_digest_label' => 'Сводка показателей',
     'performance_digest_description' => 'Загрузка и доход по сравнению с прошлым месяцем',
     'terms_changed_label' => 'Условия изменены',

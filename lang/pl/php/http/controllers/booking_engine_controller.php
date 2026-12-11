@@ -47,4 +47,6 @@ return [
     'released_note' => 'Płatność kartą nie została dokończona na czas, więc ta rezerwacja została zwolniona. Aby się tu zatrzymać, zarezerwuj ponownie.',
     'payment_not_completed' => 'Płatność niedokończona',
     'payment_not_completed_note' => 'Twoja płatność kartą nie została dokończona, więc ta rezerwacja nie jest potwierdzona. Jeśli nie zostanie opłacona, wkrótce zostanie zwolniona. Aby się tu zatrzymać, możesz zarezerwować ponownie.',
+    'card_not_started' => 'Płatność kartą nie została rozpoczęta',
+    'card_not_started_note' => 'Nie udało się otworzyć strony płatności kartą, więc nic nie zostało pobrane. Twoja rezerwacja jest złożona z saldem do zapłaty — skontaktuj się z obiektem, aby je uregulować.',
 ];

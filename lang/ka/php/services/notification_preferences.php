@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'ანგარიშგება მზადაა',
     'statement_ready_description' => 'თქვენი ყოველთვიური ანგარიშგება დასრულდა',
     'payout_sent_label' => 'გადარიცხვა გაიგზავნა',
-    'payout_sent_description' => 'დღე, როცა თანხა თქვენს საბანკო ანგარიშზე იგზავნება',
+    'payout_sent_description' => 'როცა გადარიცხვა გამოგეგზავნებათ ან აღირიცხება, როგორც საბანკო გადარიცხვით გადახდილი',
     'performance_digest_label' => 'მაჩვენებლების შეჯამება',
     'performance_digest_description' => 'დატვირთვა და შემოსავალი წინა თვესთან შედარებით',
     'terms_changed_label' => 'პირობები შეიცვალა',

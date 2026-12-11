@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'كشف الحساب جاهز',
     'statement_ready_description' => 'اعتماد كشف حسابك الشهري',
     'payout_sent_label' => 'إرسال التحويل',
-    'payout_sent_description' => 'يوم إرسال الأموال إلى حسابك',
+    'payout_sent_description' => 'عند إرسال تحويل إليك، أو تسجيله على أنه مدفوع بتحويل بنكي',
     'performance_digest_label' => 'ملخص الأداء',
     'performance_digest_description' => 'نسبة الإشغال والأرباح مقارنةً بالشهر الماضي',
     'terms_changed_label' => 'تغيير الشروط',

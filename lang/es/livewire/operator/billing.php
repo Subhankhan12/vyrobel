@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Próxima factura: <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Cambiar a facturación anual · ahorre :amount',
     'change_plan_link' => 'Cambiar de plan',
-    'test_mode_note' => 'Modo de prueba — no se cobra ninguna tarjeta hasta que se active la facturación real. La cifra corresponde a su número real de unidades con precios provisionales.',
+    'test_mode_note' => 'Modo de prueba — no se cobra ninguna tarjeta hasta que se active la facturación real. La cifra corresponde a su número real de unidades al precio de su plan.',
     'invoices' => 'Facturas',
     'invoices_note' => 'Las facturas pagadas y sus PDF aparecerán aquí cuando se active la facturación real — en modo de prueba no se cobra nada, así que no se inventa ninguna factura.',
     'paying_for' => 'Qué está pagando',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Falló su último pago. Stripe volverá a intentar el cobro en la tarjeta; mantiene el acceso completo hasta el :date y después la organización pasa a solo lectura hasta que se pague la factura.',
     'past_due_read_only_line' => 'Falló su último pago y terminó el periodo de gracia de 7 días: la organización está en modo de solo lectura hasta que se pague la factura.',
     'pay_open_invoice' => 'Pagar la factura pendiente',
-    'disclaimer' => 'Los precios son provisionales mientras cerramos los definitivos. Las suscripciones se facturan de forma segura a través de Stripe — los datos de su tarjeta nunca pasan por Vyrobel, y en modo de prueba no se cobra nada.',
+    'disclaimer' => 'Los precios son por unidad de su establecimiento, sin impuestos. Las suscripciones se facturan de forma segura a través de Stripe — los datos de su tarjeta nunca pasan por Vyrobel, y en modo de prueba no se cobra nada.',
     'dev_expire_trial' => 'Solo pruebas · finalizar prueba gratuita',
 ];

@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Volgende factuur <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Overstappen op jaarlijks · :amount besparen',
     'change_plan_link' => 'Pakket wijzigen',
-    'test_mode_note' => 'Testmodus — er wordt geen kaart belast totdat live facturatie is ingeschakeld. Het bedrag is uw werkelijke aantal eenheden tegen voorlopige prijzen.',
+    'test_mode_note' => 'Testmodus — er wordt geen kaart belast totdat live facturatie is ingeschakeld. Het bedrag is uw werkelijke aantal eenheden tegen de prijs van uw pakket.',
     'invoices' => 'Facturen',
     'invoices_note' => 'Betaalde facturen en PDF’s verschijnen hier zodra live facturatie is ingeschakeld — in testmodus wordt niets afgeschreven, dus er wordt geen factuur verzonnen.',
     'paying_for' => 'Waarvoor u betaalt',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Uw laatste betaling is mislukt. Stripe probeert de kaart opnieuw te belasten; u houdt volledige toegang tot :date, daarna wordt de organisatie alleen-lezen tot de factuur is betaald.',
     'past_due_read_only_line' => 'Uw laatste betaling is mislukt en de respijtperiode van 7 dagen is voorbij: de organisatie is alleen-lezen tot de factuur is betaald.',
     'pay_open_invoice' => 'Openstaande factuur betalen',
-    'disclaimer' => 'De prijzen zijn voorlopig zolang we ze nog vaststellen. Abonnementen worden veilig via Stripe gefactureerd — uw kaartgegevens komen nooit bij Vyrobel, en in testmodus wordt niets afgeschreven.',
+    'disclaimer' => 'De prijzen gelden per eenheid die u heeft, exclusief belasting. Abonnementen worden veilig via Stripe gefactureerd — uw kaartgegevens komen nooit bij Vyrobel, en in testmodus wordt niets afgeschreven.',
     'dev_expire_trial' => 'Alleen test · proefperiode laten verlopen',
 ];

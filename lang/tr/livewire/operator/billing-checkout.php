@@ -20,6 +20,8 @@ return [
     'summary' => 'Özet',
     'plan' => 'Paket',
     'billing' => 'Faturalandırma',
-    'disclaimer_monthly' => 'Fiyatlandırma kesinleşene kadar geçici fiyattır. Canlı faturalandırma kullanıma sunulduğunda aylık olarak faturalandırılır.',
-    'disclaimer_yearly' => 'Fiyatlandırma kesinleşene kadar geçici fiyattır. Canlı faturalandırma kullanıma sunulduğunda yıllık olarak faturalandırılır.',
+    'price_per_unit' => 'Birim başına fiyat',
+    'units' => 'Birimler',
+    'disclaimer_monthly' => 'Canlı faturalandırma kullanıma sunulduğunda aylık olarak faturalandırılır.',
+    'disclaimer_yearly' => 'Canlı faturalandırma kullanıma sunulduğunda yıllık olarak faturalandırılır.',
 ];

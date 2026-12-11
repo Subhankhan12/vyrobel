@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Pasqyra është gati',
     'statement_ready_description' => 'Pasqyra juaj mujore finalizohet',
     'payout_sent_label' => 'Derdhja u dërgua',
-    'payout_sent_description' => 'Dita kur paratë nisen për llogarinë tuaj',
+    'payout_sent_description' => 'Kur ju dërgohet një derdhje, ose regjistrohet si e paguar me transfertë bankare',
     'performance_digest_label' => 'Përmbledhja e performancës',
     'performance_digest_description' => 'Zënia dhe të ardhurat krahasuar me muajin e kaluar',
     'terms_changed_label' => 'Kushtet u ndryshuan',

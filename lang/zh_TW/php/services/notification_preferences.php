@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => '結算單已備妥',
     'statement_ready_description' => '您的每月結算單已定稿',
     'payout_sent_label' => '撥款已送出',
-    'payout_sent_description' => '款項匯往您帳戶的當天',
+    'payout_sent_description' => '撥款送出給您，或登記為已以銀行轉帳支付時',
     'performance_digest_label' => '績效摘要',
     'performance_digest_description' => '住房率與收入，與上月比較',
     'terms_changed_label' => '條款變更',

@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Faktur berikutnya <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Beralih ke tahunan · hemat :amount',
     'change_plan_link' => 'Ganti paket',
-    'test_mode_note' => 'Mode tes — tidak ada kartu yang ditagih sampai penagihan live diaktifkan. Angka ini adalah jumlah unit Anda yang sebenarnya dengan harga sementara.',
+    'test_mode_note' => 'Mode tes — tidak ada kartu yang ditagih sampai penagihan live diaktifkan. Angka ini adalah jumlah unit Anda yang sebenarnya dengan harga paket Anda.',
     'invoices' => 'Faktur',
     'invoices_note' => 'Faktur yang sudah dibayar & PDF-nya muncul di sini setelah penagihan live diaktifkan — dalam mode tes tidak ada yang ditagih, jadi tidak ada faktur yang dibuat-buat.',
     'paying_for' => 'Yang Anda bayar',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Pembayaran terakhir Anda gagal. Stripe akan mencoba menagih kartu lagi; Anda tetap memiliki akses penuh hingga :date, lalu organisasi menjadi hanya baca hingga faktur dibayar.',
     'past_due_read_only_line' => 'Pembayaran terakhir Anda gagal dan masa tenggang 7 hari telah berakhir: organisasi hanya baca hingga faktur dibayar.',
     'pay_open_invoice' => 'Bayar faktur terbuka',
-    'disclaimer' => 'Harga masih sementara selama kami menetapkan harga final. Langganan ditagih dengan aman melalui Stripe — detail kartu Anda tidak pernah melewati Vyrobel, dan tidak ada tagihan dalam mode tes.',
+    'disclaimer' => 'Harga dihitung per unit yang Anda miliki, belum termasuk pajak. Langganan ditagih dengan aman melalui Stripe — detail kartu Anda tidak pernah melewati Vyrobel, dan tidak ada tagihan dalam mode tes.',
     'dev_expire_trial' => 'Khusus tes · akhiri masa uji coba',
 ];

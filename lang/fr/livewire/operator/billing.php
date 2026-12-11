@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Prochaine facture : <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Passer à l’annuel · économisez :amount',
     'change_plan_link' => 'Changer de formule',
-    'test_mode_note' => 'Mode test — aucune carte n’est débitée tant que la facturation réelle n’est pas activée. Le montant correspond à votre nombre réel d’unités au tarif provisoire.',
+    'test_mode_note' => 'Mode test — aucune carte n’est débitée tant que la facturation réelle n’est pas activée. Le montant correspond à votre nombre réel d’unités au prix de votre formule.',
     'invoices' => 'Factures',
     'invoices_note' => 'Les factures payées et leurs PDF apparaîtront ici dès que la facturation réelle sera activée — rien n’est facturé en mode test, donc aucune facture n’est inventée.',
     'paying_for' => 'Ce que vous payez',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Votre dernier paiement a échoué. Stripe va retenter le débit de la carte ; vous gardez un accès complet jusqu’au :date, puis l’organisation passe en lecture seule jusqu’au paiement de la facture.',
     'past_due_read_only_line' => 'Votre dernier paiement a échoué et le délai de grâce de 7 jours est écoulé : l’organisation est en lecture seule jusqu’au paiement de la facture.',
     'pay_open_invoice' => 'Payer la facture en attente',
-    'disclaimer' => 'Les prix sont provisoires, le temps de finaliser nos tarifs. Les abonnements sont facturés de manière sécurisée via Stripe — vos données de carte ne transitent jamais par Vyrobel, et aucun débit n’a lieu en mode test.',
+    'disclaimer' => 'Les prix s’entendent par unité de votre établissement, hors taxes. Les abonnements sont facturés de manière sécurisée via Stripe — vos données de carte ne transitent jamais par Vyrobel, et aucun débit n’a lieu en mode test.',
     'dev_expire_trial' => 'Test uniquement · faire expirer l’essai',
 ];

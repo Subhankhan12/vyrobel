@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Relevé prêt',
     'statement_ready_description' => 'Votre relevé mensuel est finalisé',
     'payout_sent_label' => 'Versement envoyé',
-    'payout_sent_description' => 'Le jour où les fonds partent vers votre compte',
+    'payout_sent_description' => 'Lorsqu’un versement vous est envoyé, ou enregistré comme payé par virement bancaire',
     'performance_digest_label' => 'Synthèse des performances',
     'performance_digest_description' => 'Occupation et revenus par rapport au mois dernier',
     'terms_changed_label' => 'Conditions modifiées',

@@ -20,6 +20,8 @@ return [
     'summary' => '요약',
     'plan' => '요금제',
     'billing' => '청구',
-    'disclaimer_monthly' => '가격을 확정하는 동안 표시되는 임시 가격입니다. 라이브 모드 청구가 시작되면 매월 청구됩니다.',
-    'disclaimer_yearly' => '가격을 확정하는 동안 표시되는 임시 가격입니다. 라이브 모드 청구가 시작되면 매년 청구됩니다.',
+    'price_per_unit' => '객실당 가격',
+    'units' => '객실',
+    'disclaimer_monthly' => '라이브 모드 청구가 시작되면 매월 청구됩니다.',
+    'disclaimer_yearly' => '라이브 모드 청구가 시작되면 매년 청구됩니다.',
 ];

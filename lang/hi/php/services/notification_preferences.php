@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'स्टेटमेंट तैयार',
     'statement_ready_description' => 'आपका मासिक स्टेटमेंट फ़ाइनल हो जाता है',
     'payout_sent_label' => 'पेआउट भेजा गया',
-    'payout_sent_description' => 'जिस दिन पैसा आपके अकाउंट के लिए रवाना होता है',
+    'payout_sent_description' => 'जब आपको पेआउट भेजा जाए, या बैंक ट्रांसफ़र से भुगतान के रूप में दर्ज किया जाए',
     'performance_digest_label' => 'प्रदर्शन डाइजेस्ट',
     'performance_digest_description' => 'ऑक्यूपेंसी और कमाई, पिछले माह की तुलना में',
     'terms_changed_label' => 'शर्तों में बदलाव',

@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Afrekening klaar',
     'statement_ready_description' => 'Uw maandelijkse afrekening is definitief',
     'payout_sent_label' => 'Uitbetaling verzonden',
-    'payout_sent_description' => 'De dag waarop het geld naar uw rekening gaat',
+    'payout_sent_description' => 'Wanneer een uitbetaling aan u wordt verzonden, of wordt geregistreerd als betaald per bankoverschrijving',
     'performance_digest_label' => 'Prestatieoverzicht',
     'performance_digest_description' => 'Bezetting en opbrengst t.o.v. vorige maand',
     'terms_changed_label' => 'Voorwaarden gewijzigd',

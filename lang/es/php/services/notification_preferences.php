@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Extracto listo',
     'statement_ready_description' => 'Se finaliza su extracto mensual',
     'payout_sent_label' => 'Liquidación enviada',
-    'payout_sent_description' => 'El día en que el dinero sale hacia su cuenta',
+    'payout_sent_description' => 'Cuando se le envía una liquidación, o se registra como pagada por transferencia bancaria',
     'performance_digest_label' => 'Resumen de rendimiento',
     'performance_digest_description' => 'Ocupación e ingresos frente al mes anterior',
     'terms_changed_label' => 'Cambio de condiciones',

@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Отчетът е готов',
     'statement_ready_description' => 'Месечният ви отчет е приключен',
     'payout_sent_label' => 'Изплащането е изпратено',
-    'payout_sent_description' => 'В деня, в който парите тръгват към сметката ви',
+    'payout_sent_description' => 'Когато ви бъде изпратено изплащане или то бъде отбелязано като платено с банков превод',
     'performance_digest_label' => 'Обобщение на ефективността',
     'performance_digest_description' => 'Заетост и приходи спрямо миналия месец',
     'terms_changed_label' => 'Променени условия',

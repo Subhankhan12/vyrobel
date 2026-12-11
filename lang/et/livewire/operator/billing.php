@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Järgmine arve <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Mine üle iga-aastasele arveldusele · sääst :amount',
     'change_plan_link' => 'Muuda plaani',
-    'test_mode_note' => 'Testrežiim — kaarti ei debiteerita enne, kui reaalrežiimis arveldus on sisse lülitatud. Summa põhineb teie tegelikul majutusüksuste arvul ja ajutistel hindadel.',
+    'test_mode_note' => 'Testrežiim — kaarti ei debiteerita enne, kui reaalrežiimis arveldus on sisse lülitatud. Summa põhineb teie tegelikul majutusüksuste arvul ja teie plaani hinnal.',
     'invoices' => 'Arved',
     'invoices_note' => 'Tasutud arved ja PDF-failid ilmuvad siia, kui reaalrežiimis arveldus on sisse lülitatud — testrežiimis midagi ei debiteerita, seega arveid välja ei mõelda.',
     'paying_for' => 'Mille eest maksate',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Teie viimane makse ebaõnnestus. Stripe proovib kaarti uuesti debiteerida; teil on täielik ligipääs kuni :date, seejärel muutub organisatsioon ainult vaatamiseks, kuni arve on tasutud.',
     'past_due_read_only_line' => 'Teie viimane makse ebaõnnestus ja 7-päevane ajapikendus on läbi: organisatsioon on ainult vaatamiseks, kuni arve on tasutud.',
     'pay_open_invoice' => 'Tasu avatud arve',
-    'disclaimer' => 'Hinnad on ajutised, kuni me hinnastuse lõplikult paika paneme. Abonemente arveldatakse turvaliselt Stripe’i kaudu — Vyrobel ei näe kunagi teie kaardiandmeid ja testrežiimis tasu ei võeta.',
+    'disclaimer' => 'Hinnad kehtivad iga teie majutusüksuse kohta, ilma maksudeta. Abonemente arveldatakse turvaliselt Stripe’i kaudu — Vyrobel ei näe kunagi teie kaardiandmeid ja testrežiimis tasu ei võeta.',
     'dev_expire_trial' => 'Ainult testimiseks · lõpeta prooviperiood',
 ];

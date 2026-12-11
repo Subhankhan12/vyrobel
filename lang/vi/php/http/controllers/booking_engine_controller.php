@@ -47,4 +47,6 @@ return [
     'released_note' => 'Thanh toán thẻ không hoàn tất kịp thời, nên đặt phòng này đã bị huỷ giữ. Để lưu trú tại đây, vui lòng đặt lại.',
     'payment_not_completed' => 'Chưa hoàn tất thanh toán',
     'payment_not_completed_note' => 'Thanh toán thẻ của bạn chưa hoàn tất, nên đặt phòng này chưa được xác nhận. Nếu không thanh toán, đặt phòng sẽ sớm bị huỷ giữ. Để lưu trú tại đây, bạn có thể đặt lại.',
+    'card_not_started' => 'Chưa bắt đầu được thanh toán thẻ',
+    'card_not_started_note' => 'Chúng tôi không mở được trang thanh toán thẻ, nên chưa có khoản nào bị trừ. Đặt phòng của bạn đã được tạo với số dư còn phải trả — hãy liên hệ cơ sở lưu trú để thanh toán.',
 ];

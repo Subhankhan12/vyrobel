@@ -47,4 +47,6 @@ return [
     'released_note' => 'De kaartbetaling is niet op tijd afgerond, dus deze reservering is vrijgegeven. Wilt u hier verblijven, boek dan opnieuw.',
     'payment_not_completed' => 'Betaling niet afgerond',
     'payment_not_completed_note' => 'Uw kaartbetaling is niet afgerond, dus deze reservering is niet bevestigd. Als er niet wordt betaald, wordt ze binnenkort vrijgegeven. Wilt u hier verblijven, dan kunt u opnieuw boeken.',
+    'card_not_started' => 'Kaartbetaling niet gestart',
+    'card_not_started_note' => 'We konden de pagina voor de kaartbetaling niet openen, dus er is niets afgeschreven. Uw boeking is gemaakt en het saldo staat nog open — neem contact op met de accommodatie om het te betalen.',
 ];

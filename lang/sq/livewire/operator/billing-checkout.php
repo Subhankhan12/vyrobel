@@ -20,6 +20,8 @@ return [
     'summary' => 'Përmbledhja',
     'plan' => 'Plani',
     'billing' => 'Faturimi',
-    'disclaimer_monthly' => 'Çmim provizor derisa të finalizohen çmimet. Faturohet çdo muaj sapo të jetë i disponueshëm faturimi real.',
-    'disclaimer_yearly' => 'Çmim provizor derisa të finalizohen çmimet. Faturohet çdo vit sapo të jetë i disponueshëm faturimi real.',
+    'price_per_unit' => 'Çmimi për njësi',
+    'units' => 'Njësitë',
+    'disclaimer_monthly' => 'Faturohet çdo muaj sapo të jetë i disponueshëm faturimi real.',
+    'disclaimer_yearly' => 'Faturohet çdo vit sapo të jetë i disponueshëm faturimi real.',
 ];

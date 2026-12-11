@@ -47,4 +47,6 @@ return [
     'released_note' => 'Plata cu cardul nu a fost finalizată la timp, așa că această rezervare a fost eliberată. Pentru a sta aici, rezervă din nou.',
     'payment_not_completed' => 'Plată nefinalizată',
     'payment_not_completed_note' => 'Plata ta cu cardul nu a fost finalizată, așa că această rezervare nu este confirmată. Dacă nu este plătită, va fi eliberată în curând. Pentru a sta aici, poți rezerva din nou.',
+    'card_not_started' => 'Plata cu cardul nu a pornit',
+    'card_not_started_note' => 'Nu am putut deschide pagina de plată cu cardul, așa că nu s-a debitat nimic. Rezervarea ta este făcută, cu soldul de plătit — contactează unitatea de cazare pentru a-l achita.',
 ];

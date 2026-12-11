@@ -47,4 +47,6 @@ return [
     'released_note' => 'Le paiement par carte n’a pas été terminé à temps : cette réservation a donc été libérée. Pour séjourner ici, veuillez réserver à nouveau.',
     'payment_not_completed' => 'Paiement non terminé',
     'payment_not_completed_note' => 'Votre paiement par carte n’a pas été terminé : cette réservation n’est donc pas confirmée. Si elle n’est pas payée, elle sera libérée sous peu. Pour séjourner ici, vous pouvez réserver à nouveau.',
+    'card_not_started' => 'Le paiement par carte n’a pas démarré',
+    'card_not_started_note' => 'Nous n’avons pas pu ouvrir la page de paiement par carte : rien n’a donc été débité. Votre réservation est faite avec le solde à régler — contactez l’établissement pour le payer.',
 ];

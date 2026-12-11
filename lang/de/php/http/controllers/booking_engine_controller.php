@@ -47,4 +47,6 @@ return [
     'released_note' => 'Die Kartenzahlung wurde nicht rechtzeitig abgeschlossen, daher wurde diese Buchung freigegeben. Wenn Sie hier übernachten möchten, buchen Sie bitte erneut.',
     'payment_not_completed' => 'Zahlung nicht abgeschlossen',
     'payment_not_completed_note' => 'Ihre Kartenzahlung wurde nicht abgeschlossen, daher ist diese Buchung nicht bestätigt. Wird sie nicht bezahlt, wird sie in Kürze freigegeben. Wenn Sie hier übernachten möchten, können Sie erneut buchen.',
+    'card_not_started' => 'Kartenzahlung nicht gestartet',
+    'card_not_started_note' => 'Wir konnten die Seite für die Kartenzahlung nicht öffnen, daher wurde nichts belastet. Ihre Buchung ist erfolgt, der offene Betrag ist noch zu zahlen — wenden Sie sich zur Zahlung an die Unterkunft.',
 ];

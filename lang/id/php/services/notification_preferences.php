@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Rekap siap',
     'statement_ready_description' => 'Rekap bulanan Anda difinalkan',
     'payout_sent_label' => 'Pencairan dikirim',
-    'payout_sent_description' => 'Hari saat dana dikirim ke rekening Anda',
+    'payout_sent_description' => 'Saat pencairan dikirim kepada Anda, atau dicatat sebagai dibayar melalui transfer bank',
     'performance_digest_label' => 'Ringkasan performa',
     'performance_digest_description' => 'Okupansi & penghasilan dibandingkan bulan lalu',
     'terms_changed_label' => 'Ketentuan berubah',

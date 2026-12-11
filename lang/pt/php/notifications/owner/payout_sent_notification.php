@@ -5,4 +5,6 @@
 return [
     'title' => 'Transferência enviada',
     'context' => 'O valor de :amount está a caminho da sua conta',
+    'title_manual' => 'Transferência registada',
+    'context_manual' => 'A sua equipa de gestão registou :amount como pago a si por transferência bancária. O dinheiro sai do banco da equipa e não passa pela Vyrobel.',
 ];

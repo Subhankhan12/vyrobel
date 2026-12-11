@@ -47,4 +47,6 @@ return [
     'released_note' => '信用卡付款未能及時完成，因此此訂房已被釋出。如需入住，請重新訂房。',
     'payment_not_completed' => '付款未完成',
     'payment_not_completed_note' => '您的信用卡付款未完成，因此此訂房尚未確認。若未付款，將很快被釋出。如需入住，您可以重新訂房。',
+    'card_not_started' => '信用卡付款未能開始',
+    'card_not_started_note' => '我們無法開啟信用卡付款頁面，因此未收取任何費用。您的訂房已完成，尚有餘額待付——請聯絡住宿業者付款。',
 ];

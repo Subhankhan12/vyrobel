@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Väljavõte valmis',
     'statement_ready_description' => 'Teie kuine väljavõte on lõplik',
     'payout_sent_label' => 'Väljamakse saadetud',
-    'payout_sent_description' => 'Päev, mil raha teie kontole teele läheb',
+    'payout_sent_description' => 'Kui teile saadetakse väljamakse või see märgitakse pangaülekandega makstuks',
     'performance_digest_label' => 'Tulemuste kokkuvõte',
     'performance_digest_description' => 'Täitumus ja tulu võrreldes eelmise kuuga',
     'terms_changed_label' => 'Tingimused muutunud',

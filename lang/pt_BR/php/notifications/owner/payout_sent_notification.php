@@ -5,4 +5,6 @@
 return [
     'title' => 'Repasse enviado',
     'context' => 'O valor de :amount está a caminho da sua conta',
+    'title_manual' => 'Repasse registrado',
+    'context_manual' => 'Sua equipe de gestão registrou :amount como pago a você por transferência bancária. O dinheiro sai do banco da equipe e não passa pela Vyrobel.',
 ];

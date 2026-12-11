@@ -5,4 +5,6 @@
 return [
     'title' => 'Đã gửi khoản chi trả',
     'context' => 'Khoản :amount đang được chuyển đến tài khoản của bạn',
+    'title_manual' => 'Đã ghi nhận khoản chi trả',
+    'context_manual' => 'Đơn vị quản lý của bạn đã ghi nhận :amount là đã trả cho bạn bằng chuyển khoản ngân hàng. Tiền đến từ ngân hàng của họ, không qua Vyrobel.',
 ];

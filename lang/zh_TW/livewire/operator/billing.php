@@ -35,7 +35,7 @@ return [
     'next_invoice' => '下一張發票 <strong>:date</strong> · :amount',
     'switch_to_yearly' => '改為年繳 · 省下 :amount',
     'change_plan_link' => '變更方案',
-    'test_mode_note' => '測試模式——啟用正式計費前不會向信用卡收費。此金額依您實際的房間數與暫定價格計算。',
+    'test_mode_note' => '測試模式——啟用正式計費前不會向信用卡收費。此金額依您實際的房間數與您方案的價格計算。',
     'invoices' => '發票',
     'invoices_note' => '啟用正式計費後，已付款的發票與 PDF 會顯示在這裡——測試模式下不會收費，因此不會憑空產生發票。',
     'paying_for' => '您的付費項目',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => '您上一筆付款失敗。Stripe 會再次嘗試向該信用卡扣款；:date 前您仍可使用完整功能，之後組織將轉為唯讀，直到發票付清為止。',
     'past_due_read_only_line' => '您上一筆付款失敗，且 7 天寬限期已結束：組織目前為唯讀，直到發票付清為止。',
     'pay_open_invoice' => '支付未付發票',
-    'disclaimer' => '價格為暫定，正式定價仍在確定中。訂閱透過 Stripe 安全計費——您的信用卡資料絕不會經過 Vyrobel，測試模式下也不會收費。',
+    'disclaimer' => '價格依您擁有的每間房計算，未稅。訂閱透過 Stripe 安全計費——您的信用卡資料絕不會經過 Vyrobel，測試模式下也不會收費。',
     'dev_expire_trial' => '僅供測試 · 讓免費試用到期',
 ];

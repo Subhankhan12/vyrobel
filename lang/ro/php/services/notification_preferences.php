@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Decont gata',
     'statement_ready_description' => 'Decontul lunar este finalizat',
     'payout_sent_label' => 'Virament trimis',
-    'payout_sent_description' => 'Ziua în care banii pleacă spre contul dumneavoastră',
+    'payout_sent_description' => 'Când vi se trimite un virament sau când este înregistrat ca plătit prin transfer bancar',
     'performance_digest_label' => 'Rezumat de performanță',
     'performance_digest_description' => 'Grad de ocupare și câștiguri față de luna trecută',
     'terms_changed_label' => 'Condiții modificate',

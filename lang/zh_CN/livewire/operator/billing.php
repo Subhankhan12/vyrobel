@@ -35,7 +35,7 @@ return [
     'next_invoice' => '下一张发票 <strong>:date</strong> · :amount',
     'switch_to_yearly' => '改为按年计费 · 节省 :amount',
     'change_plan_link' => '更改方案',
-    'test_mode_note' => '测试模式——启用正式计费前不会扣款。此金额按您的实际房间数和临时价格计算。',
+    'test_mode_note' => '测试模式——启用正式计费前不会扣款。此金额按您的实际房间数和您方案的价格计算。',
     'invoices' => '发票',
     'invoices_note' => '启用正式计费后，已付款发票和 PDF 将显示在这里——测试模式下不会扣款，因此不会凭空生成发票。',
     'paying_for' => '计费项目',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => '您上一次付款失败。Stripe 将再次尝试从该银行卡扣款；:date 前您仍可完整使用，之后组织将变为只读，直到发票付清。',
     'past_due_read_only_line' => '您上一次付款失败，且 7 天宽限期已结束：组织为只读，直到发票付清。',
     'pay_open_invoice' => '支付未结发票',
-    'disclaimer' => '价格为临时价格，正式定价尚在确定中。订阅通过 Stripe 安全计费——您的银行卡信息不会经过 Vyrobel，测试模式下不会扣款。',
+    'disclaimer' => '价格按您拥有的每间房计算，不含税。订阅通过 Stripe 安全计费——您的银行卡信息不会经过 Vyrobel，测试模式下不会扣款。',
     'dev_expire_trial' => '仅限测试 · 让免费试用到期',
 ];

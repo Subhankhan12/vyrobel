@@ -20,6 +20,8 @@ return [
     'summary' => 'Riepilogo',
     'plan' => 'Piano',
     'billing' => 'Fatturazione',
-    'disclaimer_monthly' => 'Prezzo provvisorio in attesa della definizione dei prezzi. Addebito mensile quando la fatturazione effettiva sarà disponibile.',
-    'disclaimer_yearly' => 'Prezzo provvisorio in attesa della definizione dei prezzi. Addebito annuale quando la fatturazione effettiva sarà disponibile.',
+    'price_per_unit' => 'Prezzo per unità',
+    'units' => 'Unità',
+    'disclaimer_monthly' => 'Addebito mensile quando la fatturazione effettiva sarà disponibile.',
+    'disclaimer_yearly' => 'Addebito annuale quando la fatturazione effettiva sarà disponibile.',
 ];

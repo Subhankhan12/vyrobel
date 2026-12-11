@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => '정산서 준비됨',
     'statement_ready_description' => '월별 정산서가 마감될 때',
     'payout_sent_label' => '지급 송금됨',
-    'payout_sent_description' => '내 계좌로 송금이 시작되는 날',
+    'payout_sent_description' => '지급이 송금되거나 계좌 이체로 지급 완료로 기록될 때',
     'performance_digest_label' => '실적 요약',
     'performance_digest_description' => '지난달 대비 점유율 및 수익',
     'terms_changed_label' => '계약 조건 변경',

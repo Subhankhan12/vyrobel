@@ -5,4 +5,6 @@
 return [
     'title' => 'Pencairan dikirim',
     'context' => ':amount sedang dikirim ke rekening Anda',
+    'title_manual' => 'Pencairan dicatat',
+    'context_manual' => 'Tim pengelola Anda mencatat :amount sebagai telah dibayarkan kepada Anda melalui transfer bank. Dana berasal dari bank tim, bukan melalui Vyrobel.',
 ];

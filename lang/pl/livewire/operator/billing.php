@@ -35,7 +35,7 @@ return [
     'next_invoice' => 'Następna faktura: <strong>:date</strong> · :amount',
     'switch_to_yearly' => 'Przejdź na rozliczenie roczne · oszczędność :amount',
     'change_plan_link' => 'Zmień plan',
-    'test_mode_note' => 'Tryb testowy – żadna karta nie zostanie obciążona przed włączeniem rozliczeń na żywo. Kwota uwzględnia rzeczywistą liczbę jednostek według tymczasowego cennika.',
+    'test_mode_note' => 'Tryb testowy – żadna karta nie zostanie obciążona przed włączeniem rozliczeń na żywo. Kwota uwzględnia rzeczywistą liczbę jednostek według ceny Państwa planu.',
     'invoices' => 'Faktury',
     'invoices_note' => 'Opłacone faktury i pliki PDF pojawią się tutaj po włączeniu rozliczeń na żywo – w trybie testowym nic nie jest pobierane, więc nie tworzymy fikcyjnych faktur.',
     'paying_for' => 'Za co Państwo płacą',
@@ -78,6 +78,6 @@ return [
     'past_due_grace_line' => 'Ostatnia płatność nie powiodła się. Stripe ponowi próbę obciążenia karty; pełny dostęp pozostaje do :date, potem organizacja będzie tylko do odczytu, dopóki faktura nie zostanie opłacona.',
     'past_due_read_only_line' => 'Ostatnia płatność nie powiodła się, a 7-dniowy okres karencji minął: organizacja jest tylko do odczytu, dopóki faktura nie zostanie opłacona.',
     'pay_open_invoice' => 'Opłać otwartą fakturę',
-    'disclaimer' => 'Ceny są tymczasowe do czasu ustalenia cennika. Subskrypcje są rozliczane bezpiecznie przez Stripe – dane karty nigdy nie trafiają do systemu Vyrobel, a w trybie testowym nic nie jest pobierane.',
+    'disclaimer' => 'Ceny są naliczane za każdą jednostkę w Państwa obiekcie, bez podatku. Subskrypcje są rozliczane bezpiecznie przez Stripe – dane karty nigdy nie trafiają do systemu Vyrobel, a w trybie testowym nic nie jest pobierane.',
     'dev_expire_trial' => 'Tylko test · zakończ okres testowy',
 ];

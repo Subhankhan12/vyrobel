@@ -20,6 +20,8 @@ return [
     'summary' => '摘要',
     'plan' => '方案',
     'billing' => '计费',
-    'disclaimer_monthly' => '临时价格，正式定价尚在确定中。正式计费上线后按月计费。',
-    'disclaimer_yearly' => '临时价格，正式定价尚在确定中。正式计费上线后按年计费。',
+    'price_per_unit' => '每间房价格',
+    'units' => '房间数',
+    'disclaimer_monthly' => '正式计费上线后按月计费。',
+    'disclaimer_yearly' => '正式计费上线后按年计费。',
 ];

@@ -47,4 +47,6 @@ return [
     'released_note' => 'Pembayaran kartu tidak selesai tepat waktu, jadi pemesanan ini dilepas. Untuk menginap di sini, silakan pesan lagi.',
     'payment_not_completed' => 'Pembayaran belum selesai',
     'payment_not_completed_note' => 'Pembayaran kartu Anda belum selesai, jadi pemesanan ini belum dikonfirmasi. Jika tidak dibayar, pemesanan akan segera dilepas. Untuk menginap di sini, Anda dapat memesan lagi.',
+    'card_not_started' => 'Pembayaran kartu tidak dimulai',
+    'card_not_started_note' => 'Kami tidak dapat membuka halaman pembayaran kartu, jadi tidak ada yang ditagih. Pemesanan Anda sudah dibuat dengan sisa tagihan yang harus dibayar — hubungi properti untuk membayarnya.',
 ];

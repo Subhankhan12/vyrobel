@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Extrato pronto',
     'statement_ready_description' => 'Seu extrato mensal é finalizado',
     'payout_sent_label' => 'Repasse enviado',
-    'payout_sent_description' => 'No dia em que o dinheiro é enviado para sua conta',
+    'payout_sent_description' => 'Quando um repasse é enviado a você, ou registrado como pago por transferência bancária',
     'performance_digest_label' => 'Resumo de desempenho',
     'performance_digest_description' => 'Ocupação e ganhos em relação ao mês anterior',
     'terms_changed_label' => 'Condições alteradas',

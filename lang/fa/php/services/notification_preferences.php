@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'صورتحساب آماده',
     'statement_ready_description' => 'صورتحساب ماهانه شما نهایی می‌شود',
     'payout_sent_label' => 'واریز ارسال شد',
-    'payout_sent_description' => 'روزی که پول به سمت حساب شما ارسال می‌شود',
+    'payout_sent_description' => 'وقتی واریزی برای شما ارسال شود، یا به‌عنوان پرداخت‌شده با انتقال بانکی ثبت شود',
     'performance_digest_label' => 'خلاصه عملکرد',
     'performance_digest_description' => 'ضریب اشغال و درآمد نسبت به ماه قبل',
     'terms_changed_label' => 'تغییر شرایط',

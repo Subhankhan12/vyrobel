@@ -47,4 +47,6 @@ return [
     'released_note' => 'Kart ödemesi zamanında tamamlanmadı, bu yüzden bu rezervasyon serbest bırakıldı. Burada kalmak için lütfen yeniden rezervasyon yapın.',
     'payment_not_completed' => 'Ödeme tamamlanmadı',
     'payment_not_completed_note' => 'Kart ödemeniz tamamlanmadı, bu yüzden bu rezervasyon onaylanmadı. Ödenmezse kısa süre içinde serbest bırakılır. Burada kalmak için yeniden rezervasyon yapabilirsiniz.',
+    'card_not_started' => 'Kartla ödeme başlatılamadı',
+    'card_not_started_note' => 'Kartla ödeme sayfasını açamadık, bu yüzden hiçbir ücret alınmadı. Rezervasyonunuz yapıldı ve kalan tutar ödenmeyi bekliyor — ödemek için tesisle iletişime geçin.',
 ];

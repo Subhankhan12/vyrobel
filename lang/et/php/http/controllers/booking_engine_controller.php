@@ -47,4 +47,6 @@ return [
     'released_note' => 'Kaardimakset ei lõpetatud õigel ajal, seega see broneering vabastati. Siin peatumiseks broneerige uuesti.',
     'payment_not_completed' => 'Makse pole lõpetatud',
     'payment_not_completed_note' => 'Teie kaardimakset ei lõpetatud, seega see broneering pole kinnitatud. Kui seda ei maksta, vabastatakse see peagi. Siin peatumiseks võite uuesti broneerida.',
+    'card_not_started' => 'Kaardimakse ei alanud',
+    'card_not_started_note' => 'Kaardimakse lehte ei õnnestunud avada, seega tasu ei võetud. Teie broneering on tehtud ja jääk on tasumata — selle maksmiseks võtke ühendust majutusasutusega.',
 ];

@@ -42,7 +42,7 @@ return [
     'statement_ready_label' => 'Rendiconto pronto',
     'statement_ready_description' => 'Il Suo rendiconto mensile diventa definitivo',
     'payout_sent_label' => 'Versamento effettuato',
-    'payout_sent_description' => 'Il giorno in cui il denaro parte verso il Suo conto',
+    'payout_sent_description' => 'Quando un versamento Le viene inviato, o registrato come pagato tramite bonifico bancario',
     'performance_digest_label' => 'Riepilogo delle prestazioni',
     'performance_digest_description' => 'Occupazione e guadagni rispetto al mese scorso',
     'terms_changed_label' => 'Condizioni modificate',

@@ -20,6 +20,8 @@ return [
     'summary' => 'Übersicht',
     'plan' => 'Tarif',
     'billing' => 'Abrechnung',
-    'disclaimer_monthly' => 'Vorläufiger Preis, solange wir die Preise festlegen. Monatliche Abrechnung, sobald die Live-Abrechnung verfügbar ist.',
-    'disclaimer_yearly' => 'Vorläufiger Preis, solange wir die Preise festlegen. Jährliche Abrechnung, sobald die Live-Abrechnung verfügbar ist.',
+    'price_per_unit' => 'Preis pro Einheit',
+    'units' => 'Einheiten',
+    'disclaimer_monthly' => 'Monatliche Abrechnung, sobald die Live-Abrechnung verfügbar ist.',
+    'disclaimer_yearly' => 'Jährliche Abrechnung, sobald die Live-Abrechnung verfügbar ist.',
 ];

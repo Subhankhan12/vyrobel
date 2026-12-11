@@ -47,4 +47,6 @@ return [
     'released_note' => 'Pagesa me kartë nuk përfundoi në kohë, ndaj ky rezervim u lirua. Për të qëndruar këtu, ju lutemi rezervoni përsëri.',
     'payment_not_completed' => 'Pagesa nuk përfundoi',
     'payment_not_completed_note' => 'Pagesa juaj me kartë nuk përfundoi, ndaj ky rezervim nuk është konfirmuar. Nëse nuk paguhet, do të lirohet së shpejti. Për të qëndruar këtu, mund të rezervoni përsëri.',
+    'card_not_started' => 'Pagesa me kartë nuk nisi',
+    'card_not_started_note' => 'Nuk arritëm të hapnim faqen e pagesës me kartë, ndaj nuk u debitua asgjë. Rezervimi juaj është bërë me balancën për t’u paguar — kontaktoni vendin e akomodimit për ta paguar.',
 ];

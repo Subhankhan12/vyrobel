@@ -5,4 +5,6 @@
 return [
     'title' => 'Versement envoyé',
     'context' => ':amount est en route vers votre compte',
+    'title_manual' => 'Versement enregistré',
+    'context_manual' => 'Votre équipe de gestion a enregistré le versement de :amount par virement bancaire. Il provient de sa banque et ne passe pas par Vyrobel.',
 ];
