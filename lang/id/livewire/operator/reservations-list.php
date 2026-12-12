@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}tidak ada tagihan|{1}:count folio masih memiliki sisa tagihan|[2,*]:count folio masih memiliki sisa tagihan',
     'search_placeholder' => 'Cari berdasarkan tamu atau kode reservasi…',
     'search_label' => 'Cari reservasi',
+    'clear_search' => 'Bersihkan pencarian',
     'group_booking' => 'Reservasi grup',
     'new_reservation' => 'Reservasi baru',
     'empty_heading' => 'Belum ada reservasi',

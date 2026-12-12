@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Ghim tin nhắn',
     'start_of_conversation' => 'Bắt đầu hội thoại của bạn với :name',
     'start_of_conversation_hint' => 'Gửi tin nhắn bên dưới để bắt đầu hội thoại.',
-    'replying_to' => 'Đang trả lời <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Đang trả lời <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Hủy trả lời',
     'no_conversations_hint' => 'Dùng nút <strong>Tin nhắn mới</strong> để liên hệ đơn vị quản lý.',
 ];

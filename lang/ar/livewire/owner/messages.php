@@ -44,7 +44,7 @@ return [
     'pin_message' => 'تثبيت الرسالة',
     'start_of_conversation' => 'بداية محادثتك مع :name',
     'start_of_conversation_hint' => 'يرجى إرسال رسالة أدناه لبدء المحادثة.',
-    'replying_to' => 'الرد على <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'الرد على <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'إلغاء الرد',
     'no_conversations_hint' => 'يرجى استخدام <strong>رسالة جديدة</strong> للتواصل مع فريق الإدارة.',
 ];

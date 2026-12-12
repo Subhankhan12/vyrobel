@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{1}:count folio on veel tasumata|[2,*]:count foliot on veel tasumata|{0}Tasumata summasid pole',
     'search_placeholder' => 'Otsige külalise või broneeringu numbri järgi…',
     'search_label' => 'Otsi broneeringuid',
+    'clear_search' => 'Tühjenda otsing',
     'group_booking' => 'Grupibroneering',
     'new_reservation' => 'Uus broneering',
     'empty_heading' => 'Broneeringuid veel pole',

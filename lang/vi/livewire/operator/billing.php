@@ -43,6 +43,7 @@ return [
     'team_members' => 'Thành viên nhóm',
     'team_of_limit' => ':members/:limit',
     'team_unlimited' => ':members · không giới hạn',
+    'team_full_note' => 'Không còn chỗ trống: giới hạn của gói là :limit và không ai bị xóa. Để thêm người, hãy chuyển sang Pro hoặc giải phóng một vị trí.',
     'channels' => 'Kênh',
     'channels_connected' => 'Đã kết nối :channels',
     'adding_a_unit' => 'Khi thêm phòng',

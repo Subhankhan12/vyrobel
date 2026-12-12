@@ -43,6 +43,7 @@ return [
     'team_members' => 'اعضای تیم',
     'team_of_limit' => ':members از :limit',
     'team_unlimited' => ':members · نامحدود',
+    'team_full_note' => 'جای خالی نیست: سقف طرح شما :limit است و هیچ‌کس هرگز حذف نمی‌شود. برای افزودن کسی، به Pro بروید یا یک جایگاه را آزاد کنید.',
     'channels' => 'کانال‌ها',
     'channels_connected' => 'متصل: :channels',
     'adding_a_unit' => 'افزودن واحد',

@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{1}:count notă de plată încă neachitată|:count note de plată încă neachitate|:count de note de plată încă neachitate|{0}nimic de plată',
     'search_placeholder' => 'Căutare după oaspete sau cod de rezervare…',
     'search_label' => 'Căutare rezervări',
+    'clear_search' => 'Golire căutare',
     'group_booking' => 'Rezervare de grup',
     'new_reservation' => 'Rezervare nouă',
     'empty_heading' => 'Încă nu există rezervări',

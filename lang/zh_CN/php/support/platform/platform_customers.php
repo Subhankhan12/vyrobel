@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => '通过 X 注册。X 不像 Google 那样验证邮箱地址——这是已接受的抢注风险。此处仅列出以供审查，绝不会自动处理。',
     'bucket_abandoned' => '已放弃的注册（超过 30 天）',
     'bucket_abandoned_definition' => '创建已超过 30 天，无人确认过邮箱地址，也无人登录过。打开其中一个将其冻结，然后用您的密码将其删除。系统绝不会自动移除任何内容。',
+    'bucket_abandoned_definition_auto' => '创建已超过 30 天，无人确认过邮箱地址，也无人登录过。自动清理已开启：每个组织都会收到一封警告邮件，如无人登录，将在 14 天后删除。内部、已锁定和受保护的组织绝不会被处理。',
     'status_active' => '正常',
     'status_trialing' => '免费试用中',
     'status_suspended' => '已冻结',

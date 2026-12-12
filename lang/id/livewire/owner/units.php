@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Masa inap min.',
     'min_stay_aria' => 'Masa inap minimum dalam malam untuk :unit',
     'nights_suffix' => 'malam',
-    'weekend_preview' => 'Jumat malam & Sabtu malam menjadi <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / malam · hari biasa tetap <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Jumat malam & Sabtu malam menjadi <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / malam · hari biasa tetap <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Atur ulang ke :amount',
     'shared_room_type' => 'Unit ini memakai tipe kamar yang sama dengan unit lain, jadi tarifnya dikelola oleh pengelola Anda. <a href=":url" style="color:var(--vy-accent);font-weight:500">Buka Tarif →</a>',
     'rate_by_account_owner' => 'Perubahan tarif dilakukan oleh pemilik akun.',

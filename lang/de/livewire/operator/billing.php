@@ -43,6 +43,7 @@ return [
     'team_members' => 'Teammitglieder',
     'team_of_limit' => ':members von :limit',
     'team_unlimited' => ':members · unbegrenzt',
+    'team_full_note' => 'Kein Platz frei: Ihr Tarif erlaubt :limit, und niemand wird je entfernt. Um jemanden hinzuzufügen, wechseln Sie zu Pro oder geben Sie einen Platz frei.',
     'channels' => 'Kanäle',
     'channels_connected' => ':channels verbunden',
     'adding_a_unit' => 'Zusätzliche Einheit',

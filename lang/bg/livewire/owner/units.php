@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Мин. престой',
     'min_stay_aria' => 'Минимален престой в нощувки за :unit',
     'nights_suffix' => 'нощувки',
-    'weekend_preview' => 'Нощувките в петък и събота стават <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / нощувка · нощувките от неделя до четвъртък остават <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Нощувките в петък и събота стават <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / нощувка · нощувките от неделя до четвъртък остават <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Нулиране до :amount',
     'shared_room_type' => 'Тази единица споделя тип настаняване с други единици, затова цената ѝ се управлява от управляващата компания. <a href=":url" style="color:var(--vy-accent);font-weight:500">Към „Цени“ →</a>',
     'rate_by_account_owner' => 'Промените в цената се правят от основния собственик.',

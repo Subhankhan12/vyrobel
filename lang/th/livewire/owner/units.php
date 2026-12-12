@@ -57,7 +57,7 @@ return [
     'min_stay' => 'จำนวนคืนขั้นต่ำ',
     'min_stay_aria' => 'จำนวนคืนขั้นต่ำของ :unit',
     'nights_suffix' => 'คืน',
-    'weekend_preview' => 'คืนวันศุกร์และวันเสาร์เป็น <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / คืน · คืนวันอาทิตย์–พฤหัสบดียังเป็น <span x-text="\':symbol\' + rate"></span>',
+    'weekend_preview' => 'คืนวันศุกร์และวันเสาร์เป็น <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / คืน · คืนวันอาทิตย์–พฤหัสบดียังเป็น <span x-text="\':symbol\' + rate"></span>',
     'reset_to' => 'รีเซ็ตเป็น :amount',
     'shared_room_type' => 'ห้องพักนี้ใช้ประเภทห้องพักร่วมกับห้องพักอื่น ราคาจึงจัดการโดยผู้บริหารจัดการ <a href=":url" style="color:var(--vy-accent);font-weight:500">เปิดหน้าราคา →</a>',
     'rate_by_account_owner' => 'เจ้าของบัญชีหลักเป็นผู้เปลี่ยนแปลงราคา',

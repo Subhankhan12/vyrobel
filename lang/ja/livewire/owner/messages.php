@@ -44,7 +44,7 @@ return [
     'pin_message' => 'メッセージをピン留め',
     'start_of_conversation' => ':nameとの会話の始まり',
     'start_of_conversation_hint' => '下からメッセージを送信して、会話を始めてください。',
-    'replying_to' => '<b x-text="replyTo?.author"></b>への返信 · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => '<b x-text="(replyTo || {}).author"></b>への返信 · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => '返信をキャンセル',
     'no_conversations_hint' => '<strong>「新規メッセージ」</strong>から管理会社に連絡できます。',
 ];

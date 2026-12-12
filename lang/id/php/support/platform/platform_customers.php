@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Mendaftar melalui X. X tidak membuktikan alamat email seperti Google — risiko penyerobotan yang sudah diterima. Ditampilkan untuk ditinjau, tidak pernah ditindaklanjuti secara otomatis.',
     'bucket_abandoned' => 'Pendaftaran yang ditinggalkan (30+ hari)',
     'bucket_abandoned_definition' => 'Dibuat lebih dari 30 hari lalu, belum ada yang mengonfirmasi alamat email, dan belum ada yang pernah masuk. Buka salah satunya untuk menangguhkannya, lalu hapus dengan kata sandi Anda. Tidak ada yang pernah dihapus secara otomatis.',
+    'bucket_abandoned_definition_auto' => 'Dibuat lebih dari 30 hari lalu, belum ada yang mengonfirmasi alamat email, dan belum ada yang pernah masuk. Pembersihan otomatis AKTIF: masing-masing dikirimi peringatan lewat email dan dihapus 14 hari kemudian jika tidak ada yang masuk. Organisasi internal, terkunci, dan terlindungi tidak pernah disentuh.',
     'status_active' => 'Aktif',
     'status_trialing' => 'Masa uji coba gratis',
     'status_suspended' => 'Ditangguhkan',

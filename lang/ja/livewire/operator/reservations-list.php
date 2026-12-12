@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}未払いなし|{1}未払いのフォリオ:count件|[2,*]未払いのフォリオ:count件',
     'search_placeholder' => 'ゲスト名または予約番号で検索…',
     'search_label' => '予約を検索',
+    'clear_search' => '検索をクリア',
     'group_booking' => '団体予約',
     'new_reservation' => '新規予約',
     'empty_heading' => '予約はまだありません',

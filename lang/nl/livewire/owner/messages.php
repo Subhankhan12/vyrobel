@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Bericht vastzetten',
     'start_of_conversation' => 'Begin van uw gesprek met :name',
     'start_of_conversation_hint' => 'Stuur hieronder een bericht om het gesprek te beginnen.',
-    'replying_to' => 'Antwoord op <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Antwoord op <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Antwoord annuleren',
     'no_conversations_hint' => 'Gebruik <strong>Nieuw bericht</strong> om uw beheerteam te bereiken.',
 ];

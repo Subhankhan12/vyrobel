@@ -43,6 +43,7 @@ return [
     'team_members' => 'Teamleden',
     'team_of_limit' => ':members van :limit',
     'team_unlimited' => ':members · onbeperkt',
+    'team_full_note' => 'Geen plek vrij: de limiet van uw pakket is :limit, en er wordt nooit iemand verwijderd. Om iemand toe te voegen, stapt u over op Pro of maakt u een plek vrij.',
     'channels' => 'Kanalen',
     'channels_connected' => ':channels gekoppeld',
     'adding_a_unit' => 'Extra eenheid',

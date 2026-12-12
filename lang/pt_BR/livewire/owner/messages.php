@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Fixar mensagem',
     'start_of_conversation' => 'Início da sua conversa com :name',
     'start_of_conversation_hint' => 'Envie uma mensagem abaixo para iniciar a conversa.',
-    'replying_to' => 'Respondendo a <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Respondendo a <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Cancelar resposta',
     'no_conversations_hint' => 'Use <strong>Nova mensagem</strong> para falar com sua administradora.',
 ];

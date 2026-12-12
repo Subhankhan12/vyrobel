@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Καρφίτσωμα μηνύματος',
     'start_of_conversation' => 'Έναρξη της συνομιλίας σας με :name',
     'start_of_conversation_hint' => 'Στείλτε ένα μήνυμα παρακάτω για να ξεκινήσει η συνομιλία.',
-    'replying_to' => 'Απάντηση προς <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Απάντηση προς <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Ακύρωση απάντησης',
     'no_conversations_hint' => 'Χρησιμοποιήστε το <strong>Νέο μήνυμα</strong> για να επικοινωνήσετε με την εταιρεία διαχείρισης.',
 ];

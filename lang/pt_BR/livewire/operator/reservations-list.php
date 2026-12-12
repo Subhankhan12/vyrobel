@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} nada a pagar|{1} :count fólio ainda com saldo|[2,*] :count fólios ainda com saldo',
     'search_placeholder' => 'Pesquisar por hóspede ou código da reserva…',
     'search_label' => 'Pesquisar reservas',
+    'clear_search' => 'Limpar pesquisa',
     'group_booking' => 'Reserva de grupo',
     'new_reservation' => 'Nova reserva',
     'empty_heading' => 'Ainda não há reservas',

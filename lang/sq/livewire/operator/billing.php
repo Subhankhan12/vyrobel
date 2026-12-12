@@ -43,6 +43,7 @@ return [
     'team_members' => 'Anëtarët e ekipit',
     'team_of_limit' => ':members nga :limit',
     'team_unlimited' => ':members · pa kufi',
+    'team_full_note' => 'Nuk ka vend të lirë: kufiri i planit tuaj është :limit dhe askush nuk hiqet kurrë. Për të shtuar dikë, kaloni te Pro ose lironi një vend.',
     'channels' => 'Kanalet',
     'channels_connected' => 'Të lidhura: :channels',
     'adding_a_unit' => 'Shtimi i një njësie',

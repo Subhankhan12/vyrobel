@@ -43,6 +43,7 @@ return [
     'team_members' => '團隊成員',
     'team_of_limit' => ':members / :limit',
     'team_unlimited' => ':members · 無上限',
+    'team_full_note' => '沒有空餘名額：您方案的上限為 :limit，且絕不會移除任何人。如需新增成員，請升級至 Pro 或先騰出一個名額。',
     'channels' => '通路',
     'channels_connected' => '已串接 :channels 個',
     'adding_a_unit' => '新增房間',

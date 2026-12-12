@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Min. pobyt',
     'min_stay_aria' => 'Minimalna długość pobytu w nocach – jednostka :unit',
     'nights_suffix' => 'nocy',
-    'weekend_preview' => 'Noce z piątku i soboty kosztują <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / noc · w pozostałe dni bez zmian: <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Noce z piątku i soboty kosztują <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / noc · w pozostałe dni bez zmian: <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Przywróć :amount',
     'shared_room_type' => 'Ta jednostka ma wspólny typ pokoju z innymi jednostkami, dlatego cenę ustala firma zarządzająca. <a href=":url" style="color:var(--vy-accent);font-weight:500">Otwórz „Ceny” →</a>',
     'rate_by_account_owner' => 'Ceny zmienia główny właściciel konta.',

@@ -44,7 +44,7 @@ return [
     'pin_message' => '釘選訊息',
     'start_of_conversation' => '這是您與 :name 對話的開頭',
     'start_of_conversation_hint' => '請在下方傳送訊息以開始對話。',
-    'replying_to' => '回覆 <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => '回覆 <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => '取消回覆',
     'no_conversations_hint' => '使用<strong>「新增訊息」</strong>聯絡您的代管方。',
 ];

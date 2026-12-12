@@ -44,7 +44,7 @@ return [
     'pin_message' => '置顶消息',
     'start_of_conversation' => '这是您与 :name 对话的开始',
     'start_of_conversation_hint' => '在下方发送消息以开始对话。',
-    'replying_to' => '回复 <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => '回复 <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => '取消回复',
     'no_conversations_hint' => '使用<strong>新建消息</strong>联系您的管理方。',
 ];

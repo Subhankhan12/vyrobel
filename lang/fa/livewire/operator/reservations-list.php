@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}چیزی قابل پرداخت نیست|{1}:count حساب اقامت دارای مانده|[2,*]:count حساب اقامت دارای مانده',
     'search_placeholder' => 'جستجو بر اساس مهمان یا کد رزرو…',
     'search_label' => 'جستجوی رزروها',
+    'clear_search' => 'پاک کردن جستجو',
     'group_booking' => 'رزرو گروهی',
     'new_reservation' => 'رزرو جدید',
     'empty_heading' => 'هنوز رزروی وجود ندارد',

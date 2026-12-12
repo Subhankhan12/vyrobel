@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{1}:count folio z należnością|:count folio z należnością|:count folio z należnością|{0}nic do zapłaty',
     'search_placeholder' => 'Szukaj gościa lub numeru rezerwacji…',
     'search_label' => 'Szukaj rezerwacji',
+    'clear_search' => 'Wyczyść wyszukiwanie',
     'group_booking' => 'Rezerwacja grupowa',
     'new_reservation' => 'Nowa rezerwacja',
     'empty_heading' => 'Brak rezerwacji',

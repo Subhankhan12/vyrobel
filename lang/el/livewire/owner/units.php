@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Ελάχ. διαμονή',
     'min_stay_aria' => 'Ελάχιστη διαμονή σε διανυκτερεύσεις για τη μονάδα :unit',
     'nights_suffix' => 'διανυκτερεύσεις',
-    'weekend_preview' => 'Παρασκευή και Σάββατο βράδυ η τιμή γίνεται <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / διανυκτέρευση · τις καθημερινές παραμένει <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Παρασκευή και Σάββατο βράδυ η τιμή γίνεται <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / διανυκτέρευση · τις καθημερινές παραμένει <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Επαναφορά σε :amount',
     'shared_room_type' => 'Αυτή η μονάδα μοιράζεται τύπο δωματίου με άλλες μονάδες, επομένως την τιμή της τη διαχειρίζεται η εταιρεία διαχείρισής σας. <a href=":url" style="color:var(--vy-accent);font-weight:500">Άνοιγμα Τιμών →</a>',
     'rate_by_account_owner' => 'Τις αλλαγές τιμών τις κάνει ο κάτοχος του λογαριασμού.',

@@ -43,6 +43,7 @@ return [
     'team_members' => 'チームメンバー',
     'team_of_limit' => ':members/:limit名',
     'team_unlimited' => ':members名 · 無制限',
+    'team_full_note' => '空きがありません：ご利用のプランの上限は:limit名で、メンバーが自動的に外されることはありません。追加するには、Proに切り替えるか枠を空けてください。',
     'channels' => 'チャネル',
     'channels_connected' => ':channels件接続済み',
     'adding_a_unit' => '客室を追加した場合',

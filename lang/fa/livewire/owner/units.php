@@ -57,7 +57,7 @@ return [
     'min_stay' => 'حداقل اقامت',
     'min_stay_aria' => 'حداقل اقامت به شب برای :unit',
     'nights_suffix' => 'شب',
-    'weekend_preview' => 'جمعه شب و شنبه شب <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / شب می‌شود · یکشنبه شب تا پنجشنبه شب <span x-text="\':symbol\' + rate"></span> می‌ماند.',
+    'weekend_preview' => 'جمعه شب و شنبه شب <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / شب می‌شود · یکشنبه شب تا پنجشنبه شب <span x-text="\':symbol\' + rate"></span> می‌ماند.',
     'reset_to' => 'بازنشانی به :amount',
     'shared_room_type' => 'این واحد نوع اتاق را با واحدهای دیگر مشترک دارد، بنابراین نرخ آن را مدیریت اقامتگاه تعیین می‌کند. <a href=":url" style="color:var(--vy-accent);font-weight:500">باز کردن نرخ‌ها ←</a>',
     'rate_by_account_owner' => 'تغییر نرخ را صاحب حساب انجام می‌دهد.',

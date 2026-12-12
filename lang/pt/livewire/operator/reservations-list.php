@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} nada em dívida|{1} :count folio ainda em dívida|[2,*] :count folios ainda em dívida',
     'search_placeholder' => 'Pesquisar por hóspede ou referência…',
     'search_label' => 'Pesquisar reservas',
+    'clear_search' => 'Limpar pesquisa',
     'group_booking' => 'Reserva de grupo',
     'new_reservation' => 'Nova reserva',
     'empty_heading' => 'Ainda não há reservas',

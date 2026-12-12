@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Đăng ký qua X. X không xác minh địa chỉ email như Google — rủi ro chiếm dụng đã được chấp nhận. Chỉ hiển thị để xem xét, không bao giờ tự động xử lý.',
     'bucket_abandoned' => 'Đăng ký bị bỏ dở (hơn 30 ngày)',
     'bucket_abandoned_definition' => 'Được tạo hơn 30 ngày trước, chưa ai xác nhận địa chỉ email và chưa ai từng đăng nhập. Mở một tổ chức để đình chỉ, sau đó xóa bằng mật khẩu của bạn. Không có gì bị xóa tự động.',
+    'bucket_abandoned_definition_auto' => 'Được tạo hơn 30 ngày trước, chưa ai xác nhận địa chỉ email và chưa ai từng đăng nhập. Tính năng tự động dọn dẹp đang BẬT: mỗi tổ chức nhận một email cảnh báo và bị xóa sau 14 ngày nếu không ai đăng nhập. Các tổ chức nội bộ, bị khóa và được bảo vệ không bao giờ bị động đến.',
     'status_active' => 'Hoạt động',
     'status_trialing' => 'Đang dùng thử miễn phí',
     'status_suspended' => 'Đã đình chỉ',

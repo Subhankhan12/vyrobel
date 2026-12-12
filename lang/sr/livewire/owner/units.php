@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Мин. боравак',
     'min_stay_aria' => 'Минимални боравак у ноћима за јединицу :unit',
     'nights_suffix' => 'ноћи',
-    'weekend_preview' => 'Ноћења петком и суботом постају <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / ноћ · остала ноћења остају <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Ноћења петком и суботом постају <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / ноћ · остала ноћења остају <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Врати на :amount',
     'shared_room_type' => 'Ова јединица дели тип смештаја са другим јединицама, па њеном ценом управља ваша управљачка компанија. <a href=":url" style="color:var(--vy-accent);font-weight:500">Отвори цене →</a>',
     'rate_by_account_owner' => 'Измене цене врши главни власник.',

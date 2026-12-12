@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Закрепване на съобщението',
     'start_of_conversation' => 'Начало на разговора ви с :name',
     'start_of_conversation_hint' => 'Изпратете съобщение по-долу, за да започнете разговора.',
-    'replying_to' => 'Отговаряте на <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Отговаряте на <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Отказ от отговора',
     'no_conversations_hint' => 'Използвайте <strong>Ново съобщение</strong>, за да се свържете с управляващата компания.',
 ];

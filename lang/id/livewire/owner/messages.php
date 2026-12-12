@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Sematkan pesan',
     'start_of_conversation' => 'Awal percakapan Anda dengan :name',
     'start_of_conversation_hint' => 'Kirim pesan di bawah untuk memulai percakapan.',
-    'replying_to' => 'Membalas <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Membalas <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Batalkan balasan',
     'no_conversations_hint' => 'Gunakan <strong>Pesan baru</strong> untuk menghubungi pengelola Anda.',
 ];

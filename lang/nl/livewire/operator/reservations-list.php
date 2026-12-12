@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} niets openstaand|{1} :count folio staat nog open|[2,*] :count folio’s staan nog open',
     'search_placeholder' => 'Zoeken op gast of referentie…',
     'search_label' => 'Reserveringen zoeken',
+    'clear_search' => 'Zoekopdracht wissen',
     'group_booking' => 'Groepsreservering',
     'new_reservation' => 'Nieuwe reservering',
     'empty_heading' => 'Nog geen reserveringen',

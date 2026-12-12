@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Sogg. min.',
     'min_stay_aria' => 'Soggiorno minimo in notti per :unit',
     'nights_suffix' => 'notti',
-    'weekend_preview' => 'Le notti di ven e sab passano a <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / notte · gli altri giorni restano a <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Le notti di ven e sab passano a <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / notte · gli altri giorni restano a <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Ripristina :amount',
     'shared_room_type' => 'Questa unità condivide una tipologia di camera con altre unità, quindi la sua tariffa è gestita dal Suo team. <a href=":url" style="color:var(--vy-accent);font-weight:500">Apri Tariffe →</a>',
     'rate_by_account_owner' => 'Le modifiche alle tariffe vengono effettuate dal titolare dell’account.',

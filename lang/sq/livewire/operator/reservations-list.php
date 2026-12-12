@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}asnjë detyrim i mbetur|{1}:count llogari qëndrimi me detyrim të mbetur|[2,*]:count llogari qëndrimi me detyrim të mbetur',
     'search_placeholder' => 'Kërko sipas vizitorit ose referencës…',
     'search_label' => 'Kërko rezervimet',
+    'clear_search' => 'Pastro kërkimin',
     'group_booking' => 'Rezervim grupi',
     'new_reservation' => 'Rezervim i ri',
     'empty_heading' => 'Ende pa rezervime',

@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Przypnij wiadomość',
     'start_of_conversation' => 'Początek rozmowy – :name',
     'start_of_conversation_hint' => 'Wyślij wiadomość poniżej, aby rozpocząć rozmowę.',
-    'replying_to' => 'Odpowiedź do: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Odpowiedź do: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Anuluj odpowiedź',
     'no_conversations_hint' => 'Użyj przycisku <strong>Nowa wiadomość</strong>, aby napisać do firmy zarządzającej.',
 ];

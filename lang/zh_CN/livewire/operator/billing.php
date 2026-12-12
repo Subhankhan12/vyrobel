@@ -43,6 +43,7 @@ return [
     'team_members' => '团队成员',
     'team_of_limit' => ':members / :limit',
     'team_unlimited' => ':members · 不限',
+    'team_full_note' => '没有空余名额：您方案的上限为 :limit，且绝不会移除任何人。如需添加成员，请升级到 Pro 或先腾出一个名额。',
     'channels' => '渠道',
     'channels_connected' => '已连接 :channels 个',
     'adding_a_unit' => '新增房间',

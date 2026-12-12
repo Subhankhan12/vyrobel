@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}無待付款項|{1}:count 份帳單尚未付清|[2,*]:count 份帳單尚未付清',
     'search_placeholder' => '搜尋房客或訂房編號…',
     'search_label' => '搜尋訂房',
+    'clear_search' => '清除搜尋',
     'group_booking' => '團體訂房',
     'new_reservation' => '新增訂房',
     'empty_heading' => '尚無訂房',

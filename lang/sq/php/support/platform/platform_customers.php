@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Regjistruar përmes X. X nuk vërteton një adresë email-i ashtu si Google — rreziku i pranuar i zaptimit të adresave. Shfaqet për shqyrtim; nuk ndërmerret kurrë veprim automatik.',
     'bucket_abandoned' => 'Regjistrime të braktisura (30+ ditë)',
     'bucket_abandoned_definition' => 'Krijuar më shumë se 30 ditë më parë, askush nuk ka konfirmuar një adresë email-i dhe askush nuk ka hyrë kurrë. Hapni një organizatë për ta pezulluar, pastaj fshijeni me fjalëkalimin tuaj. Asgjë nuk hiqet kurrë automatikisht.',
+    'bucket_abandoned_definition_auto' => 'Krijuar më shumë se 30 ditë më parë, askush nuk ka konfirmuar një adresë email-i dhe askush nuk ka hyrë kurrë. Pastrimi automatik është AKTIV: secila merr një paralajmërim me email dhe fshihet 14 ditë më vonë nëse askush nuk hyn. Organizatat e brendshme, të kyçura dhe të mbrojtura nuk preken kurrë.',
     'status_active' => 'Aktive',
     'status_trialing' => 'Në provë falas',
     'status_suspended' => 'Pezulluar',

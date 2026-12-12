@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Registreerus X-i kaudu. X ei kinnita e-posti aadressi nii, nagu Google seda teeb — aktsepteeritud hõivamisrisk. Tuuakse ülevaatamiseks esile, kunagi ei tegutseta automaatselt.',
     'bucket_abandoned' => 'Hüljatud registreerumised (30+ päeva)',
     'bucket_abandoned_definition' => 'Loodud üle 30 päeva tagasi, keegi pole e-posti aadressi kinnitanud ja keegi pole kunagi sisse logitud. Avage organisatsioon, et see peatada, ning kustutage see seejärel oma parooliga. Midagi ei eemaldata kunagi automaatselt.',
+    'bucket_abandoned_definition_auto' => 'Loodud üle 30 päeva tagasi, keegi pole e-posti aadressi kinnitanud ja keegi pole kunagi sisse logitud. Automaatne puhastus on SEES: igaüks saab e-posti teel hoiatuse ja kustutatakse 14 päeva hiljem, kui keegi sisse ei logi. Sisemisi, lukustatud ja kaitstud organisatsioone ei puudutata kunagi.',
     'status_active' => 'Aktiivne',
     'status_trialing' => 'Tasuta prooviperioodil',
     'status_suspended' => 'Peatatud',

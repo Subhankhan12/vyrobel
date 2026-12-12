@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Über X registriert. X bestätigt eine E-Mail-Adresse nicht so wie Google — das akzeptierte Risiko, dass jemand eine fremde Adresse besetzt. Zur Prüfung angezeigt, nie automatisch bearbeitet.',
     'bucket_abandoned' => 'Abgebrochene Registrierungen (30+ Tage)',
     'bucket_abandoned_definition' => 'Vor mehr als 30 Tagen angelegt, niemand hat eine E-Mail-Adresse bestätigt, und niemand hat sich je angemeldet. Öffnen Sie eine Organisation, um sie zu sperren, und löschen Sie sie danach mit Ihrem Passwort. Nichts wird je automatisch entfernt.',
+    'bucket_abandoned_definition_auto' => 'Vor mehr als 30 Tagen angelegt, niemand hat eine E-Mail-Adresse bestätigt, und niemand hat sich je angemeldet. Die automatische Bereinigung ist EIN: Jede erhält eine Warnung per E-Mail und wird 14 Tage später gelöscht, wenn sich niemand anmeldet. Interne, gesperrte und geschützte Organisationen werden nie berührt.',
     'status_active' => 'Aktiv',
     'status_trialing' => 'In kostenloser Testphase',
     'status_suspended' => 'Gesperrt',

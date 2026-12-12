@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Закрепить сообщение',
     'start_of_conversation' => 'Начало переписки с контактом :name',
     'start_of_conversation_hint' => 'Отправьте сообщение ниже, чтобы начать переписку.',
-    'replying_to' => 'Ответ: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Ответ: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Отменить ответ',
     'no_conversations_hint' => 'Нажмите <strong>«Новое сообщение»</strong>, чтобы написать управляющей компании.',
 ];

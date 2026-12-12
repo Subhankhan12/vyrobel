@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Fikso mesazhin',
     'start_of_conversation' => 'Fillimi i bisedës suaj me kontaktin :name',
     'start_of_conversation_hint' => 'Dërgoni një mesazh më poshtë për të nisur bisedën.',
-    'replying_to' => 'Po përgjigjeni për <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Po përgjigjeni për <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Anulo përgjigjen',
     'no_conversations_hint' => 'Përdorni <strong>Mesazh i ri</strong> për të kontaktuar kompaninë administruese.',
 ];

@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Înregistrată prin X. X nu verifică o adresă de e-mail așa cum o face Google — riscul de preluare abuzivă acceptat. Afișată pentru verificare, niciodată tratată automat.',
     'bucket_abandoned' => 'Înregistrări abandonate (peste 30 de zile)',
     'bucket_abandoned_definition' => 'Creată acum mai bine de 30 de zile, nimeni nu a confirmat o adresă de e-mail și nimeni nu s-a conectat vreodată. Deschideți o organizație pentru a o suspenda, apoi ștergeți-o cu parola dumneavoastră. Nu se elimină niciodată nimic automat.',
+    'bucket_abandoned_definition_auto' => 'Creată acum mai bine de 30 de zile, nimeni nu a confirmat o adresă de e-mail și nimeni nu s-a conectat vreodată. Curățarea automată este ACTIVATĂ: fiecare primește un avertisment pe e-mail și este ștearsă 14 zile mai târziu dacă nu se conectează nimeni. Organizațiile interne, blocate și protejate nu sunt atinse niciodată.',
     'status_active' => 'Activă',
     'status_trialing' => 'În perioada gratuită de încercare',
     'status_suspended' => 'Suspendată',

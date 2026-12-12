@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Qëndr. min.',
     'min_stay_aria' => 'Qëndrimi minimal në netë për njësinë :unit',
     'nights_suffix' => 'netë',
-    'weekend_preview' => 'Netët e së premtes dhe të së shtunës bëhen <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / natë · netët die–enj mbeten <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Netët e së premtes dhe të së shtunës bëhen <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / natë · netët die–enj mbeten <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Rivendos në :amount',
     'shared_room_type' => 'Kjo njësi ndan një lloj dhome me njësi të tjera, prandaj tarifa e saj menaxhohet nga kompania administruese. <a href=":url" style="color:var(--vy-accent);font-weight:500">Hap tarifat →</a>',
     'rate_by_account_owner' => 'Ndryshimet e tarifës i bën titullari i llogarisë.',

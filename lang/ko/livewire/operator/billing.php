@@ -43,6 +43,7 @@ return [
     'team_members' => '팀원',
     'team_of_limit' => ':limit명 중 :members명',
     'team_unlimited' => ':members명 · 무제한',
+    'team_full_note' => '빈자리가 없습니다: 요금제 한도는 :limit명이며, 누구도 제외되지 않습니다. 사람을 추가하려면 Pro로 변경하거나 자리를 비우세요.',
     'channels' => '채널',
     'channels_connected' => ':channels개 연결됨',
     'adding_a_unit' => '객실 추가 시',

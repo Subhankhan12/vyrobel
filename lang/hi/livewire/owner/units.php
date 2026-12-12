@@ -57,7 +57,7 @@ return [
     'min_stay' => 'न्यूनतम ठहराव',
     'min_stay_aria' => ':unit के लिए रातों में न्यूनतम ठहराव',
     'nights_suffix' => 'रातें',
-    'weekend_preview' => 'शुक्रवार और शनिवार की रातें <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong>/रात हो जाएँगी · बाकी रातों का रेट <span x-text="\':symbol\' + rate"></span> ही रहेगा।',
+    'weekend_preview' => 'शुक्रवार और शनिवार की रातें <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong>/रात हो जाएँगी · बाकी रातों का रेट <span x-text="\':symbol\' + rate"></span> ही रहेगा।',
     'reset_to' => ':amount पर रीसेट करें',
     'shared_room_type' => 'यह यूनिट अन्य इन्वेंटरी के साथ कमरे का प्रकार साझा करती है, इसलिए इसका रेट आपकी प्रबंधन कंपनी तय करती है। <a href=":url" style="color:var(--vy-accent);font-weight:500">रेट खोलें →</a>',
     'rate_by_account_owner' => 'रेट में बदलाव मुख्य मालिक करते हैं।',

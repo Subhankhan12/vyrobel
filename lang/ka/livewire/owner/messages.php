@@ -44,7 +44,7 @@ return [
     'pin_message' => 'შეტყობინების მიმაგრება',
     'start_of_conversation' => 'თქვენი საუბრის დასაწყისი: :name',
     'start_of_conversation_hint' => 'საუბრის დასაწყებად გააგზავნეთ შეტყობინება ქვემოთ.',
-    'replying_to' => 'პასუხი: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'პასუხი: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'პასუხის გაუქმება',
     'no_conversations_hint' => 'მართვის კომპანიასთან დასაკავშირებლად გამოიყენეთ <strong>ახალი შეტყობინება</strong>.',
 ];

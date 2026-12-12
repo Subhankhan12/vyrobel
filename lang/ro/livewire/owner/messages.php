@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Fixare mesaj',
     'start_of_conversation' => 'Începutul conversației cu :name',
     'start_of_conversation_hint' => 'Trimiteți un mesaj mai jos pentru a începe conversația.',
-    'replying_to' => 'Răspuns către <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Răspuns către <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Anulare răspuns',
     'no_conversations_hint' => 'Folosiți <strong>Mesaj nou</strong> pentru a contacta administratorul.',
 ];

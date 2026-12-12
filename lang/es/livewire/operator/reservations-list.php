@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} nada pendiente|{1} :count folio con saldo pendiente|[2,*] :count folios con saldo pendiente',
     'search_placeholder' => 'Buscar por huésped o referencia…',
     'search_label' => 'Buscar reservas',
+    'clear_search' => 'Borrar búsqueda',
     'group_booking' => 'Reserva de grupo',
     'new_reservation' => 'Nueva reserva',
     'empty_heading' => 'Todavía no hay reservas',

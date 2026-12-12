@@ -43,6 +43,7 @@ return [
     'team_members' => 'Membros da equipe',
     'team_of_limit' => ':members de :limit',
     'team_unlimited' => ':members · ilimitado',
+    'team_full_note' => 'Nenhuma vaga livre: o limite do seu plano é :limit, e ninguém é removido. Para adicionar alguém, mude para o Pro ou libere uma vaga.',
     'channels' => 'Canais',
     'channels_connected' => 'Conectados: :channels',
     'adding_a_unit' => 'Unidade adicional',

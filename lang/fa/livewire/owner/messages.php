@@ -44,7 +44,7 @@ return [
     'pin_message' => 'سنجاق کردن پیام',
     'start_of_conversation' => 'شروع گفتگوی شما با :name',
     'start_of_conversation_hint' => 'برای شروع گفتگو، از پایین پیام بفرستید.',
-    'replying_to' => 'در پاسخ به <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'در پاسخ به <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'لغو پاسخ',
     'no_conversations_hint' => 'برای ارتباط با مدیریت اقامتگاه از <strong>«پیام جدید»</strong> استفاده کنید.',
 ];

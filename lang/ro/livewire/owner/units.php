@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Sejur min.',
     'min_stay_aria' => 'Sejur minim în nopți pentru unitatea :unit',
     'nights_suffix' => 'nopți',
-    'weekend_preview' => 'Nopțile de vineri și sâmbătă devin <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / noapte · celelalte nopți rămân la <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Nopțile de vineri și sâmbătă devin <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / noapte · celelalte nopți rămân la <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Resetare la :amount',
     'shared_room_type' => 'Această unitate partajează un tip de cameră cu alte unități din inventar, așa că tariful este gestionat de administrator. <a href=":url" style="color:var(--vy-accent);font-weight:500">Deschidere Tarife →</a>',
     'rate_by_account_owner' => 'Modificările de tarif sunt făcute de titularul contului.',

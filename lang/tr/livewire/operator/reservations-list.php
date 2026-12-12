@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} ödenecek tutar yok|{1} :count folyoda hâlâ borç var|[2,*] :count folyoda hâlâ borç var',
     'search_placeholder' => 'Misafir adı veya referans ile ara…',
     'search_label' => 'Rezervasyonlarda ara',
+    'clear_search' => 'Aramayı temizle',
     'group_booking' => 'Grup rezervasyonu',
     'new_reservation' => 'Yeni rezervasyon',
     'empty_heading' => 'Henüz rezervasyon yok',

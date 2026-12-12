@@ -57,7 +57,7 @@ return [
     'min_stay' => 'მინ. ღამე',
     'min_stay_aria' => 'მინიმალური ღამეები: :unit',
     'nights_suffix' => 'ღამე',
-    'weekend_preview' => 'პარასკევისა და შაბათის ღამეები გახდება <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / ღამე · დანარჩენი ღამეები დარჩება <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'პარასკევისა და შაბათის ღამეები გახდება <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / ღამე · დანარჩენი ღამეები დარჩება <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'გადაყენება: :amount',
     'shared_room_type' => 'ეს ერთეული ოთახის ტიპს სხვა ერთეულებთან იზიარებს, ამიტომ მის ფასს თქვენი მართვის კომპანია განაგებს. <a href=":url" style="color:var(--vy-accent);font-weight:500">ფასების გახსნა →</a>',
     'rate_by_account_owner' => 'ფასების შეცვლა მთავარ მესაკუთრეს შეუძლია.',

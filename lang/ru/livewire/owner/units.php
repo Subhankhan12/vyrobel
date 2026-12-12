@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Мин. срок',
     'min_stay_aria' => 'Минимальный срок проживания в ночах для номера :unit',
     'nights_suffix' => 'ноч.',
-    'weekend_preview' => 'Ночи пт и сб: <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / ночь · в будни — <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Ночи пт и сб: <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / ночь · в будни — <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Сбросить до :amount',
     'shared_room_type' => 'Этот номер относится к категории, общей с другими номерами, поэтому его цену задаёт управляющая компания. <a href=":url" style="color:var(--vy-accent);font-weight:500">Открыть «Цены» →</a>',
     'rate_by_account_owner' => 'Цены меняет владелец аккаунта.',

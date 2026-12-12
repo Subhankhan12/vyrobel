@@ -57,7 +57,7 @@ return [
     'min_stay' => '最低宿泊数',
     'min_stay_aria' => ':unitの最低宿泊数（泊）',
     'nights_suffix' => '泊',
-    'weekend_preview' => '金曜・土曜泊は1泊<strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong>になり、日曜〜木曜泊は<span x-text="\':symbol\' + rate"></span>のままです。',
+    'weekend_preview' => '金曜・土曜泊は1泊<strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong>になり、日曜〜木曜泊は<span x-text="\':symbol\' + rate"></span>のままです。',
     'reset_to' => ':amountに戻す',
     'shared_room_type' => 'この物件はほかの在庫と客室タイプを共有しているため、料金は管理会社が管理しています。<a href=":url" style="color:var(--vy-accent);font-weight:500">「料金」を開く →</a>',
     'rate_by_account_owner' => '料金の変更はメインオーナーが行います。',

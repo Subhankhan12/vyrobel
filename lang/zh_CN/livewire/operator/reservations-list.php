@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}无待付款项|{1}:count 个账单仍有欠款|[2,*]:count 个账单仍有欠款',
     'search_placeholder' => '按客人或预订号搜索…',
     'search_label' => '搜索预订',
+    'clear_search' => '清除搜索',
     'group_booking' => '团队预订',
     'new_reservation' => '新建预订',
     'empty_heading' => '暂无预订',

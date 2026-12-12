@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}không còn nợ|{1}:count folio còn nợ|[2,*]:count folio còn nợ',
     'search_placeholder' => 'Tìm theo khách hoặc mã đặt phòng…',
     'search_label' => 'Tìm đặt phòng',
+    'clear_search' => 'Xóa tìm kiếm',
     'group_booking' => 'Đặt phòng đoàn',
     'new_reservation' => 'Đặt phòng mới',
     'empty_heading' => 'Chưa có đặt phòng',

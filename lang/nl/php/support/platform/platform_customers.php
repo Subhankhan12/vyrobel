@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Geregistreerd via X. X bewijst een e-mailadres niet zoals Google dat doet — het geaccepteerde risico dat iemand een adres claimt dat niet van hem is. Getoond ter beoordeling, er wordt nooit automatisch iets mee gedaan.',
     'bucket_abandoned' => 'Verlaten registraties (30+ dagen)',
     'bucket_abandoned_definition' => 'Meer dan 30 dagen geleden aangemaakt, niemand heeft een e-mailadres bevestigd en niemand heeft ooit ingelogd. Open een organisatie om haar op te schorten en verwijder haar daarna met uw wachtwoord. Er wordt nooit iets automatisch verwijderd.',
+    'bucket_abandoned_definition_auto' => 'Meer dan 30 dagen geleden aangemaakt, niemand heeft een e-mailadres bevestigd en niemand heeft ooit ingelogd. De automatische opschoning staat AAN: elke organisatie krijgt een waarschuwing per e-mail en wordt 14 dagen later verwijderd als niemand inlogt. Interne, vergrendelde en beschermde organisaties worden nooit aangeraakt.',
     'status_active' => 'Actief',
     'status_trialing' => 'In gratis proefperiode',
     'status_suspended' => 'Opgeschort',

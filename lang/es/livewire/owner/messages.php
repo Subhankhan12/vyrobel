@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Fijar mensaje',
     'start_of_conversation' => 'Inicio de su conversación con :name',
     'start_of_conversation_hint' => 'Envíe un mensaje abajo para iniciar la conversación.',
-    'replying_to' => 'Respondiendo a <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Respondiendo a <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Cancelar respuesta',
     'no_conversations_hint' => 'Use <strong>Nuevo mensaje</strong> para contactar con su equipo de gestión.',
 ];

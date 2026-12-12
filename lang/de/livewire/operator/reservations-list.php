@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} nichts offen|{1} :count Folio noch offen|[2,*] :count Folios noch offen',
     'search_placeholder' => 'Nach Gast oder Buchungsnummer suchen…',
     'search_label' => 'Buchungen durchsuchen',
+    'clear_search' => 'Suche leeren',
     'group_booking' => 'Gruppenbuchung',
     'new_reservation' => 'Neue Buchung',
     'empty_heading' => 'Noch keine Buchungen',

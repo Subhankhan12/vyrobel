@@ -43,6 +43,7 @@ return [
     'team_members' => 'Ekip üyeleri',
     'team_of_limit' => ':members / :limit',
     'team_unlimited' => ':members · sınırsız',
+    'team_full_note' => 'Boş yer yok: planınızın sınırı :limit ve hiç kimse kaldırılmaz. Birini eklemek için Pro’ya geçin ya da bir yer boşaltın.',
     'channels' => 'Kanallar',
     'channels_connected' => ':channels bağlı',
     'adding_a_unit' => 'Birim ekleme',

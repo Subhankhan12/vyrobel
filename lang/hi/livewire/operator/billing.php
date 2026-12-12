@@ -43,6 +43,7 @@ return [
     'team_members' => 'टीम सदस्य',
     'team_of_limit' => ':limit में से :members',
     'team_unlimited' => ':members · असीमित',
+    'team_full_note' => 'कोई जगह खाली नहीं: आपके प्लान की सीमा :limit है, और किसी को कभी हटाया नहीं जाता। किसी को जोड़ने के लिए Pro पर जाएँ या एक जगह खाली करें।',
     'channels' => 'चैनल',
     'channels_connected' => ':channels कनेक्टेड',
     'adding_a_unit' => 'नया कमरा जोड़ने पर',

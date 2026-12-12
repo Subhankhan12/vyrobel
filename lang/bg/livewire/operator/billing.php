@@ -43,6 +43,7 @@ return [
     'team_members' => 'Членове на екипа',
     'team_of_limit' => ':members от :limit',
     'team_unlimited' => ':members · без ограничение',
+    'team_full_note' => 'Няма свободно място: лимитът на вашия план е :limit и никой никога не се премахва. За да добавите някого, преминете към Pro или освободете място.',
     'channels' => 'Канали',
     'channels_connected' => 'Свързани: :channels',
     'adding_a_unit' => 'Добавяне на единица',

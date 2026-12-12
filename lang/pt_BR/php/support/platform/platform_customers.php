@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Cadastro feito pelo X. O X não comprova um endereço de e-mail como o Google faz — o risco aceito de apropriação indevida. Exibida para revisão, nunca tratada automaticamente.',
     'bucket_abandoned' => 'Cadastros abandonados (mais de 30 dias)',
     'bucket_abandoned_definition' => 'Criada há mais de 30 dias, ninguém confirmou um endereço de e-mail e ninguém nunca fez login. Abra uma organização para suspendê-la e, depois, exclua-a com sua senha. Nunca se remove nada automaticamente.',
+    'bucket_abandoned_definition_auto' => 'Criada há mais de 30 dias, ninguém confirmou um endereço de e-mail e ninguém nunca fez login. A limpeza automática está ATIVADA: cada uma recebe um aviso por e-mail e é excluída 14 dias depois se ninguém fizer login. Organizações internas, bloqueadas e protegidas nunca são tocadas.',
     'status_active' => 'Ativa',
     'status_trialing' => 'Em período de teste gratuito',
     'status_suspended' => 'Suspensa',

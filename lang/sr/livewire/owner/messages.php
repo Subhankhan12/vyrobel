@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Закачи поруку',
     'start_of_conversation' => 'Почетак вашег разговора са особом :name',
     'start_of_conversation_hint' => 'Пошаљите поруку испод да бисте започели разговор.',
-    'replying_to' => 'Одговарате: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Одговарате: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Откажи одговор',
     'no_conversations_hint' => 'Користите <strong>Нова порука</strong> да контактирате управљачку компанију.',
 ];

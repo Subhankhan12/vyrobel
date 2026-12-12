@@ -43,6 +43,7 @@ return [
     'team_members' => 'Μέλη ομάδας',
     'team_of_limit' => ':members από :limit',
     'team_unlimited' => ':members · απεριόριστα',
+    'team_full_note' => 'Δεν υπάρχει ελεύθερη θέση: το όριο του πακέτου σας είναι :limit και κανείς δεν αφαιρείται ποτέ. Για να προσθέσετε κάποιον, περάστε στο Pro ή ελευθερώστε μια θέση.',
     'channels' => 'Κανάλια',
     'channels_connected' => 'Συνδεδεμένα: :channels',
     'adding_a_unit' => 'Προσθήκη μονάδας',

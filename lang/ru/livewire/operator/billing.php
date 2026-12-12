@@ -43,6 +43,7 @@ return [
     'team_members' => 'Участники команды',
     'team_of_limit' => ':members из :limit',
     'team_unlimited' => ':members · без ограничений',
+    'team_full_note' => 'Свободных мест нет: лимит вашего плана — :limit, и никто никогда не удаляется. Чтобы добавить сотрудника, перейдите на Pro или освободите место.',
     'channels' => 'Каналы',
     'channels_connected' => 'Подключено: :channels',
     'adding_a_unit' => 'Добавление номера',

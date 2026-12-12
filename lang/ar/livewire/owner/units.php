@@ -57,7 +57,7 @@ return [
     'min_stay' => 'الحد الأدنى للإقامة',
     'min_stay_aria' => 'الحد الأدنى للإقامة بالليالي للوحدة :unit',
     'nights_suffix' => 'ليلة',
-    'weekend_preview' => 'تصبح ليالي الجمعة والسبت <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / ليلة · وتبقى بقية الأيام <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'تصبح ليالي الجمعة والسبت <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / ليلة · وتبقى بقية الأيام <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'إعادة التعيين إلى :amount',
     'shared_room_type' => 'تشترك هذه الوحدة في نوع غرفة مع مخزون آخر، لذا يتولى فريقك إدارة سعرها. <a href=":url" style="color:var(--vy-accent);font-weight:500">فتح صفحة «الأسعار» ←</a>',
     'rate_by_account_owner' => 'تغيير الأسعار من صلاحية صاحب الحساب.',

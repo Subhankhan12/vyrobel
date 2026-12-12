@@ -43,6 +43,7 @@ return [
     'team_members' => 'Чланови тима',
     'team_of_limit' => ':members од :limit',
     'team_unlimited' => ':members · неограничено',
+    'team_full_note' => 'Нема слободног места: ограничење вашег плана је :limit и нико се никада не уклања. Да бисте додали некога, пређите на Pro или ослободите место.',
     'channels' => 'Канали',
     'channels_connected' => 'Повезано: :channels',
     'adding_a_unit' => 'Додавање јединице',

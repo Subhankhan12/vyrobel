@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}미결제 없음|{1}미결제 폴리오 :count건|[2,*]미결제 폴리오 :count건',
     'search_placeholder' => '고객 이름 또는 예약 번호로 검색…',
     'search_label' => '예약 검색',
+    'clear_search' => '검색 지우기',
     'group_booking' => '단체 예약',
     'new_reservation' => '새 예약',
     'empty_heading' => '아직 예약이 없습니다',

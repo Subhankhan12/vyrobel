@@ -44,7 +44,7 @@ return [
     'pin_message' => '메시지 고정',
     'start_of_conversation' => ':name님과의 대화 시작',
     'start_of_conversation_hint' => '아래에 메시지를 보내 대화를 시작하세요.',
-    'replying_to' => '답장 대상: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => '답장 대상: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => '답장 취소',
     'no_conversations_hint' => '<strong>새 메시지</strong>로 운영사에 연락하세요.',
 ];

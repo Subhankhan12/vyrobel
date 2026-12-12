@@ -57,7 +57,7 @@ return [
     'min_stay' => '最少晚數',
     'min_stay_aria' => ':unit 的最少住宿晚數',
     'nights_suffix' => '晚',
-    'weekend_preview' => '週五、週六晚調整為 <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong>/晚 · 平日維持 <span x-text="\':symbol\' + rate"></span>。',
+    'weekend_preview' => '週五、週六晚調整為 <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong>/晚 · 平日維持 <span x-text="\':symbol\' + rate"></span>。',
     'reset_to' => '重設為 :amount',
     'shared_room_type' => '此房源與其他房源共用房型，因此房價由您的代管方管理。<a href=":url" style="color:var(--vy-accent);font-weight:500">開啟「房價」頁面 →</a>',
     'rate_by_account_owner' => '房價由主要業主變更。',

@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Nachricht anheften',
     'start_of_conversation' => 'Beginn Ihrer Unterhaltung mit :name',
     'start_of_conversation_hint' => 'Senden Sie unten eine Nachricht, um die Unterhaltung zu beginnen.',
-    'replying_to' => 'Antwort an <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Antwort an <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Antwort abbrechen',
     'no_conversations_hint' => 'Über <strong>Neue Nachricht</strong> erreichen Sie Ihr Verwaltungsteam.',
 ];

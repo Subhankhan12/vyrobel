@@ -44,7 +44,7 @@ return [
     'pin_message' => 'संदेश पिन करें',
     'start_of_conversation' => ':name के साथ आपकी बातचीत की शुरुआत',
     'start_of_conversation_hint' => 'बातचीत शुरू करने के लिए नीचे संदेश भेजें।',
-    'replying_to' => '<b x-text="replyTo?.author"></b> को जवाब · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => '<b x-text="(replyTo || {}).author"></b> को जवाब · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'जवाब रद्द करें',
     'no_conversations_hint' => 'प्रबंधन कंपनी से संपर्क करने के लिए <strong>नया संदेश</strong> का इस्तेमाल करें।',
 ];

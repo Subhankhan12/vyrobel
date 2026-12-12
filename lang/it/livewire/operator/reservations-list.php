@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} nessun importo dovuto|{1} :count conto dell’ospite ancora da saldare|[2,*] :count conti degli ospiti ancora da saldare',
     'search_placeholder' => 'Cerca per ospite o riferimento…',
     'search_label' => 'Cerca prenotazioni',
+    'clear_search' => 'Azzera ricerca',
     'group_booking' => 'Prenotazione di gruppo',
     'new_reservation' => 'Nuova prenotazione',
     'empty_heading' => 'Ancora nessuna prenotazione',

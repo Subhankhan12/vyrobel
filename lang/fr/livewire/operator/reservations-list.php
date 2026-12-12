@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0} rien à régler|{1} :count folio avec un solde dû|[2,*] :count folios avec un solde dû',
     'search_placeholder' => 'Rechercher par client ou référence…',
     'search_label' => 'Rechercher des réservations',
+    'clear_search' => 'Effacer la recherche',
     'group_booking' => 'Réservation de groupe',
     'new_reservation' => 'Nouvelle réservation',
     'empty_heading' => 'Aucune réservation pour l’instant',

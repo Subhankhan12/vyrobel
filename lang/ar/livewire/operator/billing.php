@@ -43,6 +43,7 @@ return [
     'team_members' => 'أعضاء الفريق',
     'team_of_limit' => ':members من أصل :limit',
     'team_unlimited' => ':members · غير محدود',
+    'team_full_note' => 'لا يوجد مكان شاغر: حد باقتك هو :limit، ولا يُزال أي شخص أبدًا. لإضافة شخص، انتقل إلى Pro أو أفرغ مكانًا.',
     'channels' => 'قنوات البيع',
     'channels_connected' => 'مرتبطة: :channels',
     'adding_a_unit' => 'إضافة وحدة',

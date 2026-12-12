@@ -57,7 +57,7 @@ return [
     'min_stay' => '최소 숙박 기간',
     'min_stay_aria' => ':unit 객실의 최소 숙박 기간(박)',
     'nights_suffix' => '박',
-    'weekend_preview' => '금·토요일 숙박은 <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong>/박이 되고, 평일은 <span x-text="\':symbol\' + rate"></span> 그대로 유지됩니다.',
+    'weekend_preview' => '금·토요일 숙박은 <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong>/박이 되고, 평일은 <span x-text="\':symbol\' + rate"></span> 그대로 유지됩니다.',
     'reset_to' => ':amount 금액으로 재설정',
     'shared_room_type' => '이 객실은 다른 객실과 객실 유형을 공유하므로 요금은 운영사에서 관리합니다. <a href=":url" style="color:var(--vy-accent);font-weight:500">“요금” 열기 →</a>',
     'rate_by_account_owner' => '요금 변경은 대표 소유주가 합니다.',

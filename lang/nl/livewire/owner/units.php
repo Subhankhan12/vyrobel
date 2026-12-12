@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Min. verblijf',
     'min_stay_aria' => 'Minimale verblijfsduur in nachten voor :unit',
     'nights_suffix' => 'nachten',
-    'weekend_preview' => 'Vrijdag- en zaterdagnachten worden <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> per nacht · doordeweeks blijft het <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Vrijdag- en zaterdagnachten worden <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> per nacht · doordeweeks blijft het <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Terugzetten naar :amount',
     'shared_room_type' => 'Deze eenheid deelt een kamertype met andere eenheden, dus het tarief wordt beheerd door uw team. <a href=":url" style="color:var(--vy-accent);font-weight:500">Tarieven openen →</a>',
     'rate_by_account_owner' => 'Tariefwijzigingen worden door de accounthouder gedaan.',

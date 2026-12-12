@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Registo feito através do X. O X não comprova um endereço de e-mail da forma como a Google o faz — o risco de usurpação aceite. Apresentado para revisão, nunca tratado automaticamente.',
     'bucket_abandoned' => 'Registos abandonados (mais de 30 dias)',
     'bucket_abandoned_definition' => 'Criada há mais de 30 dias, ninguém confirmou um endereço de e-mail e ninguém iniciou sessão alguma vez. Abra uma organização para a suspender e, depois, elimine-a com a sua palavra-passe. Nunca é removido nada automaticamente.',
+    'bucket_abandoned_definition_auto' => 'Criada há mais de 30 dias, ninguém confirmou um endereço de e-mail e ninguém iniciou sessão alguma vez. A limpeza automática está LIGADA: cada uma recebe um aviso por e-mail e é eliminada 14 dias depois se ninguém iniciar sessão. As organizações internas, bloqueadas e protegidas nunca são tocadas.',
     'status_active' => 'Ativa',
     'status_trialing' => 'Em período de teste',
     'status_suspended' => 'Suspensa',

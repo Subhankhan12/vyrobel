@@ -43,6 +43,7 @@ return [
     'team_members' => 'Członkowie zespołu',
     'team_of_limit' => ':members z :limit',
     'team_unlimited' => ':members · bez limitu',
+    'team_full_note' => 'Brak wolnego miejsca: limit Państwa planu to :limit i nikt nigdy nie jest usuwany. Aby dodać kogoś, proszę przejść na Pro lub zwolnić miejsce.',
     'channels' => 'Kanały',
     'channels_connected' => 'Połączone: :channels',
     'adding_a_unit' => 'Dodanie jednostki',

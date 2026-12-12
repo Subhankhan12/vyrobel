@@ -43,6 +43,7 @@ return [
     'team_members' => 'გუნდის წევრები',
     'team_of_limit' => ':members / :limit',
     'team_unlimited' => ':members · შეუზღუდავი',
+    'team_full_note' => 'თავისუფალი ადგილი არ არის: თქვენი ტარიფის ლიმიტია :limit და არავინ არასდროს იშლება. ვინმეს დასამატებლად გადადით Pro-ზე ან გაათავისუფლეთ ადგილი.',
     'channels' => 'არხები',
     'channels_connected' => 'დაკავშირებულია: :channels',
     'adding_a_unit' => 'ერთეულის დამატება',

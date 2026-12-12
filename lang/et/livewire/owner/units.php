@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Min ööd',
     'min_stay_aria' => 'Minimaalne ööde arv: :unit',
     'nights_suffix' => 'ööd',
-    'weekend_preview' => 'Reede- ja laupäevaöö hind on <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / öö · pühapäeva–neljapäevaöö hind jääb <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Reede- ja laupäevaöö hind on <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / öö · pühapäeva–neljapäevaöö hind jääb <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Lähtesta väärtusele :amount',
     'shared_room_type' => 'See majutusüksus jagab toatüüpi teiste majutusüksustega, seega selle hinda haldab teie haldusettevõte. <a href=":url" style="color:var(--vy-accent);font-weight:500">Ava hinnad →</a>',
     'rate_by_account_owner' => 'Hindu muudab peamine omanik.',

@@ -43,6 +43,7 @@ return [
     'team_members' => 'Membri ai echipei',
     'team_of_limit' => ':members din :limit',
     'team_unlimited' => ':members · nelimitat',
+    'team_full_note' => 'Niciun loc liber: limita planului dumneavoastră este :limit și nimeni nu este eliminat vreodată. Pentru a adăuga pe cineva, treceți la Pro sau eliberați un loc.',
     'channels' => 'Canale',
     'channels_connected' => 'Conectate: :channels',
     'adding_a_unit' => 'Adăugarea unei unități',

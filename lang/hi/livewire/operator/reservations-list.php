@@ -13,6 +13,7 @@ return [
     'folios_owing' => '{0}कुछ बकाया नहीं|{1}:count फ़ोलियो पर अब भी बकाया|[2,*]:count फ़ोलियो पर अब भी बकाया',
     'search_placeholder' => 'मेहमान या बुकिंग नंबर से खोजें…',
     'search_label' => 'बुकिंग खोजें',
+    'clear_search' => 'खोज साफ़ करें',
     'group_booking' => 'ग्रुप बुकिंग',
     'new_reservation' => 'नई बुकिंग',
     'empty_heading' => 'अभी कोई बुकिंग नहीं',

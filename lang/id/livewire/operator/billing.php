@@ -43,6 +43,7 @@ return [
     'team_members' => 'Anggota tim',
     'team_of_limit' => ':members dari :limit',
     'team_unlimited' => ':members · tanpa batas',
+    'team_full_note' => 'Tidak ada tempat kosong: batas paket Anda adalah :limit, dan tidak ada yang pernah dihapus. Untuk menambahkan seseorang, beralih ke Pro atau kosongkan satu tempat.',
     'channels' => 'Saluran',
     'channels_connected' => ':channels terhubung',
     'adding_a_unit' => 'Penambahan unit',

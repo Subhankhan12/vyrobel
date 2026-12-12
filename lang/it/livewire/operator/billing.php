@@ -43,6 +43,7 @@ return [
     'team_members' => 'Membri del team',
     'team_of_limit' => ':members su :limit',
     'team_unlimited' => ':members · illimitati',
+    'team_full_note' => 'Nessun posto libero: il limite del Suo piano è :limit e nessuno viene mai rimosso. Per aggiungere qualcuno, passi a Pro oppure liberi un posto.',
     'channels' => 'Canali',
     'channels_connected' => 'Connessi: :channels',
     'adding_a_unit' => 'Aggiunta di un’unità',

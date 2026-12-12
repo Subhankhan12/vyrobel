@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Kinnita sõnum',
     'start_of_conversation' => 'Teie vestluse algus töötajaga :name',
     'start_of_conversation_hint' => 'Vestluse alustamiseks saatke allpool sõnum.',
-    'replying_to' => 'Vastamine: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Vastamine: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Tühista vastus',
     'no_conversations_hint' => 'Haldusettevõtte poole pöördumiseks kasutage nuppu <strong>Uus sõnum</strong>.',
 ];

@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Số đêm tối thiểu',
     'min_stay_aria' => 'Số đêm tối thiểu của căn :unit',
     'nights_suffix' => 'đêm',
-    'weekend_preview' => 'Đêm T6 & T7 thành <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / đêm · ngày thường giữ nguyên <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Đêm T6 & T7 thành <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / đêm · ngày thường giữ nguyên <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Đặt lại về :amount',
     'shared_room_type' => 'Căn này dùng chung loại phòng với các căn khác trong kho phòng, nên giá do đơn vị quản lý thiết lập. <a href=":url" style="color:var(--vy-accent);font-weight:500">Mở trang “Giá” →</a>',
     'rate_by_account_owner' => 'Thay đổi giá do chủ tài khoản thực hiện.',

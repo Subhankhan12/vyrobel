@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Min. konaklama',
     'min_stay_aria' => ':unit için gece cinsinden minimum konaklama',
     'nights_suffix' => 'gece',
-    'weekend_preview' => 'Cuma ve cumartesi geceleri <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / gece olur · hafta içi <span x-text="\':symbol\' + rate"></span> olarak kalır.',
+    'weekend_preview' => 'Cuma ve cumartesi geceleri <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / gece olur · hafta içi <span x-text="\':symbol\' + rate"></span> olarak kalır.',
     'reset_to' => ':amount tutarına sıfırla',
     'shared_room_type' => 'Bu birim bir oda tipini başka envanterle paylaştığından fiyatı ekibiniz tarafından yönetilir. <a href=":url" style="color:var(--vy-accent);font-weight:500">Fiyatları aç →</a>',
     'rate_by_account_owner' => 'Fiyat değişikliklerini hesap sahibi yapar.',

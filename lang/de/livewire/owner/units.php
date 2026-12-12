@@ -57,7 +57,7 @@ return [
     'min_stay' => 'Mindestaufenthalt',
     'min_stay_aria' => 'Mindestaufenthalt in Nächten für :unit',
     'nights_suffix' => 'Nächte',
-    'weekend_preview' => 'Nächte am Fr & Sa kosten dann <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / Nacht · unter der Woche bleibt es bei <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Nächte am Fr & Sa kosten dann <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / Nacht · unter der Woche bleibt es bei <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Auf :amount zurücksetzen',
     'shared_room_type' => 'Diese Einheit teilt sich eine Zimmerkategorie mit anderen Einheiten, daher wird ihr Preis von Ihrem Team verwaltet. <a href=":url" style="color:var(--vy-accent);font-weight:500">Preise öffnen →</a>',
     'rate_by_account_owner' => 'Preisänderungen nimmt der Kontoinhaber vor.',

@@ -43,6 +43,7 @@ return [
     'team_members' => 'Membres de l’équipe',
     'team_of_limit' => ':members sur :limit',
     'team_unlimited' => ':members · illimité',
+    'team_full_note' => 'Aucune place libre : votre formule est limitée à :limit, et personne n’est jamais retiré. Pour ajouter quelqu’un, passez à Pro ou libérez une place.',
     'channels' => 'Canaux',
     'channels_connected' => 'connectés : :channels',
     'adding_a_unit' => 'Ajout d’une unité',

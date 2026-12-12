@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'X üzerinden kaydoldu. X, bir e-posta adresini Google gibi doğrulamaz — kabul edilmiş ad kapma (squatting) riski. İnceleme için gösterilir, asla otomatik olarak işlem yapılmaz.',
     'bucket_abandoned' => 'Terk edilmiş kayıtlar (30+ gün)',
     'bucket_abandoned_definition' => '30 günden daha uzun süre önce oluşturuldu, hiç kimse e-posta adresini doğrulamadı ve hiç kimse hiçbir zaman oturum açmadı. Askıya almak için birini açın, ardından şifrenizle silin. Hiçbir şey asla otomatik olarak kaldırılmaz.',
+    'bucket_abandoned_definition_auto' => '30 günden daha uzun süre önce oluşturuldu, hiç kimse e-posta adresini doğrulamadı ve hiç kimse hiçbir zaman oturum açmadı. Otomatik temizleme AÇIK: her birine e-postayla bir uyarı gönderilir ve kimse oturum açmazsa 14 gün sonra silinir. Dahili, kilitli ve korumalı kuruluşlara asla dokunulmaz.',
     'status_active' => 'Aktif',
     'status_trialing' => 'Ücretsiz denemede',
     'status_suspended' => 'Askıya alındı',

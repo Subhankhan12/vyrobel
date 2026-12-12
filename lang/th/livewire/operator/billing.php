@@ -43,6 +43,7 @@ return [
     'team_members' => 'สมาชิกทีม',
     'team_of_limit' => ':members จาก :limit',
     'team_unlimited' => ':members · ไม่จำกัด',
+    'team_full_note' => 'ไม่มีที่ว่าง: แผนของคุณจำกัดไว้ที่ :limit และไม่มีใครถูกนำออก หากต้องการเพิ่มคน ให้เปลี่ยนเป็น Pro หรือทำให้มีที่ว่าง',
     'channels' => 'ช่องทางขาย',
     'channels_connected' => 'เชื่อมต่อแล้ว :channels ช่องทาง',
     'adding_a_unit' => 'การเพิ่มห้องพัก',

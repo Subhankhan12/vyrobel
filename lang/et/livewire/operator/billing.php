@@ -43,6 +43,7 @@ return [
     'team_members' => 'Meeskonnaliikmed',
     'team_of_limit' => ':members / :limit',
     'team_unlimited' => ':members · piiramatu',
+    'team_full_note' => 'Vaba kohta pole: teie plaani piirang on :limit ja kedagi ei eemaldata kunagi. Kellegi lisamiseks minge üle Pro plaanile või vabastage koht.',
     'channels' => 'Müügikanalid',
     'channels_connected' => 'Ühendatud: :channels',
     'adding_a_unit' => 'Majutusüksuse lisamine',

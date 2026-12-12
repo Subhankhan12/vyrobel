@@ -44,7 +44,7 @@ return [
     'pin_message' => 'Mesajı sabitle',
     'start_of_conversation' => ':name ile konuşmanızın başlangıcı',
     'start_of_conversation_hint' => 'Konuşmayı başlatmak için aşağıdan bir mesaj gönderin.',
-    'replying_to' => 'Yanıtlanan: <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Yanıtlanan: <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Yanıtlamaktan vazgeç',
     'no_conversations_hint' => 'Yönetim ekibinize ulaşmak için <strong>Yeni mesaj</strong> seçeneğini kullanın.',
 ];

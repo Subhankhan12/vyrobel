@@ -44,7 +44,7 @@ return [
     'pin_message' => 'ปักหมุดข้อความ',
     'start_of_conversation' => 'จุดเริ่มต้นการสนทนากับ :name',
     'start_of_conversation_hint' => 'ส่งข้อความด้านล่างเพื่อเริ่มการสนทนา',
-    'replying_to' => 'กำลังตอบกลับ <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'กำลังตอบกลับ <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'ยกเลิกการตอบกลับ',
     'no_conversations_hint' => 'ใช้ปุ่ม <strong>ข้อความใหม่</strong> เพื่อติดต่อผู้บริหารจัดการ',
 ];
