@@ -148,7 +148,7 @@
                                     <tr role="row">
                                         <th class="vy-gl-check" x-show="selectMode" x-cloak role="columnheader">
                                             <input type="checkbox" aria-label="{{ __('livewire/operator/guests-list.select_page') }}"
-                                                   :checked="allOnPage()" x-effect="$el.indeterminate = someOnPage()" @change="selectPage($event.target.checked)">
+                                                   :checked="allOnPage()" x-effect="$indeterminate($el, someOnPage())" @change="selectPage($event.target.checked)">
                                         </th>
                                         <th aria-sort="{{ $sorts['name']['aria'] }}" role="columnheader">
                                             <a class="vy-gl-sort {{ $sorts['name']['active'] ? 'is-on is-'.$sorts['name']['dir'] : '' }}" href="{{ $sorts['name']['href'] }}" data-gl-key="sort-name">{{ __('livewire/operator/guests-list.col_guest') }}<span class="vy-gl-arrow" aria-hidden="true"></span></a>
@@ -280,7 +280,7 @@
                  the card's blur and its entrance transform would otherwise become the box a fixed menu is placed in. ── --}}
             <div class="vy-gl-menu" id="vy-gl-menu" x-ref="menu" x-show="menu.open" x-cloak :class="menu.up && 'is-up'"
                  :style="{ top: menu.y + 'px', left: menu.x + 'px' }"
-                 @click.outside="if (! $event.target.closest('.vy-gl-more')) closeMenu(false)" @keydown.escape.prevent.stop="closeMenu(true)" @focusout="leaveMenu($event)">
+                 @click.outside="! $event.target.closest('.vy-gl-more') && closeMenu(false)" @keydown.escape.prevent.stop="closeMenu(true)" @focusout="leaveMenu($event)">
                 <a class="vy-gl-menu-item" :href="menu.row ? menu.row.profile : '#'">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
                     {{ __('livewire/operator/guests-list.open_profile') }}
@@ -298,11 +298,11 @@
 
             {{-- ── The bulk bar — select mode, one or more selected ───────────────────────────────────── --}}
             <div class="vy-gl-bulk" x-show="selectMode && count()" x-cloak x-transition role="region" aria-label="{{ __('livewire/operator/guests-list.bulk_label') }}">
-                <span class="vy-gl-bulk-count" x-html="counts.selected[count()]"></span>
+                <span class="vy-gl-bulk-count"><span x-text="counts.selected[count()].before"></span><strong x-text="count()"></strong><span x-text="counts.selected[count()].after"></span></span>
                 <button type="button" class="vy-gl-bulk-clear" @click="clear()">{{ __('common.clear') }}</button>
                 <span class="vy-gl-bulk-sep" aria-hidden="true"></span>
                 @can('guests.manage')
-                    <button type="button" class="vy-gl-bulk-act" @click="msgOpen = true; marketing = false">{{ __('livewire/operator/guests-list.bulk_message') }}</button>
+                    <button type="button" class="vy-gl-bulk-act" @click="$all(msgOpen = true, marketing = false)">{{ __('livewire/operator/guests-list.bulk_message') }}</button>
                     <button type="button" class="vy-gl-bulk-act" @click="tagOpen = true">{{ __('livewire/operator/guests-list.add_tag') }}</button>
                 @endcan
                 {{-- Export — a real audited CSV download of exactly what this reader can already see --}}
@@ -311,7 +311,7 @@
                     <template x-for="id in ids()" :key="id"><input type="hidden" name="ids[]" :value="id"></template>
                     <button type="submit" class="vy-gl-bulk-act">{{ __('common.export') }}</button>
                 </form>
-                <button type="button" class="vy-gl-bulk-act is-danger" @click="delOpen = true; bulkTyped = ''">{{ __('livewire/operator/guests-list.bulk_erase') }}</button>
+                <button type="button" class="vy-gl-bulk-act is-danger" @click="$all(delOpen = true, bulkTyped = '')">{{ __('livewire/operator/guests-list.bulk_erase') }}</button>
             </div>
 
             {{-- ── MESSAGE (bulk) ────────────────────────────────────────────────────────────────────── --}}
@@ -489,7 +489,7 @@
                      shown here, and `keep_preferences` tells the server to leave them as they are. Comes back to this list. ── --}}
                 <div class="vy-modal-backdrop" x-cloak x-show="editOpen" x-transition.opacity @keydown.escape.window="editOpen = false" @click.self="editOpen = false">
                     <div class="vy-modal vy-modal-card vy-modal--wide" x-show="editOpen" x-transition role="dialog" aria-modal="true" aria-labelledby="vy-gl-edit-t" tabindex="-1" x-trap.noscroll="editOpen">
-                        <form method="POST" :action="link(urls.edit, edit.id)" data-guard-submit @submit="$refs.rqEdit.value = location.search.slice(1)">
+                        <form method="POST" :action="link(urls.edit, edit.id)" data-guard-submit @submit="$setValue($refs.rqEdit, $queryString())">
                             @csrf
                             <input type="hidden" name="return" value="list">
                             <input type="hidden" name="return_query" value="" x-ref="rqEdit">
@@ -546,7 +546,7 @@
                 {{-- ── ERASE (one guest, from its row) — typed ERASE, checked here as you type and again on the server ── --}}
                 <div class="vy-modal-backdrop" x-cloak x-show="eraseOpen" x-transition.opacity @keydown.escape.window="eraseOpen = false" @click.self="eraseOpen = false">
                     <div class="vy-modal vy-modal-card" x-show="eraseOpen" x-transition role="dialog" aria-modal="true" aria-labelledby="vy-gl-erase-t" tabindex="-1" x-trap.noscroll="eraseOpen">
-                        <form method="POST" :action="link(urls.erase, erase.id)" data-guard-submit @submit="$refs.rqErase.value = location.search.slice(1)">
+                        <form method="POST" :action="link(urls.erase, erase.id)" data-guard-submit @submit="$setValue($refs.rqErase, $queryString())">
                             @csrf
                             <input type="hidden" name="return" value="list">
                             <input type="hidden" name="return_query" value="" x-ref="rqErase">
@@ -555,7 +555,7 @@
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
                                 </span>
                                 <div class="vy-gl-head-text">
-                                    <h3 class="vy-modal-title" id="vy-gl-erase-t" x-text="@js(__('livewire/operator/guests-list.erase_named', ['name' => ':name'])).replace(':name', () => erase.name)"></h3>
+                                    <h3 class="vy-modal-title" id="vy-gl-erase-t" x-text="$fill(@js(__('livewire/operator/guests-list.erase_named', ['name' => ':name'])), { name: erase.name })"></h3>
                                     <p class="vy-modal-sub">{{ __('livewire/operator/guests-list.erase_sub') }}</p>
                                 </div>
                                 <button type="button" class="vy-modal-x" @click="eraseOpen = false" aria-label="{{ __('common.close') }}">
@@ -589,7 +589,11 @@
         // is of the rows on one page (the list script clears it on every page change), so 0 … the largest page size.
         $vyCountTexts = ['selected' => [], 'message_title' => [], 'send_button' => [], 'tag_title' => [], 'erase_title' => [], 'erase_button' => []];
         foreach (range(0, max(\App\Support\Guest\GuestListParams::PER_PAGE_OPTIONS)) as $n) {
-            $vyCountTexts['selected'][$n] = trans_choice('livewire/operator/guests-list.bulk_selected', $n, ['count' => $n]);
+            // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — the CSP build refuses x-html, and this sentence bolds its number: it is split, here, into
+            //    the words before and after the number (each shown as plain text) — the order each language chose is kept
+            $vySel = trans_choice('livewire/operator/guests-list.bulk_selected', $n, ['count' => '§N§']);
+            [$vyBefore, $vyAfter] = array_pad(explode('§N§', strip_tags($vySel), 2), 2, '');
+            $vyCountTexts['selected'][$n] = ['before' => $vyBefore, 'after' => $vyAfter];
             $vyCountTexts['message_title'][$n] = trans_choice('livewire/operator/guests-list.message_title', $n, ['count' => $n]);
             $vyCountTexts['send_button'][$n] = trans_choice('livewire/operator/guests-list.send_button', $n, ['count' => $n]);
             $vyCountTexts['tag_title'][$n] = trans_choice('livewire/operator/guests-list.tag_title', $n, ['count' => $n]);

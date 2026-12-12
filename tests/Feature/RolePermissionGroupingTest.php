@@ -2,9 +2,9 @@
 
 use App\Models\User;
 use App\Services\RolePermissionService;
+use App\Support\View\JsLiteral;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Js;
 use Spatie\Permission\PermissionRegistrar;
 
 uses(RefreshDatabase::class);
@@ -111,11 +111,10 @@ it('renders the domain headings on the roles page', function () {
     foreach (['Operations', 'Guests', 'Finance'] as $domain) {
         $response->assertSee($domain, false);
     }
-    // ⚠️ DERIVED, NOT HAND-ESCAPED. `Js::from` writes the ampersand as a unicode escape and then escapes
-    // THAT backslash again for its JSON.parse('…') wrapper, so "System & access" reaches the page as a
-    // doubled-backslash sequence. Two attempts to type that needle by hand missed it silently; computing it
-    // the same way the view does cannot drift.
-    $response->assertSee((string) Js::from(RolePermissionService::DOMAIN_ORDER), false);
+    // ⚠️ DERIVED, NOT HAND-ESCAPED. `@js` writes the ampersand as a unicode escape, so "System & access" never reaches
+    // the page as typed. Two attempts to type that needle by hand missed it silently; computing it the same way the view
+    // does cannot drift. (2026-12-12: `@js` is JsLiteral — a literal Alpine's CSP build reads, no JSON.parse wrapper.)
+    $response->assertSee((string) JsLiteral::from(RolePermissionService::DOMAIN_ORDER), false);
 
     // … and so is every permission key, still one-to-one with its own label.
     $content = $response->getContent();

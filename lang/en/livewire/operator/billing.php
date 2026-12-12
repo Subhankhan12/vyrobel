@@ -48,6 +48,7 @@ return [
     'team_members' => 'Team members',
     'team_of_limit' => ':members of :limit',
     'team_unlimited' => ':members · unlimited',
+    'team_full_note' => 'No free place: your plan’s limit is :limit, and nobody is ever removed. To add someone, move to Pro or free a place.',
     'channels' => 'Channels',
     'channels_connected' => ':channels connected',
     'adding_a_unit' => 'Adding a unit',

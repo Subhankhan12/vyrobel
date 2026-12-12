@@ -124,31 +124,7 @@
             $jsDateLocale = app()->getLocale() === 'en' ? 'en-GB' : \App\Support\I18n\Locales::dateTag();
         @endphp
         <div
-            x-data="{
-                selecting:false, selStart:null, selEnd:null,
-                reason:@js($reasons[0]), note:'', repeat:false, freq:'weekly', count:4, max:{{ $maxOccurrences }},
-                nightsText:@js($nightsTexts), summaries:@js($repeatSummaries),
-                get lo(){ return this.selStart===null?null:(this.selStart<=this.selEnd?this.selStart:this.selEnd); },
-                get hi(){ return this.selStart===null?null:(this.selStart>=this.selEnd?this.selStart:this.selEnd); },
-                get hasSel(){ return this.selStart!==null; },
-                get nights(){ if(this.selStart===null) return 0; return Math.round((new Date(this.hi)-new Date(this.lo))/86400000)+1; },
-                inSel(d){ return this.hasSel && d>=this.lo && d<=this.hi; },
-                startSel(d){ this.selecting=true; this.selStart=d; this.selEnd=d; },
-                overSel(d){ if(this.selecting) this.selEnd=d; },
-                endSel(){ this.selecting=false; },
-                // KEYBOARD path. The drag above is mousedown+mouseenter, which a keyboard can never produce,
-                // so Enter/Space on a day lands here instead: the first press anchors, the second extends to
-                // a range, a third starts over. Bound so it fires only when the click carries no pointer detail, which is true ONLY for a
-                // keyboard-activated click — so mouse behaviour is left exactly as designed.
-                pickSel(d){ if(this.selStart===null || this.selEnd!==this.selStart){ this.selStart=d; this.selEnd=d; } else { this.selEnd=d; } },
-                reset(){ this.selecting=false; this.selStart=null; this.selEnd=null; this.repeat=false; },
-                fmt(d,y){ return new Date(d+'T00:00:00').toLocaleDateString(@js($jsDateLocale), y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}); },
-                get selRangeText(){ if(!this.hasSel) return ''; return this.lo===this.hi ? this.fmt(this.hi,true) : @js(__('livewire/owner/block-calendar.date_range')).replace(':start', this.fmt(this.lo,false)).replace(':end', this.fmt(this.hi,true)); },
-                get repeatSummary(){ return (this.summaries[this.freq] || {})[this.count] || ''; },
-                dec(){ if(this.count>2) this.count--; },
-                inc(){ if(this.count<this.max) this.count++; },
-                doBlock(){ this.$refs.blockForm.submit(); }
-            }"
+            x-data="vyOwnerBlockCal(@js(['v1' => $reasons[0], 'v2' => $nightsTexts, 'v3' => $repeatSummaries, 'v4' => $jsDateLocale, 'v5' => __('livewire/owner/block-calendar.date_range'), 'v6' => $maxOccurrences]))"
             @mouseup.window="endSel()"
         >
             {{-- Toolbar — unit switcher + month nav (GET so the owner middleware re-runs; #20) --}}
@@ -341,7 +317,7 @@
 
         {{-- Toast + Undo (real — Undo releases what was just created) --}}
         @if (session('block_notice'))
-            <div class="vy-cal-toast" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 7000)">
+            <div class="vy-cal-toast" x-data="{ show: true }" x-show="show" x-init="$hideLater($data, 'show', 7000)">
                 <span>{{ session('block_notice') }}</span>
                 @if (session('block_undo_block'))
                     <form method="POST" action="{{ route('owner.calendar.release', session('block_undo_block')) }}">
@@ -359,7 +335,7 @@
             </div>
         @endif
         @if (session('block_error'))
-            <div class="vy-cal-toast vy-cal-toast--error" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 7000)">
+            <div class="vy-cal-toast vy-cal-toast--error" x-data="{ show: true }" x-show="show" x-init="$hideLater($data, 'show', 7000)">
                 <span>{{ session('block_error') }}</span>
             </div>
         @endif

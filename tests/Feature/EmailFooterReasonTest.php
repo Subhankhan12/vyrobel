@@ -121,6 +121,8 @@ it('⚠️ every template extending the layout resolves to a TRUE reason — the
         'waitlist-notification' => 'waitlist',
         // Release 2 · A7 — to the people who manage billing, about their own workspace's subscription.
         'subscription-payment-failed' => 'account',
+        // 2026-12-12 (D-ABANDONED-AUTOPURGE) — to the people of a workspace nobody set up, about their own workspace's deletion.
+        'abandoned-signup-warning' => 'account',
         // Deliberately undeclared → the generic-true line: `notification` carries any feed event, and `winback`
         // is pure marketing which supplies its own footer.
         // ⚠️ `operator-guest-message` is NOT undeclared. It is a property writing to a guest about their stay, so

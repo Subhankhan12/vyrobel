@@ -72,7 +72,8 @@ return [
         'id' => 'OL2-M8',
         'name' => 'the owner reply composer\'s file input is no longer checked in the browser',
         'file' => 'resources/views/livewire/owner/messages.blade.php',
-        'old' => 'x-ref="file" style="display:none" @change="fileError = vyOwnerFileCheck($refs.file, cfg); if (fileError) $refs.file.value = \'\'; files = $refs.file.files.length">',
+        // 2026-12-12 (D-VY28-UNSAFE-EVAL): the check, the clearing and the count are one magic call ($ownerFilePick) now
+        'old' => 'x-ref="file" style="display:none" @change="$ownerFilePick($refs.file, cfg, $data)">',
         'new' => 'x-ref="file" style="display:none" @change="files = $refs.file.files.length">',
         'tests' => [['file' => 'tests/Feature/OwnerComposerPrecheckTest.php']],
     ],

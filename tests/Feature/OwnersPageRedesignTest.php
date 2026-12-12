@@ -248,5 +248,8 @@ it('⚠️ exports the view on screen — the Export link takes the address of a
     expect($export)->not->toBeNull()
         ->and($export->getAttribute('href'))->toBe(route('app.owners.export', ['sort' => 'units']))
         ->and($export->getAttribute('data-export-base'))->toBe(route('app.owners.export'))
-        ->and($export->getAttribute('x-on:click'))->toContain('location.search');
+        ->and($export->getAttribute('x-on:click'))->toBe('$withQuery($el)')
+        // (2026-12-12, D-VY28-UNSAFE-EVAL: the shared magic, since Alpine's CSP build refuses `location` in an attribute)
+        ->and(file_get_contents(resource_path('views/components/vy-alpine.blade.php')))
+        ->toContain('a.href = (a.dataset.exportBase || a.href) + window.location.search');
 });

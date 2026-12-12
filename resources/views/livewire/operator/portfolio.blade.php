@@ -148,7 +148,7 @@
                                 @endif
                                 @if ($canManage)
                                     <button type="button" class="vy-btn vy-btn--ghost"
-                                        @click="editing = {{ \Illuminate\Support\Js::from(['id' => $p['id'], 'name' => $p['name'], 'type' => $p['type'], 'timezone' => $p['timezone'], 'status' => ($p['status']['code'] === 'inactive' ? 'inactive' : 'active')]) }}; editOpen = true">{{ __('common.edit') }}</button>
+                                        @click="$all(editing = {{ \App\Support\View\JsLiteral::from(['id' => $p['id'], 'name' => $p['name'], 'type' => $p['type'], 'timezone' => $p['timezone'], 'status' => ($p['status']['code'] === 'inactive' ? 'inactive' : 'active')]) }}, editOpen = true)">{{ __('common.edit') }}</button>
                                     @if ($p['removal']['scheduled'])
                                         @if (! $readOnly)
                                             <form method="POST" action="{{ route('app.portfolio.keep', $p['id']) }}">
@@ -374,7 +374,7 @@
                             </div>
                             <div class="vy-modal-foot">
                                 <button type="button" class="vy-btn vy-btn--ghost" @click="removing = null">{{ __('common.close') }}</button>
-                                <button type="button" class="vy-btn vy-btn--accent" @click="removing = null; addOpen = true">{{ __('livewire/operator/portfolio.add_a_property_button') }}</button>
+                                <button type="button" class="vy-btn vy-btn--accent" @click="$all(removing = null, addOpen = true)">{{ __('livewire/operator/portfolio.add_a_property_button') }}</button>
                             </div>
                         @else
                             <form method="POST" action="{{ route('app.portfolio.remove', $p['id']) }}">

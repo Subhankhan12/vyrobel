@@ -14,7 +14,7 @@
     <tr>
         <td align="center">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600"
-                   style="width:600px;max-width:600px;background:#FFFFFF;border-radius:14px;padding:28px 30px;">
+                   style="width:100%;max-width:600px;background:#FFFFFF;border-radius:14px;padding:28px 30px;">
                 <tr>
                     <td style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#5F5853;padding-bottom:6px;">
                         {{ __('emails/marketing-contact.eyebrow') }}

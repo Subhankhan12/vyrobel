@@ -33,7 +33,8 @@ it('is included by every shell that carries the shared theme — the error pages
 
     expect($shells->count())->toBeGreaterThanOrEqual(15);   // operator, owner, guest, admin, public, auth, onboarding, billing, oauth …
     foreach ($shells as $file) {
-        Assert::assertStringContainsString('<x-vy-selects />', (string) file_get_contents($file), basename($file).' lacks the select engine');
+        // (2026-12-12: the guest and public shells pass `:alpine="false"` — they load no Alpine, so they carry no Alpine helpers)
+        Assert::assertMatchesRegularExpression('~<x-vy-selects(?: :alpine="false")? />~', (string) file_get_contents($file), basename($file).' lacks the select engine');
     }
 });
 

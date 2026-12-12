@@ -491,7 +491,8 @@ return [
     [
         'id' => 'CB-M57',
         'name' => 'L4 — Escape in the Apply view closes the whole booking and forgets the name',
-        'file' => 'resources/views/livewire/operator/partials/rack-new-reservation.blade.php',
+        // 2026-12-12 (D-VY28-UNSAFE-EVAL): the dialog's code is the shared vyRackNew component now
+        'file' => 'resources/views/components/vy-alpine.blade.php',
         'old' => 'close() { if (this.confirmSeason) { this.closeSeason(); return; } this.open = false;',
         'new' => 'close() { this.open = false;',
         'tests' => [['file' => $test, 'filter' => 'steps back from the Apply view']],

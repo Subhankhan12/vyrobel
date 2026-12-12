@@ -149,7 +149,7 @@
                                             @if ($canManage)
                                                 <th class="vy-gl-check" x-show="selectMode" x-cloak>
                                                     <input type="checkbox" aria-label="{{ __('livewire/maintenance-list.select_page') }}"
-                                                           :checked="allOnPage()" x-effect="$el.indeterminate = someOnPage()" @change="selectPage($event.target.checked)">
+                                                           :checked="allOnPage()" x-effect="$indeterminate($el, someOnPage())" @change="selectPage($event.target.checked)">
                                                 </th>
                                             @endif
                                             <th>{{ __('livewire/maintenance-list.col_work_order') }}</th>
@@ -580,7 +580,7 @@
                                             <div class="vy-mt-sale">
                                                 <label class="vy-gl-switch">
                                                     <input type="checkbox" name="notify" value="1" x-model="notify">
-                                                    <span class="vy-gl-track" aria-hidden="true"></span><span class="vy-gl-switch-text"><strong>{{ __('livewire/maintenance-list.notify_front_desk') }}</strong><span x-text="@js(__('livewire/maintenance-list.notify_hint')).replace(':name', () => resolve.reporter)"></span></span>
+                                                    <span class="vy-gl-track" aria-hidden="true"></span><span class="vy-gl-switch-text"><strong>{{ __('livewire/maintenance-list.notify_front_desk') }}</strong><span x-text="$fill(@js(__('livewire/maintenance-list.notify_hint')), { name: resolve.reporter })"></span></span>
                                                 </label>
                                             </div>
                                         </template>
@@ -589,7 +589,7 @@
                                                 <input type="hidden" name="return_to_sale" :value="ret ? '1' : '0'">
                                                 <label class="vy-gl-switch">
                                                     <input type="checkbox" x-model="ret">
-                                                    <span class="vy-gl-track" aria-hidden="true"></span><span class="vy-gl-switch-text"><strong x-text="@js(__('livewire/maintenance-list.back_on_sale')).replace(':unit', () => resolve.unit)"></strong><span x-text="ret ? @js(__('livewire/maintenance-list.back_on_sale_yes')) : @js(__('livewire/maintenance-list.back_on_sale_no'))"></span></span>
+                                                    <span class="vy-gl-track" aria-hidden="true"></span><span class="vy-gl-switch-text"><strong x-text="$fill(@js(__('livewire/maintenance-list.back_on_sale')), { unit: resolve.unit })"></strong><span x-text="ret ? @js(__('livewire/maintenance-list.back_on_sale_yes')) : @js(__('livewire/maintenance-list.back_on_sale_no'))"></span></span>
                                                 </label>
                                             </div>
                                         </template>
@@ -627,7 +627,7 @@
                                 <ul class="vy-mt-facts-list">
                                     <li>{{ __('livewire/maintenance-list.cancel_fact_kept') }}</li>
                                     <li>{{ __('livewire/maintenance-list.cancel_fact_no_cost') }}</li>
-                                    <li x-show="cancel.oos" x-text="@js(__('livewire/maintenance-list.cancel_fact_sale')).replace(':unit', () => cancel.unit)"></li>
+                                    <li x-show="cancel.oos" x-text="$fill(@js(__('livewire/maintenance-list.cancel_fact_sale')), { unit: cancel.unit })"></li>
                                 </ul>
                             </div>
                             <div class="vy-modal-foot">
@@ -662,7 +662,7 @@
                                     </template>
                                 </ol>
                                 <div class="vy-mt-tags">
-                                    <span class="vy-mt-prio" :class="'is-' + detail.priority" x-text="@js(__('livewire/maintenance-list.priority_tag')).replace(':priority', () => detail.priority_label)"></span>
+                                    <span class="vy-mt-prio" :class="'is-' + detail.priority" x-text="$fill(@js(__('livewire/maintenance-list.priority_tag')), { priority: detail.priority_label })"></span>
                                     <span class="vy-tag" :class="'tone-' + detail.status_meta.tone"><span class="vy-dot"></span><span x-text="detail.status_meta.label"></span></span>
                                     <template x-if="detail.oos"><span class="vy-tag tone-risk"><span class="vy-dot"></span>{{ __('livewire/maintenance-list.out_of_order') }}</span></template>
                                 </div>
@@ -676,14 +676,14 @@
                                         <div><dt>{{ __('livewire/maintenance-list.resolved') }}</dt><dd x-text="detail.resolved"></dd></div>
                                     </template>
                                     <template x-if="detail.cost">
-                                        <div><dt>{{ __('livewire/maintenance-list.cost') }}</dt><dd><span x-text="detail.cost"></span> <span class="vy-mt-muted" x-text="detail.labor ? @js(__('livewire/maintenance-list.cost_breakdown')).replace(':parts', () => (detail.parts_cost || '0')).replace(':labor', () => detail.labor) : ''"></span></dd></div>
+                                        <div><dt>{{ __('livewire/maintenance-list.cost') }}</dt><dd><span x-text="detail.cost"></span> <span class="vy-mt-muted" x-text="detail.labor ? $fill(@js(__('livewire/maintenance-list.cost_breakdown')), { parts: (detail.parts_cost || '0'), labor: detail.labor }) : ''"></span></dd></div>
                                     </template>
                                 </dl>
                                 <template x-if="detail.description">
                                     <p class="vy-mt-desc" x-text="detail.description"></p>
                                 </template>
                                 <template x-if="detail.awaiting_parts">
-                                    <p class="vy-mt-part"><span x-text="(detail.part_eta ? @js(__('livewire/maintenance-list.waiting_on_arrives')).replace(':date', () => detail.part_eta) : @js(__('livewire/maintenance-list.waiting_on'))).replace(':part', () => (detail.part_name || @js(__('livewire/maintenance-list.a_part'))))"></span></p>
+                                    <p class="vy-mt-part"><span x-text="$fill(detail.part_eta ? @js(__('livewire/maintenance-list.waiting_on_arrives')) : @js(__('livewire/maintenance-list.waiting_on')), { date: detail.part_eta, part: (detail.part_name || @js(__('livewire/maintenance-list.a_part'))) })"></span></p>
                                 </template>
 
                                 <h4 class="vy-mt-h">{{ __('livewire/maintenance-list.photos') }}</h4>
@@ -733,7 +733,7 @@
                                         <input type="hidden" name="return_query" value="">
                                         <label class="vy-btn vy-btn--ghost vy-mt-photo-btn">
                                             {{ __('livewire/maintenance-list.add_photo') }}
-                                            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" class="vy-mt-file" @change="stamp($el.form); $el.form.submit()">
+                                            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" class="vy-mt-file" @change="$all(stamp($el.form), $el.form.submit())">
                                         </label>
                                     </form>
                                 @endif

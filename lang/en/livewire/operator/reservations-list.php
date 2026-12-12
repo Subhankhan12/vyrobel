@@ -17,6 +17,8 @@ return [
     // the search form
     'search_placeholder' => 'Search by guest or reference…',
     'search_label' => 'Search reservations',
+    // the × inside the search box that empties it (2026-12-12 — the shared search box; the same words as the Guests list's)
+    'clear_search' => 'Clear search',
     'group_booking' => 'Group booking',
     'new_reservation' => 'New reservation',
     // empty state 1: no reservations at all

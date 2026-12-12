@@ -278,6 +278,14 @@
         "87310ab2b7f9": "index, follow",
         "37aeb32da73f": "noindex, nofollow"
     },
+    "resources/views/components/push/script.blade.php": {
+        "434dd4a468d8": "PushManager",
+        "c18f8f255ab9": "Notification"
+    },
+    "resources/views/components/push/sync.blade.php": {
+        "434dd4a468d8": "PushManager",
+        "c18f8f255ab9": "Notification"
+    },
     "resources/views/components/rates/unit-price-form.blade.php": {
         "b6c97396b104": "unitRt === '\u0001'",
         "747de1a7f32c": "unitMode === 'set'",
@@ -318,10 +326,6 @@
     },
     "resources/views/livewire/operator/guests-list.blade.php": {
         "491cd4818acc": "ERASE"
-    },
-    "resources/views/livewire/operator/notification-preferences.blade.php": {
-        "434dd4a468d8": "PushManager",
-        "c18f8f255ab9": "Notification"
     },
     "resources/views/livewire/operator/operator-inbox.blade.php": {
         "dd6a02a553da": "Ctrl"

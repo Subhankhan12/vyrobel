@@ -217,7 +217,7 @@
                     @csrf
                     <input type="hidden" name="staff_id" value="{{ $composeStaff['id'] }}">
                     <button type="button" class="vy-msg-attach" title="{{ __('livewire/owner/messages.attach_file') }}" aria-label="{{ __('livewire/owner/messages.attach_file') }}" @click="$refs.file.click()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3 3 0 0 1 4.24 4.24l-9.2 9.19a1 1 0 0 1-1.41-1.41l8.48-8.49"/></svg></button>
-                    <input type="file" name="attachments[]" multiple x-ref="file" class="sr-only" style="display:none" @change="fileError = vyOwnerFileCheck($refs.file, cfg); if (fileError) $refs.file.value = ''; files = $refs.file.files.length">
+                    <input type="file" name="attachments[]" multiple x-ref="file" class="sr-only" style="display:none" @change="$ownerFilePick($refs.file, cfg, $data)">
                     <input type="text" name="body" required maxlength="5000" placeholder="{{ __('livewire/owner/messages.message_placeholder', ['name' => explode(' ', $composeStaff['name'])[0]]) }}" aria-label="{{ __('livewire/owner/messages.message_aria') }}">
                     <span x-show="files > 0" x-cloak style="font-size:11.5px;color:var(--vy-accent);white-space:nowrap">{!! __('livewire/owner/messages.files_selected') !!}</span>
                     <button type="submit" class="vy-msg-send" aria-label="{{ __('livewire/owner/messages.send') }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
@@ -319,7 +319,7 @@
 
                                     {{-- per-message actions (hover) --}}
                                     <div class="vy-msg-acts" style="position:relative">
-                                        <button type="button" class="vy-msg-act" title="{{ __('livewire/owner/messages.reply') }}" aria-label="{{ __('livewire/owner/messages.reply') }}" @click="replyTo = { id: '{{ $m['id'] }}', author: @js($m['author']), snippet: @js(\Illuminate\Support\Str::limit($m['body'] ?: __('livewire/owner/messages.attachment'), 60)) }; $refs.body.focus()">
+                                        <button type="button" class="vy-msg-act" title="{{ __('livewire/owner/messages.reply') }}" aria-label="{{ __('livewire/owner/messages.reply') }}" @click="$all(replyTo = { id: '{{ $m['id'] }}', author: @js($m['author']), snippet: @js(\Illuminate\Support\Str::limit($m['body'] ?: __('livewire/owner/messages.attachment'), 60)) }, $refs.body.focus())">
                                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>
                                         </button>
                                         <button type="button" class="vy-msg-act" title="{{ __('livewire/owner/messages.react') }}" aria-label="{{ __('livewire/owner/messages.react') }}" @click="reactFor = (reactFor === '{{ $m['id'] }}' ? null : '{{ $m['id'] }}')">
@@ -334,7 +334,7 @@
                                         @if (trim((string) $m['body']) !== '')
                                             <button type="button" class="vy-msg-act" title="{{ __('livewire/owner/messages.copy_text') }}" aria-label="{{ __('livewire/owner/messages.copy_text') }}"
                                                 x-data="{ done: false }"
-                                                @click="navigator.clipboard.writeText(@js($m['body'])).then(() => { done = true; setTimeout(() => done = false, 1600) })"
+                                                @click="$copyFlash(@js($m['body']), $data, 'done', 1600)"
                                                 :title="done ? @js(__('livewire/owner/messages.copied')) : @js(__('livewire/owner/messages.copy_text'))" :aria-label="done ? @js(__('livewire/owner/messages.copied')) : @js(__('livewire/owner/messages.copy_text'))">
                                                 <template x-if="!done">
                                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -400,9 +400,9 @@
                     <p class="vy-msg-fileerror" x-show="fileError" x-cloak x-text="fileError" role="alert"></p>
                     <form method="POST" action="{{ route('owner.messages.reply', $active['id']) }}" enctype="multipart/form-data" class="vy-msg-composer">
                         @csrf
-                        <input type="hidden" name="reply_to_message_id" :value="replyTo?.id ?? ''">
+                        <input type="hidden" name="reply_to_message_id" :value="(replyTo ? replyTo.id : '')">
                         <button type="button" class="vy-msg-attach" title="{{ __('livewire/owner/messages.attach_file') }}" aria-label="{{ __('livewire/owner/messages.attach_file') }}" @click="$refs.file.click()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.05 12.25 20.2a5 5 0 0 1-7.07-7.07l9.19-9.19a3 3 0 0 1 4.24 4.24l-9.2 9.19a1 1 0 0 1-1.41-1.41l8.48-8.49"/></svg></button>
-                        <input type="file" name="attachments[]" multiple x-ref="file" style="display:none" @change="fileError = vyOwnerFileCheck($refs.file, cfg); if (fileError) $refs.file.value = ''; files = $refs.file.files.length">
+                        <input type="file" name="attachments[]" multiple x-ref="file" style="display:none" @change="$ownerFilePick($refs.file, cfg, $data)">
                         <input type="text" name="body" x-ref="body" maxlength="5000" placeholder="{{ __('livewire/owner/messages.message_placeholder', ['name' => $active['first_name']]) }}" aria-label="{{ __('livewire/owner/messages.message_aria') }}">
                         <span x-show="files > 0" x-cloak style="font-size:11.5px;color:var(--vy-accent);white-space:nowrap">{!! __('livewire/owner/messages.files_selected') !!}</span>
                         <button type="submit" class="vy-msg-send" aria-label="{{ __('livewire/owner/messages.send') }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
@@ -410,7 +410,7 @@
                     {{-- Quick replies — seed the draft (a real send on submit) --}}
                     <div style="flex-shrink:0;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                         @foreach ($quickReplies as $chip)
-                            <button type="button" class="vy-msg-chip" @click="$refs.body.value = @js($chip); $refs.body.focus()">{{ $chip }}</button>
+                            <button type="button" class="vy-msg-chip" @click="$all($setValue($refs.body, @js($chip)), $refs.body.focus())">{{ $chip }}</button>
                         @endforeach
                     </div>
                 </div>
@@ -439,5 +439,14 @@
             if (list.reduce((n, f) => n + f.size, 0) > cfg.post) return cfg.over;
             return '';
         };
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — the file box's change handler, as a magic: Alpine's CSP build cannot reach the global
+        //    function above from an attribute, nor run its `if` and the write to the file box. $ownerFilePick($refs.file, cfg, $data).
+        (function (register) { if (window.Alpine && window.Alpine.magic) { register(); } document.addEventListener('alpine:init', register); })(function () {
+            window.Alpine.magic('ownerFilePick', () => (input, cfg, data) => {
+                data.fileError = window.vyOwnerFileCheck(input, cfg);
+                if (data.fileError) input.value = '';
+                data.files = input && input.files ? input.files.length : 0;
+            });
+        });
     </script>
 </x-owner.shell>

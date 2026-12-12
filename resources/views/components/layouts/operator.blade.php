@@ -611,25 +611,8 @@
            applied to a status word. The empty state is already carried by the "0" beside it, so the de-emphasis
            now rides the DOT (a redundant, non-text mark) and the label stays legible. */
 
-        /* ---- The design's search control: ONE integrated pill (icon + field + inline action) ------
-           An OPT-IN modifier on the shared .vy-input-group, defined ONCE. Three wireframes specify it
-           (Reservations, Guests, Housekeeping); writing it per-page would be three copies of one rule,
-           which is exactly how the drift this project keeps consolidating starts.
-           The form stays a GET form — a search is a scope-dependent read (#20).
-           ⚠️ THE DOUBLED CLASS IS LOAD-BEARING (2026-12-07, the founder's "misaligned search icon" on
-           /app/reservations). The base `.vy-input-group { gap: 8px; align-items: stretch }` is declared
-           ~1,000 lines BELOW this block at the SAME specificity, so a single-class modifier here LOSES both
-           properties by order. That happened when this rule was generalised from `.vy-res .vy-input-group`
-           (two classes, which won) to a one-class modifier (3bf9c024): `stretch` put the 14px magnifier — an
-           item with a definite height, so it is not stretched — at the TOP of the pill instead of its
-           middle, and the 8px gap returned. Out-specified, not reordered (same rule as `.vy-seg.vy-seg--inline`).
-           Today only the Reservations list uses this modifier. */
-        .vy-input-group.vy-input-group--pill { align-items: center; gap: 0; padding: 3px 4px 3px 15px; border-radius: var(--vy-r-pill); background: var(--vy-glass); backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15); border: 1px solid var(--vy-glass-border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65); }
-        .vy-input-group--pill:focus-within { border-color: var(--vy-accent-border); }
-        .vy-input-group--pill .vy-search-ico { flex: none; margin-right: 9px; color: var(--vy-muted); }
-        .vy-input-group--pill .vy-input { flex: 1; min-width: 0; border: none; background: transparent; box-shadow: none; padding: 7px 0; font-size: 13px; }
-        .vy-input-group--pill .vy-input:focus { outline: none; }
-        .vy-input-group--pill .vy-btn, .vy-input-group--pill .vy-pill { flex: none; padding: 6px 14px; font-size: 12.5px; }
+        /* (2026-12-12: the one-pill search modifier `.vy-input-group--pill` is gone — its last user, the Reservations list, moved to the
+           shared `.vy-gl-search` box; see `.vy-res-search` beside it.) */
 
         /* ---- Operator Guests (CRM list) — wireframe parity (scoped to .vy-gst) ------------------- */
         /* Same tighter stat tile this wireframe specifies (15px/18px, 26px figure) as Reports/Reservations. */
@@ -1622,6 +1605,27 @@
 
         .vy-recon { font-size: 11px; color: var(--vy-muted); display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; }
         .vy-recon svg { color: var(--vy-accent-text); }
+        /* ⚠️ 2026-12-12 (D-BILLING-COUNTRY-LINE) — `.vy-recon` is an inline-flex row for an icon and a label: a SENTENCE with
+           a <strong> inside it became three side-by-side columns. A note that is a sentence wears `.vy-recon--text`. */
+        .vy-recon.vy-recon--text { display: block; line-height: 1.5; }
+        /* 2026-12-12 (his report on a guest's profile: the erase card's warning broken into columns, words wrapping badly) — the warning is one
+           paragraph at the card's reading size, the bold words kept inline; the confirm row under a hairline, the field taking the room
+           and the red Erase button beside it (full width under it on a phone). */
+        .vy-gp-erase { border-color: rgba(143, 49, 16, 0.18); }
+        .vy-gp-erase-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .vy-gp-erase-head .vy-card-title { margin: 0; }
+        .vy-gp-erase-ico { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #8F3110; background: rgba(143, 49, 16, 0.08); border: 1px solid rgba(143, 49, 16, 0.14); }
+        .vy-gp-erase-text { display: block; margin: 0; max-width: 72ch; font-size: 13px; line-height: 1.6; color: var(--vy-muted); overflow-wrap: break-word; hyphens: manual; }
+        .vy-gp-erase-text strong { color: #8F3110; font-weight: 600; }
+        .vy-gp-erase-form { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--vy-hairline); }
+        .vy-gp-erase-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+        .vy-gp-erase-row .vy-input { flex: 1 1 200px; min-width: 0; }
+        .vy-gp-erase-row .vy-btn { flex: none; justify-content: center; padding-left: 20px; padding-right: 20px; }
+        @media (max-width: 520px) { .vy-gp-erase-row .vy-btn { flex: 1 1 100%; } }
+        /* ⚠️ 2026-12-12 (D-BILLING-DEFERRED-STYLE) — the owner layout's "not available yet" box; Billing's Payment method card
+           wore it here with no rule at all, so its text fell back to the browser's 16 px. */
+        .vy-deferred { border: 1px dashed var(--vy-hairline); border-radius: var(--vy-r-md); padding: 12px 14px; color: var(--vy-muted); font-size: 12.5px; line-height: 1.5; background: rgba(255, 255, 255, 0.28); }
+        .vy-deferred .vy-eyebrow { display: block; margin-bottom: 6px; }
 
         /* ---- Operator dashboard ---------------------------------------------------------------- */
         /* KPI band. Default 4-up (wraps for the 6-tile Insights → 4+2). Per-count modifiers let a page pick a
@@ -2315,6 +2319,14 @@
         .vy-gl-bar .vy-btn { height: 40px; }   /* one height for the toolbar row — the buttons were 36 px beside a 40 px field */
         .vy-gl-clear { flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%; display: grid; place-items: center; border: none; background: transparent; color: var(--vy-on-grad); cursor: pointer; transition: background .15s ease, color .15s ease; }
         .vy-gl-clear:hover { background: rgba(120, 70, 40, 0.08); color: var(--vy-ink); }
+        /* 2026-12-12 (his report on /app/reservations: the text too close to the edge and the icon, a second background once focused or
+           typed in, the icon, text, clear and Search out of line) — the Reservations search is the shared box above with its Search
+           button INSIDE the pill: the pill alone changes colour on focus (the field stays transparent — the page-wide `.vy-input:focus`
+           white no longer reaches it, the field is not a .vy-input), 16 px from the edge to the icon, 10 px from the icon to the text,
+           and the clear × and the 32 px button centred in the 40 px row, 4 px from its right edge. */
+        .vy-gl-search.vy-res-search { flex: 1 1 auto; width: 100%; max-width: 460px; gap: 10px; padding: 0 4px 0 16px; }
+        .vy-res-search .vy-gl-clear { margin-right: -2px; }
+        .vy-res-search .vy-res-search-go { flex: none; height: 32px; padding: 0 18px; border-radius: var(--vy-r-pill); font-size: 12.5px; line-height: 1; }
         .vy-gl-chips { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: var(--vy-r-pill); background: rgba(255, 255, 255, 0.45); border: 1px solid var(--vy-glass-border); }
         .vy-gl-chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: var(--vy-r-pill); font-size: 12.5px; font-weight: 600; color: var(--vy-on-grad); white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease; }
         .vy-gl-chip:hover { color: var(--vy-ink); background: rgba(255, 255, 255, 0.6); }

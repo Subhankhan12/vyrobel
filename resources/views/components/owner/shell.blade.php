@@ -153,7 +153,8 @@
                             {{ __('components/owner/shell.nav_security') }}
                         </a>
                         <div class="vy-acct-sep"></div>
-                        <form method="POST" action="{{ route('logout') }}" style="margin:0">
+                        {{-- 2026-12-12 (D-PUSH-OWNER) — signing out turns THIS browser's owner-portal push off first (vy-behaviours) --}}
+                        <form method="POST" action="{{ route('logout') }}" style="margin:0" @if (\App\Support\Push\WebPushConfig::ready()) data-push-signout="{{ route('owner.push.destroy') }}" data-push-scope="/owner/" @endif>
                             @csrf
                             <button type="submit" class="vy-acct-item is-danger" role="menuitem">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
@@ -167,4 +168,6 @@
 
         {{ $slot }}
     </div>
+    {{-- 2026-12-12 — keeps this browser's push alive across a renewed subscription or a new site key (x-push.sync) --}}
+    <x-push.sync realm="owner" />
 </div>

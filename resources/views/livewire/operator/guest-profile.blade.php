@@ -271,21 +271,28 @@
                     {{-- ── GDPR ERASURE — gated, server-confirmed ────────────────────────────────────── --}}
                     @can('guests.erase')
                         @unless ($guest['anonymized'])
-                            <div class="vy-card">
-                                <h2 class="vy-card-title" style="margin-bottom: 6px;">{{ __('livewire/operator/guest-profile.erase_heading') }}</h2>
-                                <div class="vy-recon" style="margin-top: 0;">
-                                    {!! __('livewire/operator/guest-profile.erase_explainer') !!}
+                            {{-- 2026-12-12 (his report: the warning broken into side-by-side columns) — the warning is ONE paragraph (`<p>`, a
+                                 block: the old `.vy-recon` row made each bold phrase its own column), the whole sentence kept; the heading
+                                 carries the same danger mark as the Guests list's Erase dialog, and the typed confirmation sits under a rule
+                                 with the same red Erase button. The server still checks the word (GuestErasureTest). --}}
+                            <section class="vy-card vy-gp-erase" aria-labelledby="vy-gp-erase-t">
+                                <div class="vy-gp-erase-head">
+                                    <span class="vy-gp-erase-ico" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+                                    </span>
+                                    <h2 class="vy-card-title" id="vy-gp-erase-t">{{ __('livewire/operator/guest-profile.erase_heading') }}</h2>
                                 </div>
-                                <form method="POST" action="{{ route('app.guests.anonymize', $guest['id']) }}" style="margin-top: 12px;"
+                                <p class="vy-gp-erase-text">{!! __('livewire/operator/guest-profile.erase_explainer') !!}</p>
+                                <form class="vy-gp-erase-form" method="POST" action="{{ route('app.guests.anonymize', $guest['id']) }}"
                                       data-confirm-text="{{ __('livewire/operator/guest-profile.erase_confirm_dialog') }}">
                                     @csrf
                                     <label class="vy-field-label" for="confirm">{{ __('livewire/operator/guest-profile.type_erase_to_confirm') }}</label>
-                                    <div class="vy-input-group">
-                                        <input class="vy-input" type="text" id="confirm" name="confirm" autocomplete="off" placeholder="ERASE">
-                                        <button type="submit" class="vy-btn vy-btn--ghost">{{ __('livewire/operator/guest-profile.erase_button') }}</button>
+                                    <div class="vy-gp-erase-row">
+                                        <input class="vy-input" type="text" id="confirm" name="confirm" autocomplete="off" spellcheck="false" placeholder="ERASE">
+                                        <button type="submit" class="vy-btn vy-btn--danger">{{ __('livewire/operator/guest-profile.erase_button') }}</button>
                                     </div>
                                 </form>
-                            </div>
+                            </section>
                         @endunless
                     @endcan
                 </div>

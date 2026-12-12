@@ -168,3 +168,54 @@ it('⚠️ VY-21 — the billing page counts staff the way the limit does: owner
     expect(TeamSeats::used())->toBe(2);
     $this->actingAs($admin)->get('/app/billing')->assertOk()->assertSee('2 of 5');
 });
+
+// ── 2026-12-12 — the Billing page's display fixes (D-TEAM-OVER-LIMIT-NOTE, D-BILLING-COUNTRY-LINE, D-BILLING-DEFERRED-STYLE) ───────
+
+it('says what a FULL or OVER-full Essential team means on Billing — and says nothing while there is room', function () {
+    $w = vy21Org();
+    $page = fn () => $this->actingAs($w['admin'])->get('/app/billing')->assertOk();
+
+    $page()->assertDontSee('data-team-full', false);           // 1 of 5: room left, no note
+
+    for ($i = 0; $i < 4; $i++) {
+        vy21Invite();
+    }
+    $page()->assertSee('data-team-full', false)                 // 5 of 5: full
+        ->assertSee(__('livewire/operator/billing.team_full_note', ['limit' => 5]));
+});
+
+it('lays the "country cannot be changed" sentence, the guest-erase warning and "billed to" out as sentences, never as columns', function () {
+    $layout = (string) file_get_contents(resource_path('views/components/layouts/operator.blade.php'));
+    expect($layout)->toContain('.vy-recon.vy-recon--text { display: block;')
+        ->toContain('.vy-deferred {');                          // Billing's Payment method box has its style in the back office too
+
+    foreach ([
+        'livewire/operator/billing.blade.php' => 'billing.country_body',
+        'livewire/reservation-detail.blade.php' => 'reservation-detail.billed_to',
+    ] as $view => $key) {
+        $src = (string) file_get_contents(resource_path('views/'.$view));
+        $at = strpos($src, $key);
+        expect($at)->not->toBeFalse();
+        $open = strrpos(substr($src, 0, (int) $at), '<div');
+        expect(substr($src, (int) $open, 60))->toContain('vy-recon vy-recon--text');   // (toContain's further arguments are more needles, not a message)
+    }
+
+    // the guest-erase warning (2026-12-12, his report — the card redesigned): ONE paragraph, a block, its bold words inline
+    $profile = (string) file_get_contents(resource_path('views/livewire/operator/guest-profile.blade.php'));
+    expect($profile)->toContain('<p class="vy-gp-erase-text">{!! __(\'livewire/operator/guest-profile.erase_explainer\') !!}</p>')
+        ->and($layout)->toContain('.vy-gp-erase-text { display: block;')
+        ->and($layout)->not->toMatch('/\.vy-gp-erase-text\s*\{[^}]*inline-flex/');
+});
+
+it('D-TEAM-LIMIT-PLURAL-EDGE — Russian and Serbian never say "it is taken" for 21, 31 … (Laravel gives those the first form)', function () {
+    $say = fn (string $locale, int $n): string => trans_choice('php/support/billing/team_seats.limit_reached', $n, ['plan' => 'Essential', 'limit' => $n], $locale);
+
+    // the first form serves 1 AND 21, 31 … — so it is one sentence true for all of them, with no number agreement:
+    // "places in the team: :limit, and none is free"
+    foreach ([1, 21, 31] as $n) {
+        expect($say('ru', $n))->toContain('мест в команде: '.$n)->toContain('свободных не осталось')->not->toContain('оно занято')
+            ->and($say('sr', $n))->toContain('места у тиму: '.$n)->toContain('ниједно није слободно')->not->toContain('оно је заузето');
+    }
+    // few and many are as they were
+    expect($say('ru', 22))->toContain('22 места в команде')->and($say('ru', 25))->toContain('25 мест в команде');
+});

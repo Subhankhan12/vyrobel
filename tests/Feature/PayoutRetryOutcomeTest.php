@@ -153,9 +153,13 @@ it('⚠️ keeps the operator and owner refusal skins answering identically', fu
     foreach ([$operator, $owner] as $component) {
         expect($component)->toContain('role="alert"');          // assertive, because the action failed
         expect($component)->toContain('tabindex="-1"');         // a live region at page load never announces
-        expect($component)->toContain('$el.focus()');           // …so focus is what actually reaches the user
+        expect($component)->toContain('x-init="$focusLater()"'); // …so focus is what actually reaches the user (the element itself)
         expect($component)->toContain('vy-sr-only');            // an accessible prefix, not colour alone
         expect($component)->toContain('M10.29 3.86');           // the SAME alert triangle, not a recoloured tick
         expect($component)->toContain('M20 6 9 17l-5-5');       // and the same tick for a real success
     }
+    // $focusLater() with no target focuses the element it sits on, once Alpine has drawn it — the old `$nextTick(() => $el.focus())`
+    // as the shared magic (2026-12-12, D-VY28-UNSAFE-EVAL: Alpine's CSP build refuses an arrow function in an attribute)
+    expect(file_get_contents(resource_path('views/components/vy-alpine.blade.php')))
+        ->toContain("A.magic('focusLater', function (el) { return function (target) { var t = target || el; window.Alpine.nextTick(function () { if (t && t.focus) t.focus(); }); }; });");
 });

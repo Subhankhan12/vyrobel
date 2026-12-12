@@ -152,7 +152,9 @@ it('⚠️ reopens a room’s detail after a photo is added or removed — the w
     $task = hk5Task($s);
 
     // 📖 before: the photo routes redirect to ?task=… and the page built that task's detail — and never opened it
-    expect(hk5Page($s, '?task='.$task->id))->toMatch('~detail: JSON\.parse\(\'\{[^\']*\\\\u0022id\\\\u0022:\\\\u0022'.$task->id.'~');
+    // (2026-12-12: the board's code is the shared vyHousekeeping component — the detail it opens on arrives in its boot values)
+    expect(alpineBootValue(hk5Page($s, '?task='.$task->id), 'vyHousekeeping', 'detail'))->toBeArray()->toHaveKey('id', (string) $task->id);
+    expect(alpineBootValue(hk5Page($s), 'vyHousekeeping', 'detail'))->toBeNull();
 });
 
 it('⚠️⚠️ offers no Assign while nobody is on the roster — says why once, and where to add one (🖥 the walk)', function () {

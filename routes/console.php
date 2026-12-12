@@ -35,6 +35,11 @@ Schedule::command('availability:extend')->dailyAt('01:30');
 Schedule::command('bookings:release-unpaid')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('booking-quotes:expire')->everyFifteenMinutes()->withoutOverlapping();
 
+// 2026-12-12 — DEC-5 "C": the automatic clean-up of abandoned signups (warn by email, delete 14 days later if still unused; never an
+// internal, locked or protected organisation). ⚠️ SWITCHED OFF in config/platform.php (a literal, his word only) — until then this
+// daily run prints that it is off and does nothing.
+Schedule::command('signups:purge-abandoned')->dailyAt('03:40')->withoutOverlapping();
+
 // ⚠️ VY-26 (audit of 2026-11-24) — THE TWO JOBS A PERSON DID BY HAND, NOW ON THE OPERATOR'S CHOICE (both off until chosen):
 //    · automatic no-shows, for properties that switched them on (Settings → Policies) — hourly, since each property's line falls at its
 //      own check-out time in its own time zone;

@@ -90,6 +90,9 @@ class LangCheck extends Command
             // a `$…Html` variable is trusted only when built without raw data — one holding a guest's name unescaped is caught
             'RAWVAR (an Html variable with raw data)' => fn () => array_map(fn ($p) => [$p[0] === 'RAWVAR' ? 'RAWVAR (an Html variable with raw data)' : $p[0]],
                 LangChecks::view("@php(\$nameHtml = '<b>'.\$guest->name.'</b>')\n{!! __('a.t', ['n' => \$nameHtml]) !!}")),
+            // only a SINGLE-quoted string is plain text (an Alpine `$round(…)` in static markup); a double-quoted one fills in its data
+            'RAWVAR (data inside a double-quoted string)' => fn () => array_map(fn ($p) => [$p[0] === 'RAWVAR' ? 'RAWVAR (data inside a double-quoted string)' : $p[0]],
+                LangChecks::view("@php(\$nameHtml = \"<b class='\$cls'>x</b>\")\n{!! __('a.t', ['n' => \$nameHtml]) !!}")),
         ];
         $failed = 0;
         foreach ($cases as $code => $run) {

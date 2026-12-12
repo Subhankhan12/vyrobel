@@ -7,40 +7,40 @@
 @php
     // The three counted phrases are built on the server in the page language's real plural for the season's own counts
     // (SeasonApplyFacts — units_text, agreed_carry_text, agreed_owners_text; I18N-01 rule 12), never chosen here by `=== 1`.
-    $__sadUnitsHtml = '<span x-text="confirmSeason?.units_text"></span>';
-    $__sadCarryHtml = '<span x-text="confirmSeason?.agreed_carry_text"></span>';
-    $__sadOwnersHtml = '<span x-text="confirmSeason?.agreed_owners_text"></span>';
+    $__sadUnitsHtml = '<span x-text="(confirmSeason ? confirmSeason.units_text : \'\')"></span>';
+    $__sadCarryHtml = '<span x-text="(confirmSeason ? confirmSeason.agreed_carry_text : \'\')"></span>';
+    $__sadOwnersHtml = '<span x-text="(confirmSeason ? confirmSeason.agreed_owners_text : \'\')"></span>';
 @endphp
 <p>
     {!! __('livewire/operator/partials/season-apply-disclosure.will_overwrite', [
-        'season' => '<span x-text="confirmSeason?.name"></span>',
-        'changing' => '<span x-text="confirmSeason?.changing"></span>',
-        'nights' => '<span x-text="confirmSeason?.nights"></span>',
+        'season' => '<span x-text="(confirmSeason ? confirmSeason.name : \'\')"></span>',
+        'changing' => '<span x-text="(confirmSeason ? confirmSeason.changing : \'\')"></span>',
+        'nights' => '<span x-text="(confirmSeason ? confirmSeason.nights : \'\')"></span>',
         'units' => $__sadUnitsHtml,
-        'from' => '<span x-text="confirmSeason?.from_display ?? \'—\'"></span>',
-        'to' => '<strong x-text="confirmSeason?.to_display"></strong>',
+        'from' => '<span x-text="(confirmSeason ? confirmSeason.from_display : \'—\')"></span>',
+        'to' => '<strong x-text="(confirmSeason ? confirmSeason.to_display : \'\')"></strong>',
     ]) !!}
 </p>
 {{-- ⚠️⚠️ TRUE, AND VERIFIED BEFORE IT WAS WRITTEN: `setRate()` records an audit row whose `before` is
      null, so the prices it replaces are held nowhere. There is no undo to offer. --}}
 <p>{!! __('livewire/operator/partials/season-apply-disclosure.cannot_undo') !!}</p>
 {{-- ⚠️⚠️ WHAT IT WOULD REPLACE THAT SOMEBODY NEGOTIATED. This TELLS; it does not ask (R-RATE). --}}
-<template x-if="confirmSeason?.agreed_nights > 0">
+<template x-if="(confirmSeason ? confirmSeason.agreed_nights : '') > 0">
     <p class="vyr-callout">
         {!! __('livewire/operator/partials/season-apply-disclosure.agreed_callout', [
-            'agreed' => '<strong><span x-text="confirmSeason?.agreed_nights"></span></strong>',
+            'agreed' => '<strong><span x-text="(confirmSeason ? confirmSeason.agreed_nights : \'\')"></span></strong>',
             'carry' => $__sadCarryHtml,
             'owners' => $__sadOwnersHtml,
-            'from' => '<span x-text="confirmSeason?.agreed_from"></span>',
-            'to' => '<span x-text="confirmSeason?.agreed_to"></span>',
+            'from' => '<span x-text="(confirmSeason ? confirmSeason.agreed_from : \'\')"></span>',
+            'to' => '<span x-text="(confirmSeason ? confirmSeason.agreed_to : \'\')"></span>',
         ]) !!}
     </p>
 </template>
-<template x-if="confirmSeason?.losing_nights > 0">
-    <p>{!! __('livewire/operator/partials/season-apply-disclosure.losing_nights', ['nights' => '<span x-text="confirmSeason?.losing_nights"></span>', 'season' => '<span x-text="confirmSeason?.losing_to"></span>']) !!}</p>
+<template x-if="(confirmSeason ? confirmSeason.losing_nights : '') > 0">
+    <p>{!! __('livewire/operator/partials/season-apply-disclosure.losing_nights', ['nights' => '<span x-text="(confirmSeason ? confirmSeason.losing_nights : \'\')"></span>', 'season' => '<span x-text="(confirmSeason ? confirmSeason.losing_to : \'\')"></span>']) !!}</p>
 </template>
-<template x-if="confirmSeason?.rewritten_nights > 0">
-    <p>{!! __('livewire/operator/partials/season-apply-disclosure.rewritten_nights', ['nights' => '<span x-text="confirmSeason?.rewritten_nights"></span>']) !!}</p>
+<template x-if="(confirmSeason ? confirmSeason.rewritten_nights : '') > 0">
+    <p>{!! __('livewire/operator/partials/season-apply-disclosure.rewritten_nights', ['nights' => '<span x-text="(confirmSeason ? confirmSeason.rewritten_nights : \'\')"></span>']) !!}</p>
 </template>
 {{-- ⚠️⚠️ F-21 — THE DISCLOSURE STATES ITS OWN SCOPE, UNCONDITIONALLY (hidden at zero, "0 nights carry a
      negotiated rate" would read as "nothing is at risk"). --}}

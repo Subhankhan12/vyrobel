@@ -111,8 +111,8 @@
         $detailReasonHtml = '<span x-text="detail.reason"></span>';
         $selDateHtml = '<strong x-text="sel"></strong>';
         $calendarUrl = route('owner.calendar', ['unit' => $unit['id']]);
-        $weekendPriceHtml = '<strong style="color:var(--vy-accent-text)" x-text="'.\Illuminate\Support\Js::from($currencySymbol)->toHtml().' + Math.round(num(rate) * (1 + weekend/100))"></strong>';
-        $weekdayPriceHtml = '<span x-text="'.\Illuminate\Support\Js::from($currencySymbol)->toHtml().' + rate"></span>';
+        $weekendPriceHtml = '<strong style="color:var(--vy-accent-text)" x-text="'.\App\Support\View\JsLiteral::from($currencySymbol)->toHtml().' + $round(num(rate) * (1 + weekend/100))"></strong>';
+        $weekdayPriceHtml = '<span x-text="'.\App\Support\View\JsLiteral::from($currencySymbol)->toHtml().' + rate"></span>';
     @endphp
     <div class="vy-ud-top">
         {{-- Availability calendar — REAL booked/blocked/open; tap an OPEN day → block; tap a BOOKED/BLOCKED day → detail --}}
@@ -136,9 +136,9 @@
                 @foreach ($calendar['days'] as $c)
                     @php $dayLabel = \Illuminate\Support\Carbon::parse($c['date'])->translatedFormat(\App\Support\I18n\LocalDate::pattern('j F Y')); @endphp
                     @if ($c['state'] === 'open')
-                        <button type="button" class="vy-ud-day vy-ud-day--open" :class="sel === @js($c['date']) ? 'is-sel' : ''" @click="sel = (sel === @js($c['date']) ? null : @js($c['date'])); detail = null" aria-label="{{ __('livewire/owner/unit-detail.day_open_aria', ['date' => $dayLabel]) }}">{{ $c['day'] }}</button>
+                        <button type="button" class="vy-ud-day vy-ud-day--open" :class="sel === @js($c['date']) ? 'is-sel' : ''" @click="$all(sel = (sel === @js($c['date']) ? null : @js($c['date'])), detail = null)" aria-label="{{ __('livewire/owner/unit-detail.day_open_aria', ['date' => $dayLabel]) }}">{{ $c['day'] }}</button>
                     @elseif ($c['state'] === 'booked' || $c['state'] === 'blocked')
-                        <button type="button" class="vy-ud-day vy-ud-day--{{ $c['state'] }}" style="cursor:pointer" @click="detail = (detail && detail.date === @js($c['date'])) ? null : Object.assign({date: @js($c['date'])}, details[@js($c['date'])] || {}); sel = null" aria-label="{{ $c['state'] === 'booked' ? __('livewire/owner/unit-detail.day_booked_aria', ['date' => $dayLabel]) : __('livewire/owner/unit-detail.day_blocked_aria', ['date' => $dayLabel]) }}">{{ $c['day'] }}</button>
+                        <button type="button" class="vy-ud-day vy-ud-day--{{ $c['state'] }}" style="cursor:pointer" @click="$all(detail = (detail && detail.date === @js($c['date'])) ? null : $merge({date: @js($c['date'])}, details[@js($c['date'])] || {}), sel = null)" aria-label="{{ $c['state'] === 'booked' ? __('livewire/owner/unit-detail.day_booked_aria', ['date' => $dayLabel]) : __('livewire/owner/unit-detail.day_blocked_aria', ['date' => $dayLabel]) }}">{{ $c['day'] }}</button>
                     @else
                         <div class="vy-ud-day vy-ud-day--{{ $c['state'] }}">{{ $c['day'] }}<span class="vy-sr-only"> {{ __('livewire/owner/unit-detail.day_past_sr') }}</span></div>
                     @endif
@@ -189,7 +189,7 @@
 
         {{-- Pricing & availability — REAL nightly + min-stay + weekend uplift (OwnerRateService, Wave-A/B) --}}
         @once @include('partials.local-number-script') @endonce
-        <section class="vy-card vy-fade" id="vy-ud-pricing" style="padding:20px" x-data="{ editing: false, rate: {{ $pricing['rate_units'] ?? 0 }}, weekend: {{ $pricing['weekend_pct'] !== null ? (float) $pricing['weekend_pct'] : 0 }}, num(v) { const n = window.vyLocalNumber ? window.vyLocalNumber.normalize(String(v), 2) : String(v); return n === null || isNaN(Number(n)) ? 0 : Number(n); } }">
+        <section class="vy-card vy-fade" id="vy-ud-pricing" style="padding:20px" x-data="vyOwnerUnitPricing(@js(['v1' => $pricing['rate_units'] ?? 0, 'v2' => $pricing['weekend_pct'] !== null ? (float) $pricing['weekend_pct'] : 0]))">
             <div class="vy-eyebrow" style="margin-bottom:12px">{{ __('livewire/owner/unit-detail.pricing_heading') }}</div>
 
             {{-- Wave C · GATE 3 — a REAL owner pause/resume. Pausing removes the unit's capacity (certified availability

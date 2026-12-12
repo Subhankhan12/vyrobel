@@ -13,8 +13,8 @@ use Illuminate\Testing\TestResponse;
 // `script-src 'self' 'unsafe-inline' 'unsafe-eval'`: any injected <script> or `onerror=` attribute would have run. 72 inline event-handler
 // attributes made 'unsafe-inline' necessary — an attribute handler cannot carry a nonce. They are gone (data- attributes read by ONE
 // delegated script, components/vy-behaviours), every inline <script> carries this request's nonce, and the policy names that nonce
-// instead of 'unsafe-inline'. ⚠️ 'unsafe-eval' stays (Alpine evaluates x- expressions with `new Function`; its CSP build is a separate
-// rewrite) — asserted here as still present, so the day it goes this test is updated deliberately rather than silently.
+// instead of 'unsafe-inline'. ⚠️ 'unsafe-eval' is GONE since 2026-12-12 (D-VY28-UNSAFE-EVAL): Livewire runs Alpine's CSP build (config livewire.csp_safe); ops/csp-expressions.cjs measures every view against its parser.
+// — asserted here as ABSENT, so its return is a deliberate change, never a silent one.
 
 uses(DatabaseTransactions::class);
 
@@ -81,7 +81,7 @@ it('⚠️⚠️ VY-28: on a real page of every realm, the policy names a nonce 
     expect($nonce)->not->toBeNull()
         ->and(strlen((string) $nonce))->toBeGreaterThanOrEqual(16)
         ->and($scriptSrc)->not->toContain("'unsafe-inline'")
-        ->and($scriptSrc)->toContain("'unsafe-eval'");   // ⚠️ still needed by Alpine — see the file's header
+        ->and($scriptSrc)->not->toContain("'unsafe-eval'");   // ⚠️ gone since 2026-12-12 — Alpine's CSP build (D-VY28-UNSAFE-EVAL)
 
     $html = (string) $response->getContent();
     preg_match_all('/<script\b([^>]*)>/i', $html, $m);

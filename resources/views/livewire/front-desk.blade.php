@@ -66,21 +66,7 @@
         @if ($property === null)
             <div class="vy-card vy-fade"><div class="vy-empty">{{ __('livewire/front-desk.no_property_empty') }}</div></div>
         @else
-            <div x-data="{
-                    tab: 'arrivals',
-                    modal: null, row: {}, keycards: 2, collectAmt: '', payKey: '', checks: { id: false, reg: false }, moveTarget: '',
-                    walkinUnits: @js($walkin['units']), walkinToday: @js($walkin['today']),
-                    wi: { first: '', last: '', nights: 1, unit: '', roomType: '', collect: false, amt: '', method: 'cash' },
-                    newKey() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('k' + Date.now() + Math.floor(Math.random() * 1e6)); },
-                    defaultAmt(r) { return r.balance_minor ? (r.balance_minor / 100).toFixed(2) : ''; },
-                    openCheckin(r) { this.row = r; this.keycards = 2; this.checks = { id: false, reg: false }; this.collectAmt = this.defaultAmt(r); this.payKey = this.newKey(); this.modal = 'checkin'; },
-                    openCheckout(r) { this.row = r; this.collectAmt = this.defaultAmt(r); this.payKey = this.newKey(); this.modal = 'checkout'; },
-                    openCollect(r) { this.row = r; this.collectAmt = this.defaultAmt(r); this.payKey = this.newKey(); this.modal = 'collect'; },
-                    openMove(r) { this.row = r; this.moveTarget = ''; this.modal = 'move'; },
-                    openWalkIn() { this.wi = { first: '', last: '', nights: 1, unit: '', roomType: '', collect: false, amt: '', method: 'cash' }; this.modal = 'walkin'; },
-                    walkCheckout() { const d = new Date(this.walkinToday + 'T00:00:00'); d.setDate(d.getDate() + Math.max(1, parseInt(this.wi.nights) || 1)); const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0'); return y + '-' + m + '-' + day; },
-                    close() { this.modal = null; }
-                }" x-on:keydown.escape.window="close()" x-on:vy-walkin-open.window="openWalkIn()">
+            <div x-data="vyFrontDesk(@js(['v1' => $walkin['units'], 'v2' => $walkin['today']]))" x-on:keydown.escape.window="close()" x-on:vy-walkin-open.window="openWalkIn()">
                 {{-- Segmented control — Arrivals / Departures / In-house (sliding-pill tab state) --}}
                 <div class="vy-fd-seg vy-fade" role="tablist">
                     <button type="button" class="vy-fd-seg-btn" role="tab" x-bind:class="tab === 'arrivals' ? 'is-on' : ''" x-on:click="tab = 'arrivals'">
@@ -116,13 +102,7 @@
                      (#28). No fabricated "live arrival" — an unparseable window falls back to the scheduled default. --}}
                 @if ($timeline['has_points'])
                     <div class="vy-card vy-fade vy-tl-card"
-                        x-data="{
-                            nowMin: @js($timeline['now_min']),
-                            start: {{ $timeline['start_min'] }}, span: {{ $timeline['span'] }},
-                            get nowPos() { return this.nowMin === null ? 0 : Math.max(0, Math.min(100, ((this.nowMin - this.start) / this.span) * 100)); },
-                            get nowLabel() { return this.nowMin === null ? '' : String(Math.floor(this.nowMin / 60)).padStart(2, '0') + ':' + String(this.nowMin % 60).padStart(2, '0'); },
-                            init() { if (this.nowMin !== null) { setInterval(() => { this.nowMin = (this.nowMin + 1) % 1440; }, 60000); } }
-                        }">
+                        x-data="vyFdTimeline(@js(['v1' => $timeline['now_min'], 'v2' => $timeline['start_min'], 'v3' => $timeline['span']]))">
                         <div class="vy-tl-head">
                             <span class="vy-tl-title">{{ __('livewire/front-desk.timeline_title') }}</span>
                             <span class="vy-tl-legend"><span class="vy-tl-key is-arr"></span>{{ __('livewire/front-desk.legend_arrivals') }}<span class="vy-tl-key is-dep"></span>{{ __('livewire/front-desk.legend_departures') }}</span>
@@ -278,7 +258,7 @@
                         <div class="vy-fdm-head">
                             <div>
                                 <div class="vy-fdm-title" id="vy-dlg-front-desk-modal-checkin-5">{!! __('livewire/front-desk.checkin_title') !!}</div>
-                                <div class="vy-fdm-sub"><span x-text="row.unit || @js(__('livewire/front-desk.unassigned'))"></span> · <span x-text="row.nights_label"></span> · <span x-text="@js(__('livewire/front-desk.date_range', ['from' => ':from', 'to' => ':to'])).replace(':from', () => row.check_in_label).replace(':to', () => row.check_out_label)"></span></div>
+                                <div class="vy-fdm-sub"><span x-text="row.unit || @js(__('livewire/front-desk.unassigned'))"></span> · <span x-text="row.nights_label"></span> · <span x-text="$fill(@js(__('livewire/front-desk.date_range', ['from' => ':from', 'to' => ':to'])), { from: row.check_in_label, to: row.check_out_label })"></span></div>
                             </div>
                             <button type="button" class="vy-fdm-x" x-on:click="close()" aria-label="{{ __('common.close') }}">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
@@ -291,9 +271,9 @@
                             <div class="vy-fdm-keycards">
                                 <span>{{ __('livewire/front-desk.key_cards') }}</span>
                                 <div class="vy-fdm-counter">
-                                    <button type="button" x-on:click="keycards = Math.max(0, keycards - 1)" aria-label="{{ __('livewire/front-desk.fewer_key_cards') }}">−</button>
+                                    <button type="button" x-on:click="keycards = $max(0, keycards - 1)" aria-label="{{ __('livewire/front-desk.fewer_key_cards') }}">−</button>
                                     <span x-text="keycards"></span>
-                                    <button type="button" x-on:click="keycards = Math.min(9, keycards + 1)" aria-label="{{ __('livewire/front-desk.more_key_cards') }}">+</button>
+                                    <button type="button" x-on:click="keycards = $min(9, keycards + 1)" aria-label="{{ __('livewire/front-desk.more_key_cards') }}">+</button>
                                 </div>
                             </div>
                             <template x-if="row.can_collect">
@@ -321,7 +301,7 @@
                         <div class="vy-fdm-head">
                             <div>
                                 <div class="vy-fdm-title" id="vy-dlg-front-desk-modal-checkout-4">{!! __('livewire/front-desk.checkout_title') !!}</div>
-                                <div class="vy-fdm-sub"><span x-text="row.unit || @js(__('livewire/front-desk.unassigned'))"></span> · <span x-text="@js(__('livewire/front-desk.date_range', ['from' => ':from', 'to' => ':to'])).replace(':from', () => row.check_in_label).replace(':to', () => row.check_out_label)"></span></div>
+                                <div class="vy-fdm-sub"><span x-text="row.unit || @js(__('livewire/front-desk.unassigned'))"></span> · <span x-text="$fill(@js(__('livewire/front-desk.date_range', ['from' => ':from', 'to' => ':to'])), { from: row.check_in_label, to: row.check_out_label })"></span></div>
                             </div>
                             <button type="button" class="vy-fdm-x" x-on:click="close()" aria-label="{{ __('common.close') }}">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
@@ -431,7 +411,7 @@
                     <div class="vy-fdm" role="dialog" aria-modal="true" tabindex="-1" x-trap.noscroll="modal === 'move'" aria-labelledby="vy-dlg-front-desk-modal-move-2">
                         <div class="vy-fdm-head">
                             <div>
-                                <div class="vy-fdm-title" id="vy-dlg-front-desk-modal-move-2"><span x-text="row.unassigned ? @js(__('livewire/front-desk.assign_a_unit')) : @js(__('livewire/front-desk.move_guest', ['guest' => ':guest'])).replace(':guest', () => (row.guest || ''))"></span></div>
+                                <div class="vy-fdm-title" id="vy-dlg-front-desk-modal-move-2"><span x-text="row.unassigned ? @js(__('livewire/front-desk.assign_a_unit')) : $fill(@js(__('livewire/front-desk.move_guest', ['guest' => ':guest'])), { guest: (row.guest || '') })"></span></div>
                                 <div class="vy-fdm-sub">{!! __('livewire/front-desk.move_sub') !!}</div>
                             </div>
                             <button type="button" class="vy-fdm-x" x-on:click="close()" aria-label="{{ __('common.close') }}">
@@ -511,9 +491,9 @@
                                 <div class="vy-fdm-keycards" style="margin-top: 10px;">
                                     <span>{{ __('livewire/front-desk.nights_label') }}</span>
                                     <div class="vy-fdm-counter">
-                                        <button type="button" x-on:click="wi.nights = Math.max(1, wi.nights - 1)" aria-label="{{ __('livewire/front-desk.fewer_nights') }}">−</button>
+                                        <button type="button" x-on:click="wi.nights = $max(1, wi.nights - 1)" aria-label="{{ __('livewire/front-desk.fewer_nights') }}">−</button>
                                         <span x-text="wi.nights"></span>
-                                        <button type="button" x-on:click="wi.nights = Math.min(14, wi.nights + 1)" aria-label="{{ __('livewire/front-desk.more_nights') }}">+</button>
+                                        <button type="button" x-on:click="wi.nights = $min(14, wi.nights + 1)" aria-label="{{ __('livewire/front-desk.more_nights') }}">+</button>
                                     </div>
                                 </div>
                                 <div class="vy-fdm-label">{{ __('livewire/front-desk.free_tonight') }}</div>
@@ -536,7 +516,7 @@
                                                 <option value="bank">{{ __('livewire/front-desk.method_bank') }}</option>
                                             </select>
                                         </div>
-                                        <p class="vy-money-readout" aria-live="polite" x-text="window.vyLocalNumber ? window.vyLocalNumber.readout(wi.amt, @js($property['currency_symbol'] ?? ''), @js(__('components/money-readout.records', ['amount' => ':amount'])), @js(__('components/money-readout.write_like', ['example' => \App\Support\I18n\LocalNumber::example()]))) : ''"></p>
+                                        <p class="vy-money-readout" aria-live="polite" x-text="$readout(wi.amt, @js($property['currency_symbol'] ?? ''), @js(__('components/money-readout.records', ['amount' => ':amount'])), @js(__('components/money-readout.write_like', ['example' => \App\Support\I18n\LocalNumber::example()])))"></p>
                                         @once @include('partials.local-number-script') @endonce
                                         <div class="vy-fdm-hint">{{ __('livewire/front-desk.card_terminal_hint') }}</div>
                                     </div>

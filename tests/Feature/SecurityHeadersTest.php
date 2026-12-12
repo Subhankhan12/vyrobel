@@ -83,9 +83,12 @@ it('keeps the four relaxations the app actually needs', function () {
     $csp = (string) $this->get('/login')->headers->get('Content-Security-Policy');
 
     // 1. VY-28 (2026-11-25): inline scripts by NONCE, not 'unsafe-inline' — every inline <script> carries this request's nonce.
-    //    'unsafe-eval' stays: the Alpine Livewire bundles evaluates directives with `new Function` (an x-text of "n + 41" renders "42").
-    expect($csp)->toMatch("/script-src 'self' 'nonce-[A-Za-z0-9]+' 'unsafe-eval'/")
-        ->and($csp)->not->toContain("script-src 'self' 'unsafe-inline'");
+    //    ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL): and NO 'unsafe-eval' — Livewire runs Alpine's CSP build (config livewire.csp_safe), which
+    //    reads expressions with its own parser instead of `new Function`.
+    expect($csp)->toMatch("/script-src 'self' 'nonce-[A-Za-z0-9]+';/")
+        ->and($csp)->not->toContain("'unsafe-eval'")
+        ->and($csp)->not->toContain("script-src 'self' 'unsafe-inline'")
+        ->and(config('livewire.csp_safe'))->toBeTrue();
 
     // 2. The design system is inline <style> blocks plus ~97 inline style="…" attributes on one operator
     //    page. Inline style ATTRIBUTES cannot carry a nonce or hash — there is no mechanism.

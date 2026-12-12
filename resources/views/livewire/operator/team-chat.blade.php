@@ -49,7 +49,7 @@
                                 <span class="vy-tc-row-time" x-text="c.last ? railTime(c.last.at) : ''"></span>
                             </span>
                             <span class="vy-tc-row-bottom">
-                                <span class="vy-tc-row-preview" :class="{ 'is-waiting': waiting(c.id) }" x-text="waiting(c.id) ? @js(__('livewire/operator/team-chat.preview_waiting')) : (c.last ? (c.last.mine ? @js(__('livewire/operator/team-chat.preview_you', ['text' => ':text'])).replace(':text', () => c.last.text) : c.last.text) : @js(__('livewire/operator/team-chat.preview_none')))"></span>
+                                <span class="vy-tc-row-preview" :class="{ 'is-waiting': waiting(c.id) }" x-text="waiting(c.id) ? @js(__('livewire/operator/team-chat.preview_waiting')) : (c.last ? (c.last.mine ? $fill(@js(__('livewire/operator/team-chat.preview_you', ['text' => ':text'])), { text: c.last.text }) : c.last.text) : @js(__('livewire/operator/team-chat.preview_none')))"></span>
                                 <span class="vy-tc-unread" x-show="c.unread > 0" x-text="c.unread > 99 ? '99+' : c.unread" :aria-label="unreadLabel(c.unread)"></span>
                             </span>
                         </span>
@@ -159,7 +159,7 @@
                         </div>
                         <div class="vy-tc-hello" x-show="!messages.length && !loading">
                             <span class="vy-tc-av vy-tc-av--xl" :class="{ 'is-group': current.kind === 'group' }" aria-hidden="true"><span x-text="current.kind === 'direct' ? current.initials : '#'"></span></span>
-                            <strong x-text="current.kind === 'direct' ? @js(__('livewire/operator/team-chat.say_hello_to', ['name' => ':name'])).replace(':name', () => current.name) : @js(__('livewire/operator/team-chat.say_hello_group'))"></strong>
+                            <strong x-text="current.kind === 'direct' ? $fill(@js(__('livewire/operator/team-chat.say_hello_to', ['name' => ':name'])), { name: current.name }) : @js(__('livewire/operator/team-chat.say_hello_group'))"></strong>
                             <span>{{ __('livewire/operator/team-chat.hello_body') }}</span>
                         </div>
 
@@ -179,18 +179,18 @@
                                             <span class="vy-tc-who" x-show="!item.mine && current.kind === 'group'" x-text="item.sender.name"></span>
                                             <template x-for="m in item.items" :key="m.id">
                                                 <div class="vy-tc-msg" :class="{ 'is-pending': m.pending, 'is-failed': m.failed, 'is-deleted': m.deleted, 'is-tools': toolsFor === m.id, 'is-found': foundId === m.id }" :data-mid="m.id"
-                                                     @click="toolsFor = (toolsFor === m.id ? null : m.id)" @mouseleave="if (toolsFor === m.id && menuFor !== m.id && pickerFor !== m.id) toolsFor = null"
+                                                     @click="toolsFor = (toolsFor === m.id ? null : m.id)" @mouseleave="leaveTools(m)"
                                                      {{-- ⚠️ THE KEYBOARD PATH (found by KeyboardReachabilityContractTest in the full run): the tools are `display: none` until the row is hovered or opened, so Tab could never reach
                                                           the buttons inside them and `:focus-within` could never fire. The ROW is the stop — Enter or Space opens its tools and moves focus to the first one; Escape closes them. --}}
-                                                     tabindex="0" @keydown.enter.self.prevent="toolsFor = (toolsFor === m.id ? null : m.id); if (toolsFor === m.id) $nextTick(() => $el.querySelector('.vy-tc-tool')?.focus())" @keydown.space.self.prevent="toolsFor = (toolsFor === m.id ? null : m.id); if (toolsFor === m.id) $nextTick(() => $el.querySelector('.vy-tc-tool')?.focus())" @keydown.escape="if (toolsFor === m.id) { toolsFor = null; $el.focus() }"
+                                                     tabindex="0" @keydown.enter.self.prevent="keyTools(m, $el)" @keydown.space.self.prevent="keyTools(m, $el)" @keydown.escape="escapeTools(m, $el)"
                                                      @touchstart.passive="pressStart(m)" @touchend="pressEnd()" @touchmove.passive="pressEnd()" @touchcancel="pressEnd()">
                                                     <template x-if="m.deleted">
                                                         <p class="vy-tc-bubble vy-tc-bubble--deleted">{{ __('livewire/operator/team-chat.message_deleted') }}</p>
                                                     </template>
-                                                    <template x-if="m.files.filter(f => f.kind === 'image').length">
-                                                        <div class="vy-tc-photos" :class="'n' + Math.min(4, m.files.filter(f => f.kind === 'image').length)">
-                                                            <template x-for="f in m.files.filter(f => f.kind === 'image')" :key="f.id">
-                                                                <button type="button" class="vy-tc-photo" @click="view(f)" :aria-label="@js(__('livewire/operator/team-chat.open_file_aria', ['name' => ':name'])).replace(':name', () => f.name)"><img :src="f.url" :alt="f.name" loading="lazy"></button>
+                                                    <template x-if="filesOf(m, 'image').length">
+                                                        <div class="vy-tc-photos" :class="'n' + $min(4, filesOf(m, 'image').length)">
+                                                            <template x-for="f in filesOf(m, 'image')" :key="f.id">
+                                                                <button type="button" class="vy-tc-photo" @click="view(f)" :aria-label="$fill(@js(__('livewire/operator/team-chat.open_file_aria', ['name' => ':name'])), { name: f.name })"><img :src="f.url" :alt="f.name" loading="lazy"></button>
                                                             </template>
                                                         </div>
                                                     </template>
@@ -210,20 +210,20 @@
                                                             </span>
                                                         </div>
                                                     </template>
-                                                    <template x-for="f in m.files.filter(f => f.kind === 'file')" :key="f.id">
-                                                        <a class="vy-tc-file" :href="m.pending ? null : f.url" :aria-label="@js(__('livewire/operator/team-chat.download_file_aria', ['name' => ':name'])).replace(':name', () => f.name)">
+                                                    <template x-for="f in filesOf(m, 'file')" :key="f.id">
+                                                        <a class="vy-tc-file" :href="m.pending ? null : f.url" :aria-label="$fill(@js(__('livewire/operator/team-chat.download_file_aria', ['name' => ':name'])), { name: f.name })">
                                                             <span class="vy-tc-file-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
                                                             <span class="vy-tc-file-text"><span class="vy-tc-file-name" x-text="f.name"></span><span class="vy-tc-file-size" x-text="f.size"></span></span>
                                                             <svg class="vy-tc-file-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
                                                         </a>
                                                     </template>
-                                                    <template x-for="f in m.files.filter(f => f.kind === 'voice')" :key="f.id">
+                                                    <template x-for="f in filesOf(m, 'voice')" :key="f.id">
                                                         <div class="vy-tc-voice" x-data="vyVoice(f)">
                                                             <button type="button" class="vy-tc-play" @click="toggle()" :aria-label="playing ? @js(__('livewire/operator/team-chat.pause_voice_aria')) : @js(__('livewire/operator/team-chat.play_voice_aria'))">
                                                                 <svg x-show="!playing" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
                                                                 <svg x-show="playing" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
                                                             </button>
-                                                            <span class="vy-tc-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/team-chat.position_aria') }}" aria-valuemin="0" :aria-valuemax="Math.round(length)" :aria-valuenow="Math.round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-tc-track-fill" :style="{ width: pct + '%' }"></span></span>
+                                                            <span class="vy-tc-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/team-chat.position_aria') }}" aria-valuemin="0" :aria-valuemax="$round(length)" :aria-valuenow="$round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-tc-track-fill" :style="{ width: pct + '%' }"></span></span>
                                                             <span class="vy-tc-voice-time" x-text="clock()"></span>
                                                         </div>
                                                     </template>
@@ -235,7 +235,7 @@
                                                     <div class="vy-tc-reacts" x-show="(m.reactions || []).length" @click.stop>
                                                         <template x-for="r in (m.reactions || [])" :key="r.emoji">
                                                             <button type="button" class="vy-tc-react" :class="{ 'is-mine': r.mine }" @click="react(m, r.emoji)" :disabled="readOnly" :aria-pressed="r.mine ? 'true' : 'false'"
-                                                                    :title="r.names.join(', ')" :aria-label="@js(__('livewire/operator/team-chat.reaction_chip_aria', ['emoji' => ':emoji', 'names' => ':names'])).replace(':emoji', () => r.emoji).replace(':names', () => r.names.join(', '))">
+                                                                    :title="r.names.join(', ')" :aria-label="$fill(@js(__('livewire/operator/team-chat.reaction_chip_aria', ['emoji' => ':emoji', 'names' => ':names'])), { emoji: r.emoji, names: r.names.join(', ') })">
                                                                 <span aria-hidden="true" x-text="r.emoji"></span><span class="vy-tc-react-n" aria-hidden="true" x-text="r.count"></span>
                                                             </button>
                                                         </template>
@@ -252,12 +252,12 @@
                                                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
                                                                 </button>
                                                             </template>
-                                                            <div class="vy-tc-picker" x-show="pickerFor === m.id" x-cloak role="group" aria-label="{{ __('livewire/operator/team-chat.picker_aria') }}" @click.outside="if (pickerFor === m.id) pickerFor = null" @keydown.escape.stop="pickerFor = null">
+                                                            <div class="vy-tc-picker" x-show="pickerFor === m.id" x-cloak role="group" aria-label="{{ __('livewire/operator/team-chat.picker_aria') }}" @click.outside="outsidePicker(m)" @keydown.escape.stop="pickerFor = null">
                                                                 <template x-for="e in reactionList" :key="e">
                                                                     <button type="button" class="vy-tc-pick-emoji" @click.stop="react(m, e)" :aria-label="e" x-text="e"></button>
                                                                 </template>
                                                             </div>
-                                                            <div class="vy-tc-menu" x-show="menuFor === m.id" x-cloak role="menu" @click.outside="if (menuFor === m.id) closeMenu()" @keydown.escape.stop="closeMenu()">
+                                                            <div class="vy-tc-menu" x-show="menuFor === m.id" x-cloak role="menu" @click.outside="outsideMenu(m)" @keydown.escape.stop="closeMenu()">
                                                                 <template x-if="confirmDelete !== m.id">
                                                                     <div class="vy-tc-menu-list">
                                                                         <button type="button" role="menuitem" class="vy-tc-menu-item" x-show="canEdit(m)" @click.stop="startEdit(m)">{{ __('livewire/operator/team-chat.edit') }}</button>
@@ -280,7 +280,7 @@
                                             </template>
                                             <span class="vy-tc-meta">
                                                 <span x-text="clockOf(item.items[item.items.length - 1])"></span>
-                                                <span class="vy-tc-receipt" :class="{ 'is-seen': receiptSeen }" x-show="item.mine && item.items.some(m => m.id === lastMineId)">
+                                                <span class="vy-tc-receipt" :class="{ 'is-seen': receiptSeen }" x-show="showsReceipt(item)">
                                                     <span x-text="receipt"></span>
                                                     {{-- one tick = sent, two = seen; the word beside it is what a screen reader hears --}}
                                                     <svg x-show="!receiptSeen" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -308,7 +308,7 @@
                                 <div class="vy-tc-chip" :class="{ 'is-image': p.kind === 'image' }">
                                     <template x-if="p.kind === 'image'"><img :src="p.preview" :alt="p.name"></template>
                                     <template x-if="p.kind === 'file'"><span class="vy-tc-chip-name" x-text="p.name"></span></template>
-                                    <button type="button" class="vy-tc-chip-x" @click="removePending(i)" :aria-label="@js(__('livewire/operator/team-chat.remove_file_aria', ['name' => ':name'])).replace(':name', () => p.name)">×</button>
+                                    <button type="button" class="vy-tc-chip-x" @click="removePending(i)" :aria-label="$fill(@js(__('livewire/operator/team-chat.remove_file_aria', ['name' => ':name'])), { name: p.name })">×</button>
                                 </div>
                             </template>
                         </div>
@@ -343,7 +343,7 @@
                                             <svg x-show="!playing" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
                                             <svg x-show="playing" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
                                         </button>
-                                        <span class="vy-tc-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/team-chat.position_aria') }}" aria-valuemin="0" :aria-valuemax="Math.round(length)" :aria-valuenow="Math.round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-tc-track-fill" :style="{ width: pct + '%' }"></span></span>
+                                        <span class="vy-tc-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/team-chat.position_aria') }}" aria-valuemin="0" :aria-valuemax="$round(length)" :aria-valuenow="$round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-tc-track-fill" :style="{ width: pct + '%' }"></span></span>
                                         <span class="vy-tc-voice-time" x-text="clock()"></span>
                                     </div>
                                     <button type="button" class="vy-tc-send" @click="send()" :disabled="sending" aria-label="{{ __('livewire/operator/team-chat.send_voice_aria') }}">
@@ -360,10 +360,10 @@
                             <button type="button" class="vy-tc-icon" @click="$refs.photos.click()" aria-label="{{ __('livewire/operator/team-chat.add_pictures') }}" title="{{ __('livewire/operator/team-chat.add_pictures') }}">
                                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                             </button>
-                            <input type="file" x-ref="files" class="vy-sr-only" multiple :accept="limits.accept" @change="addFiles($event.target.files); $event.target.value = ''" tabindex="-1" aria-hidden="true">
-                            <input type="file" x-ref="photos" class="vy-sr-only" multiple accept="image/jpeg,image/png,image/webp,image/gif" @change="addFiles($event.target.files); $event.target.value = ''" tabindex="-1" aria-hidden="true">
+                            <input type="file" x-ref="files" class="vy-sr-only" multiple :accept="limits.accept" @change="pickFiles($event)" tabindex="-1" aria-hidden="true">
+                            <input type="file" x-ref="photos" class="vy-sr-only" multiple accept="image/jpeg,image/png,image/webp,image/gif" @change="pickFiles($event)" tabindex="-1" aria-hidden="true">
                             <label class="vy-sr-only" for="vy-tc-text">{{ __('livewire/operator/team-chat.message_label') }}</label>
-                            <textarea id="vy-tc-text" class="vy-tc-text" x-ref="text" rows="1" x-model="draft" @input="grow(); typingPing()" @keydown.enter="enter($event)" @paste="paste($event)" :maxlength="limits.body" :placeholder="current.kind === 'direct' ? @js(__('livewire/operator/team-chat.message_placeholder_direct', ['name' => ':name'])).replace(':name', () => current.name.split(' ')[0]) : @js(__('livewire/operator/team-chat.message_placeholder_group'))"></textarea>
+                            <textarea id="vy-tc-text" class="vy-tc-text" x-ref="text" rows="1" x-model="draft" @input="typed()" @keydown.enter="enter($event)" @paste="paste($event)" :maxlength="limits.body" :placeholder="current.kind === 'direct' ? $fill(@js(__('livewire/operator/team-chat.message_placeholder_direct', ['name' => ':name'])), { name: current.name.split(' ')[0] }) : @js(__('livewire/operator/team-chat.message_placeholder_group'))"></textarea>
                             <button type="button" class="vy-tc-send" x-show="draft.trim() || pending.length" @click="send()" :disabled="sending" aria-label="{{ __('livewire/operator/team-chat.send_aria') }}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
                             </button>
@@ -1002,6 +1002,20 @@
                 canEdit(m) { return !!(m.mine && !m.pending && !m.deleted && m.editable_until && Date.now() < Date.parse(m.editable_until)); },
                 toggleMenu(m) { this.pickerFor = null; this.confirmDelete = null; this.menuFor = this.menuFor === m.id ? null : m.id; },
                 closeMenu() { this.menuFor = null; this.confirmDelete = null; },
+                // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — what the attributes used to do inline (arrow functions, `if`, several steps,
+                //    a write to the file input) lives here, so the page runs under Alpine's CSP build
+                filesOf(m, kind) { return (m.files || []).filter((f) => f.kind === kind); },
+                showsReceipt(item) { return item.mine && item.items.some((m) => m.id === this.lastMineId); },
+                leaveTools(m) { if (this.toolsFor === m.id && this.menuFor !== m.id && this.pickerFor !== m.id) this.toolsFor = null; },
+                keyTools(m, el) {
+                    this.toolsFor = this.toolsFor === m.id ? null : m.id;
+                    if (this.toolsFor === m.id) this.$nextTick(() => { const t = el.querySelector('.vy-tc-tool'); if (t) t.focus(); });
+                },
+                escapeTools(m, el) { if (this.toolsFor === m.id) { this.toolsFor = null; el.focus(); } },
+                outsidePicker(m) { if (this.pickerFor === m.id) this.pickerFor = null; },
+                outsideMenu(m) { if (this.menuFor === m.id) this.closeMenu(); },
+                pickFiles(e) { this.addFiles(e.target.files); e.target.value = ''; },
+                typed() { this.grow(); this.typingPing(); },
                 togglePicker(m) { this.closeMenu(); this.pickerFor = this.pickerFor === m.id ? null : m.id; },
                 /** A touch held on a message opens the reaction picker (there is no hover on a phone). */
                 pressStart(m) {

@@ -196,7 +196,7 @@
                      The copy now promises exactly the proposal path. Binding the operator's direct changes to
                      an owner's floor/ceiling is a real shift of control between operator and owner and is a
                      PRODUCT DECISION, deliberately not made here — see DECISIONS.md. --}}
-                <p style="font-size:11px;color:var(--vy-muted);margin:0 0 6px" x-text="Number(auto) === 0 ? @js(__('livewire/owner/rates.auto_approve_none')) : @js(__('livewire/owner/rates.auto_approve_some', ['pct' => ':pct'])).replace(':pct', auto)"></p>
+                <p style="font-size:11px;color:var(--vy-muted);margin:0 0 6px" x-text="$num(auto) === 0 ? @js(__('livewire/owner/rates.auto_approve_none')) : @js(__('livewire/owner/rates.auto_approve_some', ['pct' => ':pct'])).replace(':pct', auto)"></p>
                 <p style="font-size:11px;color:var(--vy-muted);margin:0 0 16px">{!! __('livewire/owner/rates.limits_scope') !!}</p>
 
                 {{-- ⚠️ minmax(0,1fr), not 1fr: a grid track's default min-width is `auto`, so these two
@@ -244,8 +244,7 @@
             $sel = $rateMap[$selectedId] ?? ['rate' => '', 'weekend' => 0, 'min' => ''];
         @endphp
         <section class="vy-rt-card vy-fade" style="animation-delay:.16s;margin-top:18px"
-                 x-data="{ map: @js($rateMap), rate: '{{ old('rate', $sel['rate']) }}', weekend: {{ old('weekend_uplift', $sel['weekend']) }}, min: '{{ old('min_stay', $sel['min']) }}',
-                           prefill(id) { const m = this.map[id]; if (m) { this.rate = m.rate; this.weekend = m.weekend; this.min = m.min; } } }">
+                 x-data="vyOwnerRates(@js(['map' => $rateMap, 'rate' => (string) old('rate', $sel['rate']), 'weekend' => old('weekend_uplift', $sel['weekend']), 'min' => (string) old('min_stay', $sel['min'])]))">
             <h2 class="vy-rt-h2">{{ __('livewire/owner/rates.direct_title') }}</h2>
             <p style="font-size:12px;color:var(--vy-muted);margin:6px 0 14px">{{ __('livewire/owner/rates.direct_intro') }}</p>
             <form method="POST" action="{{ route('owner.rates.apply') }}">
@@ -265,11 +264,11 @@
                     <div class="vy-field" style="margin:0"><label class="vy-field-label" for="weekend_uplift">{{ __('livewire/owner/rates.weekend_uplift') }}</label><input id="weekend_uplift" type="text" inputmode="numeric" name="weekend_uplift" x-model="weekend" placeholder="0" class="vy-input"></div>
                     <div class="vy-field" style="margin:0"><label class="vy-field-label" for="min_stay">{{ __('livewire/owner/rates.min_stay') }}</label><input id="min_stay" type="text" inputmode="numeric" name="min_stay" x-model="min" placeholder="{{ __('livewire/owner/rates.min_stay_placeholder') }}" class="vy-input"></div>
                 </div>
-                <div x-show="weekend > 0 && Number(rate) > 0" x-cloak class="vy-line-sub" style="font-size:12px;margin:0 0 12px;color:var(--vy-ink)">
+                <div x-show="weekend > 0 && $num(rate) > 0" x-cloak class="vy-line-sub" style="font-size:12px;margin:0 0 12px;color:var(--vy-ink)">
                     @php
                         // I18N-01 — the two live figures stay Alpine elements; the sentence around them is one key.
-                        $vyWeekendHtml = '<strong style="color:var(--vy-accent)" x-text="'.\Illuminate\Support\Js::from($currencySymbol)->toHtml().' + Math.round(Number(rate) * (1 + Number(weekend)/100))"></strong>';
-                        $vyWeekdayHtml = '<span x-text="'.\Illuminate\Support\Js::from($currencySymbol)->toHtml().' + rate"></span>';
+                        $vyWeekendHtml = '<strong style="color:var(--vy-accent)" x-text="'.\App\Support\View\JsLiteral::from($currencySymbol)->toHtml().' + $round($num(rate) * (1 + $num(weekend)/100))"></strong>';
+                        $vyWeekdayHtml = '<span x-text="'.\App\Support\View\JsLiteral::from($currencySymbol)->toHtml().' + rate"></span>';
                     @endphp
                     {!! __('livewire/owner/rates.weekend_preview', ['weekend' => $vyWeekendHtml, 'weekday' => $vyWeekdayHtml]) !!}
                 </div>

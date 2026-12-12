@@ -258,7 +258,7 @@
                     <textarea id="vy-lbl-expenses-body" name="body" rows="3" required x-ref="repairBody" placeholder="{{ __('livewire/owner/expenses.repair_placeholder') }}"></textarea>
                     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
                         @foreach ([__('livewire/owner/expenses.chip_plumber'), __('livewire/owner/expenses.chip_air_conditioning'), __('livewire/owner/expenses.chip_appliances')] as $chip)
-                            <button type="button" @click="$refs.repairBody.value = @js($chip)" style="padding:5px 10px;border-radius:var(--vy-r-pill);background:rgba(255,255,255,.7);border:1px solid rgba(120,70,40,.16);color:#7A2E08;font-family:var(--vy-sans);font-size:11px;font-weight:500;cursor:pointer">{{ $chip }}</button>
+                            <button type="button" @click="$setValue($refs.repairBody, @js($chip))" style="padding:5px 10px;border-radius:var(--vy-r-pill);background:rgba(255,255,255,.7);border:1px solid rgba(120,70,40,.16);color:#7A2E08;font-family:var(--vy-sans);font-size:11px;font-weight:500;cursor:pointer">{{ $chip }}</button>
                         @endforeach
                     </div>
                     <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px">

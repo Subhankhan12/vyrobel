@@ -163,11 +163,16 @@ final class LangChecks
             while ($prev !== $rhs) {
                 $prev = $rhs;
                 $rhs = preg_replace('/\be\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/', "''", $rhs) ?? $rhs;
-                // Js::from() escapes for a JS expression inside an HTML attribute (Laravel's own JSON_HEX_* flags)
-                $rhs = preg_replace('/(?:\\\\?Illuminate\\\\Support\\\\)?Js::from\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)(?:->toHtml\(\))?/', "''", $rhs) ?? $rhs;
+                // Js::from() escapes for a JS expression inside an HTML attribute (Laravel's own JSON_HEX_* flags); JsLiteral::from()
+                // (2026-12-12) writes the same escape codes, as a literal Alpine's CSP build can read
+                $rhs = preg_replace('/(?:\\\\?(?:Illuminate\\\\Support|App\\\\Support\\\\View)\\\\)?(?:Js|JsLiteral)::from\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)(?:->toHtml\(\))?/', "''", $rhs) ?? $rhs;
             }
-            if (str_contains($rhs, '$')) {
-                return false;
+            // data = a PHP variable, read as PHP TOKENS (2026-12-12): a `$` inside a single-quoted string is text — an Alpine `$round(…)`
+            // magic in static markup — while one a double-quoted string fills in is a variable, wherever its quotes sit
+            foreach (token_get_all('<?php '.$rhs) as $t) {
+                if ($t === '$' || (is_array($t) && in_array($t[0], [T_VARIABLE, T_DOLLAR_OPEN_CURLY_BRACES], true))) {
+                    return false;
+                }
             }
         }
 

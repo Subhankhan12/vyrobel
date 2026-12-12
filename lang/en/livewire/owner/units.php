@@ -63,7 +63,7 @@ return [
     'min_stay_aria' => 'Minimum stay in nights for :unit',
     'nights_suffix' => 'nights',
     // the live preview: the two prices are filled in by the page as the owner types (:symbol is the currency symbol)
-    'weekend_preview' => 'Fri & Sat nights become <strong style="color:var(--vy-accent)" x-text="\':symbol\' + Math.round(rate * (1 + weekend/100))"></strong> / night · weekdays stay <span x-text="\':symbol\' + rate"></span>.',
+    'weekend_preview' => 'Fri & Sat nights become <strong style="color:var(--vy-accent)" x-text="\':symbol\' + $round(rate * (1 + weekend/100))"></strong> / night · weekdays stay <span x-text="\':symbol\' + rate"></span>.',
     'reset_to' => 'Reset to :amount',
     'shared_room_type' => 'This unit shares a room type with other inventory, so its rate is managed by your team. <a href=":url" style="color:var(--vy-accent);font-weight:500">Open Rates →</a>',
     'rate_by_account_owner' => 'Rate changes are made by the account owner.',

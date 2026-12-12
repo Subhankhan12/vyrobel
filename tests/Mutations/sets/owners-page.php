@@ -319,7 +319,7 @@ return [
         'id' => 'OW-M36',
         'name' => 'Export takes the view the page was loaded with, not the one on screen',
         'file' => $view,
-        'old' => "\n                           x-on:click=\"\$el.href = \$el.dataset.exportBase + location.search\">",
+        'old' => "\n                           x-on:click=\"\$withQuery(\$el)\">",   // 2026-12-12: the shared magic (D-VY28-UNSAFE-EVAL)
         'new' => '>',
         'tests' => [['file' => $look, 'filter' => 'exports the view on screen']],
     ],

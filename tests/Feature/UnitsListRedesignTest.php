@@ -547,5 +547,7 @@ it('⚠️ exports the view on screen — the Export link takes the address of a
     // (🖥 on Owners, 2026-10-01: sorting in place left the link on the address the page was loaded with — Units had the same shape)
     expect($tag[0] ?? '')->toContain('href="'.e(route('app.units.export', ['sort' => 'room_type'])).'"')
         ->toContain('data-export-base="'.e(route('app.units.export')).'"')
-        ->toContain('location.search');
+        // (2026-12-12, D-VY28-UNSAFE-EVAL: the shared magic, since Alpine's CSP build refuses `location` in an attribute)
+        ->toContain('x-on:click="$withQuery($el)"')
+        ->and($html)->toContain('a.href = (a.dataset.exportBase || a.href) + window.location.search');
 });

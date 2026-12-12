@@ -30,6 +30,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="x-apple-disable-message-reformatting">
     <title>@yield('title', 'Vyrobel')</title>
+    @include('emails.partials.color-scheme')
 </head>
 <body style="margin:0; padding:0; background-color:#F6EBE2; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
     {{-- Preheader (hidden preview snippet) --}}
@@ -37,8 +38,8 @@
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F6EBE2;">
         <tr>
-            <td align="center" style="padding:32px 16px;">
-                <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px; max-width:480px;">
+            <td class="vye-outer" align="center" style="padding:32px 16px;">
+                <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:480px;">
                     {{-- Brand (#98 — recoloured mark / logo / name from $brand; Vyrobel default when unset) --}}
                     <tr>
                         <td align="left" style="padding:4px 8px 20px;">
@@ -57,7 +58,7 @@
 
                     {{-- Card --}}
                     <tr>
-                        <td style="background-color:#FFFDFB; border:1px solid #EFE3D9; border-radius:18px; padding:34px 34px 30px;">
+                        <td class="vye-pad" style="background-color:#FFFDFB; border:1px solid #EFE3D9; border-radius:18px; padding:34px 34px 30px;">
                             @yield('content')
                         </td>
                     </tr>

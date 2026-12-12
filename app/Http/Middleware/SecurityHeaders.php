@@ -26,10 +26,12 @@ use Symfony\Component\HttpFoundation\Response;
  *   2. `script-src` — ⚠️⚠️ VY-28 (audit of 2026-11-24): NO 'unsafe-inline' ANY MORE. A per-request NONCE instead: every inline
  *      <script> carries it (`<script @nonce>`; Vite and Livewire add it to their own tags from Vite::cspNonce()), and the 72 inline
  *      event-handler attributes that made 'unsafe-inline' necessary are gone (data- attributes, read by ONE delegated script —
- *      components/vy-behaviours). An injected <script> or `onerror=` attribute now does not run. ⚠️ 'unsafe-eval' STAYS: the
- *      Alpine Livewire bundles evaluates its x- expressions with `new Function`; dropping it needs Alpine's CSP build and a rewrite
- *      of every complex expression — a larger piece of work, recorded, not pretended. ViewsCarryNoInlineHandlerTest keeps the
- *      handlers out and the nonce on.
+ *      components/vy-behaviours). An injected <script> or `onerror=` attribute now does not run. ✅ 2026-12-12 (D-VY28-UNSAFE-EVAL):
+ *      NO 'unsafe-eval' either — Livewire runs Alpine's CSP build (config/livewire.php `csp_safe`), which reads x-/wire: expressions
+ *      with its own parser; the 206 attributes it refused were rewritten (registered components in components/vy-alpine, small `$…`
+ *      magics in components/vy-behaviours). `node ops/csp-expressions.cjs` measures every view and translated sentence against
+ *      that parser; CspSafeAlpineContractTest guards the patterns; ViewsCarryNoInlineHandlerTest keeps the handlers out and the
+ *      nonce on. Only Horizon's own page (local, Redis only) keeps the old rule.
  *   3. `frame-ancestors` MUST be 'self', NOT 'none'. The Email Previews page renders a SAME-ORIGIN iframe of
  *      `/app/email-previews/{key}` so the email's CSS cannot leak into /app. 'none' would make that framed
  *      response refuse to render and silently break the page. 'self' still blocks the actual threat —
@@ -62,8 +64,10 @@ class SecurityHeaders
 
         return [
             'default-src' => "'self'",
-            // See note 2 — this request's nonce for every inline script (VY-28); 'unsafe-eval' for Alpine's `new Function` evaluation.
-            'script-src' => $horizon ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'nonce-".Vite::cspNonce()."' 'unsafe-eval'",
+            // See note 2 — this request's nonce for every inline script (VY-28). ⚠️ NO 'unsafe-eval' since 2026-12-12 (D-VY28-UNSAFE-EVAL):
+            //    Livewire runs Alpine's CSP build (config/livewire.php `csp_safe`), which reads every expression with its own parser and
+            //    never calls `new Function`; ops/csp-expressions.cjs measures every view against that parser (0 failing when shipped).
+            'script-src' => $horizon ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'nonce-".Vite::cspNonce()."'",
             // See note 1 — the inline design system + ~97 inline style attributes per page.
             'style-src' => "'self' 'unsafe-inline'",
             'font-src' => "'self' data:",

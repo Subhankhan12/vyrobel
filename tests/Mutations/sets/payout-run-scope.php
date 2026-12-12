@@ -236,7 +236,7 @@ return [
         'id' => 'PS-M23',
         'name' => 'the Units Export link keeps the address the page was loaded with',
         'file' => $units,
-        'old' => "\n                           x-on:click=\"\$el.href = \$el.dataset.exportBase + location.search\">",
+        'old' => "\n                           x-on:click=\"\$withQuery(\$el)\">",   // 2026-12-12: the shared magic (D-VY28-UNSAFE-EVAL)
         'new' => '>',
         'tests' => [['file' => $unitsTest, 'filter' => 'A12']],
     ],

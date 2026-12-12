@@ -10,7 +10,7 @@
 <div class="vy-card vy-hk-card @if ($hkDraggable) vy-hk-drag @endif"
      @if ($hkDraggable) draggable="true" @dragstart="hkStart($event, '{{ $card['id'] }}', '{{ $card['status'] }}')" @dragend="hkEnd()" @endif>
     <div class="vy-hk-card-top">
-        <button type="button" class="vy-hk-room" @click="detail = {{ \Illuminate\Support\Js::from($card) }}">{{ $card['unit'] }}</button>
+        <button type="button" class="vy-hk-room" @click="detail = {{ \App\Support\View\JsLiteral::from($card) }}">{{ $card['unit'] }}</button>
         <span class="vy-hk-day is-{{ $card['day_tone'] }}">{{ $card['day'] }}</span>
     </div>
     <div class="vy-hk-sub">{{ $card['type'] }}</div>
@@ -33,7 +33,7 @@
             <span class="vy-hk-who"><span class="vy-avatar vy-hk-avatar is-sm">{{ $card['assignee_initials'] }}</span>{{ $card['assignee'] }}</span>
         @elseif ($canAssign)
             <button type="button" class="vy-btn vy-btn--ghost vy-hk-small"
-                    @click="assign = {{ \Illuminate\Support\Js::from(['id' => $card['id'], 'unit' => $card['unit'], 'type' => $card['type']]) }}">{{ __('livewire/partials/hk-card.assign_button') }}</button>
+                    @click="assign = {{ \App\Support\View\JsLiteral::from(['id' => $card['id'], 'unit' => $card['unit'], 'type' => $card['type']]) }}">{{ __('livewire/partials/hk-card.assign_button') }}</button>
         @else
             <span class="vy-hk-none">{{ __('livewire/partials/hk-card.unassigned') }}</span>
         @endif

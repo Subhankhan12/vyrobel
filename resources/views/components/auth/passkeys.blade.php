@@ -87,4 +87,6 @@
             },
         };
     }
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — registered with Alpine: its CSP build cannot reach a plain global function from x-data
+        (function (register) { if (window.Alpine && window.Alpine.data) { register(); } document.addEventListener('alpine:init', register); })(function () { window.Alpine.data('vyPasskeys', vyPasskeys); });
 </script>

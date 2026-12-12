@@ -213,7 +213,7 @@
                         {{-- ⚠️ outside the swapped regions, so it takes the view's address when clicked — a filter or sort changed in
                              place would otherwise export the view the page was LOADED with (A12, 2026-10-02; as on Owners) --}}
                         <a class="vy-btn vy-btn--ghost" href="{{ $exportUrl }}" data-export-base="{{ route('app.units.export') }}"
-                           x-on:click="$el.href = $el.dataset.exportBase + location.search">
+                           x-on:click="$withQuery($el)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
                             {{ __('common.export') }}
                         </a>
@@ -274,7 +274,7 @@
                                         @if ($canSelect)
                                             <th class="vy-gl-check" x-show="selectMode" x-cloak>
                                                 <input type="checkbox" aria-label="{{ __('livewire/units-list.select_page_aria') }}"
-                                                       :checked="allOnPage()" x-effect="$el.indeterminate = someOnPage()" @change="selectPage($event.target.checked)">
+                                                       :checked="allOnPage()" x-effect="$indeterminate($el, someOnPage())" @change="selectPage($event.target.checked)">
                                             </th>
                                         @endif
                                         <th aria-sort="{{ $sorts['unit']['aria'] }}">
@@ -537,7 +537,7 @@
                                         <input class="vy-input" id="vy-ul-rt-children" type="number" name="max_children" min="0" max="30" required x-model="rtForm.max_children">
                                     </div>
                                 </div>
-                                <p class="vy-gl-note vy-ul-first" x-text="@js(__('livewire/units-list.sleeps_note')).replace(':sleeps', () => sleepsText(rtForm))"></p>
+                                <p class="vy-gl-note vy-ul-first" x-text="$fill(@js(__('livewire/units-list.sleeps_note')), { sleeps: sleepsText(rtForm) })"></p>
                                 <div class="vy-field vy-ul-last vy-ul-codesfield">
                                     <label class="vy-field-label" for="vy-ul-rt-codes">{!! __('livewire/units-list.its_units_optional') !!}</label>
                                     <input class="vy-input" id="vy-ul-rt-codes" type="text" name="unit_codes" maxlength="2000" placeholder="101-110, 120" x-model="rtForm.unit_codes" autocomplete="off" spellcheck="false" aria-describedby="vy-ul-rt-codes-note">
@@ -659,7 +659,7 @@
                                 </div>
                             </div>
                             <div class="vy-modal-foot">
-                                <button type="button" class="vy-btn vy-btn--ghost vy-ul-foot-del" @click="editOpen = false; act('delete', row(edit.id))">{{ __('livewire/units-list.delete_ellipsis') }}</button>
+                                <button type="button" class="vy-btn vy-btn--ghost vy-ul-foot-del" @click="$all(editOpen = false, act('delete', row(edit.id)))">{{ __('livewire/units-list.delete_ellipsis') }}</button>
                                 <button type="button" class="vy-btn vy-btn--ghost" @click="editOpen = false">{{ __('common.cancel') }}</button>
                                 <button type="submit" class="vy-btn vy-btn--accent">{{ __('common.save_changes') }}</button>
                             </div>
@@ -681,7 +681,7 @@
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
                                 </span>
                                 <div class="vy-gl-head-text">
-                                    <h3 class="vy-modal-title" id="vy-ul-del-t" x-text="(del.deletable ? @js(__('livewire/units-list.delete_unit_q_code')) : @js(__('livewire/units-list.unit_cannot_delete'))).replace(':code', () => del.code)">{{ __('livewire/units-list.delete_unit_q') }}</h3>
+                                    <h3 class="vy-modal-title" id="vy-ul-del-t" x-text="$fill(del.deletable ? @js(__('livewire/units-list.delete_unit_q_code')) : @js(__('livewire/units-list.unit_cannot_delete')), { code: del.code })">{{ __('livewire/units-list.delete_unit_q') }}</h3>
                                     <p class="vy-modal-sub" x-text="del.deletable ? @js(__('livewire/units-list.cannot_be_undone')) : @js(__('livewire/units-list.has_history'))"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" @click="delOpen = false" aria-label="{{ __('common.close') }}">
@@ -703,7 +703,7 @@
                             <div class="vy-modal-foot">
                                 <button type="button" class="vy-btn vy-btn--ghost" @click="delOpen = false" x-text="del.deletable ? @js(__('common.cancel')) : @js(__('common.close'))">{{ __('common.cancel') }}</button>
                                 <button type="submit" class="vy-btn vy-btn--danger" x-show="del.deletable">{{ __('livewire/units-list.delete_unit') }}</button>
-                                <button type="button" class="vy-btn vy-btn--accent" x-show="! del.deletable && del.active" @click="delOpen = false; act('pause', row(del.id))">{{ __('livewire/units-list.pause_instead') }}</button>
+                                <button type="button" class="vy-btn vy-btn--accent" x-show="! del.deletable && del.active" @click="$all(delOpen = false, act('pause', row(del.id)))">{{ __('livewire/units-list.pause_instead') }}</button>
                             </div>
                         </form>
                     </div>
@@ -747,7 +747,7 @@
                                 </div>
                                 <p class="vy-ul-kindlock" x-show="rtEdit.unit_rows > 0">
                                     <span class="vy-field-label">{{ __('livewire/units-list.kind') }}</span>
-                                    <span x-text="@js(__('livewire/units-list.kind_locked')).replace(':kind', () => rtEdit.kindLabel)"></span>
+                                    <span x-text="$fill(@js(__('livewire/units-list.kind_locked')), { kind: rtEdit.kindLabel })"></span>
                                 </p>
                                 <div class="vy-gl-fields">
                                     <div class="vy-field">
@@ -759,10 +759,10 @@
                                         <input class="vy-input" id="vy-ul-rte-children" type="number" name="max_children" min="0" max="30" required x-model="rtEdit.max_children">
                                     </div>
                                 </div>
-                                <p class="vy-gl-note vy-ul-first" x-text="@js(__('livewire/units-list.sleeps_note')).replace(':sleeps', () => sleepsText(rtEdit))"></p>
+                                <p class="vy-gl-note vy-ul-first" x-text="$fill(@js(__('livewire/units-list.sleeps_note')), { sleeps: sleepsText(rtEdit) })"></p>
                             </div>
                             <div class="vy-modal-foot">
-                                <button type="button" class="vy-btn vy-btn--ghost vy-ul-foot-del" @click="rtEditOpen = false; openDeleteRoomType(rtEdit.id)">{{ __('livewire/units-list.delete_ellipsis') }}</button>
+                                <button type="button" class="vy-btn vy-btn--ghost vy-ul-foot-del" @click="$all(rtEditOpen = false, openDeleteRoomType(rtEdit.id))">{{ __('livewire/units-list.delete_ellipsis') }}</button>
                                 <button type="button" class="vy-btn vy-btn--ghost" @click="rtEditOpen = false">{{ __('common.cancel') }}</button>
                                 <button type="submit" class="vy-btn vy-btn--accent">{{ __('common.save_changes') }}</button>
                             </div>
@@ -783,7 +783,7 @@
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
                                 </span>
                                 <div class="vy-gl-head-text">
-                                    <h3 class="vy-modal-title" id="vy-ul-rtd-t" x-text="(rtDel.deletable ? @js(__('livewire/units-list.delete_room_type_q_name')) : @js(__('livewire/units-list.room_type_cannot_delete'))).replace(':name', () => rtDel.name)">{{ __('livewire/units-list.delete_room_type_q') }}</h3>
+                                    <h3 class="vy-modal-title" id="vy-ul-rtd-t" x-text="$fill(rtDel.deletable ? @js(__('livewire/units-list.delete_room_type_q_name')) : @js(__('livewire/units-list.room_type_cannot_delete')), { name: rtDel.name })">{{ __('livewire/units-list.delete_room_type_q') }}</h3>
                                     <p class="vy-modal-sub" x-text="rtDel.deletable ? @js(__('livewire/units-list.cannot_be_undone')) : (rtDel.units > 0 ? @js(__('livewire/units-list.room_type_needs_no_units')) : @js(__('livewire/units-list.has_history')))"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" @click="rtDelOpen = false" aria-label="{{ __('common.close') }}">

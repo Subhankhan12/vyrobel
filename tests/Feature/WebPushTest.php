@@ -158,7 +158,7 @@ it('offers a real push box for every event once set up, saves the choices, and t
         ->and($prefs->allows($user, 'low_rating', 'push'))->toBeTrue()
         ->and($prefs->allows($user, 'support_access', 'push'))->toBeTrue()             // always on — the save forced it on
         ->and($prefs->allows($user, 'not_in_the_catalogue', 'push'))->toBeFalse()      // push never fails open
-        ->and($prefs->allows($user, 'statement_ready', 'push'))->toBeFalse()           // an owner event: no push column there
+        ->and($prefs->allows($user, 'guest_booking_confirmed', 'push'))->toBeFalse()   // a guest event: their page has no push column
         ->and($prefs->allows((object) [], 'low_rating', 'push'))->toBeFalse()          // never a non-person
         ->and($prefs->allows($user, 'new_booking', 'in_app'))->toBeTrue();             // the other channels are untouched
 
@@ -167,8 +167,12 @@ it('offers a real push box for every event once set up, saves the choices, and t
     expect($prefs->allows($fresh, 'new_device_login', 'push'))->toBeTrue()
         ->and($prefs->allows($fresh, 'daily_summary', 'push'))->toBeFalse()
         ->and($prefs->groupedFor($fresh, 'operator')['Front desk'][0]['state'])->toHaveKey('push');
+    // 2026-12-12 (D-PUSH-OWNER, his word) — the owner page HAS a push column now; a guest's still has none
     foreach ($prefs->statesFor($fresh, 'owner') as $states) {
-        expect($states)->not->toHaveKey('push');   // the owner page has no push column
+        expect($states)->toHaveKey('push');
+    }
+    foreach ($prefs->statesFor($fresh, 'guest') as $states) {
+        expect($states)->not->toHaveKey('push');
     }
 });
 
@@ -460,4 +464,143 @@ it('removes every push device on a password change and on signing out every othe
     config(['services.webpush.public_key' => null]);
     $this->actingAs($user->fresh())->get('/app/notification-preferences')->assertOk()
         ->assertDontSee('data-push-signout="'.route('app.push.destroy').'"', false);
+});
+
+// ── 2026-12-12 (D-PUSH-OWNER, his word) — the owner portal gets the same push ─────────────────────────────────────────────────────────
+
+it('gives the owner portal push: a card, a column, a save, and the gate obeys it — no column without the keys', function () {
+    $s = seedScenario(1);
+    $owner = ownerRoleUser($s);
+
+    // without the keys: no push box on the owner page, and a save leaves push alone
+    $this->actingAs($owner)->get('/owner/notification-preferences')->assertOk()
+        ->assertDontSee('[push]', false)
+        ->assertDontSee('x-data="vyPush"', false);
+
+    $pair = wpKeys();
+    $page = $this->actingAs($owner)->get('/owner/notification-preferences')->assertOk();
+    foreach (NotificationPreferences::catalogFor('owner') as $key => $entry) {
+        $page->assertSee('name="prefs['.$key.'][push]"', false);
+    }
+    $page->assertSee('x-data="vyPush"', false)
+        ->assertSee($pair['publicKey'])
+        ->assertDontSee($pair['privateKey'])
+        ->assertSee('/owner/push-devices', false)                 // the owner portal's own routes, never /app's
+        ->assertDontSee('/app/push-devices', false)
+        ->assertSee('"scope":"\/owner\/"', false);
+
+    $this->actingAs($owner)->post('/owner/notification-preferences', ['prefs' => [
+        'statement_ready' => ['in_app' => '1', 'email' => '1'],                  // push absent → off
+        'payout_sent' => ['in_app' => '1', 'email' => '1', 'push' => '1'],
+    ]])->assertRedirect('/owner/notification-preferences');
+
+    $prefs = app(NotificationPreferences::class);
+    expect($prefs->allows($owner, 'statement_ready', 'push'))->toBeFalse()
+        ->and($prefs->allows($owner, 'payout_sent', 'push'))->toBeTrue()
+        ->and($prefs->allows($owner, 'account_security', 'push'))->toBeTrue()   // always on
+        ->and($prefs->allows($owner, 'statement_ready', 'email'))->toBeTrue();  // email untouched by the push column
+
+    // the delivery: an owner event reaches push only with a device switched on
+    $notice = wpNotice('payout_sent');
+    expect($notice->via($owner))->not->toContain(WebPushChannel::class);
+    wpDevice($owner);
+    expect($notice->via($owner))->toContain(WebPushChannel::class)
+        ->and(wpNotice('statement_ready')->via($owner))->not->toContain(WebPushChannel::class);
+});
+
+it('mounts the owner portal its own self-only push routes, refused to a back-office-only person', function () {
+    wpKeys();
+    wpFake();
+    $s = seedScenario(1);
+    $owner = ownerRoleUser($s);
+    [$p256dh, $auth] = wpBrowser();
+    $endpoint = WP_FCM.'owner-'.bin2hex(random_bytes(6));
+    $body = ['endpoint' => $endpoint, 'keys' => ['p256dh' => $p256dh, 'auth' => $auth], 'contentEncoding' => 'aes128gcm'];
+
+    $this->actingAs($owner)->postJson('/owner/push-devices', $body)->assertOk()->assertJson(['ok' => true, 'devices' => 1]);
+    expect(PushSubscription::query()->where('user_id', $owner->id)->count())->toBe(1);
+    $this->actingAs($owner)->postJson('/owner/push-devices/test')->assertOk()->assertJson(['sent' => 1]);
+    $this->actingAs($owner)->deleteJson('/owner/push-devices', ['endpoint' => $endpoint])->assertOk()->assertJson(['removed' => true, 'devices' => 0]);
+
+    // ⚠️ a refused request answers the page's script in JSON even when it did not ask for JSON — never a redirect to an HTML page
+    //    the script would read as success (JsonErrorRoutes; the owner's three were missing until the suite said so, 2026-12-12)
+    foreach ([['post', 'not-a-push-service'], ['delete', '']] as [$verb, $bad]) {
+        $this->actingAs($owner)->{$verb}('/owner/push-devices', ['endpoint' => $bad])->assertStatus(422)->assertHeader('Content-Type', 'application/json');
+    }
+
+    // a back-office person is not let into the owner portal's routes at all
+    $staff = operatorUser($s, ['name' => 'Desk Only']);
+    $refused = $this->actingAs($staff)->postJson('/owner/push-devices', $body);
+    expect($refused->status())->not->toBe(200);
+    expect(PushSubscription::query()->where('user_id', $staff->id)->count())->toBe(0);
+});
+
+it('replaces a renewed subscription in place, and never brings back a device removed on purpose', function () {
+    wpKeys();
+    $s = seedScenario(1);
+    $user = operatorUser($s, ['name' => 'Renewing Browser']);
+    $other = operatorUser($s, ['name' => 'Someone Else']);
+    $body = function (string $endpoint, ?string $replaces = null): array {
+        [$p256dh, $auth] = wpBrowser();
+
+        return ['endpoint' => $endpoint, 'keys' => ['p256dh' => $p256dh, 'auth' => $auth], 'contentEncoding' => 'aes128gcm'] + ($replaces !== null ? ['replaces' => $replaces] : []);
+    };
+    $a = WP_FCM.'renew-a-'.bin2hex(random_bytes(4));
+    $b = WP_FCM.'renew-b-'.bin2hex(random_bytes(4));
+    $c = WP_FCM.'renew-c-'.bin2hex(random_bytes(4));
+
+    $this->actingAs($user)->postJson('/app/push-devices', $body($a))->assertOk();
+    // the browser renewed: B replaces A — one device, the new address
+    $this->actingAs($user)->postJson('/app/push-devices', $body($b, PushSubscription::hashOf($a)))->assertOk()->assertJson(['devices' => 1]);
+    expect(PushSubscription::query()->where('user_id', $user->id)->pluck('endpoint_hash')->all())->toBe([PushSubscription::hashOf($b)]);
+
+    // B is removed on purpose (a password change, Remove …): a later re-registration naming B is refused and stores nothing
+    app(PushDevices::class)->removeEndpoint($user, $b);
+    $this->actingAs($user)->postJson('/app/push-devices', $body($c, PushSubscription::hashOf($b)))->assertStatus(410);
+    expect(PushSubscription::query()->where('user_id', $user->id)->count())->toBe(0);
+
+    // naming SOMEONE ELSE's device replaces nothing of theirs
+    $theirs = wpDevice($other);
+    $this->actingAs($user)->postJson('/app/push-devices', $body($c, $theirs->endpoint_hash))->assertStatus(410);
+    expect(PushSubscription::query()->whereKey($theirs->id)->exists())->toBeTrue()
+        ->and(PushSubscription::query()->where('user_id', $user->id)->count())->toBe(0);
+
+    // a malformed hash is a validation error, never a lookup
+    $this->actingAs($user)->postJson('/app/push-devices', $body($c, 'not-a-hash'))->assertStatus(422);
+});
+
+it('turns owner push off on sign-out, keeps it alive only for a person with a device, and drops it on the error pages', function () {
+    $s = seedScenario(1);
+    $owner = ownerRoleUser($s);
+    $staff = operatorUser($s, ['name' => 'Keep Alive']);
+
+    // no keys → no sign-out push-off and no keep-alive script
+    $this->actingAs($owner)->get('/owner/notification-preferences')->assertOk()
+        ->assertDontSee('data-push-signout="', false)->assertDontSee('id="vy-push-sync"', false);   // the attribute (the shared script names it)
+
+    wpKeys();
+    $this->actingAs($owner)->get('/owner/notification-preferences')->assertOk()
+        ->assertSee('data-push-signout="'.route('owner.push.destroy').'" data-push-scope="/owner/"', false)
+        ->assertDontSee('id="vy-push-sync"', false);                      // no device yet: nothing to keep alive
+    wpDevice($owner);
+    $this->actingAs($owner)->get('/owner/notification-preferences')->assertOk()
+        ->assertSee('id="vy-push-sync"', false)
+        ->assertSee('"scope":"\/owner\/"', false);
+
+    $this->actingAs($staff)->get('/app/notification-preferences')->assertOk()
+        ->assertSee('data-push-scope="/app/"', false)
+        ->assertDontSee('id="vy-push-sync"', false);
+    wpDevice($staff);
+    $this->actingAs($staff)->get('/app/dashboard')->assertOk()->assertSee('id="vy-push-sync"', false);
+
+    // the error pages' sign-out forms drop this browser's push themselves (they sit outside both realms' routes)
+    foreach (['suspended-actions', 'owner-portal-off-actions'] as $partial) {
+        $html = (string) view('errors.partials.'.$partial, ['otherWorkspaces' => []])->render();
+        expect($html)->toContain('data-push-off')->toContain("['/app/', '/owner/']");
+    }
+
+    // the service worker: an owner's notification opens the owner portal, and a renewed subscription is made again
+    $sw = (string) file_get_contents(public_path('push-sw.js'));
+    expect($sw)->toContain("addEventListener('pushsubscriptionchange'")
+        ->toContain('self.registration.scope');
 });

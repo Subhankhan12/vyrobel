@@ -37,7 +37,17 @@ class PushDeviceController extends Controller
             'keys.p256dh' => ['required', 'string', 'max:200'],
             'keys.auth' => ['required', 'string', 'max:200'],
             'contentEncoding' => ['nullable', 'string', 'max:16'],
+            // 2026-12-12 — the page-load re-registration (a browser that renewed its subscription on its own, or a key rotation)
+            // names the device it REPLACES by the sha256 of its old address (the address itself never leaves the browser again)
+            'replaces' => ['nullable', 'string', 'regex:/^[0-9a-f]{64}$/'],
         ]);
+
+        // ⚠️ 2026-12-12 — a REPLACEMENT is only for a device that is still this person's: one removed on purpose (a password change,
+        //    "sign out everywhere else", Remove) must stay removed, so a page-load re-registration for it is refused and stores nothing.
+        $replaces = (string) ($data['replaces'] ?? '');
+        if ($replaces !== '' && ! $devices->hasHash($this->user($request), $replaces)) {
+            return response()->json(['message' => __('php/http/controllers/push_device_controller.refused_other')], 410);
+        }
 
         try {
             $device = $devices->add(
@@ -58,6 +68,12 @@ class PushDeviceController extends Controller
             };
 
             return response()->json(['message' => $reason], 422);
+        }
+
+        // the old row goes only AFTER the new one is stored (a refused new one leaves the old device as it was), and only this
+        // person's own (removeHash is scoped to the user — a hash of someone else's device removes nothing)
+        if ($replaces !== '' && $replaces !== $device->endpoint_hash) {
+            $devices->removeHash($this->user($request), $replaces);
         }
 
         return response()->json([
@@ -95,7 +111,10 @@ class PushDeviceController extends Controller
     {
         $devices->removeById($this->user($request), $device);
 
-        return redirect()->to(route('app.notification-preferences'))
+        // 2026-12-12 — both realms mount this controller; each goes back to its own preferences page
+        $page = $request->routeIs('owner.*') ? 'owner.notification-preferences' : 'app.notification-preferences';
+
+        return redirect()->to(route($page))
             ->with('prefs_notice', __('php/http/controllers/push_device_controller.device_removed'));
     }
 

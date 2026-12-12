@@ -4,8 +4,8 @@
      `onsubmit` / `onmouseover` attribute, and an attribute handler can carry no nonce. Each is now a `data-` attribute, and this ONE
      delegated script (included once, from the select engine every shell already loads) does what the attribute says. With no inline
      handler left, the policy names a per-request NONCE instead of 'unsafe-inline' (SecurityHeaders), and every <script @nonce> carries it.
-     ⚠️ 'unsafe-eval' stays: Alpine (bundled by Livewire) evaluates its x- expressions with `new Function`; dropping it needs Alpine's
-        CSP build and a rewrite of every complex expression — said in SecurityHeaders, not hidden.
+     ✅ 2026-12-12 (D-VY28-UNSAFE-EVAL): and no 'unsafe-eval' — Livewire runs Alpine's CSP build; the `$…` magics (registered in
+        components/vy-alpine, where Alpine runs) are what attributes call instead of globals, arrow functions and several steps (see config/livewire.php).
 
      The attributes (every one is read from the element, never evaluated):
        data-autosubmit            a select / input that submits its form when it changes ("request" → requestSubmit, so its submit
@@ -23,7 +23,9 @@
                                   element itself when there is no argument
        data-push-signout="url"    a sign-out form: before it goes, THIS browser's push is turned off — its subscription removed on the
                                   server (DELETE url) and in the browser (Release 2 · B: a shared front-desk computer must not keep
-                                  showing the last person's notifications). Never more than 2 seconds: signing out is never held up. --}}
+                                  showing the last person's notifications). Never more than 2 seconds: signing out is never held up.
+       data-push-scope="/owner/"  with data-push-signout: whose push (2026-12-12 — the owner portal's own; /app/ when absent)
+       data-stamp-return-query    a form: on submit its hidden `return_query` takes this page's query string (2026-12-12) --}}
 @once
 <script @nonce>
     (function () {
@@ -45,6 +47,15 @@
             if (text !== null && !window.confirm(text)) { e.preventDefault(); e.stopImmediatePropagation(); }
         }, true);
 
+        // 2026-12-12 (D-VY28-UNSAFE-EVAL) — data-stamp-return-query: the form's hidden `return_query` takes this page's query string
+        // (the Rates page's apply form did this in a script inside its attribute, which the strict policy refuses)
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-stamp-return-query')) return;
+            var field = form.querySelector('[name=return_query]');
+            if (field) field.value = window.location.search.replace(/^\?/, '');
+        }, true);
+
         document.addEventListener('submit', function (e) {
             var form = e.target;
             if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-push-signout') || form.__vyPushOff) return;
@@ -52,7 +63,10 @@
             e.preventDefault();
             form.__vyPushOff = true;
             var token = form.querySelector('input[name="_token"]');
-            var work = navigator.serviceWorker.getRegistration('/app/').then(function (reg) {
+            // 2026-12-12 — each realm's sign-out names its own scope (/app/, /owner/); the back office's is the default
+            var scope = form.getAttribute('data-push-scope') || '/app/';
+            try { localStorage.removeItem('vy-push:' + scope); } catch (err) { /* private mode */ }
+            var work = navigator.serviceWorker.getRegistration(scope).then(function (reg) {
                 return reg ? reg.pushManager.getSubscription() : null;
             }).then(function (sub) {
                 if (!sub) return null;

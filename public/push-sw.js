@@ -1,10 +1,12 @@
 /*
  * Vyrobel web push — the service worker (Release 2 · B).
  *
- * Registered by the Notification preferences page (/app/notification-preferences) with the scope /app/, only after the person
- * pressed "Turn on for this browser" and allowed notifications. It does two things and nothing else:
- *   · push               — shows the notification the server sent (title, line, link), encrypted end to end on the way
- *   · notificationclick  — opens (or focuses) that link, and ONLY on this site: a link to anywhere else opens the back office
+ * Registered by a Notification preferences page — the back office's with the scope /app/, the owner portal's (2026-12-12) with
+ * /owner/ — only after the person pressed "Turn on for this browser" and allowed notifications. It does three things and nothing else:
+ *   · push                    — shows the notification the server sent (title, line, link), encrypted end to end on the way
+ *   · notificationclick       — opens (or focuses) that link, and ONLY on this site: a link anywhere else opens this scope's home
+ *   · pushsubscriptionchange  — the browser renewed the subscription: subscribe again with the same key, so the next page of the
+ *                               realm (x-push.sync) can tell the server the new address in place of the old one
  * It has no fetch handler: it never sees, caches or changes a page or a request.
  */
 'use strict';
@@ -14,7 +16,8 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 function sameSiteUrl(value) {
-    const fallback = self.location.origin + '/app';
+    // this registration's own home (/app/ or /owner/) — an owner's notification never opens the back office
+    const fallback = self.registration && self.registration.scope ? self.registration.scope : self.location.origin + '/app';
     if (typeof value !== 'string' || value === '') return fallback;
     try {
         const url = new URL(value, self.location.origin);
@@ -50,4 +53,13 @@ self.addEventListener('notificationclick', (event) => {
         }
         return self.clients.openWindow(url);
     })());
+});
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+    // A worker cannot reach the server here (no session token), so it only makes sure a fresh subscription exists with the SAME
+    // site key; the realm's next page compares it with the one it registered and tells the server (x-push.sync).
+    const old = event.oldSubscription;
+    const key = old && old.options ? old.options.applicationServerKey : null;
+    if (event.newSubscription || !key) return;
+    event.waitUntil(self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }).catch(() => null));
 });

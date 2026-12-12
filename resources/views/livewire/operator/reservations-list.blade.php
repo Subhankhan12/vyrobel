@@ -65,22 +65,28 @@
         {{-- ── Control row — a GET search (a scoped read must re-run the route middleware, invariant #20) ── --}}
         <div class="vy-rack-toolbar vy-fade" style="margin-top: 22px;">
             <div class="vy-left" style="flex: 1; min-width: 260px;">
-                <form method="GET" action="{{ route('app.reservations') }}" class="vy-input-group vy-input-group--pill" style="width: 100%; max-width: 420px;">
+                {{-- 2026-12-12 (his report: the text too close to the edge and the icon, a different background once focused or typed in,
+                     the icon, text, clear and Search out of line) — the shared search box every other list uses (`.vy-gl-search`: Guests,
+                     Owners, Units, Maintenance, Housekeeping): one 40 px pill that turns white AS A WHOLE on focus, the icon a 16 px block
+                     centred in the row, 10 px between icon and text, the browser's own clear button switched off for ours, and this page's
+                     Search button inside the pill on the right (a GET search — a scoped read re-runs the route middleware, #20). --}}
+                <form class="vy-gl-search vy-res-search" method="GET" action="{{ route('app.reservations') }}" role="search">
                     {{-- Searching must not silently drop the active stage. --}}
                     @if ($stage !== null)
                         <input type="hidden" name="stage" value="{{ $stage }}">
                     @endif
-                    {{-- The placeholder promises EXACTLY what the query does: reference + guest name. It does
-                         not offer email/phone (encrypted — a LIKE would match nothing) or unit (not in this
-                         gate's scope). --}}
-                    {{-- The design carries the magnifier inside the field. Decorative. --}}
-                    <svg class="vy-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                    <input class="vy-input" type="search" name="q" value="{{ $query }}"
-                           placeholder="{{ __('livewire/operator/reservations-list.search_placeholder') }}" aria-label="{{ __('livewire/operator/reservations-list.search_label') }}">
-                    <button type="submit" class="vy-btn vy-btn--ghost">{{ __('common.search') }}</button>
+                    <svg class="vy-gl-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    {{-- The placeholder promises EXACTLY what the query does: reference + guest name. It does not offer email/phone
+                         (encrypted — a LIKE would match nothing) or unit (not in this gate's scope). --}}
+                    <label class="vy-sr-only" for="vy-res-q">{{ __('livewire/operator/reservations-list.search_label') }}</label>
+                    <input id="vy-res-q" class="vy-gl-search-in" type="search" name="q" value="{{ $query }}" maxlength="100" autocomplete="off" spellcheck="false"
+                           placeholder="{{ __('livewire/operator/reservations-list.search_placeholder') }}">
                     @if ($query !== '')
-                        <a class="vy-pill" href="{{ $stage === null ? route('app.reservations') : route('app.reservations').'?stage='.$stage }}">{{ __('common.clear') }}</a>
+                        <a class="vy-gl-clear" href="{{ $stage === null ? route('app.reservations') : route('app.reservations', ['stage' => $stage]) }}" aria-label="{{ __('livewire/operator/reservations-list.clear_search') }}" title="{{ __('livewire/operator/reservations-list.clear_search') }}">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </a>
                     @endif
+                    <button type="submit" class="vy-btn vy-btn--accent vy-res-search-go">{{ __('common.search') }}</button>
                 </form>
             </div>
             <div class="vy-right">

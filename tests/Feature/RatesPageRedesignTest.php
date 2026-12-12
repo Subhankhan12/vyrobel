@@ -200,9 +200,9 @@ it('offers every rule the grid shows in the one editor, and opens it and bulk ed
     expect(rrdText($xp->query('.//select[@name="room_type_id"]/option[@value="all"]', $bulk)->item(0)))->toBe('All room types on this page');
 
     // ⚠️ Both open on the WHOLE window: the bulk dialog used to post the editor's dates, which started as one night.
-    // `Js::from()` writes JSON.parse('…') with \u0022 escapes — decode it the way the browser does
-    preg_match("/JSON\\.parse\\('(.*)'\\)/s", $xp->query('//*['.rrdCls('vy-rates').']')->item(0)->getAttribute('x-data'), $m);
-    $boot = json_decode((string) json_decode('"'.($m[1] ?? '').'"'), true);
+    // the page's start values, read back off the attribute (2026-12-12: a JavaScript literal Alpine's CSP build reads — JsLiteral —
+    // where Js::from() wrote JSON.parse('…'), a global that build refuses)
+    $boot = jsLiteralAfter((string) $xp->query('//*['.rrdCls('vy-rates').']')->item(0)->getAttribute('x-data'), 'vyRates(');
     expect($boot['from'] ?? null)->toBe('2026-09-01')->and($boot['to'] ?? null)->toBe('2026-09-14');
 });
 

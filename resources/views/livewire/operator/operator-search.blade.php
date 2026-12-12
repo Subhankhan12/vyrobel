@@ -116,7 +116,7 @@
                         <button type="button" class="vys-textbtn" x-on:click="clear()">{{ __('common.clear') }}</button>
                     </div>
                     <template x-for="t in recent" x-bind:key="t">
-                        <a class="vys-recent" x-bind:href="'{{ route('app.search') }}?q=' + encodeURIComponent(t)">
+                        <a class="vys-recent" x-bind:href="'{{ route('app.search') }}?q=' + $enc(t)">
                             <span class="vys-recent-ico" aria-hidden="true">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                             </span>
@@ -281,6 +281,8 @@
                 clear() { localStorage.removeItem('vy_recent_search'); this.recent = []; },
             };
         }
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — registered with Alpine: its CSP build cannot reach a plain global function from x-data
+        (function (register) { if (window.Alpine && window.Alpine.data) { register(); } document.addEventListener('alpine:init', register); })(function () { window.Alpine.data('searchBox', searchBox); });
     </script>
 
     <style>

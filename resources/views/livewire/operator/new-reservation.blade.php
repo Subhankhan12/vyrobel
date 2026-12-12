@@ -302,8 +302,8 @@
                                                             x-bind:class="{ 'is-pad': !d.date, 'is-past': d.past, 'is-weekend': d.weekend, 'is-today': d.today, 'is-full': d.full, 'is-noprice': d.noprice, 'is-start': calState(d.date) === 'start', 'is-end': calState(d.date) === 'end', 'is-in': calState(d.date) === 'in' }"
                                                             x-bind:disabled="!d.date || d.past || loadingDates"
                                                             x-bind:aria-label="d.date ? calAria(d) : null"
-                                                            x-bind:aria-pressed="d.date ? String(calState(d.date) === 'start' || calState(d.date) === 'end') : null"
-                                                            x-on:click="calClick(d.date)" x-on:mouseenter="if (d.date) cal.hover = d.date">
+                                                            x-bind:aria-pressed="d.date ? $str(calState(d.date) === 'start' || calState(d.date) === 'end') : null"
+                                                            x-on:click="calClick(d.date)" x-on:mouseenter="cal.hover = d.date ? d.date : cal.hover">
                                                         <span class="vy-nr-cal-num" x-text="d.day"></span>
                                                         <span class="vy-nr-cal-price" x-text="d.tag"></span>
                                                     </button>
@@ -325,17 +325,17 @@
                                 <div class="vy-nr-count">
                                     <span class="vy-nr-label" id="vy-nr-adults-l">{{ __('livewire/operator/new-reservation.adults') }}</span>
                                     <div class="vy-nr-counter" role="group" aria-labelledby="vy-nr-adults-l">
-                                        <button type="button" x-on:click="adults = Math.max(1, adults - 1)" x-bind:disabled="adults &lt;= 1" aria-label="{{ __('livewire/operator/new-reservation.fewer_adults') }}">−</button>
+                                        <button type="button" x-on:click="adults = $max(1, adults - 1)" x-bind:disabled="adults &lt;= 1" aria-label="{{ __('livewire/operator/new-reservation.fewer_adults') }}">−</button>
                                         <output x-text="adults" aria-live="polite">{{ $restored['adults'] ?? 2 }}</output>
-                                        <button type="button" x-on:click="adults = Math.min(30, adults + 1)" x-bind:disabled="adults &gt;= 30" aria-label="{{ __('livewire/operator/new-reservation.more_adults') }}">+</button>
+                                        <button type="button" x-on:click="adults = $min(30, adults + 1)" x-bind:disabled="adults &gt;= 30" aria-label="{{ __('livewire/operator/new-reservation.more_adults') }}">+</button>
                                     </div>
                                 </div>
                                 <div class="vy-nr-count">
                                     <span class="vy-nr-label" id="vy-nr-children-l">{{ __('livewire/operator/new-reservation.children') }}</span>
                                     <div class="vy-nr-counter" role="group" aria-labelledby="vy-nr-children-l">
-                                        <button type="button" x-on:click="children = Math.max(0, children - 1)" x-bind:disabled="children &lt;= 0" aria-label="{{ __('livewire/operator/new-reservation.fewer_children') }}">−</button>
+                                        <button type="button" x-on:click="children = $max(0, children - 1)" x-bind:disabled="children &lt;= 0" aria-label="{{ __('livewire/operator/new-reservation.fewer_children') }}">−</button>
                                         <output x-text="children" aria-live="polite">{{ $restored['children'] ?? 0 }}</output>
-                                        <button type="button" x-on:click="children = Math.min(30, children + 1)" x-bind:disabled="children &gt;= 30" aria-label="{{ __('livewire/operator/new-reservation.more_children') }}">+</button>
+                                        <button type="button" x-on:click="children = $min(30, children + 1)" x-bind:disabled="children &gt;= 30" aria-label="{{ __('livewire/operator/new-reservation.more_children') }}">+</button>
                                     </div>
                                 </div>
                             </div>
@@ -345,7 +345,7 @@
                                 {{-- ⚠️⚠️ 2026-12-07 — the rack for this stay opens HERE. It was a link to the Calendar (a new tab), and the founder
                                      read it as the booking sending him away: the whole booking is made on this page. --}}
                                 @if ($rack !== [])
-                                    <button type="button" class="vy-nr-textbtn" aria-controls="vy-nr-rack" aria-expanded="false" x-bind:aria-expanded="String(rackOpen)" x-on:click="rackOpen = ! rackOpen"
+                                    <button type="button" class="vy-nr-textbtn" aria-controls="vy-nr-rack" aria-expanded="false" x-bind:aria-expanded="$str(rackOpen)" x-on:click="rackOpen = ! rackOpen"
                                             x-text="rackOpen ? @js(__('livewire/operator/new-reservation.hide_rack')) : @js(__('livewire/operator/new-reservation.check_rack'))">{{ __('livewire/operator/new-reservation.check_rack') }}</button>
                                 @endif
                             </div>
@@ -422,7 +422,7 @@
                                                         <label class="vy-nr-plan" x-bind:class="ratePlanId === @js($__plan['id']) ? 'is-on' : ''">
                                                             <input type="radio" class="vy-sr-only" name="plan_pick_{{ $__rtIndex }}" value="{{ $__plan['id'] }}" x-bind:checked="ratePlanId === @js($__plan['id'])" x-on:change="pickPlan(@js($__plan['id']))">
                                                             <span class="vy-nr-plan-name">{{ $__plan['name'] }}</span>
-                                                            <span class="vy-nr-plan-price" x-text="@js(__('livewire/operator/new-reservation.for_the_stay', ['amount' => ':amount'])).replace(':amount', function () { return fmt(planPrice(@js($__plan['id']))); })">{{ __('livewire/operator/new-reservation.for_the_stay', ['amount' => $__plan['price']]) }}</span>
+                                                            <span class="vy-nr-plan-price" x-text="$fill(@js(__('livewire/operator/new-reservation.for_the_stay', ['amount' => ':amount'])), { amount: fmt(planPrice(@js($__plan['id']))) })">{{ __('livewire/operator/new-reservation.for_the_stay', ['amount' => $__plan['price']]) }}</span>
                                                         </label>
                                                     @endforeach
                                                 </div>
@@ -533,8 +533,8 @@
                         <p class="vy-nr-lede">{{ __('livewire/operator/new-reservation.guest_lede') }}</p>
                         <input type="hidden" name="existing_guest_id" x-bind:value="guestMode === 'existing' ? existingGuestId : ''">
                         <div class="vy-nr-seg" role="group" aria-label="{{ __('livewire/operator/new-reservation.guest_group') }}">
-                            <button type="button" class="vy-nr-seg-i" x-bind:class="guestMode === 'existing' ? 'is-on' : ''" x-bind:aria-pressed="String(guestMode === 'existing')" x-on:click="guestMode = 'existing'">{{ __('livewire/operator/new-reservation.returning_guest') }}</button>
-                            <button type="button" class="vy-nr-seg-i" x-bind:class="guestMode === 'new' ? 'is-on' : ''" x-bind:aria-pressed="String(guestMode === 'new')" x-on:click="guestMode = 'new'">{{ __('livewire/operator/new-reservation.new_guest') }}</button>
+                            <button type="button" class="vy-nr-seg-i" x-bind:class="guestMode === 'existing' ? 'is-on' : ''" x-bind:aria-pressed="$str(guestMode === 'existing')" x-on:click="guestMode = 'existing'">{{ __('livewire/operator/new-reservation.returning_guest') }}</button>
+                            <button type="button" class="vy-nr-seg-i" x-bind:class="guestMode === 'new' ? 'is-on' : ''" x-bind:aria-pressed="$str(guestMode === 'new')" x-on:click="guestMode = 'new'">{{ __('livewire/operator/new-reservation.new_guest') }}</button>
                         </div>
 
                         <div x-show="guestMode === 'existing'" @if (($restored['guestMode'] ?? ($query !== '' ? 'existing' : 'new')) !== 'existing') x-cloak @endif>
@@ -712,7 +712,7 @@
                                     {{-- ⚠️ "—" until a unit is chosen: with nothing priced, "€0.00" would say a 30% deposit is zero. --}}
                                     <label class="vy-nr-dep" x-bind:class="depositChoice === 'deposit' ? 'is-on' : ''">
                                         <input type="radio" class="vy-sr-only" name="deposit_pick" value="deposit" x-bind:checked="depositChoice === 'deposit'" x-on:change="setDeposit('deposit')">
-                                        <strong>{{ __('livewire/operator/new-reservation.deposit_30') }}</strong><span x-text="unitId ? fmt(Math.round(totalMinor() * 0.3)) : '—'">—</span>
+                                        <strong>{{ __('livewire/operator/new-reservation.deposit_30') }}</strong><span x-text="unitId ? fmt($round(totalMinor() * 0.3)) : '—'">—</span>
                                     </label>
                                     <label class="vy-nr-dep" x-bind:class="depositChoice === 'full' ? 'is-on' : ''">
                                         <input type="radio" class="vy-sr-only" name="deposit_pick" value="full" x-bind:checked="depositChoice === 'full'" x-on:change="setDeposit('full')">
@@ -735,12 +735,12 @@
                                                 <span class="vy-nr-money-sym" aria-hidden="true" x-text="symbol()">{{ $symbol }}</span>
                                                 <input id="pa" type="text" name="payment_amount" class="vy-nr-input" inputmode="decimal" autocomplete="off" x-model="payAmount" x-bind:disabled="depositChoice === 'nothing'">
                                             </span>
-                                            <p class="vy-money-readout" aria-live="polite" x-text="window.vyLocalNumber ? window.vyLocalNumber.readout(payAmount, symbol(), @js(__('components/money-readout.records', ['amount' => ':amount'])), @js(__('components/money-readout.write_like', ['example' => \App\Support\I18n\LocalNumber::example()]))) : ''"></p>
+                                            <p class="vy-money-readout" aria-live="polite" x-text="$readout(payAmount, symbol(), @js(__('components/money-readout.records', ['amount' => ':amount'])), @js(__('components/money-readout.write_like', ['example' => \App\Support\I18n\LocalNumber::example()])))"></p>
                                         </div>
                                     </div>
                                     <p class="vy-nr-fine vy-nr-fine--tight" x-show="(toMinor(payAmount) || 0) &gt; totalMinor()" x-cloak>{{ __('livewire/operator/new-reservation.more_than_total') }}</p>
                                     {{-- the amount is the page's own figure, filled in by the script — static markup, not data --}}
-                                    @php $__nrLeftHtml = '<strong x-text="fmt(Math.max(0, totalMinor() - paidNow()))"></strong>'; @endphp
+                                    @php $__nrLeftHtml = '<strong x-text="fmt($max(0, totalMinor() - paidNow()))"></strong>'; @endphp
                                     <p class="vy-nr-note is-calm">{!! __('livewire/operator/new-reservation.left_to_pay_note', ['amount' => $__nrLeftHtml]) !!}</p>
                                 </div>
                             @else
@@ -789,7 +789,7 @@
                         <div class="vy-nr-line" x-show="unitId &amp;&amp; feeMinor() &gt; 0" x-cloak><span>{{ __('livewire/operator/new-reservation.fees') }}</span><span x-text="fmt(feeMinor())"></span></div>
                         <div class="vy-nr-line is-total"><span>{{ __('livewire/operator/new-reservation.estimated_total') }}</span><span x-text="unitId ? fmt(totalMinor()) : '—'">—</span></div>
                         <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; depositChoice !== 'nothing' &amp;&amp; toMinor(payAmount) !== null" x-cloak><span>{{ __('livewire/operator/new-reservation.paid_now') }}</span><span x-text="fmt(paidNow())"></span></div>
-                        <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; depositChoice !== 'nothing' &amp;&amp; toMinor(payAmount) !== null" x-cloak><span>{{ __('livewire/operator/new-reservation.left_to_pay') }}</span><span x-text="fmt(Math.max(0, totalMinor() - paidNow()))"></span></div>
+                        <div class="vy-nr-line is-sub" x-show="unitId &amp;&amp; depositChoice !== 'nothing' &amp;&amp; toMinor(payAmount) !== null" x-cloak><span>{{ __('livewire/operator/new-reservation.left_to_pay') }}</span><span x-text="fmt($max(0, totalMinor() - paidNow()))"></span></div>
                     </div>
                     <p class="vy-nr-fine">{{ __('livewire/operator/new-reservation.estimate_fine') }}</p>
                 </aside>
@@ -1297,6 +1297,8 @@
                     startOver() { this.clearDraft(); window.location = BOOT.createUrl; },
                 };
             }
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — registered with Alpine: its CSP build cannot reach a plain global function from x-data
+        (function (register) { if (window.Alpine && window.Alpine.data) { register(); } document.addEventListener('alpine:init', register); })(function () { window.Alpine.data('newReservationWizard', newReservationWizard); });
         </script>
     @endif
 </div>

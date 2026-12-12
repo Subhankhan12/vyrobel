@@ -205,9 +205,9 @@
                         </div>
                         <div class="vy-gb-field"><label class="vy-gb-label">{{ __('livewire/operator/group-booking.headcount_label') }}</label>
                             <div class="vy-gb-counter">
-                                <button type="button" x-on:click="headcount = Math.max(1, headcount - 1)" aria-label="{{ __('livewire/operator/group-booking.fewer') }}">−</button>
+                                <button type="button" x-on:click="headcount = $max(1, headcount - 1)" aria-label="{{ __('livewire/operator/group-booking.fewer') }}">−</button>
                                 <span x-text="tc(t.headcountGuests, headcount)"></span>
-                                <button type="button" x-on:click="headcount = Math.min(@js($__gbGuestMax), headcount + 1)" aria-label="{{ __('livewire/operator/group-booking.more') }}">+</button>
+                                <button type="button" x-on:click="headcount = $min(@js($__gbGuestMax), headcount + 1)" aria-label="{{ __('livewire/operator/group-booking.more') }}">+</button>
                             </div>
                         </div>
                     </div>
@@ -503,6 +503,8 @@
                     },
                 };
             }
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — registered with Alpine: its CSP build cannot reach a plain global function from x-data
+        (function (register) { if (window.Alpine && window.Alpine.data) { register(); } document.addEventListener('alpine:init', register); })(function () { window.Alpine.data('groupBookingWizard', groupBookingWizard); });
         </script>
 
         <style>

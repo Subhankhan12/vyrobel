@@ -310,10 +310,12 @@ it('searches by reference and guest name, and never renders or queries guest con
 // ── 10. THE HOOKS THE PAGE'S STYLING SELECTS ON — read as the browser builds the page ───────────
 // The founder's 2026-12-07 report (the column headers clipped at the top, the magnifier off-centre in the
 // search box) was fixed in the operator layout's CSS, and that CSS selects on THIS page's structure:
-// `.vy-res .vy-utable thead th` (the header's top padding) and `.vy-input-group.vy-input-group--pill`, whose
-// `align-items: center` only centres its DIRECT children. A view change that dropped either hook would undo
-// the fix silently — nothing else here would notice. ⚠️ This cannot see pixels: the browser check is what
-// proves the result looks right. This keeps the selectors attached to the page they were written for.
+// `.vy-res .vy-utable thead th` (the header's top padding) and the search box. 2026-12-12 (his second report:
+// the text too close to the edge and the icon, a second background once focused, the parts out of line) the
+// search moved to the shared `.vy-gl-search` box (`.vy-res-search`), whose `align-items: center` only centres
+// its DIRECT children — the icon, the field, the clear ×, the Search button. A view change that dropped a hook
+// would undo the fix silently. ⚠️ This cannot see pixels: the browser check is what proves the result looks
+// right. This keeps the selectors attached to the page they were written for.
 it('keeps the structure the header and search-pill styling select on', function () {
     $s = seedScenario(1);
     listReservation($s, 0, 'confirmed', '2026-09-01', '2026-09-03');
@@ -324,9 +326,27 @@ it('keeps the structure the header and search-pill styling select on', function 
         LIBXML_NOERROR,
     );
 
+    $box = '.vy-res form.vy-gl-search.vy-res-search[role="search"]';
     expect($doc->querySelectorAll('.vy-res .vy-card--flush .vy-utable thead th'))->toHaveCount(7)
-        ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > svg.vy-search-ico'))->not->toBeNull()
-        ->and($doc->querySelector('.vy-res form.vy-input-group.vy-input-group--pill > input.vy-input[name="q"]'))->not->toBeNull();
+        ->and($doc->querySelector($box.' > svg.vy-gl-search-ico'))->not->toBeNull()
+        ->and($doc->querySelector($box.' > input.vy-gl-search-in[name="q"][type="search"]'))->not->toBeNull()
+        ->and($doc->querySelector($box.' > button.vy-res-search-go[type="submit"]'))->not->toBeNull()
+        // no clear × until there is something to clear
+        ->and($doc->querySelector($box.' > a.vy-gl-clear'))->toBeNull()
+        // the field is not a .vy-input — the page-wide `.vy-input:focus` white background must not reach it (his report)
+        ->and($doc->querySelector($box.' input.vy-input'))->toBeNull();
+
+    // with a search: the clear × goes back to the list without the term, keeping the stage
+    $searched = HTMLDocument::createFromString(
+        (string) $this->actingAs(operatorUser($s))->get('/app/reservations?stage=upcoming&q=Ada')->assertOk()->getContent(),
+        LIBXML_NOERROR,
+    );
+    $clear = $searched->querySelector($box.' > a.vy-gl-clear');
+    expect($clear)->not->toBeNull()
+        ->and($clear->getAttribute('href'))->toBe(route('app.reservations', ['stage' => 'upcoming']))
+        ->and($clear->getAttribute('aria-label'))->toBe('Clear search')
+        ->and($searched->querySelector($box.' > input[name="q"]')->getAttribute('value'))->toBe('Ada')
+        ->and($searched->querySelector($box.' > input[type="hidden"][name="stage"]')->getAttribute('value'))->toBe('upcoming');
 });
 
 // ── 11. THE PAGER IS UNDER THE ROWS — not where a <nav> inside <tbody> ends up ──────────────────

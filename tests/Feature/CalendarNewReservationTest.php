@@ -182,10 +182,11 @@ it('picks the clicked unit when it is free for those dates', function () {
     $s = crnScenario();
     $u2 = (string) $s['units'][1]->id;
 
-    expect(crnPage(operatorUser($s, [], 'Front Desk'), CRN_STAY.'&unit='.$u2))->toContain("sel: '".$u2."'");
+    // (2026-12-12: the dialog's code is the shared vyRackNew component; the unit it starts with comes in its boot values)
+    expect(alpineBootValue(crnPage(operatorUser($s, [], 'Front Desk'), CRN_STAY.'&unit='.$u2), 'vyRackNew', 'sel'))->toBe($u2);
 
     book($s, ['unit_id' => $s['units'][1]->id, 'check_in' => '2026-09-02', 'check_out' => '2026-09-05']);
-    expect(crnPage(operatorUser($s, [], 'Front Desk'), CRN_STAY.'&unit='.$u2))->toContain("sel: ''");
+    expect(alpineBootValue(crnPage(operatorUser($s, [], 'Front Desk'), CRN_STAY.'&unit='.$u2), 'vyRackNew', 'sel'))->toBe('');
 });
 
 // ── Smaller things ───────────────────────────────────────────────────────────────────────────────
@@ -304,17 +305,23 @@ it('keeps the guest’s name only across its own "Check rack" — never into the
         ->toContain("new URLSearchParams(location.search).get('kept') === '1'");
 
     // …and only for the person who typed it: sign-out leaves the tab as it is, so the next person's page carries another mark
-    $mark = fn (User $u): string => "who: '".substr(hash('sha256', (string) $u->getKey()), 0, 16)."'";
+    $mark = fn (User $u): string => substr(hash('sha256', (string) $u->getKey()), 0, 16);
     $other = operatorUser($s, [], 'Front Desk');
-    expect($html)->toContain($mark($user))->toContain('g.who === this.who');
-    expect(crnPage($other, CRN_STAY))->toContain($mark($other))->not->toContain($mark($user));
+    expect(alpineBootValue($html, 'vyRackNew', 'who'))->toBe($mark($user))
+        ->and($html)->toContain('g.who === this.who');
+    $otherPage = crnPage($other, CRN_STAY);
+    expect(alpineBootValue($otherPage, 'vyRackNew', 'who'))->toBe($mark($other))
+        ->and($otherPage)->not->toContain($mark($user));
 });
 
 it('⚠️ keeps the dialog’s whole script inside its attribute — no quote cuts it short', function () {
     $source = (string) file_get_contents(resource_path('views/livewire/operator/partials/rack-new-reservation.blade.php'));
 
     // 🔬 found on the walk: a comment inside x-data said "Check rack" — the first " ended the attribute, Alpine got half an
-    //    object, and the dialog's every binding failed (38 console errors) while every server-side test stayed green
-    preg_match('~<div x-data="(\{.*?)">~s', $source, $m);
-    expect($m[1] ?? '')->toEndWith('}')->not->toContain('"');
+    //    object, and the dialog's every binding failed (38 console errors) while every server-side test stayed green.
+    // 2026-12-12 (D-VY28-UNSAFE-EVAL): the script left the attribute — it is the shared vyRackNew component, where a quote in a
+    //    comment ends nothing — and the attribute holds only the call and its values. Still: no quote may cut THAT short.
+    preg_match('~<div x-data="(vyRackNew\(.*?)">~s', $source, $m);
+    expect($m[1] ?? '')->toStartWith('vyRackNew(@js([')->toEndWith(']))')->not->toContain('"')
+        ->and((string) file_get_contents(resource_path('views/components/vy-alpine.blade.php')))->toContain("Alpine.data('vyRackNew', (b) => ({");
 });

@@ -239,9 +239,7 @@
                     @if ($net !== null)
                         <div style="font-family:var(--vy-display);font-weight:600;font-size:34px;letter-spacing:-.02em;color:#fff"
                              class="vy-mono"
-                             x-data="{ target: {{ $net['major'] }}, sym: @js($net['symbol']), final: @js($net['display']), n: 0 }"
-                             x-init="if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { $el.textContent = final; return; } let d = 800, t0 = null; const f = (ts) => { if (! t0) t0 = ts; const p = Math.min(1, (ts - t0) / d); n = target * (1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(f); else $el.textContent = final; }; requestAnimationFrame(f)"
-                             x-text="sym + n.toFixed(2)">{{ $net['display'] }}</div>
+                             data-countup>{{ $net['display'] }}</div>{{-- 2026-12-12 (D-VY28-UNSAFE-EVAL): the shared count-up (partials/count-up: 800 ms, cubic ease-out, lands on the exact figure, still under reduced motion) instead of an inline program the CSP build refuses --}}
                     @else
                         @foreach ($earnings as $block)
                             <div style="font-family:var(--vy-display);font-weight:600;font-size:26px;color:#fff" class="vy-mono">{{ $block['net_display'] }} <span style="font-size:11px;color:#B9ABA0">{{ $block['currency'] }}</span></div>

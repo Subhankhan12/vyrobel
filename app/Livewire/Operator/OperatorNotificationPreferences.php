@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Notifications\FeedNotification;
 use App\Services\NotificationPreferences;
 use App\Services\Push\PushDevices;
+use App\Support\Push\PushBoot;
 use App\Support\Push\WebPushConfig;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -81,17 +82,9 @@ class OperatorNotificationPreferences extends Component
                     ? ['reason' => (string) $d->last_failure, 'date' => $d->last_failed_at->diffForHumans()]
                     : null,
             ])->all(),
-            // for the page's script: the public key browsers subscribe with, and which of this person's devices the server
-            // knows (by the sha256 of the address — the address itself never goes back to the page)
-            'pushBoot' => $pushReady ? [
-                'key' => WebPushConfig::publicKey(),
-                'known' => $devices->pluck('endpoint_hash')->values()->all(),
-                'devices' => $devices->count(),
-                'sw' => '/push-sw.js?v='.substr((string) @sha1_file(public_path('push-sw.js')), 0, 10),
-                'scope' => '/app/',
-                'csrf' => csrf_token(),
-                'routes' => ['store' => route('app.push.store'), 'destroy' => route('app.push.destroy'), 'test' => route('app.push.test')],
-            ] : null,
+            // for the page's script — the ONE builder the owner portal uses too (2026-12-12): the key, which devices the server knows
+            // (by the sha256 of the address), the routes and the words
+            'pushBoot' => PushBoot::for($user, 'operator'),
         ]);
     }
 }

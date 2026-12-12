@@ -172,8 +172,9 @@ return [
     [
         'id' => 'HK-M20',
         'name' => 'the detail does not reopen after a photo',
-        'file' => 'resources/views/livewire/housekeeping-board.blade.php',
-        'old' => '        detail: @js($detail), assign: null, assignAllOpen: false,',
+        // 2026-12-12 (D-VY28-UNSAFE-EVAL): the board's code is the shared vyHousekeeping component; $detail arrives as b.detail
+        'file' => 'resources/views/components/vy-alpine.blade.php',
+        'old' => '        detail: b.detail, assign: null, assignAllOpen: false,',
         'new' => '        detail: null, assign: null, assignAllOpen: false,',
         'tests' => [['file' => $test, 'filter' => 'reopens a room’s detail after a photo']],
     ],

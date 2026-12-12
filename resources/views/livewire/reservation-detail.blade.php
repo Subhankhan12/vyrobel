@@ -164,7 +164,7 @@
                          R7 and R9 cost two passes to learn about check-in.
                          ⚠️ It says plainly what billing did and did NOT do: the money is still owed. --}}
                     @if ($billed_to !== null)
-                        <div class="vy-recon" style="margin-bottom:10px">
+                        <div class="vy-recon vy-recon--text" style="margin-bottom:10px">
                             {!! __('livewire/reservation-detail.billed_to', ['account' => e($billed_to)]) !!}
                         </div>
                         @if ($can_unbill_from_account)
@@ -402,7 +402,7 @@
                             <span class="vy-eyebrow">{{ __('livewire/reservation-detail.card_link_open', ['amount' => $folio['card_link']['amount'], 'expires' => $folio['card_link']['expires']]) }}</span>
                             <div class="vy-input-group" style="margin-top: 6px;">
                                 <input class="vy-input" type="text" readonly value="{{ $folio['card_link']['url'] }}" x-ref="link" aria-label="{{ __('livewire/reservation-detail.card_link_label') }}" x-on:focus="$event.target.select()">
-                                <button type="button" class="vy-btn" x-on:click="navigator.clipboard.writeText($refs.link.value).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                                <button type="button" class="vy-btn" x-on:click="$copyFlash($refs.link.value, $data, 'copied', 2000)">
                                     <span x-show="!copied">{{ __('livewire/reservation-detail.card_link_copy') }}</span>
                                     <span x-show="copied" x-cloak>{{ __('livewire/reservation-detail.card_link_copied') }}</span>
                                 </button>

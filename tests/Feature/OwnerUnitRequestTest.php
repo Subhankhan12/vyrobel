@@ -265,5 +265,6 @@ it('guards the wizard against implicit Enter submission before the final step', 
 
     $html = (string) $this->actingAs($a['user'])->get('/owner/add-unit')->assertOk()->getContent();
 
-    expect($html)->toContain('@keydown.enter="if (step !== 4) $event.preventDefault()"');
+    // (2026-12-12: one expression — `step !== 4 && …` — because Alpine's CSP build refuses an `if` statement in an attribute)
+    expect($html)->toContain('@keydown.enter="step !== 4 && $event.preventDefault()"');
 });

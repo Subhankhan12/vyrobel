@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="x-apple-disable-message-reformatting">
     <title>{{ __('emails/password-reset.page_title') }}</title>
+    @include('emails.partials.color-scheme')
 </head>
 <body style="margin:0; padding:0; background-color:#F6EBE2; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
     {{-- Preheader (hidden preview snippet) --}}
@@ -17,8 +18,8 @@
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F6EBE2;">
         <tr>
-            <td align="center" style="padding:32px 16px;">
-                <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px; max-width:480px;">
+            <td class="vye-outer" align="center" style="padding:32px 16px;">
+                <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:480px;">
                     {{-- Brand --}}
                     <tr>
                         <td align="left" style="padding:4px 8px 20px;">
@@ -33,7 +34,7 @@
 
                     {{-- Card --}}
                     <tr>
-                        <td style="background-color:#FFFDFB; border:1px solid #EFE3D9; border-radius:18px; padding:34px 34px 30px;">
+                        <td class="vye-pad" style="background-color:#FFFDFB; border:1px solid #EFE3D9; border-radius:18px; padding:34px 34px 30px;">
                             <p style="margin:0 0 6px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#C2410C;">{{ __('emails/password-reset.eyebrow') }}</p>
                             <h1 style="margin:0 0 14px; font-family:'Sora',Arial,Helvetica,sans-serif; font-size:24px; font-weight:700; line-height:1.25; color:#2B2320;">{{ __('emails/password-reset.heading') }}</h1>
                             <p style="margin:0 0 10px; font-family:'Inter',Arial,Helvetica,sans-serif; font-size:15px; line-height:1.55; color:#4A4038;">{{ __('emails/password-reset.greeting', ['name' => $userName]) }}</p>

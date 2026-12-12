@@ -1846,6 +1846,12 @@ Route::middleware(['auth', RefuseSuspendedOrganization::class, EnsureOwnerPortal
     // Phase 3 · Sub-gate 2 — owner notification preferences (self-only; audience from the route default).
     Route::get('/notification-preferences', OwnerNotificationPreferences::class)->name('notification-preferences');
     Route::post('/notification-preferences', [NotificationPreferenceController::class, 'update'])->defaults('audience', 'owner')->name('notification-preferences.update');
+    // 2026-12-12 (D-PUSH-OWNER) — push on THIS browser for the owner portal: the SAME self-only controller the back office mounts
+    // (the signed-in person's own devices; nothing in the request names a user), its own routes so an owner never needs `/app`.
+    Route::post('/push-devices', [PushDeviceController::class, 'store'])->middleware('throttle:20,1')->name('push.store');
+    Route::delete('/push-devices', [PushDeviceController::class, 'destroy'])->middleware('throttle:20,1')->name('push.destroy');
+    Route::post('/push-devices/test', [PushDeviceController::class, 'test'])->middleware('throttle:5,1')->name('push.test');
+    Route::post('/push-devices/{device}/remove', [PushDeviceController::class, 'forget'])->middleware('throttle:20,1')->name('push.forget');
     // Wave 1 · Sub-gate 1 — the owner-accounting long-tail (all read-only, owner-scoped, over the
     // CERTIFIED owner-accounting backend; presentation only, no service/schema change).
     Route::get('/balance', OwnerBalance::class)->name('balance');

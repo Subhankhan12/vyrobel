@@ -10,6 +10,7 @@ use App\Models\Organization;
 use App\Models\PlatformAdminAction;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Services\Platform\AbandonedSignupPurge;
 use App\Support\Authorization\RoleLabel;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -89,7 +90,10 @@ class PlatformCustomers
             'unverified' => __('php/support/platform/platform_customers.bucket_unverified_definition'),
             'never_signed_in' => __('php/support/platform/platform_customers.bucket_never_signed_in_definition'),
             'via_x' => __('php/support/platform/platform_customers.bucket_via_x_definition'),
-            'abandoned' => __('php/support/platform/platform_customers.bucket_abandoned_definition'),
+            // 2026-12-12 — DEC-5 "C": "nothing is ever removed automatically" stops being true the day the clean-up is switched on
+            'abandoned' => AbandonedSignupPurge::enabled()
+                ? __('php/support/platform/platform_customers.bucket_abandoned_definition_auto')
+                : __('php/support/platform/platform_customers.bucket_abandoned_definition'),
             default => '',
         };
     }

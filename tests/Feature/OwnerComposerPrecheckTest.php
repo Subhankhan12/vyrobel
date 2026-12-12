@@ -26,24 +26,22 @@ it('⚠️ both owner composers check a chosen file in the browser, against the 
     $limits = ChatFiles::limits();
     $reply = $this->actingAs($a['user'])->get('/owner/messages?c='.$thread->id)->assertOk()->getContent();
 
-    // the check exists once, and every file input in the composer calls it
-    expect($reply)->toContain('window.vyOwnerFileCheck');
+    // the check exists once, and every file input in the composer calls it — through the page's $ownerFilePick magic
+    // (2026-12-12, D-VY28-UNSAFE-EVAL: Alpine's CSP build cannot reach a global function from an attribute), which runs the check
+    expect($reply)->toContain('window.vyOwnerFileCheck')->toContain('data.fileError = window.vyOwnerFileCheck(input, cfg);');
     preg_match_all('/<input type="file" name="attachments\[\]"[^>]*>/', $reply, $inputs);
     expect($inputs[0])->not->toBeEmpty();
     foreach ($inputs[0] as $input) {
-        expect($input)->toContain('vyOwnerFileCheck($refs.file, cfg)');
+        expect($input)->toContain('$ownerFilePick($refs.file, cfg, $data)');
     }
 
-    // the numbers are this server's own — never a literal typed in the page
-    // (`@js` writes the quotes of its JSON as \u0022 so it is safe inside an attribute)
-    expect($reply)->toContain('cfg:')->and($reply)->toContain('\u0022max\u0022:'.ChatFiles::MAX_FILES)
-        ->and($reply)->toContain('\u0022mb\u0022:'.$limits['mb'])
-        ->and($reply)->toContain('\u0022post\u0022:'.$limits['post_bytes']);
+    // the numbers are this server's own — never a literal typed in the page (read back from the page's own `cfg:` value)
+    expect(jsLiteralAfter($reply, 'cfg: '))->toMatchArray(['max' => ChatFiles::MAX_FILES, 'mb' => $limits['mb'], 'post' => $limits['post_bytes']]);
     expect($reply)->toContain('x-text="fileError"');
 
     // and the start-a-conversation composer carries it too
     $start = $this->actingAs($a['user'])->get('/owner/messages?compose='.$marco->id)->assertOk()->getContent();
-    expect($start)->toContain('vyOwnerFileCheck($refs.file, cfg)')->and($start)->toContain('x-text="fileError"');
+    expect($start)->toContain('$ownerFilePick($refs.file, cfg, $data)')->and($start)->toContain('x-text="fileError"');
 });
 
 it('CONTROL: the page\'s refusal sentences are the Inbox\'s own, with the real megabytes', function () {

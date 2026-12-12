@@ -105,8 +105,8 @@ return [
         'id' => 'PR-M12',
         'name' => 'the Remove control is offered to someone who cannot manage properties',
         'file' => $view,
-        'old' => "                                @if (\$canManage)\n                                    <button type=\"button\" class=\"vy-btn vy-btn--ghost\"\n                                        @click=\"editing",
-        'new' => "                                @if (true)\n                                    <button type=\"button\" class=\"vy-btn vy-btn--ghost\"\n                                        @click=\"editing",
+        'old' => "                                @if (\$canManage)\n                                    <button type=\"button\" class=\"vy-btn vy-btn--ghost\"\n                                        @click=\"\$all(editing",
+        'new' => "                                @if (true)\n                                    <button type=\"button\" class=\"vy-btn vy-btn--ghost\"\n                                        @click=\"\$all(editing",
         'tests' => [['file' => $t, 'filter' => 'only a manager may remove']],
     ],
     [

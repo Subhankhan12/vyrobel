@@ -63,7 +63,7 @@
                      more than one country — so the trap is discovered months later, while expanding. --}}
                 <div class="vy-card" style="margin-top:12px;border-left:3px solid #B4400F">
                     <div style="font-size:13.5px;font-weight:600;color:var(--vy-ink)">{{ __('livewire/operator/billing.country_heading') }}</div>
-                    <div class="vy-recon" style="margin-top:4px">
+                    <div class="vy-recon vy-recon--text" style="margin-top:4px">
                         {{ __('livewire/operator/billing.country_body') }}
                         @if ($connect['country'])
                             {!! __('livewire/operator/billing.country_recorded', ['country' => e($connect['country'])]) !!}
@@ -250,6 +250,11 @@
                             <div class="vy-mini-row"><span class="vy-mini-k">{{ __('livewire/operator/billing.units_on_rack') }}</span><span class="vy-mini-v">{{ $counts['units'] }}</span></div>
                         @endif
                         <div class="vy-mini-row"><span class="vy-mini-k">{{ __('livewire/operator/billing.team_members') }}</span><span class="vy-mini-v">{{ $counts['team_limit'] !== null ? __('livewire/operator/billing.team_of_limit', ['members' => $counts['team'], 'limit' => $counts['team_limit']]) : __('livewire/operator/billing.team_unlimited', ['members' => $counts['team']]) }}</span></div>
+                        {{-- ⚠️ 2026-12-12 (D-TEAM-OVER-LIMIT-NOTE) — a team AT or OVER its plan's limit (nobody is ever removed, so an
+                             Essential team can read "11 of 5") says what that means, in the same words the refusal uses. --}}
+                        @if ($counts['team_limit'] !== null && $counts['team'] >= $counts['team_limit'])
+                            <p class="vy-recon vy-recon--text" style="margin:0 0 8px" data-team-full>{{ __('livewire/operator/billing.team_full_note', ['limit' => $counts['team_limit']]) }}</p>
+                        @endif
                         <div class="vy-mini-row"><span class="vy-mini-k">{{ __('livewire/operator/billing.channels') }}</span><span class="vy-mini-v">{{ __('livewire/operator/billing.channels_connected', ['channels' => $counts['channels']]) }}</span></div>
                         @if ($billing !== null && $billing['is_per_unit'])
                             {{-- TRUE since BILLING PASS 1: a per-unit subscription re-quantifies with Stripe

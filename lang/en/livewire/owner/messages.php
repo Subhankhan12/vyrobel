@@ -50,7 +50,7 @@ return [
     'start_of_conversation' => 'Start of your conversation with :name',
     'start_of_conversation_hint' => 'Send a message below to start the conversation.',
     // the banner above the composer while replying; the two parts are filled in by the page's script
-    'replying_to' => 'Replying to <b x-text="replyTo?.author"></b> · <span x-text="replyTo?.snippet"></span>',
+    'replying_to' => 'Replying to <b x-text="(replyTo || {}).author"></b> · <span x-text="(replyTo || {}).snippet"></span>',
     'cancel_reply' => 'Cancel reply',
     'no_conversations_hint' => 'Use <strong>New message</strong> to reach your management team.',
 ];

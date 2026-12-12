@@ -33,6 +33,10 @@ final class JsonErrorRoutes
         'app.push.store',
         'app.push.destroy',
         'app.push.test',
+        // 2026-12-12 (D-PUSH-OWNER) — the same three on the owner portal's Notifications page
+        'owner.push.store',
+        'owner.push.destroy',
+        'owner.push.test',
     ];
 
     public static function matches(Request $request): bool

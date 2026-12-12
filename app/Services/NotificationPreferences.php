@@ -31,8 +31,9 @@ class NotificationPreferences
     public const CHANNELS = ['in_app', 'email'];
 
     /**
-     * Release 2 · B — the third channel, browser and device PUSH, for the back office's events only (the owner and guest pages offer
-     * no push column, so nobody there could switch it off). Stored in its own table ({@see PushPreference}) — `notification_preferences`
+     * Release 2 · B — the third channel, browser and device PUSH: the back office's events, and since 2026-12-12 (D-PUSH-OWNER) the
+     * owner portal's too — both pages offer a push column, so everyone it reaches can switch it off. Never a guest (their page has
+     * no push column). Stored in its own table ({@see PushPreference}) — `notification_preferences`
      * keeps its enum of two; the gate, the catalogue, the defaults and the always-on rule are the same ones. Default: the in-app
      * default. ⚠️ An event OUTSIDE the catalogue never pushes (in-app and email fail open; push is the one a person must have asked for).
      */
@@ -190,14 +191,17 @@ class NotificationPreferences
     }
 
     /**
-     * The channels an audience's page shows — the back office has push as a third column.
+     * The channels an audience's page shows — the back office and (2026-12-12) the owner portal have push as a third column.
      *
      * @return list<string>
      */
     public static function channelsFor(string $audience): array
     {
-        return $audience === 'operator' ? [...self::CHANNELS, self::PUSH] : self::CHANNELS;
+        return in_array($audience, self::PUSH_AUDIENCES, true) ? [...self::CHANNELS, self::PUSH] : self::CHANNELS;
     }
+
+    /** The audiences whose preferences page offers push (and so whose events may push). A guest never: no column to switch it off. */
+    public const PUSH_AUDIENCES = ['operator', 'owner'];
 
     /**
      * The channels a save WRITES: the ones shown, less push while push is not set up — its column is not offered then, and a save

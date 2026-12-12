@@ -146,7 +146,7 @@
                         {{-- ⚠️ outside the swapped regions, so it takes the view's address when clicked — a filter or sort changed in
                              place would otherwise export the view the page was LOADED with --}}
                         <a class="vy-btn vy-btn--ghost" href="{{ $exportUrl }}" data-export-base="{{ route('app.owners.export') }}"
-                           x-on:click="$el.href = $el.dataset.exportBase + location.search">
+                           x-on:click="$withQuery($el)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
                             {{ __('common.export') }}
                         </a>
@@ -316,7 +316,7 @@
                                 <p class="vyo-section-sub">{{ __('livewire/operator/owners.invites_sub') }}</p>
                             </div>
                             @foreach ($invites as $invite)
-                                <div class="vyo-invite" x-data="{ confirm: false }">
+                                <div class="vyo-invite" x-data="{ asking: false }">
                                     <span class="vy-owner-avatar vyo-avatar" aria-hidden="true">{{ $invite['initials'] }}</span>
                                     <div class="vyo-invite-main">
                                         <div class="vyo-invite-name">{{ $invite['name'] }} <span class="vyo-role">{{ $invite['role'] }}</span></div>
@@ -342,17 +342,17 @@
                                         </div>
                                     </div>
                                     @if ($canWrite)
-                                        <div class="vyo-invite-actions" x-show="! confirm">
-                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm" x-on:click="openResend({{ \Illuminate\Support\Js::from(['id' => $invite['id'], 'email' => $invite['email'], 'name' => $invite['name']]) }})">{{ __('livewire/operator/owners.resend') }}</button>
-                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm is-danger" x-on:click="confirm = true">{{ __('livewire/operator/owners.invite_cancel') }}</button>
+                                        <div class="vyo-invite-actions" x-show="! asking">
+                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm" x-on:click="openResend({{ \App\Support\View\JsLiteral::from(['id' => $invite['id'], 'email' => $invite['email'], 'name' => $invite['name']]) }})">{{ __('livewire/operator/owners.resend') }}</button>
+                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm is-danger" x-on:click="asking = true">{{ __('livewire/operator/owners.invite_cancel') }}</button>
                                         </div>
                                         {{-- Cancelling takes access away, so it asks once, here, and needs no password. --}}
-                                        <form method="POST" action="{{ $invite['cancel'] }}" class="vyo-invite-actions vyo-confirmcancel" x-show="confirm" x-cloak x-on:submit="stamp($event.target)" data-guard-submit>
+                                        <form method="POST" action="{{ $invite['cancel'] }}" class="vyo-invite-actions vyo-confirmcancel" x-show="asking" x-cloak x-on:submit="stamp($event.target)" data-guard-submit>
                                             @csrf
                                             <input type="hidden" name="return" value="list">
                                             <input type="hidden" name="return_query" value="">
                                             <span class="vyo-ask">{{ __('livewire/operator/owners.cancel_ask') }}</span>
-                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm" x-on:click="confirm = false">{{ __('livewire/operator/owners.keep') }}</button>
+                                            <button type="button" class="vy-btn vy-btn--ghost vyo-sm" x-on:click="asking = false">{{ __('livewire/operator/owners.keep') }}</button>
                                             <button type="submit" class="vy-btn vy-btn--danger vyo-sm">{{ __('livewire/operator/owners.cancel_invite') }}</button>
                                         </form>
                                     @endif
@@ -551,7 +551,7 @@
                                                     </label>
                                                 @endforeach
                                             </div>
-                                            <p class="vyo-hint" x-text="unitHints[units.length] ?? ''"></p>
+                                            <p class="vyo-hint" x-text="unitHints[units.length] || ''"></p>
                                             @error('unit_ids')<div class="vyo-fielderr">{{ $message }}</div>@enderror
                                         </fieldset>
                                     @endif
@@ -656,7 +656,7 @@
                                 <span class="vy-modal-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
                                 <div class="vyo-dlg-head">
                                     <h3 class="vy-modal-title" id="vyo-resend-t">{{ __('livewire/operator/owners.resend_title') }}</h3>
-                                    <p class="vyo-dlg-sub" x-text="@js(__('livewire/operator/owners.resend_sub', ['email' => ':email'])).replace(':email', () => resend.email)"></p>
+                                    <p class="vyo-dlg-sub" x-text="$fill(@js(__('livewire/operator/owners.resend_sub', ['email' => ':email'])), { email: resend.email })"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="resendOpen = false" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                             </div>
@@ -692,7 +692,7 @@
                             <div class="vy-modal-head">
                                 <span class="vy-modal-ico" x-bind:class="! pause.resume && 'is-danger'" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span>
                                 <div class="vyo-dlg-head">
-                                    <h3 class="vy-modal-title" id="vyo-pause-t" x-text="(pause.resume ? @js(__('livewire/operator/owners.resume_title', ['name' => ':name'])) : @js(__('livewire/operator/owners.pause_title', ['name' => ':name']))).replace(':name', () => pause.name)">{{ __('livewire/operator/owners.pause_title_default') }}</h3>
+                                    <h3 class="vy-modal-title" id="vyo-pause-t" x-text="$fill(pause.resume ? @js(__('livewire/operator/owners.resume_title', ['name' => ':name'])) : @js(__('livewire/operator/owners.pause_title', ['name' => ':name'])), { name: pause.name })">{{ __('livewire/operator/owners.pause_title_default') }}</h3>
                                     <p class="vyo-dlg-sub" x-text="pause.resume ? @js(__('livewire/operator/owners.resume_sub')) : @js(__('livewire/operator/owners.pause_sub'))"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="pauseOpen = false" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>

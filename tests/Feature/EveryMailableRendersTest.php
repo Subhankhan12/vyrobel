@@ -1,5 +1,6 @@
 <?php
 
+use App\Mail\AbandonedSignupWarningMail;
 use App\Mail\AccountDeletionScheduledMail;
 use App\Mail\AdminEmailChangeMail;
 use App\Mail\BookingConfirmationMail;
@@ -27,6 +28,7 @@ use App\Models\OwnerInvite;
 use App\Models\OwnerTeamInvite;
 use App\Models\Payment;
 use App\Services\FolioService;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Carbon;
@@ -96,6 +98,7 @@ function emrBuilders(): array
     ]);
 
     return [
+        AbandonedSignupWarningMail::class => fn () => new AbandonedSignupWarningMail('Abandoned Bay', CarbonImmutable::now()->addDays(14), 'Ada Admin'),
         AccountDeletionScheduledMail::class => fn () => new AccountDeletionScheduledMail($guest),
         AdminEmailChangeMail::class => fn () => new AdminEmailChangeMail('Ada Admin', 'new@example.test', 'https://example.test/verify'),
         BookingConfirmationMail::class => fn () => new BookingConfirmationMail($reservation),

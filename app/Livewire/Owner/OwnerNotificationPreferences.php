@@ -10,6 +10,8 @@ use App\Models\Owner;
 use App\Models\User;
 use App\Services\NotificationPreferences;
 use App\Support\Notifications\QuietHours;
+use App\Support\Push\PushBoot;
+use App\Support\Push\WebPushConfig;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -56,8 +58,11 @@ class OwnerNotificationPreferences extends Component
                 'always_on' => $entry['always_on'],
                 'email' => (bool) ($states[$key]['email'] ?? false),
                 'in_app' => (bool) ($states[$key]['in_app'] ?? true),
+                // 2026-12-12 (D-PUSH-OWNER) — the owner portal's push column, the same store and gate as the back office's
+                'push' => (bool) ($states[$key][NotificationPreferences::PUSH] ?? false),
             ];
         }
+        $pushReady = WebPushConfig::ready();
 
         return view('livewire.owner.notification-preferences', [
             'viewer' => $this->viewer(),
@@ -66,6 +71,9 @@ class OwnerNotificationPreferences extends Component
             'email' => (string) $user->email,
             'phone' => is_string($phone) && trim($phone) !== '' ? trim($phone) : null,
             // Quiet hours (Wave B · GATE 6) — the real held-EMAIL window, for the form to prefill.
+            'pushReady' => $pushReady,
+            // the "Turn on for this browser" card's script — the ONE builder the back office uses too
+            'pushBoot' => $pushReady ? PushBoot::for($user, 'owner') : null,
             'quiet' => [
                 'on' => QuietHours::configured($user),
                 'start' => (string) ($user->quiet_hours_start ?? '22:00'),

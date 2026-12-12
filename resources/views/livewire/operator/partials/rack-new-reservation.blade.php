@@ -35,88 +35,7 @@
     $__rnrRateMinor = $__rnr['rate'] !== '' ? \App\Support\Pricing\StayRoomCharge::nightly($__rnr['rate']) : null;
     $__rnrEdited = $__rnrRateMinor !== null && $__rnr['rate'] !== ($__rnrPre['nightly_input'] ?? '');
 @endphp
-<div x-data="{
-        open: true, dirty: false, booking: false, nameMissing: false, applying: false,
-        key: 'vyrobel:rack-new-reservation:guest',
-        who: @js(substr(hash('sha256', (string) auth()->id()), 0, 16)),
-        gf: '', gl: '',
-        adults: {{ (int) $__rnr['form']['adults'] }},
-        source: @js($__rnr['form']['source']),
-        sel: @js($__rnr['preselect']), selTotal: @js($__rnrPre['total_display'] ?? ''), selLabel: @js($__rnrPre !== null ? $__rnrPre['room_type_name'].' · '.$__rnrPre['unit_label'] : ''),
-        selSymbol: @js($__rnrPre['symbol'] ?? ''), selNightly: @js($__rnrPre['nightly_display'] ?? ''), selUnpriced: @js((bool) ($__rnrPre['unpriced'] ?? false)),
-        rate: @js($__rnrRate), ratePrefill: @js($__rnrPre['nightly_input'] ?? ''), rateErr: '', nights: {{ (int) $__rnr['nights'] }},
-        confirmSeason: null, seasons: {}, priceErr: {}, priceBusy: -1,
-        init() {
-            // ⚠️ The name comes back ONLY across this dialog's own Check rack (the kept marker it sends — never the name);
-            //    any other way in starts empty and forgets it, so a guest's name never fills the NEXT booking (the review).
-            //    And only for the person who typed it: sign-out does not clear this tab, so the next person to sign in here
-            //    could otherwise reach it through the history (the review).
-            if (new URLSearchParams(location.search).get('kept') === '1') {
-                try { const g = JSON.parse(sessionStorage.getItem(this.key) || 'null'); if (g && g.who === this.who) { this.gf = String(g.gf || ''); this.gl = String(g.gl || '');
-                    // the booking-only nightly rate typed since (a refresh brings it back like the name) — a typed one only, else the rack rate
-                    if (@js((bool) $__rnr['can_set_price']) &amp;&amp; typeof g.rate === 'string') { this.rate = g.rate !== '' ? g.rate.slice(0, 20) : this.ratePrefill; } } else { this.forget(); } } catch (e) {}
-            } else { this.forget(); }
-            this.$watch('gf', () => { this.keep(); this.nameMissing = false; }); this.$watch('gl', () => { this.keep(); this.nameMissing = false; });
-            this.$watch('rate', () => this.keep());
-            // a browser that restores the date boxes on reload must not leave Confirm booking the dates checked before
-            const ci = document.getElementById('vy-rnr-ci'); const co = document.getElementById('vy-rnr-co');
-            if (ci && co && (ci.value !== @js($__rnr['form']['check_in'] ?? '') || co.value !== @js($__rnr['form']['check_out'] ?? ''))) this.dirty = true;
-            // the facts each Apply view shows — data, never parsed back out of the page
-            try { this.seasons = JSON.parse((document.getElementById('vy-rnr-seasons') || {}).textContent || '{}') || {}; } catch (e) {}
-            // back to a page that had already sent its booking, a price or a season: start again rather than a stuck busy state
-            window.addEventListener('pageshow', (e) => { if (e.persisted && (this.booking || this.applying || this.priceBusy !== -1)) location.reload(); });
-        },
-        keep() { try { sessionStorage.setItem(this.key, JSON.stringify({ who: this.who, gf: this.gf, gl: this.gl, rate: this.edited() ? this.rate : '' })); } catch (e) {} },
-        forget() { try { sessionStorage.removeItem(this.key); } catch (e) {} },
-        pick(el) {
-            this.sel = el.dataset.unit; this.selTotal = el.dataset.total; this.selLabel = el.dataset.label;
-            this.selSymbol = el.dataset.symbol || ''; this.selNightly = el.dataset.nightly || ''; this.selUnpriced = el.dataset.unpriced === '1';
-            // the rate box follows the picked unit's rack rate until somebody types their own
-            const p = el.dataset.rate || ''; if (! this.edited()) { this.rate = p; } this.ratePrefill = p; this.rateErr = '';
-        },
-        // ⚠️ A RATE FOR THIS BOOKING ONLY — sent only when it differs from the rack rate (the write checks it again, and writes no rate)
-        // (an amount that equals the rack rate however it is written — 100, 100.00 — is the rack rate, not a rate of its own)
-        edited() {
-            if (this.rate.trim() === '') return false;
-            return this.ratePrefill === '' || this.rateMinor() !== window.vyLocalNumber.toMinor(this.ratePrefill, {{ (int) $__rnr['rate_max'] }});
-        },
-        rateMinor() { return window.vyLocalNumber.toMinor(this.rate, {{ (int) $__rnr['rate_max'] }}); },
-        money(m) { return this.selSymbol + (m / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
-        totalText() { if (! this.edited()) return this.selTotal; const m = this.rateMinor(); return m === null ? '—' : this.money(m * this.nights); },
-        confirm() {
-            if (! this.sel || this.dirty || this.booking) return;
-            // the write refuses a guest with no name — say so here, beside the boxes, rather than on another page
-            if (this.gf.trim() === '' && this.gl.trim() === '') { this.nameMissing = true; document.getElementById('vy-rnr-gf').focus(); return; }
-            // a room with no price in Rates (2026-12-08) is booked only at a price typed for this booking — asked for here
-            if (this.selUnpriced &amp;&amp; ! this.edited()) { this.rateErr = @js(__('livewire/operator/partials/rack-new-reservation.price_needed')); const f = document.getElementById('vy-rnr-nightly'); if (f) f.focus(); return; }
-            // a typed rate that is not a price is said beside its box, not refused on another page
-            if (this.edited() &amp;&amp; this.rateMinor() === null) { this.rateErr = @js(__('livewire/operator/partials/rack-new-reservation.price_err_invalid')); const f = document.getElementById('vy-rnr-nightly'); if (f) f.focus(); return; }
-            this.booking = true;
-            // ⚠️ 2026-12-08 — the name STAYS in the tab across the POST: a refusal comes back into this dialog (kept=1) and brings it
-            //    back; a booking made clears it on the Calendar it lands on, and any other way in forgets it (init)
-            this.keep();
-            document.getElementById('vy-rnr-f-' + this.sel).requestSubmit();
-        },
-        // ⚠️ From the Apply view, Escape, the cross and a click outside step back to the booking, as the New reservation page's does —
-        //    they closed the whole dialog and forgot the guest's name (the review, L4)
-        close() { if (this.confirmSeason) { this.closeSeason(); return; } this.open = false; this.forget(); history.replaceState({}, '', location.pathname + @js($__rnrBack)); },
-        // ⚠️ Opens the Apply view — the Rates page's own disclosure; only its own button applies. The name typed so far is kept
-        //    in the tab, to come back with the dialog.
-        openSeason(id) {
-            this.keep(); this.confirmSeason = this.seasons[id] || null;
-            this.$nextTick(() => requestAnimationFrame(() => requestAnimationFrame(() => { const b = document.getElementById('vy-rnr-back-' + id); if (b) b.focus(); })));
-        },
-        closeSeason() {
-            const id = this.confirmSeason ? this.confirmSeason.id : ''; this.confirmSeason = null;
-            this.$nextTick(() => requestAnimationFrame(() => requestAnimationFrame(() => { const b = document.getElementById('vy-rnr-apply-' + id); if (b) b.focus(); })));
-        },
-        // the server's own money reader (LocalNumber/MoneyInput, D-MONEY-COMMA): 150,50 and 150.50 are both cents
-        priceSubmit(e, i) {
-            const field = document.getElementById('vy-rnr-rate-' + i); const raw = field ? field.value : '';
-            if (window.vyRnrPriceMinor(raw) === null) { e.preventDefault(); this.priceErr[i] = @js(__('livewire/operator/partials/rack-new-reservation.price_err_invalid')); return; }
-            this.keep(); this.priceBusy = i;
-        },
-    }">
+<div x-data="vyRackNew(@js(['v1' => substr(hash('sha256', (string) auth()->id()), 0, 16), 'v2' => (int) $__rnr['form']['adults'], 'v3' => $__rnr['form']['source'], 'v4' => $__rnr['preselect'], 'v5' => $__rnrPre['total_display'] ?? '', 'v6' => $__rnrPre !== null ? $__rnrPre['room_type_name'].' · '.$__rnrPre['unit_label'] : '', 'v7' => $__rnrPre['symbol'] ?? '', 'v8' => $__rnrPre['nightly_display'] ?? '', 'v9' => (bool) ($__rnrPre['unpriced'] ?? false), 'v10' => $__rnrRate, 'v11' => $__rnrPre['nightly_input'] ?? '', 'v12' => (int) $__rnr['nights'], 'v13' => (bool) $__rnr['can_set_price'], 'v14' => $__rnr['form']['check_in'] ?? '', 'v15' => $__rnr['form']['check_out'] ?? '', 'v16' => (int) $__rnr['rate_max'], 'v17' => (int) $__rnr['rate_max'], 'v18' => __('livewire/operator/partials/rack-new-reservation.price_needed'), 'v19' => __('livewire/operator/partials/rack-new-reservation.price_err_invalid'), 'v20' => $__rnrBack, 'v21' => __('livewire/operator/partials/rack-new-reservation.price_err_invalid')]))">
     <div class="vy-modal-backdrop" x-show="open" x-transition.opacity x-on:click.self="close()" x-on:keydown.escape.window="close()">
         <div class="vy-modal vy-modal-card vy-modal--wide vyo-dlg vy-rnr" x-show="open" x-transition role="dialog" aria-modal="true" aria-labelledby="vy-rnr-title" tabindex="-1" x-trap.noscroll="open">
             <div class="vy-modal-head">
@@ -220,9 +139,9 @@
                             <div class="vy-field">
                                 <span class="vy-field-label" id="vy-rnr-adults-l">{{ __('livewire/operator/partials/rack-new-reservation.adults') }}</span>
                                 <div class="vy-stepper vy-rnr-stepper" role="group" aria-labelledby="vy-rnr-adults-l">
-                                    <button type="button" x-on:click="adults = Math.max(1, adults - 1)" x-bind:disabled="adults &lt;= 1" aria-label="{{ __('livewire/operator/partials/rack-new-reservation.fewer_adults') }}">&minus;</button>
+                                    <button type="button" x-on:click="adults = $max(1, adults - 1)" x-bind:disabled="adults &lt;= 1" aria-label="{{ __('livewire/operator/partials/rack-new-reservation.fewer_adults') }}">&minus;</button>
                                     <span x-text="adults" aria-live="polite">{{ (int) $__rnr['form']['adults'] }}</span>
-                                    <button type="button" x-on:click="adults = Math.min(12, adults + 1)" x-bind:disabled="adults &gt;= 12" aria-label="{{ __('livewire/operator/partials/rack-new-reservation.more_adults') }}">+</button>
+                                    <button type="button" x-on:click="adults = $min(12, adults + 1)" x-bind:disabled="adults &gt;= 12" aria-label="{{ __('livewire/operator/partials/rack-new-reservation.more_adults') }}">+</button>
                                 </div>
                             </div>
                         </div>
@@ -244,7 +163,7 @@
                                 <button type="button" class="vy-rnr-unit" role="radio"
                                         data-unit="{{ $u['unit_id'] }}" data-total="{{ $u['total_display'] }}" data-label="{{ $u['room_type_name'] }} · {{ $u['unit_label'] }}"
                                         data-symbol="{{ $u['symbol'] }}" data-nightly="{{ $u['nightly_display'] }}" data-rate="{{ $u['nightly_input'] }}" data-unpriced="{{ $u['unpriced'] ? '1' : '0' }}"
-                                        x-bind:class="sel === @js($u['unit_id']) ? 'is-sel' : ''" x-bind:aria-checked="String(sel === @js($u['unit_id']))"
+                                        x-bind:class="sel === @js($u['unit_id']) ? 'is-sel' : ''" x-bind:aria-checked="$str(sel === @js($u['unit_id']))"
                                         x-on:click="pick($event.currentTarget)">
                                     <span class="vy-rnr-unit-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
                                     <span class="vy-rnr-unit-info">
@@ -345,7 +264,7 @@
                                 <legend class="vy-field-label">{{ __('livewire/operator/partials/rack-new-reservation.source') }}</legend>
                                 <div class="vy-rnr-pills">
                                     @foreach ($__rnr['sources'] as $val => $label)
-                                        <button type="button" class="vy-source-pill" x-bind:class="source === @js($val) ? 'on' : ''" x-bind:aria-pressed="String(source === @js($val))" x-on:click="source = @js($val)">{{ $label }}</button>
+                                        <button type="button" class="vy-source-pill" x-bind:class="source === @js($val) ? 'on' : ''" x-bind:aria-pressed="$str(source === @js($val))" x-on:click="source = @js($val)">{{ $label }}</button>
                                     @endforeach
                                 </div>
                             </fieldset>
@@ -360,10 +279,10 @@
                                             <input id="vy-rnr-nightly" class="vy-input" type="text" inputmode="decimal" autocomplete="off" value="{{ $__rnrRate }}" x-model="rate" x-on:input="rateErr = ''"
                                                    placeholder="{{ __('livewire/operator/partials/rack-new-reservation.price_placeholder') }}" aria-describedby="vy-rnr-nightly-why vy-rnr-nightly-err" x-bind:aria-invalid="rateErr ? 'true' : 'false'">
                                         </span>
-                                        <button type="button" class="vy-btn vy-btn--ghost" x-show="edited() &amp;&amp; ! selUnpriced" @unless ($__rnrEdited && ! ($__rnrPre['unpriced'] ?? false)) x-cloak @endunless x-on:click="rate = ratePrefill; rateErr = ''">{{ __('livewire/operator/partials/rack-new-reservation.use_rack_rate') }}</button>
+                                        <button type="button" class="vy-btn vy-btn--ghost" x-show="edited() &amp;&amp; ! selUnpriced" @unless ($__rnrEdited && ! ($__rnrPre['unpriced'] ?? false)) x-cloak @endunless x-on:click="$all(rate = ratePrefill, rateErr = '')">{{ __('livewire/operator/partials/rack-new-reservation.use_rack_rate') }}</button>
                                     </div>
                                     <p class="vy-rnr-problem vy-rnr-problem--tight" id="vy-rnr-nightly-err" x-show="rateErr" x-text="rateErr" x-cloak role="alert"></p>
-                                    <p class="vy-rnr-fine vy-rnr-fine--tight" id="vy-rnr-nightly-why"><span x-show="selUnpriced" @unless ($__rnrPre['unpriced'] ?? false) x-cloak @endunless>{{ __('livewire/operator/partials/rack-new-reservation.no_rack_line') }}</span><span x-text="selNightly !== '' ? @js(__('livewire/operator/partials/rack-new-reservation.rack_rate_line', ['rate' => ':rate'])).replace(':rate', () => selNightly) : ''">{{ ($__rnrPre['nightly_display'] ?? '') !== '' ? __('livewire/operator/partials/rack-new-reservation.rack_rate_line', ['rate' => $__rnrPre['nightly_display']]) : '' }}</span> {{ __('livewire/operator/partials/rack-new-reservation.booking_only') }}</p>
+                                    <p class="vy-rnr-fine vy-rnr-fine--tight" id="vy-rnr-nightly-why"><span x-show="selUnpriced" @unless ($__rnrPre['unpriced'] ?? false) x-cloak @endunless>{{ __('livewire/operator/partials/rack-new-reservation.no_rack_line') }}</span><span x-text="selNightly !== '' ? $fill(@js(__('livewire/operator/partials/rack-new-reservation.rack_rate_line', ['rate' => ':rate'])), { rate: selNightly }) : ''">{{ ($__rnrPre['nightly_display'] ?? '') !== '' ? __('livewire/operator/partials/rack-new-reservation.rack_rate_line', ['rate' => $__rnrPre['nightly_display']]) : '' }}</span> {{ __('livewire/operator/partials/rack-new-reservation.booking_only') }}</p>
                                 </div>
                             @endif
                             <div class="vy-rnr-total">
@@ -371,7 +290,7 @@
                                 <span class="vy-rnr-total-amt" x-text="sel ? totalText() : '—'">{{ $__rnrPre === null ? '—' : ($__rnrEdited ? \App\Support\Money\MoneyFormatter::display(\App\Support\Pricing\StayRoomCharge::overrideTotal((int) $__rnrRateMinor, (int) $__rnr['nights']), $__rnrPre['currency']) : $__rnrPre['total_display']) }}</span>
                             </div>
                             @if ($__rnr['can_set_price'])
-                                <p class="vy-rnr-total-was" x-show="sel &amp;&amp; edited() &amp;&amp; ! selUnpriced" @unless ($__rnrPre !== null && $__rnrEdited && ! $__rnrPre['unpriced']) x-cloak @endunless x-text="@js(__('livewire/operator/partials/rack-new-reservation.rack_total_was', ['amount' => ':amount'])).replace(':amount', () => selTotal)">{{ $__rnrPre !== null && $__rnrEdited && ! $__rnrPre['unpriced'] ? __('livewire/operator/partials/rack-new-reservation.rack_total_was', ['amount' => $__rnrPre['total_display']]) : '' }}</p>
+                                <p class="vy-rnr-total-was" x-show="sel &amp;&amp; edited() &amp;&amp; ! selUnpriced" @unless ($__rnrPre !== null && $__rnrEdited && ! $__rnrPre['unpriced']) x-cloak @endunless x-text="$fill(@js(__('livewire/operator/partials/rack-new-reservation.rack_total_was', ['amount' => ':amount'])), { amount: selTotal })">{{ $__rnrPre !== null && $__rnrEdited && ! $__rnrPre['unpriced'] ? __('livewire/operator/partials/rack-new-reservation.rack_total_was', ['amount' => $__rnrPre['total_display']]) : '' }}</p>
                             @endif
                             @if ($__rnr['adds_charges'])
                                 <p class="vy-rnr-fine">{{ __('livewire/operator/partials/rack-new-reservation.room_only') }}</p>
@@ -386,7 +305,7 @@
                     <button type="button" class="vy-btn vy-btn--ghost" x-on:click="close()">{{ __('common.cancel') }}</button>
                     @if ($__rnr['checked'] && $__rnr['units'] !== [])
                         {{-- one Confirm: submits the SELECTED unit's certified form (its x-bind values flushed by the earlier pick) --}}
-                        <button type="button" class="vy-btn vy-btn--accent" x-bind:disabled="! sel || dirty || booking" x-on:click="confirm()">
+                        <button type="button" class="vy-btn vy-btn--accent" x-bind:disabled="! sel || dirty || booking" x-on:click="confirmBooking()">
                             <span x-text="booking ? @js(__('livewire/operator/partials/rack-new-reservation.booking_busy')) : @js(__('livewire/operator/partials/rack-new-reservation.confirm_reservation'))">{{ __('livewire/operator/partials/rack-new-reservation.confirm_reservation') }}</span>
                         </button>
                     @endif
@@ -399,7 +318,7 @@
                         @include('livewire.operator.partials.season-apply-disclosure')
                         <p>{{ trans_choice('livewire/operator/partials/rack-new-reservation.for_this_booking', $season['missing'], ['count' => $season['missing'], 'prices' => $season['prices']]) }}</p>
                     </div>
-                    <form method="POST" action="{{ $season['apply_url'] }}" class="vy-modal-foot" x-show="confirmSeason !== null &amp;&amp; confirmSeason.id === @js($season['id'])" x-cloak data-guard-submit x-on:submit="keep(); applying = true">
+                    <form method="POST" action="{{ $season['apply_url'] }}" class="vy-modal-foot" x-show="confirmSeason !== null &amp;&amp; confirmSeason.id === @js($season['id'])" x-cloak data-guard-submit x-on:submit="$all(keep(), applying = true)">
                         @csrf
                         @include('livewire.operator.partials.calendar-return-fields', ['__stay' => true])
                         <button type="button" class="vy-btn vy-btn--ghost" id="vy-rnr-back-{{ $season['id'] }}" x-on:click="closeSeason()">{{ __('common.back') }}</button>

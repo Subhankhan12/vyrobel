@@ -43,7 +43,7 @@
             {{ __('livewire/owner/reviews.empty_state') }}
         </section>
     @else
-    <div class="vy-rv-grid" x-data="{ filter: 'all', rows: {{ \Illuminate\Support\Js::from(collect($reviewsJson)->pluck('unit_key')) }}, get shown() { return this.filter === 'all' ? this.rows.length : this.rows.filter(k => k === this.filter).length; } }">
+    <div class="vy-rv-grid" x-data="vyOwnerReviews(@js(['v1' => collect($reviewsJson)->pluck('unit_key')]))">
 
         {{-- ══ LEFT ══ --}}
         <div class="vy-rv-left">

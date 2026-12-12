@@ -11,6 +11,7 @@ return [
     'bucket_via_x_definition' => 'Signed up through X. X does not prove an email address the way Google does — the accepted squatting risk. Surfaced for review, never acted on automatically.',
     'bucket_abandoned' => 'Abandoned signups (30+ days)',
     'bucket_abandoned_definition' => 'Created more than 30 days ago, nobody confirmed an email address, and nobody ever signed in. Open one to suspend it, then delete it with your password. Nothing is ever removed automatically.',
+    'bucket_abandoned_definition_auto' => 'Created more than 30 days ago, nobody confirmed an email address, and nobody ever signed in. The automatic clean-up is ON: each one is emailed a warning, and deleted 14 days later if nobody signs in. Internal, locked and protected organisations are never touched.',
     'status_active' => 'Active',
     'status_trialing' => 'On a free trial',
     'status_suspended' => 'Suspended',

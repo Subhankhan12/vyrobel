@@ -341,7 +341,8 @@ it('opens Edit on the guest’s country, whatever case it was saved in', functio
     gp2Guest('Ines', 'Moreira', ['nationality' => 'pt']);
 
     // the select's options are upper case — a code saved in lower case would have opened Edit on "Not given"
-    expect(gp2Page($s))->toMatch('~(?:&quot;|\\\\u0022)nationality(?:&quot;|\\\\u0022):(?:&quot;|\\\\u0022)PT(?:&quot;|\\\\u0022)~');
+    // (2026-12-12: `@js` writes a literal with single-quoted keys and strings — JsLiteral, for Alpine's CSP build — hence the third quote)
+    expect(gp2Page($s))->toMatch('~(?:&quot;|\\\\u0022|\')nationality(?:&quot;|\\\\u0022|\'):(?:&quot;|\\\\u0022|\')PT(?:&quot;|\\\\u0022|\')~');
 });
 
 it('⚠️⚠️ keeps a code the country list does not have — carried apart from the choice, and set again once its option exists', function () {
@@ -350,9 +351,9 @@ it('⚠️⚠️ keeps a code the country list does not have — carried apart f
     $html = gp2Page($s);
 
     // the saved code and its name travel apart from the live choice, so picking France never adds a second "FR (as saved)"
-    expect($html)->toMatch('~nationality_unlisted(?:&quot;|\\\\u0022):(?:&quot;|\\\\u0022)XK(?:&quot;|\\\\u0022)~')
+    expect($html)->toMatch('~nationality_unlisted(?:&quot;|\\\\u0022|\'):(?:&quot;|\\\\u0022|\')XK(?:&quot;|\\\\u0022|\')~')
         // (ICU names XK "Kosovo"; without ext-intl — GitHub's image, DEPLOYMENT §7.5.1b — the label is its code)
-        ->toMatch('~nationality_unlisted_label(?:&quot;|\\\\u0022):(?:&quot;|\\\\u0022)'.(extension_loaded('intl') ? 'Kosovo' : 'XK').' \(as saved\)~')
+        ->toMatch('~nationality_unlisted_label(?:&quot;|\\\\u0022|\'):(?:&quot;|\\\\u0022|\')'.(extension_loaded('intl') ? 'Kosovo' : 'XK').' \(as saved\)~')
         ->toContain('<template x-if="edit.nationality_unlisted"><option :value="edit.nationality_unlisted" x-text="edit.nationality_unlisted_label"></option></template>');
     // 🖥 before (the review, then measured in the browser): x-model chose before x-if had added the option — Edit opened on
     //    "Not given" with the select's value "", and Save would have erased XK. The select is set again once the option is there.
@@ -377,7 +378,7 @@ it('⚠️ keeps that code when an edit the server refused reopens — and sets 
     // 🔬 before: the reopened dialog had no "(as saved)" option at all
     $html = (string) test()->actingAs($manager)->get('/app/guests')->assertOk()->getContent();
     expect($html)->toContain('not-an-email')
-        ->toMatch('~retry(?:&quot;|\\\\u0022):\{[^}]*nationality_unlisted(?:&quot;|\\\\u0022):(?:&quot;|\\\\u0022)XK~')
+        ->toMatch('~retry(?:&quot;|\\\\u0022|\'):\{[^}]*nationality_unlisted(?:&quot;|\\\\u0022|\'):(?:&quot;|\\\\u0022|\')XK~')
         ->toMatch('~this\.edit = Object\.assign\(this\.blank\(\), boot\.retry\);\s*this\.syncNat\(\);~');
 });
 

@@ -59,7 +59,7 @@
                             <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
                                 @foreach ($vars as $var)
                                     <button type="button"
-                                        @click="const el=$refs.subject; el.value += '{{ '{'.$var.'}' }}'; el.dispatchEvent(new Event('input')); el.focus();"
+                                        @click="$appendValue($refs.subject, '{{ '{'.$var.'}' }}')"
                                         class="vy-ee-chip">{{ '{'.$var.'}' }}</button>
                                 @endforeach
                             </div>

@@ -91,8 +91,9 @@ it('⚠️ takes the photo types the server takes, and brings an added photo bac
     $src = (string) file_get_contents(resource_path('views/livewire/maintenance-list.blade.php'));
 
     // 📖 before: accept="image/*" (the server takes jpeg, png, webp up to 5 MB) and the upload landed on the full record
-    // (form.submit() skips the submit event, so the field stamps the board's address itself before sending)
-    expect($src)->toContain('<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" class="vy-mt-file" @change="stamp($el.form); $el.form.submit()">')
+    // (form.submit() skips the submit event, so the field stamps the board's address itself before sending — in that order:
+    //  $all() runs its steps left to right, the one-expression form Alpine's CSP build allows, 2026-12-12)
+    expect($src)->toContain('<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" class="vy-mt-file" @change="$all(stamp($el.form), $el.form.submit())">')
         ->not->toContain('accept="image/*"');
 
     $s = seedScenario(1);

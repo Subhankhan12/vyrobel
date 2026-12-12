@@ -128,23 +128,7 @@
                  SERVER-RENDERED string → the server preserves the stay length (no client date math, no
                  toISOString day-shift). The drop layer is click-through except while a drag is in flight. --}}
             <div class="vy-card vy-card--flush vy-fade"
-                 x-data="{
-                     dragging: false, dragRes: '', dragLine: '',
-                     base: @js(url('/app/reservations')), csrf: @js(csrf_token()),
-                     start: @js($window['start']), days: @js((string) $window['selected_days']), rt: @js($window['rt']),
-                     onStart(e, resId, lineId) { this.dragRes = resId; this.dragLine = lineId; this.dragging = true; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', resId); },
-                     onDrop(e, unitId, date) {
-                         this.dragging = false;
-                         if (! this.dragRes || ! this.dragLine) return;
-                         const f = document.createElement('form');
-                         f.method = 'POST'; f.action = this.base + '/' + this.dragRes + '/reschedule';
-                         const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
-                         add('_token', this.csrf); add('reservation_unit_id', this.dragLine);
-                         add('new_check_in', date); add('unit_id', unitId);
-                         add('return_start', this.start); add('return_days', this.days); if (this.rt) add('return_rt', this.rt);
-                         document.body.appendChild(f); f.submit();
-                     }
-                 }">
+                 x-data="vyReservationRack(@js(['v1' => url('/app/reservations'), 'v2' => csrf_token(), 'v3' => $window['start'], 'v4' => (string) $window['selected_days'], 'v5' => $window['rt']]))">
                 <div class="vy-rack-scroll">
                     {{-- --night-cols inherits to every descendant grid so all night columns stay aligned. --}}
                     <div class="vy-rack" style="--night-cols: repeat({{ $window['days'] }}, minmax(38px, 1fr));">

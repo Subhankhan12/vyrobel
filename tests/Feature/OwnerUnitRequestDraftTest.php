@@ -112,18 +112,20 @@ it('pre-fills the wizard from a saved draft when resuming', function () {
 
     $draft = UnitRequest::query()->where('owner_id', $a['owner']->id)->first();
 
-    $this->actingAs($a['user'])->get(route('owner.add-unit', ['draft' => $draft->id]))
+    $html = $this->actingAs($a['user'])->get(route('owner.add-unit', ['draft' => $draft->id]))
         ->assertOk()
         ->assertSee('Villa Marisol')
         ->assertSee('Cascais')
         ->assertSee('12 Rua Azul')
         ->assertSee('Sea view from the terrace')     // DO9-1's notes survive the round trip
-        // ⚠️ Blade's @js emits SINGLE-quoted JS literals, so the pre-filled money must be asserted in that
-        // exact form — a double-quoted needle silently misses and the test would pass for the wrong reason.
-        ->assertSee("nightly: '180'", false)          // money back as plain typed text, never re-formatted
-        ->assertSee("cleaning: '45.50'", false)
         ->assertSee('Nothing has been sent', false)  // and the state is stated honestly
-        ->assertSee($draft->id, false);              // the draft_id hidden field, so submit promotes THIS row
+        ->assertSee($draft->id, false)               // the draft_id hidden field, so submit promotes THIS row
+        ->getContent();
+
+    // money back as plain typed text, never re-formatted — read from the wizard's own start values (2026-12-12: the wizard is the
+    // shared vyOwnerAddUnit component, its values in its boot literal), so a number where the text should be fails too
+    expect(alpineBootValue($html, 'vyOwnerAddUnit', 'nightly'))->toBe('180')
+        ->and(alpineBootValue($html, 'vyOwnerAddUnit', 'cleaning'))->toBe('45.50');
 });
 
 // ── 4. Resume → SUBMIT promotes the SAME row (a transition, not a duplicate) → operator-visible ───

@@ -46,10 +46,12 @@ return [
     ],
     [
         'id' => 'CN-M4',
-        'name' => 'a quote in a comment cuts the dialog\'s script short again',
+        // 2026-12-12 (D-VY28-UNSAFE-EVAL): the script left the attribute (the shared vyRackNew component); what the attribute still
+        // holds — the call and its values — must still carry no quote that ends it
+        'name' => 'a quote inside the dialog\'s attribute cuts its values short again',
         'file' => $dialog,
-        'old' => "            // ⚠️ The name comes back ONLY across this dialog's own Check rack",
-        'new' => "            // ⚠️ The name comes back ONLY across this dialog's own \"Check rack\"",
+        'old' => "'v6' => \$__rnrPre !== null ? \$__rnrPre['room_type_name'].' · '.\$__rnrPre['unit_label'] : ''",
+        'new' => "'v6' => \$__rnrPre !== null ? \$__rnrPre['room_type_name'].\" · \".\$__rnrPre['unit_label'] : ''",
         'tests' => [['file' => $test, 'filter' => 'keeps the dialog’s whole script inside its attribute']],
     ],
     // ── The guest's name — out of the address, out of the next booking ────────────────────────────────

@@ -3,28 +3,7 @@
      modals. FULL guest data (the manager) — name + channel + reservation context; the encrypted contact is
      NEVER rendered (#28). Reply/assign/new-message are POST routes (#20). RAW-BLADE RULE: every `@` follows a
      space, newline or tag. --}}
-<div x-data="{
-        assignOpen: false, linkOpen: false,
-        composeOpen: false, composeGuest: null, composeTemplate: '', composeBody: '', composeFind: '',
-        composeKind: @js($composeGuests !== [] ? 'guest' : 'owner'), composeOwner: null, composeOwnerFind: '',
-        composeOwnerNames: @js(collect($composeOwners)->mapWithKeys(fn ($o) => [$o['id'] => $o['name']])),
-        composeOwnerName() { return this.composeOwner ? (this.composeOwnerNames[this.composeOwner] || @js(__('livewire/operator/operator-inbox.this_owner'))) : ''; },
-        setComposeKind(kind) { this.composeKind = kind; },
-        composeData: @js(collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['templates']])),
-        composeAccount: @js(collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['has_account']])),
-        composeNames: @js(collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['name']])),
-        composeName() { return this.composeGuest ? (this.composeNames[this.composeGuest] || @js(__('livewire/operator/operator-inbox.this_guest'))) : ''; },
-        pickComposeGuest(id) { this.composeGuest = id; this.refillCompose(); },
-        pickComposeTemplate(key) { this.composeTemplate = (this.composeTemplate === key ? '' : key); this.refillCompose(); },
-        refillCompose() {
-            // Pre-fill the editable body from the chosen template merged for the chosen guest; the operator then
-            // reviews/edits and THAT text is what sends. Never overwrites text the operator has already typed for
-            // a different template without an explicit template pick.
-            if (this.composeGuest && this.composeTemplate && this.composeData[this.composeGuest]) {
-                this.composeBody = this.composeData[this.composeGuest][this.composeTemplate] || '';
-            }
-        }
-    }">
+<div x-data="vyInboxPage(@js(['v1' => $composeGuests !== [] ? 'guest' : 'owner', 'v2' => collect($composeOwners)->mapWithKeys(fn ($o) => [$o['id'] => $o['name']]), 'v3' => __('livewire/operator/operator-inbox.this_owner'), 'v4' => collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['templates']]), 'v5' => collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['has_account']]), 'v6' => collect($composeGuests)->mapWithKeys(fn ($g) => [$g['id'] => $g['name']]), 'v7' => __('livewire/operator/operator-inbox.this_guest')]))">
     <x-operator.shell active="inbox" :title="__('livewire/operator/operator-inbox.page_title')" :subtitle="trans_choice('livewire/operator/operator-inbox.unread_subtitle', $summary['unread'], ['count' => $summary['unread']])" :viewer="$viewer">
 
         @if (session('inbox_notice')) <div class="vy-flash is-ok vy-fade">{{ session('inbox_notice') }}</div> @endif
@@ -281,12 +260,12 @@
                                         <a class="vy-msg-att-img-link" href="{{ $att['url'] }}" target="_blank" rel="noopener" title="{{ __('livewire/operator/operator-inbox.open_attachment_title', ['name' => $att['name']]) }}"><img class="vy-msg-att-img" src="{{ $att['url'] }}" alt="{{ $att['name'] }}" loading="lazy"></a>
                                     @elseif (($att['kind'] ?? '') === 'voice')
                                         {{-- a voice note (2026-10-06) — the shared player (partials/chat-media) --}}
-                                        <div class="vy-msg-voice" x-data="vyVoice({{ \Illuminate\Support\Js::from(['url' => $att['url'], 'seconds' => $att['seconds']]) }})">
+                                        <div class="vy-msg-voice" x-data="vyVoice({{ \App\Support\View\JsLiteral::from(['url' => $att['url'], 'seconds' => $att['seconds']]) }})">
                                             <button type="button" class="vy-msg-play" @click="toggle()" :aria-label="playing ? @js(__('livewire/operator/operator-inbox.pause_voice')) : @js(__('livewire/operator/operator-inbox.play_voice'))">
                                                 <svg x-show="! playing" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
                                                 <svg x-show="playing" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
                                             </button>
-                                            <span class="vy-msg-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/operator-inbox.voice_position') }}" aria-valuemin="0" :aria-valuemax="Math.round(length)" :aria-valuenow="Math.round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-msg-track-fill" :style="{ width: pct + '%' }"></span></span>
+                                            <span class="vy-msg-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/operator-inbox.voice_position') }}" aria-valuemin="0" :aria-valuemax="$round(length)" :aria-valuenow="$round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-msg-track-fill" :style="{ width: pct + '%' }"></span></span>
                                             <span class="vy-msg-voice-time" x-text="clock()">{{ $att['seconds'] !== null ? intdiv((int) $att['seconds'], 60).':'.str_pad((string) ((int) $att['seconds'] % 60), 2, '0', STR_PAD_LEFT) : '' }}</span>
                                         </div>
                                     @else
@@ -339,7 +318,7 @@
                                 ];
                             @endphp
                             <form method="POST" action="{{ route('app.inbox.reply', $active['id']) }}" class="vy-composer-form" enctype="multipart/form-data"
-                                  x-data="vyInboxComposer({{ \Illuminate\Support\Js::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'post' => $uploadLimits['post_bytes'], 'fileBytes' => $uploadLimits['file_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS] + $uploadWords) }})"
+                                  x-data="vyInboxComposer({{ \App\Support\View\JsLiteral::from(['files' => $carriesFiles, 'max' => \App\Support\Messaging\ChatFiles::MAX_FILES, 'post' => $uploadLimits['post_bytes'], 'fileBytes' => $uploadLimits['file_bytes'], 'voice' => \App\Support\Messaging\ChatFiles::MAX_VOICE_SECONDS] + $uploadWords) }})"
                                   @submit="submit($event)">
                                 @csrf
                                 @php $replyWord = $active['is_direct'] ? __('livewire/operator/operator-inbox.reply_placeholder_direct') : __('livewire/operator/operator-inbox.reply_placeholder_channel', ['channel' => $active['channel_label']]); @endphp
@@ -350,7 +329,7 @@
                                             <span class="vy-composer-chip" :class="{ 'is-image': p.preview }">
                                                 <template x-if="p.preview"><img :src="p.preview" :alt="p.name"></template>
                                                 <template x-if="! p.preview"><span class="vy-composer-chip-name" x-text="p.name"></span></template>
-                                                <button type="button" class="vy-composer-chip-x" @click="remove(i)" :aria-label="@js(__('livewire/operator/operator-inbox.remove_file', ['name' => ':name'])).replace(':name', () => p.name)">×</button>
+                                                <button type="button" class="vy-composer-chip-x" @click="remove(i)" :aria-label="$fill(@js(__('livewire/operator/operator-inbox.remove_file', ['name' => ':name'])), { name: p.name })">×</button>
                                             </span>
                                         </template>
                                     </div>
@@ -365,7 +344,7 @@
                                             <div class="vy-composer-rec-row">
                                                 <button type="button" class="vy-composer-tool" @click="cancelRec()" aria-label="{{ __('livewire/operator/operator-inbox.cancel_recording') }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
                                                 <span class="vy-composer-rec-dot" aria-hidden="true"></span>
-                                                <span class="vy-composer-rec-time" x-text="@js(__('livewire/operator/operator-inbox.recording_time', ['time' => ':time'])).replace(':time', () => mmss(rec.seconds))"></span>
+                                                <span class="vy-composer-rec-time" x-text="$fill(@js(__('livewire/operator/operator-inbox.recording_time', ['time' => ':time'])), { time: mmss(rec.seconds) })"></span>
                                                 <button type="button" class="vy-btn vy-btn--accent" @click="stopRec()">{{ __('livewire/operator/operator-inbox.stop_recording') }}</button>
                                             </div>
                                         </template>
@@ -377,7 +356,7 @@
                                                         <svg x-show="! playing" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
                                                         <svg x-show="playing" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
                                                     </button>
-                                                    <span class="vy-msg-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/operator-inbox.voice_position') }}" aria-valuemin="0" :aria-valuemax="Math.round(length)" :aria-valuenow="Math.round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-msg-track-fill" :style="{ width: pct + '%' }"></span></span>
+                                                    <span class="vy-msg-track" @click="seek($event)" role="slider" tabindex="0" aria-label="{{ __('livewire/operator/operator-inbox.voice_position') }}" aria-valuemin="0" :aria-valuemax="$round(length)" :aria-valuenow="$round(at)" :aria-valuetext="spoken()" @keydown="key($event)"><span class="vy-msg-track-fill" :style="{ width: pct + '%' }"></span></span>
                                                     <span class="vy-msg-voice-time" x-text="clock()"></span>
                                                 </div>
                                                 <span class="vy-composer-rec-note">{{ __('livewire/operator/operator-inbox.voice_note_ready') }}</span>

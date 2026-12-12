@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Auth\GuestUserProvider;
 use App\Contracts\Auth\SocialIdentityProvider;
+use App\Database\RetryingMySqlConnector;
 use App\Events\DomainEventRecorded;
 use App\Http\Middleware\EnsureCanReadReservations;
 use App\Http\Middleware\RefuseSuspendedOrganization;
@@ -151,6 +152,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // 2026-12-12 (D-PROD-DB-BLIP) — a database connection that cannot be reached for a moment is tried again after short waits
+        // (RetryingMySqlConnector: only `[2002]` at connect time, under two seconds in all). Production uses the `mysql` driver.
+        $this->app->bind('db.connector.mysql', fn () => new RetryingMySqlConnector);
+
         // ⚠️ F-2 — THE DEVICE AUTHORIZATION GRANT IS NOT PART OF THIS PRODUCT, and leaving it on served a
         //    500 to strangers. Passport enables it BY DEFAULT ($deviceCodeGrantEnabled = true) and registers
         //    `GET /oauth/device` with `web` and no auth. This project never configured it: no device view is
@@ -728,6 +733,10 @@ class AppServiceProvider extends ServiceProvider
         //    request; Vite and Livewire put it on their own tags). Every inline script carries it, so the policy needs no 'unsafe-inline'.
         //    Rendered outside a request (a queued mail) there is none, and it prints an empty attribute — harmless, nothing runs there.
         Blade::directive('nonce', fn (): string => '<?php echo \'nonce="\'.e(\Illuminate\Support\Facades\Vite::cspNonce() ?? \'\').\'"\'; ?>');
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — `@js()` writes a JavaScript LITERAL Alpine's CSP build can read (JsLiteral), never
+        //    Laravel's `JSON.parse('…')` for an array: the CSP build refuses every global, JSON included. A string renders exactly as
+        //    before; an array as a literal with no raw quote in it (safe in an attribute and in a <script>).
+        Blade::directive('js', fn (string $expression): string => '<?php echo \\App\\Support\\View\\JsLiteral::from('.$expression.'); ?>');
         Blade::if('ownercan', fn (string $capability): bool => app(OwnerContext::class)->can($capability));
         Blade::if('primaryowner', fn (): bool => app(OwnerContext::class)->isPrimaryOwner());
         Blade::if('ownersubuser', fn (): bool => app(OwnerContext::class)->isSubUser());

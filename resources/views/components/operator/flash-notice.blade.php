@@ -24,7 +24,7 @@
 
 @if ($refused)
     <div class="vy-toast vy-toast--refused vy-fade" role="alert" tabindex="-1"
-         x-data x-init="$nextTick(() => $el.focus())">
+         x-data x-init="$focusLater()">
         {{-- Alert triangle — deliberately a different SHAPE from the tick, not a recoloured one. --}}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

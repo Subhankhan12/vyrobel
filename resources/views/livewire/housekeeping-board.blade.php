@@ -5,48 +5,7 @@
      is not good"): rebuilt on the shared list kit — the shared 40 px search, Board | List as one segmented control, the list a
      size container that stacks its rows when narrow, every dialog on the shared solid card, each room's DAY said (the page lists
      every day's cleaning), and the words only what the page does. RAW-BLADE RULE: every `@` follows a space, newline or tag. --}}
-<div class="vy-hk" x-data="{
-        view: localStorage.getItem('vy:hk:view') || 'list',
-        detail: @js($detail), assign: null, assignAllOpen: false, report: null,
-        setView(v) { this.view = v; localStorage.setItem('vy:hk:view', v); },
-        assignUrl(id) { return '{{ route('app.housekeeping.assign', '__ID__') }}'.replace('__ID__', id); },
-        statusUrl(id) { return '{{ route('app.housekeeping.status', '__ID__') }}'.replace('__ID__', id); },
-        photoUrl(id) { return '{{ route('app.housekeeping.photos.store', '__ID__') }}'.replace('__ID__', id); },
-        reportUrl(id) { return '{{ route('app.housekeeping.report', '__ID__') }}'.replace('__ID__', id); },
-        {{-- ⚠️ THE UNDO FOR THE LINE ABOVE. 🔬 Measured 2026-09-22: three photo families exist in this
-             app (housekeeping · maintenance · room-types) and TWO of the three already offer a delete
-             control on the thumbnail. Housekeeping was the exception: a clean could be photographed
-             and the photo shown, and no operator could ever remove one — a wrong or accidental shot
-             was permanent. The route existed, fully written and gated, and had no way in. --}}
-        photoDeleteUrl(taskId, mediaId) { return '{{ route('app.housekeeping.photos.destroy', ['__TASK__', '__MEDIA__']) }}'.replace('__TASK__', taskId).replace('__MEDIA__', mediaId); },
-        {{-- GATE 8.1 — drag-lane-move. FORWARD-ONLY through the real status enum (a backward drop is a no-op:
-             the enum is a forward workflow, and updateStatus only accepts in_progress/clean/inspected). The
-             drop POSTs the SAME certified, gated status route the buttons use — no new backend, no date math. --}}
-        csrf: '{{ csrf_token() }}', hkOrder: ['pending', 'in_progress', 'clean', 'inspected'],
-        dragging: false, dragTask: '', dragIdx: -1,
-        hkStart(e, id, status) { this.dragTask = id; this.dragIdx = this.hkOrder.indexOf(status); this.dragging = true; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); },
-        hkEnd() { this.dragging = false; this.dragTask = ''; this.dragIdx = -1; },
-        // Only the IMMEDIATE next lane is a valid target — the drag is a 1:1 stand-in for the forward button
-        // (never a multi-step skip that would leave started_at unset). Requires an ACTIVE in-page card drag.
-        hkForward(laneKey) { return this.dragging && this.hkOrder.indexOf(laneKey) === this.dragIdx + 1; },
-        hkDrop(laneKey) {
-            const task = this.dragTask;   // capture BEFORE hkEnd() clears it
-            const ok = this.dragging && task && this.hkOrder.indexOf(laneKey) === this.dragIdx + 1;
-            this.hkEnd();
-            if (! ok) return;   // aborted/stale drag, non-adjacent, or an external source → no-op
-            const f = document.createElement('form');
-            f.method = 'POST'; f.action = this.statusUrl(task);
-            const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
-            add('_token', this.csrf); add('status', laneKey);
-            document.body.appendChild(f); f.submit();
-        },
-        {{-- GATE 8.3 — collapsible lanes. Per-lane collapse state, persisted; the "done" lanes (clean/
-             inspected) default collapsed so the eye lands on what still needs work. A collapsed lane keeps its
-             header (and stays a drop target for the drag). --}}
-        collapsed: (() => { try { return JSON.parse(localStorage.getItem('vy:hk:collapsed')) || { clean: true, inspected: true }; } catch (e) { return { clean: true, inspected: true }; } })(),
-        toggleLane(k) { this.collapsed = { ...this.collapsed, [k]: ! this.collapsed[k] }; localStorage.setItem('vy:hk:collapsed', JSON.stringify(this.collapsed)); },
-        laneOpen(k) { return ! this.collapsed[k]; },
-     }">
+<div class="vy-hk" x-data="vyHousekeeping(@js(['assignUrl' => route('app.housekeeping.assign', '__ID__'), 'statusUrl' => route('app.housekeeping.status', '__ID__'), 'photoUrl' => route('app.housekeeping.photos.store', '__ID__'), 'reportUrl' => route('app.housekeeping.report', '__ID__'), 'photoDeleteUrl' => route('app.housekeeping.photos.destroy', ['__TASK__', '__MEDIA__']), 'csrf' => csrf_token(), 'detail' => $detail]))">
     <x-operator.shell active="housekeeping" :title="__('livewire/housekeeping-board.page_title')" :subtitle="__('livewire/housekeeping-board.page_subtitle')" :viewer="$viewer">
 
         {{-- ⚠️ F-13 — THE BOARD USED TO SAY NOTHING to a role with `housekeeping.view` and not `housekeeping.manage` (Front Desk,
@@ -233,7 +192,7 @@
                             @forelse ($rows as $card)
                                 <tr>
                                     <td class="vy-hk-c-room">
-                                        <button type="button" class="vy-hk-room" @click="detail = {{ \Illuminate\Support\Js::from($card) }}">{{ $card['unit'] }}</button>
+                                        <button type="button" class="vy-hk-room" @click="detail = {{ \App\Support\View\JsLiteral::from($card) }}">{{ $card['unit'] }}</button>
                                         @if ($card['turnover'] || $card['urgency'] || $card['guest_vip'])
                                             <div class="vy-hk-tags">
                                                 @if ($card['turnover']) <span class="vy-tag tone-vip"><span class="vy-dot"></span>{{ __('livewire/housekeeping-board.turnover') }}</span> @endif
@@ -248,7 +207,7 @@
                                         @if ($card['assignee'])
                                             <span class="vy-hk-who"><span class="vy-avatar vy-hk-avatar is-sm">{{ $card['assignee_initials'] }}</span>{{ $card['assignee'] }}</span>
                                         @elseif ($canAssign)
-                                            <button type="button" class="vy-btn vy-btn--ghost vy-hk-small" @click="assign = {{ \Illuminate\Support\Js::from(['id' => $card['id'], 'unit' => $card['unit'], 'type' => $card['type']]) }}">{{ __('livewire/housekeeping-board.assign') }}</button>
+                                            <button type="button" class="vy-btn vy-btn--ghost vy-hk-small" @click="assign = {{ \App\Support\View\JsLiteral::from(['id' => $card['id'], 'unit' => $card['unit'], 'type' => $card['type']]) }}">{{ __('livewire/housekeeping-board.assign') }}</button>
                                         @else
                                             <span class="vy-hk-none">{{ __('livewire/housekeeping-board.unassigned') }}</span>
                                         @endif
@@ -436,7 +395,7 @@
                             {{-- Reassign-from-detail (GATE 8.2) — the shared, gated assign dialog for THIS task. --}}
                             @if ($canAssign)
                                 <button type="button" class="vy-btn vy-btn--ghost vy-hk-wide"
-                                        @click="assign = { id: detail.id, unit: detail.unit, type: detail.type }; detail = null"
+                                        @click="$all(assign = { id: detail.id, unit: detail.unit, type: detail.type }, detail = null)"
                                         x-text="detail && detail.assignee ? @js(__('livewire/housekeeping-board.reassign_housekeeper')) : @js(__('livewire/housekeeping-board.assign_housekeeper'))"></button>
                             @endif
 
@@ -471,7 +430,7 @@
                                 </form>
                                 {{-- ⚠️ VY-24 — the housekeeper reports what they found (a work order for maintenance); same permission as the route --}}
                                 <button type="button" class="vy-btn vy-btn--ghost vy-hk-wide vy-hk-report-btn" data-hk-report
-                                        @click="report = { id: detail.id, unit: detail.unit }; detail = null">{{ __('livewire/housekeeping-board.report_problem') }}</button>
+                                        @click="$all(report = { id: detail.id, unit: detail.unit }, detail = null)">{{ __('livewire/housekeeping-board.report_problem') }}</button>
                             @endif
                         </div>
                         <div class="vy-modal-foot">

@@ -136,7 +136,7 @@
                     @if ($vyPreview['skipped_units'] > 0)
                         <p class="vyr-panel-sub">{{ trans_choice('livewire/operator/rates-grid.skipped_units', $vyPreview['skipped_units'], ['count' => $vyPreview['skipped_units']]) }}</p>
                     @endif
-                    <form method="POST" action="{{ route('app.rates.units.apply') }}" class="vyr-actions-end" x-data x-on:submit="$event.target.querySelector('[name=return_query]').value = location.search.replace(/^\?/, '')">
+                    <form method="POST" action="{{ route('app.rates.units.apply') }}" class="vyr-actions-end" data-stamp-return-query>
                         @csrf
                         <input type="hidden" name="return" value="list">
                         <input type="hidden" name="return_query" value="">
@@ -157,7 +157,7 @@
             @endif
         @endcan
 
-        <div class="vy-rates" x-data="vyRates({{ \Illuminate\Support\Js::from($vyBoot) }})" x-on:pointerup.window="dragEnd()">
+        <div class="vy-rates" x-data="vyRates({{ \App\Support\View\JsLiteral::from($vyBoot) }})" x-on:pointerup.window="dragEnd()">
 
             {{-- ── Toolbar: the fortnight, the filter, and what a manager can do ─────────────────────────────────────── --}}
             <div class="vyr-bar vy-fade">
@@ -311,7 +311,7 @@
                                                         x-bind:class="{ 'is-selecting': inDrag('{{ $row['id'] }}', '{{ $cell['date'] }}') }"
                                                         x-on:pointerdown="dragStart($event, '{{ $row['id'] }}', '{{ $cell['date'] }}')"
                                                         x-on:pointerenter="dragOver('{{ $row['id'] }}', '{{ $cell['date'] }}')"
-                                                        x-on:click="cellClick('{{ $row['id'] }}', '{{ $cell['date'] }}', {{ \Illuminate\Support\Js::from(['rate' => $cell['rate_input'], 'min' => $cell['min_stay'], 'max' => $cell['max_stay'], 'stop' => $cell['stop_sell'], 'cta' => $cell['closed_to_arrival'], 'ctd' => $cell['closed_to_departure']]) }})">
+                                                        x-on:click="cellClick('{{ $row['id'] }}', '{{ $cell['date'] }}', {{ \App\Support\View\JsLiteral::from(['rate' => $cell['rate_input'], 'min' => $cell['min_stay'], 'max' => $cell['max_stay'], 'stop' => $cell['stop_sell'], 'cta' => $cell['closed_to_arrival'], 'ctd' => $cell['closed_to_departure']]) }})">
                                                         @include('livewire.operator.partials.rate-cell', ['cell' => $cell])
                                                     </button>
                                                 @else
@@ -424,10 +424,10 @@
                                                         {{-- ⚠️⚠️ EDIT IS OFFERED ONLY WHILE THE SEASON IS A DRAFT — applying overwrote the nightly rates and
                                                              nothing recorded what they were, so an "edit" could not put them back. --}}
                                                         @if (! $vySeason['applied'])
-                                                            <button type="button" class="vy-btn vy-btn--ghost vyr-sm" x-on:click="editSeason = {{ \Illuminate\Support\Js::from($vySeason) }}">{{ __('common.edit') }}</button>
+                                                            <button type="button" class="vy-btn vy-btn--ghost vyr-sm" x-on:click="editSeason = {{ \App\Support\View\JsLiteral::from($vySeason) }}">{{ __('common.edit') }}</button>
                                                         @endif
-                                                        <button type="button" class="vy-btn vy-btn--ghost vyr-sm" x-on:click="confirmSeason = {{ \Illuminate\Support\Js::from($vySeason) }}">{{ $vySeason['applied'] ? __('livewire/operator/rates-grid.apply_again') : __('common.apply') }}</button>
-                                                        <button type="button" class="vy-btn vy-btn--ghost vyr-sm is-danger" x-on:click="deleteSeason = {{ \Illuminate\Support\Js::from($vySeason) }}">{{ __('common.delete') }}</button>
+                                                        <button type="button" class="vy-btn vy-btn--ghost vyr-sm" x-on:click="confirmSeason = {{ \App\Support\View\JsLiteral::from($vySeason) }}">{{ $vySeason['applied'] ? __('livewire/operator/rates-grid.apply_again') : __('common.apply') }}</button>
+                                                        <button type="button" class="vy-btn vy-btn--ghost vyr-sm is-danger" x-on:click="deleteSeason = {{ \App\Support\View\JsLiteral::from($vySeason) }}">{{ __('common.delete') }}</button>
                                                     @endif
                                                 </td>
                                             </tr>
@@ -501,14 +501,14 @@
                                 <span class="vy-modal-ico is-danger" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
                                 <div class="vyr-dlg-head">
                                     <h3 class="vy-modal-title" id="vy-dlg-season-t">{{ __('livewire/operator/rates-grid.apply_season_title') }}</h3>
-                                    <p class="vyr-dlg-sub" x-text="confirmSeason?.name"></p>
+                                    <p class="vyr-dlg-sub" x-text="confirmSeason ? confirmSeason.name : ''"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="confirmSeason = null" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                             </div>
                             <div class="vy-modal-body vyr-prose">
                                 @include('livewire.operator.partials.season-apply-disclosure')
                             </div>
-                            <form method="POST" x-bind:action="confirmSeason?.apply_url ?? ''" class="vy-modal-foot" x-on:submit="stamp($event.target)">
+                            <form method="POST" x-bind:action="confirmSeason ? confirmSeason.apply_url : ''" class="vy-modal-foot" x-on:submit="stamp($event.target)">
                                 @csrf
                                 <input type="hidden" name="return" value="list">
                                 <input type="hidden" name="return_query" value="">
@@ -521,7 +521,7 @@
                     {{-- ── SEASON · EDIT a draft. ⚠️ It saves and returns to the preview; it does NOT apply. ──────────────────── --}}
                     <div class="vy-modal-backdrop" x-cloak x-show="editSeason !== null" x-transition.opacity x-on:click.self="editSeason = null" x-on:keydown.escape.window="editSeason = null">
                         <div class="vy-modal vy-modal-card vyr-dlg" x-show="editSeason !== null" x-transition role="dialog" aria-modal="true" aria-labelledby="vy-dlg-season-edit" tabindex="-1" x-trap.noscroll="editSeason !== null">
-                            <form method="POST" x-bind:action="editSeason?.update_url ?? ''" x-on:submit="stamp($event.target)">
+                            <form method="POST" x-bind:action="editSeason ? editSeason.update_url : ''" x-on:submit="stamp($event.target)">
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="return" value="list">
@@ -538,21 +538,21 @@
                                 <div class="vy-modal-body">
                                     <div class="vy-field">
                                         <label class="vy-field-label" for="vy-season-edit-name">{{ __('common.name') }}</label>
-                                        <input id="vy-season-edit-name" class="vy-input" type="text" name="name" x-bind:value="editSeason?.name" maxlength="80" required>
+                                        <input id="vy-season-edit-name" class="vy-input" type="text" name="name" x-bind:value="editSeason ? editSeason.name : ''" maxlength="80" required>
                                     </div>
                                     <div class="vyr-dlg-grid2">
                                         <div class="vy-field">
                                             <label class="vy-field-label" for="vy-season-edit-from">{{ __('livewire/operator/rates-grid.first_night') }}</label>
-                                            <input id="vy-season-edit-from" class="vy-input" type="date" name="starts_on" x-bind:value="editSeason?.starts_on" required>
+                                            <input id="vy-season-edit-from" class="vy-input" type="date" name="starts_on" x-bind:value="editSeason ? editSeason.starts_on : ''" required>
                                         </div>
                                         <div class="vy-field">
                                             <label class="vy-field-label" for="vy-season-edit-to">{{ __('livewire/operator/rates-grid.last_night_included') }}</label>
-                                            <input id="vy-season-edit-to" class="vy-input" type="date" name="ends_on" x-bind:value="editSeason?.ends_on" required>
+                                            <input id="vy-season-edit-to" class="vy-input" type="date" name="ends_on" x-bind:value="editSeason ? editSeason.ends_on : ''" required>
                                         </div>
                                     </div>
                                     <div class="vy-field">
                                         <label class="vy-field-label" for="vy-season-edit-price">{{ __('livewire/operator/rates-grid.nightly_price') }}</label>
-                                        <input id="vy-season-edit-price" class="vy-input" type="text" inputmode="decimal" name="price" x-bind:value="editSeason?.price_input" required>
+                                        <input id="vy-season-edit-price" class="vy-input" type="text" inputmode="decimal" name="price" x-bind:value="editSeason ? editSeason.price_input : ''" required>
                                     </div>
                                 </div>
                                 <div class="vy-modal-foot">
@@ -570,21 +570,21 @@
                                 <span class="vy-modal-ico is-danger" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span>
                                 <div class="vyr-dlg-head">
                                     <h3 class="vy-modal-title" id="vy-dlg-season-delete">{{ __('livewire/operator/rates-grid.delete_season_title') }}</h3>
-                                    <p class="vyr-dlg-sub" x-text="deleteSeason?.name"></p>
+                                    <p class="vyr-dlg-sub" x-text="deleteSeason ? deleteSeason.name : ''"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="deleteSeason = null" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                             </div>
                             <div class="vy-modal-body vyr-prose">
                                 {{-- ⚠️⚠️ A CONTROL MAY NOT IMPLY MORE THAN IT DOES — deleting an APPLIED season leaves every night it
                                      wrote exactly as it wrote them. --}}
-                                <template x-if="deleteSeason?.applied">
+                                <template x-if="deleteSeason && deleteSeason.applied">
                                     <p>{!! __('livewire/operator/rates-grid.delete_applied_body') !!}</p>
                                 </template>
-                                <template x-if="! deleteSeason?.applied">
+                                <template x-if="!(deleteSeason && deleteSeason.applied)">
                                     <p>{!! __('livewire/operator/rates-grid.delete_draft_body') !!}</p>
                                 </template>
                             </div>
-                            <form method="POST" x-bind:action="deleteSeason?.delete_url ?? ''" class="vy-modal-foot" x-on:submit="stamp($event.target)">
+                            <form method="POST" x-bind:action="deleteSeason ? deleteSeason.delete_url : ''" class="vy-modal-foot" x-on:submit="stamp($event.target)">
                                 @csrf
                                 @method('DELETE')
                                 <input type="hidden" name="return" value="list">
@@ -1146,5 +1146,7 @@
                 },
             };
         };
+        // ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — registered with Alpine: its CSP build cannot reach a plain global function from x-data
+        (function (register) { if (window.Alpine && window.Alpine.data) { register(); } document.addEventListener('alpine:init', register); })(function () { window.Alpine.data('vyRates', window.vyRates); });
     </script>
 </div>

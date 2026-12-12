@@ -86,7 +86,7 @@
             </div>
 
             {{-- No results — over the REAL rows; the design's "OS-2025-09" reference format is fiction, the real reference is the statement number --}}
-            <div class="vy-empty" x-show="q !== '' && !@js($haystacks).some(h => h.includes(q.toLowerCase()))" style="display:none">
+            <div class="vy-empty" x-show="q !== '' && !$anyIncludes(@js($haystacks), q)" style="display:none">
                 {!! __('livewire/owner/archive.no_match', ['query' => '<span x-text="q"></span>']) !!}
                 <div class="vy-line-sub" style="margin-top:6px">{{ __('livewire/owner/archive.no_match_hint') }}</div>
             </div>
@@ -95,7 +95,7 @@
         {{-- ── Archive, grouped by the year of the REAL period_start ── --}}
         @forelse ($groups as $group)
             <section class="vy-card vy-fade" style="margin-top:22px;animation-delay:.06s"
-                     x-show="q === '' || @js($group['haystacks']).some(h => h.includes(q.toLowerCase()))">
+                     x-show="q === '' || $anyIncludes(@js($group['haystacks']), q)">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">
                     <div>
                         <h2 class="vy-card-title">

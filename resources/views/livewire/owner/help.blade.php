@@ -37,7 +37,7 @@
         $faqs = \App\Support\Help\HelpKnowledgeBase::translatedArticles();   // the reader's language; Ask Vyrobel retrieves from the English (articles())
     @endphp
 
-    <div x-data="{ q: '', faqs: {{ \Illuminate\Support\Js::from(collect($faqs)->map(fn ($f) => strtolower($f['question'].' '.$f['answer'].' '.$f['keywords']))->all()) }}, get anyMatch() { return this.faqs.some(t => t.includes(this.q.toLowerCase())); } }">
+    <div x-data="vyOwnerHelp(@js(['v1' => collect($faqs)->map(fn ($f) => strtolower($f['question'].' '.$f['answer'].' '.$f['keywords']))->all()]))">
         {{-- ── Hero: "Ask Vyrobel" — a REAL grounded assistant (Wave D). Typing also filters the FAQ below live
              (x-model="q"); pressing Ask sends the question to the grounded service. GROUNDED + guard-railed:
              answers only from real help, escalates to the real relay when unsure — never a fabricated answer. ── --}}

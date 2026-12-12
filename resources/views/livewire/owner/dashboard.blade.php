@@ -328,13 +328,7 @@
                  over the server-rendered real rows — a Livewire round-trip would bypass the owner scope. --}}
             @if ($upcoming['count'] > 0)
                 <section class="vy-card vy-fade" style="animation-delay:.28s"
-                    x-data="{
-                        src: 'all', status: 'all', sortDesc: false, fOpen: false,
-                        rows: [@foreach ($upcoming['rows'] as $r){s:'{{ $r['source_key'] }}',st:'{{ $r['status_key'] }}'},@endforeach],
-                        match(r){ return (this.src==='all'||this.src===r.s) && (this.status==='all'||this.status===r.st); },
-                        get anyVisible(){ return this.rows.some(r => this.match(r)); },
-                        get activeCount(){ return (this.src!=='all'?1:0)+(this.status!=='all'?1:0); }
-                    }"
+                    x-data="vyOwnerUpcoming(@js(['rows' => collect($upcoming['rows'])->map(fn ($r) => ['s' => $r['source_key'], 'st' => $r['status_key']])->values()]))"
                     @keydown.escape.window="fOpen = false">
                     <div class="vy-ov-stays-head">
                         <div>
@@ -355,13 +349,13 @@
                                 </button>
                                 <div x-show="fOpen" x-cloak @click.outside="fOpen = false" class="vy-ov-menu">
                                     <div class="vy-ov-menu-h">{{ __('livewire/owner/dashboard.source') }}</div>
-                                    <button type="button" class="vy-ov-menu-item" @click="src = 'all'; fOpen = false">
+                                    <button type="button" class="vy-ov-menu-item" @click="$all(src = 'all', fOpen = false)">
                                         <span class="vy-ov-menu-dot" style="background:var(--vy-faint)"></span>
                                         <span style="flex:1;text-align:left;white-space:nowrap">{{ __('livewire/owner/dashboard.all_sources') }}</span>
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x-show="src === 'all'"><path d="M20 6 9 17l-5-5"/></svg>
                                     </button>
                                     @foreach ($upcoming['sources'] as $o)
-                                        <button type="button" class="vy-ov-menu-item" @click="src = '{{ $o['key'] }}'; fOpen = false">
+                                        <button type="button" class="vy-ov-menu-item" @click="$all(src = '{{ $o['key'] }}', fOpen = false)">
                                             <span class="vy-ov-menu-dot" style="background:{{ $o['dot'] }}"></span>
                                             <span style="flex:1;text-align:left;white-space:nowrap">{{ $o['label'] }}</span>
                                             <span style="font-size:10.5px;color:var(--vy-faint)">{{ $o['count'] }}</span>
@@ -370,13 +364,13 @@
                                     @endforeach
                                     <div class="vy-ov-menu-sep"></div>
                                     <div class="vy-ov-menu-h">{{ __('common.status') }}</div>
-                                    <button type="button" class="vy-ov-menu-item" @click="status = 'all'; fOpen = false">
+                                    <button type="button" class="vy-ov-menu-item" @click="$all(status = 'all', fOpen = false)">
                                         <span class="vy-ov-menu-dot" style="background:var(--vy-faint)"></span>
                                         <span style="flex:1;text-align:left;white-space:nowrap">{{ __('livewire/owner/dashboard.all_statuses') }}</span>
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--vy-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x-show="status === 'all'"><path d="M20 6 9 17l-5-5"/></svg>
                                     </button>
                                     @foreach ($upcoming['statuses'] as $o)
-                                        <button type="button" class="vy-ov-menu-item" @click="status = '{{ $o['key'] }}'; fOpen = false">
+                                        <button type="button" class="vy-ov-menu-item" @click="$all(status = '{{ $o['key'] }}', fOpen = false)">
                                             <span class="vy-ov-menu-dot" style="background:{{ $o['key'] === 'confirmed' ? 'var(--vy-green)' : 'var(--vy-amber-2)' }}"></span>
                                             <span style="flex:1;text-align:left;white-space:nowrap">{{ $o['label'] }}</span>
                                             <span style="font-size:10.5px;color:var(--vy-faint)">{{ $o['count'] }}</span>
@@ -412,7 +406,7 @@
                         <div x-show="!anyVisible" x-cloak class="vy-ov-nomatch">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C4B8AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
                             <div style="font-size:12.5px;color:var(--vy-muted)">{{ __('livewire/owner/dashboard.no_stays_match') }}</div>
-                            <button type="button" @click="src = 'all'; status = 'all'" style="margin-top:2px;padding:5px 12px;border-radius:8px;border:1px solid rgba(120,70,40,.16);background:rgba(255,252,248,.6);color:var(--vy-accent);font-family:var(--vy-sans);font-size:11.5px;font-weight:600;cursor:pointer">{{ __('livewire/owner/dashboard.clear_filters') }}</button>
+                            <button type="button" @click="$all(src = 'all', status = 'all')" style="margin-top:2px;padding:5px 12px;border-radius:8px;border:1px solid rgba(120,70,40,.16);background:rgba(255,252,248,.6);color:var(--vy-accent);font-family:var(--vy-sans);font-size:11.5px;font-weight:600;cursor:pointer">{{ __('livewire/owner/dashboard.clear_filters') }}</button>
                         </div>
                     </div>
                     <div class="vy-ov-stays-foot">

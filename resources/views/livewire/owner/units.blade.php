@@ -290,7 +290,7 @@
                                         <input type="hidden" name="end_date" value="{{ \Carbon\CarbonImmutable::today()->addDays(179)->toDateString() }}">
                                         <div style="font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--vy-muted);margin-bottom:9px">{{ __('livewire/owner/units.set_nightly_rate') }}</div>
                                         <div style="display:flex;align-items:center;gap:8px">
-                                            <button type="button" class="vy-mu-step" aria-label="{{ __('livewire/owner/units.decrease_rate') }}" @click="rate = Math.max(0, rate - 5)">−</button>
+                                            <button type="button" class="vy-mu-step" aria-label="{{ __('livewire/owner/units.decrease_rate') }}" @click="rate = $max(0, rate - 5)">−</button>
                                             <div class="vy-mu-rate-input">
                                                 <span style="font-family:var(--vy-display);font-weight:500;font-size:16px;color:var(--vy-muted)">{{ $currencySymbol }}</span>
                                                 <input type="text" inputmode="numeric" name="rate" x-model="rate" aria-label="{{ __('livewire/owner/units.rate_aria', ['unit' => $u['name']]) }}">
@@ -323,7 +323,7 @@
                                         </div>
 
                                         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px">
-                                            <button type="button" @click="rate = {{ $u['rate_units'] }}; weekend = {{ $u['weekend_pct'] !== null ? (float) $u['weekend_pct'] : 0 }}; minstay = {{ $u['min_stay'] ?? 1 }}" style="background:none;border:none;padding:0;color:var(--vy-muted);font-family:var(--vy-sans);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px">{{ __('livewire/owner/units.reset_to', ['amount' => $u['base_display']]) }}</button>
+                                            <button type="button" @click="$all(rate = {{ $u['rate_units'] }}, weekend = {{ $u['weekend_pct'] !== null ? (float) $u['weekend_pct'] : 0 }}, minstay = {{ $u['min_stay'] ?? 1 }})" style="background:none;border:none;padding:0;color:var(--vy-muted);font-family:var(--vy-sans);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px">{{ __('livewire/owner/units.reset_to', ['amount' => $u['base_display']]) }}</button>
                                             <div style="display:flex;align-items:center;gap:8px">
                                                 <button type="button" @click="panel = null" style="padding:7px 14px;border-radius:var(--vy-r-pill);background:transparent;border:1px solid rgba(120,70,40,.16);color:#6B5D54;font-family:var(--vy-sans);font-size:12.5px;font-weight:500;cursor:pointer">{{ __('common.cancel') }}</button>
                                                 <button type="submit" class="vy-btn vy-btn--accent" style="padding:7px 16px;font-size:12.5px">{{ __('common.save') }}</button>
@@ -349,7 +349,7 @@
                                 <textarea id="vy-lbl-units-body" name="body" rows="3" required x-ref="mbody{{ $i }}" placeholder="{{ __('livewire/owner/units.message_placeholder', ['unit' => $u['name']]) }}" style="width:100%;box-sizing:border-box;resize:none;border:1px solid rgba(217,102,46,.28);border-radius:11px;background:#fff;padding:10px 12px;font-family:var(--vy-sans);font-size:12.5px;line-height:1.5;color:var(--vy-ink);outline:none" class="vy-mu-msg-input"></textarea>
                                 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
                                     @foreach ([__('livewire/owner/units.chip_update'), __('livewire/owner/units.chip_stay_ok'), __('livewire/owner/units.chip_visit')] as $chip)
-                                        <button type="button" @click="$refs.mbody{{ $i }}.value = @js($chip)" style="padding:5px 10px;border-radius:var(--vy-r-pill);background:rgba(255,255,255,.7);border:1px solid rgba(120,70,40,.16);color:#7A2E08;font-family:var(--vy-sans);font-size:11px;font-weight:500;cursor:pointer">{{ $chip }}</button>
+                                        <button type="button" @click="$setValue($refs.mbody{{ $i }}, @js($chip))" style="padding:5px 10px;border-radius:var(--vy-r-pill);background:rgba(255,255,255,.7);border:1px solid rgba(120,70,40,.16);color:#7A2E08;font-family:var(--vy-sans);font-size:11px;font-weight:500;cursor:pointer">{{ $chip }}</button>
                                     @endforeach
                                 </div>
                                 <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px">
@@ -384,7 +384,7 @@
 
     {{-- Calendar + best performer --}}
     <div class="vy-mu-cols" style="margin-top:2px"
-         x-data="{ sel: null, selLabel: '', selCount: 0, dayDetails: {{ \Illuminate\Support\Js::from($dayDetails) }}, get selStays() { return this.sel !== null ? (this.dayDetails[this.sel] || []) : []; } }">
+         x-data="vyOwnerUnitDays(@js(['v1' => $dayDetails]))">
         <section class="vy-card vy-fade" style="animation-delay:.44s">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:12px;flex-wrap:wrap">
                 <div style="display:inline-flex;align-items:center;gap:4px">
@@ -451,7 +451,7 @@
                     @endphp
                     <div class="vy-mu-day" style="background:{{ $bg }};color:{{ $fg }}" title="{{ $lbl }}"
                          :class="sel === {{ $dom }} ? 'is-sel' : ''"
-                         @click="sel = {{ $dom }}; selLabel = @js(__('livewire/owner/units.day_label', ['month' => $month['label_short'] ?? $month['label'], 'day' => $dom])); selCount = {{ $count }}">{{ $dom }}</div>
+                         @click="$all(sel = {{ $dom }}, selLabel = @js(__('livewire/owner/units.day_label', ['month' => $month['label_short'] ?? $month['label'], 'day' => $dom])), selCount = {{ $count }})">{{ $dom }}</div>
                 @endfor
             </div>
 

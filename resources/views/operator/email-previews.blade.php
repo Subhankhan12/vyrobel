@@ -12,7 +12,7 @@
         </div>
     @endif
 
-    <div x-data="{ tab: 'booking-confirmation', statuses: {{ \Illuminate\Support\Js::from(collect($catalog)->map(fn ($e) => $e['status'])) }} }">
+    <div x-data="{ tab: 'booking-confirmation', statuses: {{ \App\Support\View\JsLiteral::from(collect($catalog)->map(fn ($e) => $e['status'])) }} }">
 
         {{-- Send-test — the recipient is LOCKED to the operator's own inbox (the certified rule; never an arbitrary
              address). Gated @can(properties.manage) so a viewer who can't send never sees a 403-ing button (#30). --}}
@@ -43,8 +43,10 @@
         <div class="vy-fade" style="font-size:11.5px;color:var(--vy-faint);margin-bottom:12px;" x-text="statuses[tab]"></div>
 
         {{-- Inline preview — the REAL Mailable, isolated in an iframe so its email CSS can't leak into /app. --}}
-        <div class="vy-card vy-fade" style="padding:0;overflow:hidden;">
-            <iframe :src="'{{ url('app/email-previews') }}/' + tab" title="{{ __('operator/email-previews.preview_frame_title') }}" style="width:100%;height:900px;border:0;display:block;background:#F6EBE2;"></iframe>
+        {{-- ⚠️ 2026-12-12 (D-VY28-UNSAFE-EVAL) — the CSP build refuses any expression ON or REACHING an iframe, so the frame carries no
+             Alpine attribute: its card follows the tab and $setFrame (vy-behaviours) points the frame at the chosen email by its id. --}}
+        <div class="vy-card vy-fade" style="padding:0;overflow:hidden;" x-effect="$setFrame('vy-ep-frame', '{{ url('app/email-previews') }}/' + tab)">
+            <iframe id="vy-ep-frame" title="{{ __('operator/email-previews.preview_frame_title') }}" style="width:100%;height:900px;border:0;display:block;background:#F6EBE2;"></iframe>
         </div>
     </div>
 

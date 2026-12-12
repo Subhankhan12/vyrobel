@@ -167,8 +167,9 @@ $set = [
         'id' => 'VY28-M1',
         'name' => 'the policy allows inline scripts again',
         'file' => 'app/Http/Middleware/SecurityHeaders.php',
-        'old' => "\"'self' 'nonce-\".Vite::cspNonce().\"' 'unsafe-eval'\"",
-        'new' => "\"'self' 'unsafe-inline' 'unsafe-eval'\"",
+        // 2026-12-12 — re-anchored: the policy has no 'unsafe-eval' any more (D-VY28-UNSAFE-EVAL)
+        'old' => "\"'self' 'nonce-\".Vite::cspNonce().\"'\"",
+        'new' => "\"'self' 'unsafe-inline'\"",
         'tests' => [['file' => $vy28, 'filter' => 'on a real page of every realm']],
     ],
     [

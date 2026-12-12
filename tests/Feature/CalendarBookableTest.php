@@ -136,8 +136,11 @@ it('⚠️⚠️ comes back into the dialog after the price is set — the same 
     // the next step is said by the dialog, from what it shows: the unit clicked is picked (🔬 the walk: "Pick a unit to
     // continue" stood above a unit already picked)
     $html = cbkPage($manager, '?'.parse_url(cbkDialogUrl($s), PHP_URL_QUERY), ['calendar_dialog_ok' => 'Price set — €120.00 a night for these 3 nights.']);
-    expect($html)->toContain("sel: '".$s['units'][0]->id."'")->toContain('€360.00')->toContain('Confirm reservation')
-        ->toContain('adults: 3,')->toContain("source: 'walk_in',")
+    // (2026-12-12: the dialog's starting values come in the shared vyRackNew component's boot values)
+    expect(alpineBootValue($html, 'vyRackNew', 'sel'))->toBe((string) $s['units'][0]->id)
+        ->and(alpineBootValue($html, 'vyRackNew', 'adults'))->toBe(3)
+        ->and(alpineBootValue($html, 'vyRackNew', 'source'))->toBe('walk_in');
+    expect($html)->toContain('€360.00')->toContain('Confirm reservation')
         ->toContain('<p class="vy-rnr-msg is-ok" role="status">Price set — €120.00 a night for these 3 nights. U1 is picked — confirm to book it.</p>');
 });
 

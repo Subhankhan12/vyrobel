@@ -1,3 +1,4 @@
+@props(['alpine' => true])
 {{-- THE VYROBEL SELECT ENGINE — every drop-down in the product, one definition (2026-10-10, his approval of the profile's new
      select: "I need the same sort of select and same sort of drop down in the entire application, everywhere").
 
@@ -626,3 +627,8 @@
 @endonce
 {{-- VY-28 — the pages' small behaviours, without one inline event handler (included here because every shell already loads this) --}}
 <x-vy-behaviours />
+{{-- 2026-12-12 (D-VY28-UNSAFE-EVAL) — the `$…` magics and the page components lifted out of inline x-data objects. Only where
+     Alpine runs: the guest portal and the public pages load none, so their shells pass :alpine="false" and carry none of it. --}}
+@if ($alpine)
+<x-vy-alpine />
+@endif

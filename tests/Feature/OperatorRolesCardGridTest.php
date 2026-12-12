@@ -2,9 +2,9 @@
 
 use App\Models\User;
 use App\Services\RolePermissionService;
+use App\Support\View\JsLiteral;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Js;
 use Spatie\Permission\PermissionRegistrar;
 
 uses(RefreshDatabase::class);
@@ -89,11 +89,10 @@ it('renders a card for every role, dropping none', function () {
     // I18N-01 — the page sends each role with its translated words BESIDE the codes (display_name, level_label …), so the
     // payload is no longer byte-identical to the service's array. Decoded from the page itself: the roles the browser
     // receives are exactly the service's, every one, in order — drop one and the names differ.
-    // (Js::from escapes every ' inside the payload, so its end is the first "')" after the start.)
-    $from = strpos($html, "roles: JSON.parse('");
-    expect($from)->not->toBeFalse();
-    $from += strlen("roles: JSON.parse('");
-    $shipped = json_decode((string) json_decode('"'.substr($html, $from, strpos($html, "')", $from) - $from).'"'), true);
+    // (2026-12-12: the payload is a JavaScript literal Alpine's CSP build reads — no longer `JSON.parse('…')` — decoded by
+    //  jsLiteralAfter(), which reads it back off the page rather than re-typing it.)
+    $shipped = jsLiteralAfter($html, 'roles: ');
+    expect($shipped)->toBeArray();
     expect(array_column($shipped, 'name'))->toBe(array_column($matrix['roles'], 'name'));
 
     // …and the count is the service's own, so a future filter in the payload is visible too.
@@ -158,10 +157,9 @@ it('keeps the D23-2 permission grouping intact', function () {
 
     $response = test()->actingAs(rcgAdmin($s))->get('/app/roles')->assertOk();
 
-    // ⚠️ DERIVED THE WAY THE VIEW WRITES IT. `Js::from` hex-escapes the ampersand and then escapes that
-    // backslash again for its JSON.parse wrapper, so "System & access" never matches a hand-typed needle —
-    // the D23-2 slip, repeated here rather than re-learned.
-    $response->assertSee((string) Js::from(RolePermissionService::DOMAIN_ORDER), false);
+    // ⚠️ DERIVED THE WAY THE VIEW WRITES IT. `@js` hex-escapes the ampersand, so "System & access" never matches a
+    // hand-typed needle — the D23-2 slip, repeated here rather than re-learned. (2026-12-12: `@js` is JsLiteral now.)
+    $response->assertSee((string) JsLiteral::from(RolePermissionService::DOMAIN_ORDER), false);
 
     // …and every permission in the live catalogue still reaches the matrix.
     $content = $response->getContent();

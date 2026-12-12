@@ -148,8 +148,8 @@
                             <div class="vy-modal-head">
                                 <span class="vy-modal-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9.5 14l2 2 3.5-4"/></svg></span>
                                 <div class="vyo-dlg-head">
-                                    <h3 class="vy-modal-title" id="vyo-ur-approve-t" x-text="req ? @js(__('livewire/operator/unit-requests.approve_title_named', ['name' => ':name'])).replace(':name', () => req.name) : @js(__('livewire/operator/unit-requests.approve_title'))">{{ __('livewire/operator/unit-requests.approve_title') }}</h3>
-                                    <p class="vyo-dlg-sub" x-text="req ? @js(__('livewire/operator/unit-requests.dialog_sub', ['kind' => ':kind', 'owner' => ':owner'])).replace(/:kind|:owner/g, (m) => m === ':kind' ? req.kind : req.owner) : ''"></p>
+                                    <h3 class="vy-modal-title" id="vyo-ur-approve-t" x-text="req ? $fill(@js(__('livewire/operator/unit-requests.approve_title_named', ['name' => ':name'])), { name: req.name }) : @js(__('livewire/operator/unit-requests.approve_title'))">{{ __('livewire/operator/unit-requests.approve_title') }}</h3>
+                                    <p class="vyo-dlg-sub" x-text="req ? $fill(@js(__('livewire/operator/unit-requests.dialog_sub', ['kind' => ':kind', 'owner' => ':owner'])), { kind: req.kind, owner: req.owner }) : ''"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="approveOpen = false" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                             </div>
@@ -192,9 +192,9 @@
                                 </div>
                                 <template x-if="req">
                                     <ul class="vyo-factlist">
-                                        <li x-text="@js(__('livewire/operator/unit-requests.fact_becomes_unit', ['name' => ':name', 'owner' => ':owner'])).replace(/:name|:owner/g, (m) => m === ':name' ? req.name : req.owner)"></li>
-                                        <li x-show="req.rate" x-text="@js(__('livewire/operator/unit-requests.fact_rate_not_applied', ['rate' => ':rate'])).replace(':rate', () => req.rate)"></li>
-                                        <li x-text="(req.notifiable ? @js(__('livewire/operator/unit-requests.fact_notified_note', ['owner' => ':owner'])) : @js(__('livewire/operator/unit-requests.fact_no_login', ['owner' => ':owner']))).replace(':owner', () => req.owner)"></li>
+                                        <li x-text="$fill(@js(__('livewire/operator/unit-requests.fact_becomes_unit', ['name' => ':name', 'owner' => ':owner'])), { name: req.name, owner: req.owner })"></li>
+                                        <li x-show="req.rate" x-text="$fill(@js(__('livewire/operator/unit-requests.fact_rate_not_applied', ['rate' => ':rate'])), { rate: req.rate })"></li>
+                                        <li x-text="$fill(req.notifiable ? @js(__('livewire/operator/unit-requests.fact_notified_note', ['owner' => ':owner'])) : @js(__('livewire/operator/unit-requests.fact_no_login', ['owner' => ':owner'])), { owner: req.owner })"></li>
                                         <li>{{ __('livewire/operator/unit-requests.fact_audit') }}</li>
                                     </ul>
                                 </template>
@@ -217,8 +217,8 @@
                             <div class="vy-modal-head">
                                 <span class="vy-modal-ico is-danger" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span>
                                 <div class="vyo-dlg-head">
-                                    <h3 class="vy-modal-title" id="vyo-ur-decline-t" x-text="req ? @js(__('livewire/operator/unit-requests.decline_title_named', ['name' => ':name'])).replace(':name', () => req.name) : @js(__('livewire/operator/unit-requests.decline_title'))">{{ __('livewire/operator/unit-requests.decline_title') }}</h3>
-                                    <p class="vyo-dlg-sub" x-text="req ? @js(__('livewire/operator/unit-requests.dialog_sub', ['kind' => ':kind', 'owner' => ':owner'])).replace(/:kind|:owner/g, (m) => m === ':kind' ? req.kind : req.owner) : ''"></p>
+                                    <h3 class="vy-modal-title" id="vyo-ur-decline-t" x-text="req ? $fill(@js(__('livewire/operator/unit-requests.decline_title_named', ['name' => ':name'])), { name: req.name }) : @js(__('livewire/operator/unit-requests.decline_title'))">{{ __('livewire/operator/unit-requests.decline_title') }}</h3>
+                                    <p class="vyo-dlg-sub" x-text="req ? $fill(@js(__('livewire/operator/unit-requests.dialog_sub', ['kind' => ':kind', 'owner' => ':owner'])), { kind: req.kind, owner: req.owner }) : ''"></p>
                                 </div>
                                 <button type="button" class="vy-modal-x" x-on:click="declineOpen = false" aria-label="{{ __('common.close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                             </div>
@@ -233,7 +233,7 @@
                                 <template x-if="req">
                                     <ul class="vyo-factlist">
                                         <li>{{ __('livewire/operator/unit-requests.fact_no_unit') }}</li>
-                                        <li x-text="(req.notifiable ? @js(__('livewire/operator/unit-requests.fact_notified_reason', ['owner' => ':owner'])) : (req.removed ? @js(__('livewire/operator/unit-requests.fact_owner_removed', ['owner' => ':owner'])) : @js(__('livewire/operator/unit-requests.fact_no_login', ['owner' => ':owner'])))).replace(':owner', () => req.owner)"></li>
+                                        <li x-text="$fill(req.notifiable ? @js(__('livewire/operator/unit-requests.fact_notified_reason', ['owner' => ':owner'])) : (req.removed ? @js(__('livewire/operator/unit-requests.fact_owner_removed', ['owner' => ':owner'])) : @js(__('livewire/operator/unit-requests.fact_no_login', ['owner' => ':owner']))), { owner: req.owner })"></li>
                                         <li>{{ __('livewire/operator/unit-requests.fact_audit') }}</li>
                                     </ul>
                                 </template>

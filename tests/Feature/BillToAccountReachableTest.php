@@ -13,11 +13,12 @@ uses(RefreshDatabase::class);
 
 /**
  * ⚠️ The row flag AS IT ACTUALLY APPEARS IN THE PAGE. `@js()` renders the compact row payload into an
- * `x-on:click` attribute with quotes escaped as `\u0022`, so this is the only string that observes the flag
- * Alpine reads. Written once, because a test that searches for a different spelling of it is green for the
+ * `x-on:click` attribute as a JavaScript literal whose keys are single-quoted (2026-12-12 — JsLiteral, for Alpine's
+ * CSP build; before, a JSON.parse payload with quotes escaped as `\u0022`), so this is the only string that observes
+ * the flag Alpine reads. Written once, because a test that searches for a different spelling of it is green for the
  * wrong reason — which is exactly how the missing payload key survived its first run.
  */
-const BTA_FLAG = '\\u0022can_bill_to_account\\u0022';
+const BTA_FLAG = "'can_bill_to_account'";
 
 /**
  * ⚠️⚠️ APPLY 04 — THE PRODUCT NAMED A REMEDY AND PROVIDED NO WAY TO REACH IT.
@@ -89,7 +90,7 @@ it('⚠️⚠️ offers "bill to a company account" on the FRONT DESK, where the
     //    payload omitted the key entirely, `row.can_bill_to_account` evaluated to `undefined`, and THE
     //    CONTROL NEVER RENDERED FOR A HUMAN. The control was in the HTML and absent from the screen — the
     //    precise failure this whole pass exists to remove, reproduced inside the fix for it.
-    //    ⚠️ `@js()` escapes quotes as `\u0022`, so the observable string is the one below. Measured, not assumed.
+    //    ⚠️ `@js()` writes the key single-quoted (BTA_FLAG), so the observable string is the one below. Measured, not assumed.
     expect($html)->toContain(BTA_FLAG.':true');
 });
 

@@ -80,6 +80,21 @@ final class PushDevices
             ->delete() > 0;
     }
 
+    /** Whether this person still has the device with this address hash (2026-12-12, before a re-registration replaces it). */
+    public function hasHash(User $user, string $hash): bool
+    {
+        return PushSubscription::query()->where('user_id', $user->getKey())->where('endpoint_hash', $hash)->exists();
+    }
+
+    /** This person's device with this address hash, if it is theirs — removed (2026-12-12, the re-registration's old row). */
+    public function removeHash(User $user, string $hash): bool
+    {
+        return PushSubscription::query()
+            ->where('user_id', $user->getKey())
+            ->where('endpoint_hash', $hash)
+            ->delete() > 0;
+    }
+
     public function removeById(User $user, string $id): bool
     {
         return PushSubscription::query()->where('user_id', $user->getKey())->whereKey($id)->delete() > 0;

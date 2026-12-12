@@ -110,38 +110,7 @@
         {{-- DO9-2 — every initial value comes from the resumed DRAFT when one is being continued, and falls back
              to the wizard's own defaults otherwise. Pre-filling here (rather than with a second "load" step)
              keeps resume a plain GET: the page IS the draft. --}}
-        <div x-data="{
-            step: 1,
-            name: @js($draft['requested_name'] ?? ''), kind: @js($draft['requested_kind'] ?? array_key_first($kinds)),
-            town: @js($draft['location'] ?? ''), address: @js($draft['street_address'] ?? ''),
-            beds: @js($draft['bedrooms'] ?? 1), baths: @js($draft['bathrooms'] ?? 1),
-            sleeps: @js($draft['sleeps'] ?? 2), minNights: @js($draft['min_nights'] ?? 2),
-            amenities: @js($draft['amenities'] ?? []), nightly: @js($draft['nightly_rate'] ?? ''),
-            cleaning: @js($draft['cleaning_fee'] ?? ''), coverUrl: '', photo2Url: '', notes: @js($draft['notes'] ?? ''),
-            pct: @js($commissionPct), sym: @js($currencySymbol), lim: @js($limits),
-            kindLabels: @js($kinds), amNames: @js(collect($amenities)->pluck('name', 'id')),
-            get canNext1() { return this.name.trim().length > 0 },
-            get stepLabel() { return @js(__('livewire/owner/add-unit.step_of', ['step' => ':step'])).replace(':step', this.step) },
-            get kindLabel() { return this.kindLabels[this.kind] || '' },
-            get previewName() { return this.name.trim() || @js(__('livewire/owner/add-unit.your_new_unit')) },
-            get previewSub() { return this.kindLabel + (this.town.trim() ? ' · ' + this.town.trim() : '') },
-            get previewRate() { return this.nightly.trim() ? this.sym + this.nightly.trim() : this.sym + '—' },
-            get hasAmenities() { return this.amenities.length > 0 },
-            get previewAmenities() { return this.amenities.slice(0, 4).map(id => this.amNames[id]).filter(Boolean) },
-            get netNight() {
-                if (this.pct === null) return null;
-                const n = parseFloat(String(this.nightly).replace(/[^0-9.]/g, ''));
-                if (!n || n <= 0) return null;
-                return this.sym + Math.round(n * (1 - this.pct / 100));
-            },
-            isAm(id) { return this.amenities.includes(id) },
-            toggleAm(id) { const i = this.amenities.indexOf(id); i >= 0 ? this.amenities.splice(i, 1) : this.amenities.push(id) },
-            inc(k, max) { if (this[k] < max) this[k]++ },
-            dec(k, min) { if (this[k] > min) this[k]-- },
-            onCover(e) { const f = e.target.files[0]; this.coverUrl = f ? URL.createObjectURL(f) : '' },
-            onPhoto2(e) { const f = e.target.files[0]; this.photo2Url = f ? URL.createObjectURL(f) : '' },
-            go(s) { this.step = s; window.scrollTo({ top: 0, behavior: 'smooth' }) }
-        }">
+        <div x-data="vyOwnerAddUnit(@js(['v1' => $draft['requested_name'] ?? '', 'v2' => $draft['requested_kind'] ?? array_key_first($kinds), 'v3' => $draft['location'] ?? '', 'v4' => $draft['street_address'] ?? '', 'v5' => $draft['bedrooms'] ?? 1, 'v6' => $draft['bathrooms'] ?? 1, 'v7' => $draft['sleeps'] ?? 2, 'v8' => $draft['min_nights'] ?? 2, 'v9' => $draft['amenities'] ?? [], 'v10' => $draft['nightly_rate'] ?? '', 'v11' => $draft['cleaning_fee'] ?? '', 'v12' => $draft['notes'] ?? '', 'v13' => $commissionPct, 'v14' => $currencySymbol, 'v15' => $limits, 'v16' => $kinds, 'v17' => collect($amenities)->pluck('name', 'id'), 'v18' => __('livewire/owner/add-unit.step_of', ['step' => ':step']), 'v19' => __('livewire/owner/add-unit.your_new_unit')]))">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:2px">
                 <a class="vy-au-back" href="{{ route('owner.units') }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
@@ -155,7 +124,7 @@
                  nothing but a name and the default kind (the server requires only those two). A wizard must not
                  be submittable from a step that isn't the last one, so Enter only submits on step 4. --}}
             <form method="POST" action="{{ route('owner.add-unit.submit') }}" enctype="multipart/form-data"
-                  @keydown.enter="if (step !== 4) $event.preventDefault()">
+                  @keydown.enter="step !== 4 && $event.preventDefault()">
                 @csrf
                 {{-- Stepper / chip values that have no visible named input post through these mirrors --}}
                 {{-- DO9-2 — which draft is being continued. Absent on a fresh wizard; only ever a hint, since
