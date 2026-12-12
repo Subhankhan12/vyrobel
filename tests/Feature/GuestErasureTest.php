@@ -295,8 +295,15 @@ it('clears EVERY free-text store about the guest — raw-DB verified', function 
     expect((int) $rawRev->rating)->toBe(5);
 
     // Nothing anywhere in those rows still spells the erased identity.
+    // ⚠️ 2026-12-12 (GitHub run 49018169599, red once in thousands): the scan read the rows' RANDOM system values too — a ULID
+    //    (`01m9nxdzptc8cc7d6mhd5d…`) or the booking reference (`R-` + 8 random letters) can spell "ada" by chance. Those values are
+    //    generated, never typed about a person, so they are left out; every other value — each piece of text — is still read.
+    $generated = static fn (mixed $v): bool => is_string($v) && (
+        preg_match('/^[0-9a-hjkmnp-tv-z]{26}$/i', $v) === 1          // a ULID (Crockford base32: no i, l, o, u)
+        || preg_match('/^[0-9a-f]{32,128}$/i', $v) === 1             // a hash
+        || preg_match('/^R-[0-9A-Z]{8}$/', $v) === 1);               // the booking reference
     foreach ([$rawRes, $rawRev] as $row) {
-        $blob = strtolower(json_encode((array) $row, JSON_THROW_ON_ERROR));
+        $blob = strtolower(json_encode(array_values(array_filter((array) $row, fn (mixed $v): bool => ! $generated($v))), JSON_THROW_ON_ERROR));
         expect($blob)->not->toContain('ada')
             ->and($blob)->not->toContain('lovelace')
             ->and($blob)->not->toContain('910 000 001')

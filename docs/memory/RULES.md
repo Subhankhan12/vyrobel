@@ -734,6 +734,7 @@ All lines: (Reported: docs/KNOWN-LIMITS.md, date shown). Status words are the do
 - **A `$` inside a single-quoted PHP string is text (2026-12-12).** `lang:check` flagged Alpine's `$round(…)` in static markup as data; it now reads PHP TOKENS (a variable is `T_VARIABLE`, wherever its quotes sit — a planted `"<b class='$cls'>"` is still caught).
 - **A label stored in an organisation's NAME is in every email it sends (2026-12-12).** "— TEST TENANT (not a customer)" was the internal workspace's own name; no template held it. Renaming a protected workspace is his decision (asked, answered "Vyrobel Internal"); `is_internal` and `lifecycle_lock` are what protect it, not its name.
 - **Email dark mode by the inline value (2026-12-12).** Templates paint inline; one `<style>` re-colours by `[style*=" color:#…"]`, `[style*=";color:#…"]` AND `[style^="color:#…"]` (a link whose style starts with its colour was missed until the third form). A fixed `width:600px; max-width:600px` never shrinks on a phone — `width:100%; max-width:600px`.
+- **A test that searches raw rows for a name also reads the random values (2026-12-12, GitHub run 49018169599).** "ada" turned up in a ULID once in thousands of runs; the check skips generated values (ULIDs, hashes, the `R-` reference) and still reads every text. A short needle in a row full of random ids is a coin with a small, real chance.
 - **Python's `ElementTree`: an element with no children is FALSE (2026-12-12).** `tc.find('failure') or tc.find('error')` dropped every failure; test with `is None`.
 ---
 
